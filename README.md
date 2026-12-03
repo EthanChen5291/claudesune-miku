@@ -4,7 +4,7 @@
 
 # Claudesune Miku
 
-**THE BEST CLAUDE SKILL**
+**A Claude skill that composes, arranges and sings whole songs, and revises them by ear**
 
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blueviolet.svg)](LICENSE)
 [![Strudel](https://img.shields.io/badge/strudel-1.1.0%20pinned-teal.svg)](#installation)
@@ -16,7 +16,22 @@ Package name `motif-engine`
 
 ## What is Claudesune Miku?
 
-Outside of model APIs such as Suno, Udio, or Treblo, quality AI music generation APIs are highly limited, and, where they exist, accumulate high costs over time. Claudesune Miku aims to bring music generation back to home base, honing Claude's understandings of musical intent, fine-grained editing, "quality" sample libraries, deterministic outputs, and arrangement theory.
+Outside of model APIs such as Suno, Udio, or Stable Audio, quality AI music generation APIs are highly limited, and, where they exist, accumulate high costs over time. Claudesune Miku aims to bring music generation back to home base, honing Claude's understandings of musical intent, fine-grained editing, "quality" sample libraries, deterministic outputs, and arrangement theory.
+
+## Listen
+
+Eight songs generated end to end by the engine from text prompts. Each link plays in the browser.
+
+| Track | Length | |
+|---|---:|---|
+| Romantic Water | 0:48 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/romantic-water.mp3) |
+| Somber Space | 0:50 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/somber-space.mp3) |
+| Tense Fight | 0:34 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/tense-fight.mp3) |
+| Ashes | 0:35 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/ashes.mp3) |
+| Tense Stealth | 0:28 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/tense-stealth.mp3) |
+| Triumphant Boss | 0:19 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/triumphant-boss.mp3) |
+| Expanse | 0:53 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/expanse.mp3) |
+| Happy Shop | 0:27 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/happy-shop.mp3) |
 
 ## Why is Claudesune Miku?
 
@@ -68,20 +83,20 @@ Claudesune Miku connects Claude with a custom [Strudel](https://strudel.cc) game
 └──────────────────────────────────────────┘
 ```
 
-To ensure strictly legal, harmony edits, I used closed, typed operator sets rather than free perturbation as the default, with eight function-preserving substitutions: `recolour`, `suspend`, `rotate`, `third_sub`, `tritone_sub` and so on.
+To keep harmony edits strictly legal, I used closed, typed operator sets rather than free perturbation as the default, with eight function-preserving substitutions: `recolour`, `suspend`, `rotate`, `third_sub`, `tritone_sub` and so on.
 
 Free perturbation doesn't work well because any edit to harmony is significant. So, if you were to change just one chord of a four-chord loop, you'd functionally be changing 25% of the harmony. If that progression landed on the cadence, it would break the loop itself. This creates the need for carefully set bounds.
 
 Each operator declares what it preserves and has a cost on an audibility scale. It may only produce chord degrees the corpus has actually played, and it can't introduce a neighboring duplicate like `Cm Cm Eb Bb`. This is not to say that neighboring duplicates are "bad composition", but moreso that non-specialized AI models are not advanced enough to leverage them well. So we just cut our losses.
 
-Descriptors (explicit or implicit from user prompt) such as "gentle" or a "bold" variation reaches for different operators by cost. This idea also applies to ostinato variation, where the pitch is changed, but the onsets and accents are fixed.
+Descriptors (explicit or implicit from user prompt) such as "gentle" or "bold" reach for different operators by cost. This idea also applies to ostinato variation, where the pitch is changed, but the onsets and accents are fixed.
 
 To protect against drift, we implement four core things:
 
 - Each instrument layer logs why it exists, so a request like "make the pad quieter" can easily point at a single decision instead of re-deciding the whole arrangement.
 - Every edit declares its scope (which layers, sections, and aspects it may touch), and anything that changes outside that scope is rejected. New failures are flagged to prevent hand edits from being undone by a later recompile.
 - The song name is hashed to pick key, tempo, and voices, so the same prompt and name always give the same song. This allows us to actually test if "change one variable" produces valid outputs.
-- Lastly, since Strudel is ran headless, Claude can count notes, gains and overlaps in the actual mix before saying which layer is at fault.
+- Lastly, since Strudel is run headless, Claude can count notes, gains and overlaps in the actual mix before saying which layer is at fault.
 
 **Hope you enjoy!**
 
@@ -91,7 +106,7 @@ To protect against drift, we implement four core things:
 npm install        # Node 22+; Strudel 1.1.0 exact-pinned
 ```
 
-**Do not upgrade Strudel.** Newer `@strudel/core` imports a browser-only module and dies under Node, and headless evaluation is how every song is measured. Two 1.1.0 quirks are worked around: `.voicing()` in root mode (D3) and mini-fied double-quoted object keys in the transpiler (D12).
+**Do not upgrade Strudel.** Newer `@strudel/core` imports a browser-only module and dies under Node, and headless evaluation is how every song is measured. Two 1.1.0 quirks are worked around: `.voicing()` in root mode and mini-fied double-quoted object keys in the transpiler (D3 and D12 in the [decision ledger](https://github.com/EthanChen5291/claudesune-miku/blob/dev/DECISIONS.md)).
 
 ```
 ┌──────────────────────┐  ┌──────────────────────┐  ┌──────────────────────┐
@@ -117,7 +132,7 @@ node scripts/render-vocal.mjs <song>  # sing it and lay the vocal over the HQ mi
 ## Grammar quick reference
 
 - Chord symbols use the ireal dialect: `Ab^7` not `Abmaj7`, `o` and `o7` not `dim`, `sus` not `sus4`.
-- Onsets are bar-relative fractions (`'3/16'`), and meter is 4/4 only (D92).
+- Onsets are bar-relative fractions (`'3/16'`), and meter is 4/4 only.
 
 ## Limitations
 

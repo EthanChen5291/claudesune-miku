@@ -146,3 +146,6 @@ eval/**/*.pyc
 
 # r40 — his "serious" reference set (AoT, Homura, Interstellar, Zoltraak …): analysis-only, copyrighted transcriptions, never committed (D95)
 audios/serious-r40/
+
+# Unreal Instruments Standard Guitar manual (PDFs + demo MIDI): not read by the engine
+vendor/sfz/unreal/*_Manual.rar
