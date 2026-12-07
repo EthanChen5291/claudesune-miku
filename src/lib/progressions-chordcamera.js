@@ -1,12 +1,12 @@
-// Chord progressions transcribed from @ChordCamera (by Haltber) — r26.
+// Chord progressions transcribed from @ChordCamera (by Haltber).
 //
-// SOURCE. One screen recording Ethan made on 2026-08-29 and handed over:
-// `ScreenRecording_08-29-2026 20-04-54_1.MP4`, 4m19s, in which he scrolls
+// SOURCE. One screen recording dated 2026-08-29:
+// `ScreenRecording_08-29-2026 20-04-54_1.MP4`, 4m19s, scrolling
 // through 21 consecutive Instagram reels from a single account. Every reel is
 // the same format: a title, the full chord list burned into the frame, an
 // orange box that steps through the list in time with the audio, and a piano
 // keyboard whose keys light as they sound (teal for the voicing, orange for the
-// bass). His brief, verbatim: "it contains a bunch of chord progressions that
+// bass). The brief that came with it: "it contains a bunch of chord progressions that
 // are nice (kinda like citypop/kpop style chord progressions). copy them as
 // foundations. it's important to analyze the rhythm of the chords, the
 // intervals, the extra stuff between the chords, and how long each chord lasts
@@ -16,12 +16,12 @@
 // THE EXCLUSION IS HONOURED. Reel 12, "Non Functional Neo Soul Harmonies"
 // (Dm11-Bm11-Ebm11-Dbm11-Cm9-Bbmaj7-Amaj7, a chain of parallel m11s that never
 // resolves), is NOT in this file. It was read and measured like the others and
-// then dropped on his word.
+// then dropped as instructed.
 //
 // THE VIDEO IS NOT IN THE REPO and never will be: third-party copyrighted reels,
-// which his r16 licensing ruling puts under "local-only, never committed". Only
-// this hand-authored reading of them lives in src/lib. That is the same D95 line
-// the vgmusic and manual-r22 corpora sit behind.
+// which the project's licensing policy keeps "local-only, never committed". Only
+// this hand-authored reading of them lives in src/lib (analysis-only, the same
+// line the vgmusic and manual-r22 corpora sit behind).
 //
 // ---------------------------------------------------------------------------
 // HOW THIS WAS READ, AND HOW FAR TO TRUST IT
@@ -30,7 +30,7 @@
 // against frames either side). Three things were then measured per reel:
 //
 //   CHORDS      read off the burned-in text. This is the strongest evidence in
-//               the file — the labels are the publisher's own claim, not my
+//               the file — the labels are the publisher's own claim, not a
 //               transcription of audio.
 //   DURATION    the orange box was tracked at 8 fps and its distinct positions
 //               sorted into reading order, which gives the exact time each chord
@@ -53,11 +53,11 @@
 // voicing is complete 33 ms after the box moves (median 1 frame, max 8). These
 // are BLOCK chords struck together, not rolled or arpeggiated — with one spread
 // chord in reel 18. Median voicing size is 5 notes (range 2-11), against our own
-// accompaniment hand's median of ONE note per attack (r26 measurement). That gap
-// is the D98 "four-note chords are the target" ask arriving from a new source.
+// accompaniment hand's median of ONE note per attack (measured). That gap
+// is the "four-note chords are the target" requirement arriving from a new source.
 //
 // ---------------------------------------------------------------------------
-// THE FINDING THE DURATIONS PRODUCED — his "place and purpose" ask, answered
+// THE FINDING THE DURATIONS PRODUCED — the "place and purpose" question, answered
 // ---------------------------------------------------------------------------
 // Across all 19 progressions the chord rhythm is EVEN, and the exceptions carry
 // the meaning. A chord at half the prevailing length is, without exception, one
@@ -95,21 +95,21 @@
 // already here.
 //
 // ---------------------------------------------------------------------------
-// SAFETY (D95) — AND A CORRECTION I HAD TO MAKE MID-WAY
+// SAFETY — WHY THIS PACK IS NOT MERGED
 // ---------------------------------------------------------------------------
 // THIS PACK IS DELIBERATELY *NOT* MERGED INTO `ALL_PROGRESSIONS`, and a test
 // (test/chordcamera.test.js) enforces that it stays out.
 //
-// My first attempt did merge it, on the reasoning that `ratified: false` keeps
+// Merging it looks safe, on the reasoning that `ratified: false` keeps
 // it out of exemplarPool() — which is true, and verified: all four pools return
-// zero chordcamera entries, and rebuilding both audition pages moved 0 of 75
-// songs. But two other things read `ALL_PROGRESSIONS` and neither cares about
+// zero chordcamera entries, and rebuilding both audition pages with it merged
+// moved 0 of 75 songs. But two other things read `ALL_PROGRESSIONS` and neither cares about
 // ratification:
 //
 //   scripts/build-harmony-model.mjs COUNTS EVERY ENTRY. The counted model ranks
-//   the variation ops, so nineteen new entries restage it — which is D95's
-//   documented failure ("at 1200 files it flipped `treat` on 18 songs, KEPT ones
-//   included"). `node scripts/build-harmony-model.mjs --check` caught it.
+//   the variation ops, so nineteen new entries restage it — a known failure
+//   mode (at 1200 files it flipped `treat` on 18 songs, approved ones
+//   included). `node scripts/build-harmony-model.mjs --check` catches it.
 //
 //   src/lib/progressions.js IS IMPORTER-GENERATED. Adding an import line there
 //   fails `node scripts/import-ldrolez.mjs --check`, which exists to stop
@@ -117,11 +117,11 @@
 //
 // So the pack stands alone. It is candidate material, not library material: a
 // consumer that wants it imports it by name, and promoting an entry into
-// retrieval is a deliberate act taken one entry at a time after his ear rules —
-// which is what D95 means by "authoring canon entries by hand, not re-counting".
+// retrieval is a deliberate act taken one entry at a time after a listening
+// review — canon entries are authored by hand, not re-counted.
 //
-// `sourceEndorsed: true` throughout: he chose these reels and called the
-// progressions "nice". That endorses the SOURCE, not my reading of it, so
+// `sourceEndorsed: true` throughout: these reels were hand-picked and the
+// progressions called "nice". That endorses the SOURCE, not this reading of it, so
 // `ratified` stays false and `needsEar` stays true.
 
 export const PROGRESSIONS_CHORDCAMERA = {
@@ -299,7 +299,7 @@ export const PROGRESSIONS_CHORDCAMERA = {
     bassAgree: 0.0,
     sourceKey: 'Eb:major', coverage: null, moods: ["floating", "modal"],
     character: null,
-    notes: "Planing major sevenths: EbΔ7 -> AbΔ9 -> Dm7 -> EbΔ7, then GbΔ7 (bIII, borrowed) and CbΔ7 (bVI, spelled Cb and captioned '(BΔ7)' by the publisher - the enharmonic is theirs, not mine). The vii m7 (Dm7) in a major key is the tell that this is modal rather than functional. Voicings measured at 2-3 notes: these are ROOTLESS shells, which is how planed maj7s avoid mud.",
+    notes: "Planing major sevenths: EbΔ7 -> AbΔ9 -> Dm7 -> EbΔ7, then GbΔ7 (bIII, borrowed) and CbΔ7 (bVI, spelled Cb and captioned '(BΔ7)' by the publisher - the enharmonic is theirs, not ours). The vii m7 (Dm7) in a major key is the tell that this is modal rather than functional. Voicings measured at 2-3 notes: these are ROOTLESS shells, which is how planed maj7s avoid mud.",
   },
 
   // -------------------------------------------------------------------------
@@ -541,6 +541,6 @@ export const PROGRESSIONS_CHORDCAMERA = {
     bassAgree: 0.556,
     sourceKey: 'C:major', coverage: null, moods: ["friendly", "climbing"],
     character: null,
-    notes: "A BASS LINE dressed as a progression: the title is A>B>C>D>E>F>G and the bass literally walks the scale, with inversions invented as needed to make it do so (Gadd4/B, Cadd9/E, C/G). The chords are whatever sits over the next bass note, which is the inverse of how the rest of this pack is built - and a direct answer to the r26 finding that our own accompaniment's top voice moves by step only ~10% of the time. Am7 is both the first and last chord and takes 4 units at the ends; the walking middle runs 1-3 units per chord. Copy the PRINCIPLE: choose the inversion that keeps the bass stepwise.",
+    notes: "A BASS LINE dressed as a progression: the title is A>B>C>D>E>F>G and the bass literally walks the scale, with inversions invented as needed to make it do so (Gadd4/B, Cadd9/E, C/G). The chords are whatever sits over the next bass note, which is the inverse of how the rest of this pack is built - and a direct answer to the earlier finding that our own accompaniment's top voice moves by step only ~10% of the time. Am7 is both the first and last chord and takes 4 units at the ends; the walking middle runs 1-3 units per chord. Copy the PRINCIPLE: choose the inversion that keeps the bass stepwise.",
   },
 };

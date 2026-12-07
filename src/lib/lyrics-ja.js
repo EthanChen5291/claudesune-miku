@@ -1,5 +1,4 @@
-// r34 — Japanese mora lyrics for the vocal tier ("vary the lyrics a bit more -
-// learn from miku songs").
+// Japanese mora lyrics for the vocal tier, varied in the manner of Miku songs.
 //
 // What a Miku song does with words, as DELIVERY rather than meaning (the
 // engine composes nothing by hand, so the lyric is generated too):
@@ -24,7 +23,7 @@
 //
 // Rows are addressed by the generator only through `assignLyrics`; the word
 // list is a POOL picked by hash (fnv of song name + phrase signature), so
-// adding a word re-rolls lines on unpinned songs — the same D95 law as any
+// adding a word re-rolls lines on unpinned songs — the same rule as any
 // retrieval pool. Nothing here reaches the judged pages.
 
 import { writeLyrics } from './lyrics-ja-writer.js';
@@ -110,7 +109,7 @@ function makeLine(n, seed, { longEnd = false, vocalise = false } = {}) {
 }
 
 /** phrase signature: the CONTOUR (up / down / same per step) and the note
- *  count. A returning letter comes back varied by statement (D97), so an
+ *  count. A returning letter comes back varied by statement, so an
  *  exact interval+rhythm key never matched; contour survives the variation
  *  and still tells two tunes apart. Two different tunes with one contour
  *  share a line — that reads as a rhyme, not a bug. */
@@ -124,7 +123,7 @@ function signature(ph) {
  * (romaji), `ph` (phoneme list), `melisma` (true = vowel continuation of the
  * previous note, no new mora). Returns [{ start, text }] per phrase.
  */
-// r36 — the POOL writer (words by hash until the count is met). Superseded as
+// The POOL writer (words by hash until the count is met). Superseded as
 // the default by src/lib/lyrics-ja-writer.js (real sentences bound to the
 // melody); kept as `mode: 'pool'` / `--lyrics pool` so a judged line can be
 // reproduced byte-for-byte.
@@ -133,7 +132,7 @@ export function assignLyricsPool(score, { seed = score.name ?? 'song', phraseGap
   const phrases = [];
   let cur = [];
   for (const n of notes) {
-    // the exporter's own phrase index wins when present (2-bar lines, r34)
+    // the exporter's own phrase index wins when present (2-bar lines)
     const brk = cur.length && (n.phrase != null && cur[0].phrase != null
       ? n.phrase !== cur[0].phrase
       : n.start - (cur[cur.length - 1].start + cur[cur.length - 1].dur) >= phraseGap);
@@ -171,14 +170,13 @@ export function assignLyricsPool(score, { seed = score.name ?? 'song', phraseGap
 }
 
 /**
- * r36 — REAL lyrics (his "currently, our vocaloid produces random japanese
- * syllables. it should actually produce real japanese lyrics, of course with
- * parts bound to the melody"). Same contract as before: mutates notes (syl /
+ * REAL lyrics: actual Japanese sentences rather than random syllables, with
+ * parts bound to the melody. Same contract as the pool writer: mutates notes (syl /
  * ph / melisma), returns [{ start, notes, text, … }] per phrase — plus kana,
  * romaji (bunsetsu-spaced), gloss, section/role/key and the refrain flags.
  * `score.theme` ({ emotion, environment, description }) and `score.sections`
  * ([{ letter, role, startBar, bars }]) steer it when the exporter sets them.
- * `mode: 'pool'` reproduces the r34 lines.
+ * `mode: 'pool'` reproduces the original pool lines.
  */
 export function assignLyrics(score, opts = {}) {
   if (opts.mode === 'pool') return assignLyricsPool(score, opts);
@@ -186,7 +184,7 @@ export function assignLyrics(score, opts = {}) {
 }
 
 /**
- * r36 — his vo_chase note: "if there are multiple voices, even if notes are
+ * From the vo_chase listening note: "if there are multiple voices, even if notes are
  * different they should be saying the same lyrics". A second sung voice
  * (the harmony line) takes the LEAD's mora at every shared onset; a note the
  * lead does not strike (the harmony rests differently) carries the lead's

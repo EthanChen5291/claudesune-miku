@@ -1,6 +1,6 @@
 {
   "source": "https://www.vgmusic.com/",
-  "note": "r15 lane-keyword sweep; owner permission (Ethan, 2026-08-28); .mid files gitignored",
+  "note": "Lane-keyword sweep of vgmusic.com. The .mid files are not committed.",
   "count": 240,
   "files": [
     {

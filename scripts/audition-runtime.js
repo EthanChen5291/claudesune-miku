@@ -6,7 +6,7 @@
 // context suspended pending a gesture, sample fetch hanging, a bad pattern, a JS
 // error) and the page has to say WHICH.
 // ---------------------------------------------------------------------------
-// Soundfont loading (D48), as real exported values and functions so it can be
+// Soundfont loading, as real exported values and functions so it can be
 // TESTED. They are interpolated into RUNTIME_JS below rather than duplicated,
 // so the thing that broke has exactly one source of truth.
 //
@@ -26,8 +26,8 @@
 // ---------------------------------------------------------------------------
 
 /** CDN copies of @strudel/soundfonts, tried in order */
-// The audio bundle everything else depends on. D42's addendum gave the SAMPLE
-// MAPS mirrors after a live blackout, but never the bundle itself — so one
+// The audio bundle everything else depends on. The SAMPLE MAPS were given
+// mirrors after a live blackout, but the bundle itself was not — so one
 // blocked host took the whole page down with a message that read like a user
 // problem. Mirrored now, same as the maps.
 export const WEB_BUNDLE_URLS = [
@@ -41,7 +41,7 @@ export const SOUNDFONT_URLS = [
 ];
 // sfumato parses soundfont binaries and holds no strudel state, so a second
 // copy of it is harmless — but no CDN autobuild of it actually WORKS, because
-// of what its own dependency ships (D48 addendum).
+// of what its own dependency ships.
 //
 // sfumato's one import is `{ DEFAULT_GENERATOR_VALUES, SoundFont2 } from
 // "soundfont2"`. soundfont2's package.json points its "module" field at
@@ -145,7 +145,7 @@ const PIANO_FALLBACK = 'gm_piano';
 // separate ES module that registers the gm_* sound names; each font's audio is
 // then fetched lazily the first time that instrument sounds, so registering is
 // cheap. If it fails the page must not go silent: every gm_* voice is rewritten
-// to a bundled fallback before evaluation. See D48 in the generator for why
+// to a bundled fallback before evaluation. See the soundfont notes in the generator for why
 // this needs a rewrite pass rather than a plain import().
 const WEB_BUNDLE_URLS = ${JSON.stringify(WEB_BUNDLE_URLS)};
 const SOUNDFONT_URLS = ${JSON.stringify(SOUNDFONT_URLS)};
@@ -156,7 +156,7 @@ const SHIM_EXPORTS = ${JSON.stringify(SHIM_EXPORTS)};
 const GM_FALLBACK = 'triangle';
 const BUILD = '${new Date().toISOString().slice(0, 16).replace('T', ' ')}';
 const RT = { ready: false, booting: null, note: '', soundfonts: false, gmVoices: 0, gen: 0, maps: {}, problems: [],
-  // D56: set once the scheduler tick is running off a Web Worker, so a hidden
+  // Set once the scheduler tick is running off a Web Worker, so a hidden
   // tab cannot clamp it to 1s. workerTicks is how a probe proves it is live.
   workerClock: false, workerTimers: 0, workerTicks: 0, workerClockFellBack: false };
 // Exposed deliberately: when a page will not play, "open the console and read
@@ -305,9 +305,9 @@ async function rtLoadBundle() {
 }
 
 /**
- * A TIMER THAT A BACKGROUND TAB CANNOT THROTTLE (D56).
+ * A TIMER THAT A BACKGROUND TAB CANNOT THROTTLE.
  *
- * Ethan: "if i leave the page the music doesnt slow down dramatically".
+ * Requirement: "if i leave the page the music doesnt slow down dramatically".
  *
  * Strudel's scheduler clock is, in the 1.1.0 bundle:
  *

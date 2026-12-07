@@ -1,5 +1,5 @@
-// Tests for the design-addendum amendments (A1.2, A2, A1.3, A5.2/A5.4,
-// interval-grammar §3/§4).
+// Tests for section isolation, aspect contracts, arrangement metrics,
+// rhythm-entry metadata, style containment and the interval grammar.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,7 +14,7 @@ import { RHYTHMS } from '../src/lib/rhythms.js';
 const spec = JSON.parse(readFileSync(new URL('./fixtures/toy.spec.json', import.meta.url), 'utf8'));
 const HARMONY = { harmony: ['Fm9', 'Bbm9', 'Db^7', 'C7'], barsPerChord: 1, key: 'F:minor' };
 
-test('A1.2: spec change to one section leaves other sections byte-identical', () => {
+test('spec change to one section leaves other sections byte-identical', () => {
   const v0 = compile(spec).source;
   const s2 = structuredClone(spec);
   s2.sections.B.layers.hats.pattern = 's("hh*8").gain(".5 .3 .6 .3 .5 .3 .6 .4")';
@@ -25,7 +25,7 @@ test('A1.2: spec change to one section leaves other sections byte-identical', ()
   assert.match(changedLines[0], /^let hats_B = /);
 });
 
-test('A2: "*" wildcard + per-label aspect contracts (key change: pitch everywhere, timing nowhere)', async () => {
+test('"*" wildcard + per-label aspect contracts (key change: pitch everywhere, timing nowhere)', async () => {
   const v0 = compile(spec).source;
   const s2 = structuredClone(spec);
   s2.key = 'G:minor';
@@ -49,28 +49,28 @@ test('A2: "*" wildcard + per-label aspect contracts (key change: pitch everywher
   assert.equal(perLabel.ok, true, JSON.stringify(perLabel.containment?.leaks));
 });
 
-test('A1.3: arrangement metrics available to musts (gw_density, active_layers)', () => {
+test('arrangement metrics available to musts (gw_density, active_layers)', () => {
   assert.equal(parseConstraint('gw_density', '> 1.2x A').metric, 'gw_density');
   assert.equal(parseConstraint('active_layers', '> 1x A').metric, 'active_layers');
 });
 
-test('A5.2: every rhythm entry carries role, band, style, provenance', () => {
+test('every rhythm entry carries role, band, style, provenance', () => {
   for (const [name, r] of Object.entries(RHYTHMS)) {
     assert.ok(['percussion', 'harmony', 'support', 'bass', 'melodic', 'chords'].includes(r.role), `${name}: role`);
-    // 'accent' added r23. The four original bands are the KIT SELECTOR's model
+    // 'accent' is a later addition. The four original bands are the KIT SELECTOR's model
     // (byBand('low')/byBand('high') and the lows filter in audition-songs.mjs).
     // battle_toms / battle_crash are deliberately outside that model: they are
     // extra voices a song adds explicitly, never something a band query can
     // pick. Giving them 'low' or 'mid' would make them reachable by byBand and
-    // re-roll the kit on songs that never asked — the failure this selector has
-    // now had three times (r16, D100, r22).
+    // re-roll the kit on songs that never asked — a failure this selector has
+    // had three times.
     assert.ok(['sub', 'low', 'mid', 'high', 'accent'].includes(r.band), `${name}: band`);
     assert.ok(typeof r.style === 'string' && r.style.length, `${name}: style`);
-    assert.ok(['hand-written', 'ethan-requested'].includes(r.provenance), `${name}: provenance (A6.1: seeds are hand-written or user-requested, never engine-ratified)`);
+    assert.ok(['hand-written', 'ethan-requested'].includes(r.provenance), `${name}: provenance (seeds are hand-written or user-requested, never engine-ratified)`);
   }
 });
 
-test('interval-grammar §3: derived bass archetypes need no pitch material', async () => {
+test('interval grammar: derived bass archetypes need no pitch material', async () => {
   // pulse: root repeated, tracks the chord per cycle
   const pulse = bind(RHYTHMS.anticipation_bass, null, HARMONY, '4/4', { archetype: 'pulse', octave: 2, sound: 'sawtooth' });
   const notes = pulse.boundMeta.notes;
@@ -92,7 +92,7 @@ test('interval-grammar §3: derived bass archetypes need no pitch material', asy
   assert.throws(() => bind(RHYTHMS.sparse_pedal, null, HARMONY, '4/4', { archetype: 'walking' }), /fused library entries/);
 });
 
-test('A5.4: style containment — out-of-palette bind fails verify unless mix-declared', async () => {
+test('style containment — out-of-palette bind fails verify unless mix-declared', async () => {
   const s = {
     title: 'style-test', form: 'A', meter: '4/4', bpm: 120, key: 'C:minor', styles: ['house'],
     sections: {
@@ -120,7 +120,7 @@ test('A5.4: style containment — out-of-palette bind fails verify unless mix-de
   assert.match(v2.detail, /mix:surface/);
 });
 
-test('interval-grammar §4: vertical interlock flags a planted m9 clash', async () => {
+test('interval grammar: vertical interlock flags a planted m9 clash', async () => {
   const s = {
     title: 'b9-test', form: 'A', meter: '4/4', bpm: 120, key: 'C:major',
     sections: {

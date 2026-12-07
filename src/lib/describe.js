@@ -1,7 +1,7 @@
 // describe.js — a deterministic FREE-TEXT prompt parser.
 //
 // The engine compiles songs from `{ emotion, environment }` only (vibes.js).
-// Ethan's ask: a suite whose prompts are "actual descriptions (like mock-ups
+// The goal: a suite whose prompts are "actual descriptions (like mock-ups
 // of user descriptions, not just two words)". This module maps such a sentence
 // onto the closed vocabulary — one of the 12 EMOTIONS and one of the 23
 // ENVIRONMENTS — plus a handful of engine-option HINTS read from EXPLICIT words

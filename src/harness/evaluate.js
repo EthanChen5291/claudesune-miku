@@ -3,7 +3,7 @@
 // Uses @strudel/transpiler (pinned 1.1.0) so semantics match the strudel.cc REPL:
 // double-quoted strings become mini-notation, labeled statements become .p('label')
 // calls. We supply `m`, a registering `Pattern.prototype.p`, and stubs for
-// browser-only globals. See DECISIONS.md D2.
+// browser-only globals.
 
 import { transpiler } from '@strudel/transpiler';
 import * as core from '@strudel/core';

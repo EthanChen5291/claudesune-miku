@@ -1,17 +1,17 @@
-// Harmony substitution operators (D50): the closed set of edits that are known
+// Harmony substitution operators: the closed set of edits that are known
 // to preserve what made a progression work.
 //
-// WHY A CLOSED TYPED SET AND NOT "change a chord a bit". Ethan's brief was to
-// take progressions known to be successful and vary them. The trap in that plan
+// WHY A CLOSED TYPED SET AND NOT "change a chord a bit". The goal is to take
+// progressions known to be successful and vary them. The trap in that plan
 // is that a harmonic edit is not small: changing one chord of a four-chord loop
 // is 25% of the harmony, and if it lands on the cadence it destroys the exact
 // thing that made the loop work. So a variation here is never a perturbation —
 // it is one of eight operations that music theory guarantees keeps the chord's
 // FUNCTION while changing its colour, and every one declares what it preserves.
 //
-// This is the same shape as D32's octave-displacement ruling (a closed operator
+// This is the same shape as the octave-displacement design (a closed operator
 // set over the existing representation, not an enumerated library of results)
-// and the same shape as the atlas anti-copy-paste ruling: an exemplar is not the
+// and the same shape as the atlas anti-copy-paste principle: an exemplar is not the
 // answer, it is the thing the declared operators are applied to.
 //
 // Each operator is a function `sites(cycle, ctx) -> [{ slot, to, note }]`
@@ -31,7 +31,7 @@ import { degreeAttested, qualityProbs, thirdClass } from './harmony-prior.js';
 
 const mod12 = (n) => ((n % 12) + 12) % 12;
 
-/** the third each slot already pins, so an operator cannot break D49's rule */
+/** the third each slot already pins, so an operator cannot flip a degree's third within a loop */
 export function pinnedThirds(cycle, skipSlot = -1) {
   const t = new Map();
   cycle.forEach((c, i) => {
@@ -69,7 +69,7 @@ function thirdConflicts(cycle, slot, to) {
  * whole. Waving the guard entirely let cadential_sus turn `... bVII I7 bVII |`
  * into `... I7 Isus I7 |`, parking the harmony on one root for three slots: the
  * resolution ahead of the sus was the device, the duplicate BEHIND it was still
- * a collapse. Caught by the D50 adjacency test, which is why that test predates
+ * a collapse. Caught by the operator adjacency test, which is why that test predates
  * this operator and outranks it.
  */
 function legal(cycle, slot, to, ctx, opts = {}) {
@@ -131,7 +131,7 @@ export const OPS = {
 
   /**
    * Borrow the parallel third: IV -> iv, v -> V, I -> i. The three devices that
-   * account for every within-loop third flip in the corpus (D49). Never on the
+   * account for every within-loop third flip in the corpus. Never on the
    * home chord — a loop states its mode before it borrows against it.
    * Preserves: the root, so the bass line and the root motion are untouched.
    */
@@ -242,7 +242,7 @@ export const OPS = {
    * The suspension AT THE PLACE IT BELONGS: immediately before the chord it
    * resolves into, at the end of the loop.
    *
-   * WHY THIS IS A SEPARATE OPERATOR FROM `suspend`. Ethan, 2026-08-24: "the C
+   * WHY THIS IS A SEPARATE OPERATOR FROM `suspend`. Listening note, 2026-08-24: "the C
    * sus followed by the resolved version of it could also be good as a resolver
    * last 2/4 measures resolving chords perhaps as it's usually done in the music
    * industry." `suspend` treats every slot as equally suspendable, which is how
@@ -253,7 +253,7 @@ export const OPS = {
    * actually land.
    *
    *   wrap        the LAST chord becomes a sus on the FIRST chord's root, so the
-   *               loop seam is Xsus -> X. D49 established that a loop's cadence
+   *               loop seam is Xsus -> X. A loop's cadence
    *               lives at last->first, not at index n-1, so this is the real
    *               cadential 6-4 for a cycle.
    *   penultimate slot n-2 becomes a sus on slot n-1's root: `... Ysus Y |`.
@@ -289,19 +289,19 @@ export const OPS = {
   /**
    * Sharpen ONE dominant into an altered dominant (7b9 / 7alt), at the turn.
    *
-   * FROM THE VIDEO CORPUS (D57), where the sources annotate it themselves:
+   * FROM THE VIDEO CORPUS, where the sources annotate it themselves:
    * videos 1/4/9/11 render plain chords in white and altered dominants in
    * gold/rainbow, and the pattern is uniform — a diatonic frame, ONE altered
    * dominant per phrase, at the turn, never two in a row. That makes this an
    * operator WITH A PLACEMENT RULE rather than a colour knob: `recolour` would
    * offer 7b9 on any dominant anywhere, which is exactly the "thrown in
-   * randomly" failure Ethan's variation ruling names.
+   * randomly" failure the variation rule names.
    *
    * So the placement is enforced structurally:
    *   - no sites at all if the cycle already contains an altered dominant
    *     (once per phrase, and "never two in a row" follows for free);
    *   - only a dominant that actually RESOLVES — down a fifth or down a
-   *     semitone into the next chord (the wrap counts; D49 puts the cadence
+   *     semitone into the next chord (the wrap counts; a loop's cadence is
    *     there), because the alteration is tension and tension unresolved is
    *     just wrong notes;
    *   - only the LAST such dominant in the cycle — "at the turn". A mid-phrase
@@ -381,9 +381,9 @@ export const OPS = {
 
 /**
  * Rotation is the one operator that touches no chord at all — it changes where
- * the loop STARTS, so a different chord lands on the downbeat. D49 established
- * that the corpus's own entries are rotated arbitrarily by the extractor and
- * that a cycle is the same cycle at any rotation; what changes is entirely
+ * the loop STARTS, so a different chord lands on the downbeat. The corpus's
+ * own entries are rotated arbitrarily by the extractor, and a cycle is the
+ * same cycle at any rotation; what changes is entirely
  * where the metric weight falls, which is a real and free variation.
  * Kept separate from OPS because it is a whole-cycle move, not a slot edit.
  */

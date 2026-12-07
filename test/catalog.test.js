@@ -1,10 +1,10 @@
-// r33 — the verification catalog (audition/catalog.html).
+// The verification catalog (audition/catalog.html).
 //
-// His ask: "take everything you like ... and ask me to verify them one by one
+// The request: "take everything you like ... and ask me to verify them one by one
 // so i can label what they contribute and which ones sound good together."
 // The candidates are PRE-ratification material: nothing here may reach a
-// retrieval pool until his labels come back and entries are authored by hand
-// into the proper library (D95). These tests pin that boundary.
+// retrieval pool until listening labels come back and entries are authored by hand
+// into the proper library. These tests pin that boundary.
 
 import { auditionSource } from './helpers/audition-source.mjs';
 import test from 'node:test';
@@ -15,7 +15,7 @@ import { CATALOG_CANDIDATES, CATALOG_META } from '../src/lib/catalog-candidates.
 const KINDS = new Set(['degrees', 'note_mini', 'stack_mini', 'rhythm_onsets', 'library_rows', 'figure']);
 const TYPES = new Set(['harmony', 'rhythm', 'accomp_pattern', 'melody_pattern', 'instrument_for_vibe', 'instrument_combo', 'device']);
 
-test('r33: catalog candidates are well-formed and keyed by their own id', () => {
+test('catalog candidates are well-formed and keyed by their own id', () => {
   const entries = Object.entries(CATALOG_CANDIDATES);
   assert.ok(entries.length >= 50, `only ${entries.length} candidates`);
   for (const [key, c] of entries) {
@@ -36,7 +36,7 @@ test('r33: catalog candidates are well-formed and keyed by their own id', () => 
   assert.equal(CATALOG_META.round, 'r33');
 });
 
-test('r33: NOTHING in the engine imports the catalog — labels precede promotion (D95)', () => {
+test('NOTHING in the engine imports the catalog — labels precede promotion', () => {
   // The only legal consumer is scripts/audition-catalog.mjs (the page builder)
   // and this test. A src/ or generator import would put unratified material a
   // hash-rotation away from judged songs.

@@ -1,7 +1,7 @@
 // Roman-numeral parsing for the Unison packs, whose filenames carry the analysis:
 //   "Post Malone - Circles (Imaj7-iii-IV-iv-Imaj7-V-IVmaj7-V6) .mid"
 //   "Minor Prog 06 (VImaj9-VII6(9)-vm7add11-im7-IIImaj7).mid"
-// Numerals are tonic-anchored Ionian degree names (same convention D28 settled on),
+// Numerals are tonic-anchored Ionian degree names (the progression library's convention),
 // so a numeral becomes SEMITONES ABOVE THE TONIC plus a quality — the exact shape
 // src/lib/progressions.js already stores.
 //

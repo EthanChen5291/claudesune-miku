@@ -1,54 +1,49 @@
-// Layer patterns read off his 8 layer-stacking reels — r31.
+// Layer patterns transcribed from 8 layer-stacking reference reels.
 //
-// HIS ASK, verbatim: "analyze and learn and hardcode these chord progressions and
-// layering patterns by instrument and the pattern they're doing via intervals and
-// rhythm. the reel format is like they show one instrument for one measure then
-// move to the other instrument but they stack. the idea is that we can merge all
-// the patterns I feed you and select and choose and combine regardless of what
-// reel they came from, using metadata and verification and which combos work
-// well." And: "Important that you learn and hardcode the patterns for each
-// instrument and figure out how they combine it, which layers contribute to the
-// vibe, and how we can combine. as well as how they layered it"
+// Goal: hardcode each instrument's pattern (intervals and rhythm), how the reels
+// stack the instruments, and which layers carry the vibe, so that patterns can
+// be selected and combined regardless of which reel they came from, using
+// metadata, verification and known-good combinations.
 //
 // ---------------------------------------------------------------------------
 // THE FORMAT, CONFIRMED FROM AUDIO
 // ---------------------------------------------------------------------------
-// He describes the reels as "one instrument for one measure then move to the
-// other instrument but they stack". That is measurable without watching: each new
+// The reels show "one instrument for one measure then move to the other
+// instrument but they stack". That is measurable without watching: each new
 // instrument adds energy in a new band, so a layer entry is a per-band step that
-// PERSISTS. Measured (scratch/r31/entries.py) the entries land ON BAR LINES —
-// reel 6 at bars 1.0, 2.0, 3.0, 4.0; reel 8 every 2 bars. His description is
-// exact.
+// PERSISTS. Measured, the entries land ON BAR LINES — reel 6 at bars 1.0, 2.0,
+// 3.0, 4.0; reel 8 every 2 bars. The description is exact.
 //
 // ---------------------------------------------------------------------------
 // WHY A ROW IS SHAPED LIKE THIS
 // ---------------------------------------------------------------------------
 // A row is a `bindFigure` spec (rhythm.onsets + intervals + accents on a grid)
 // plus placement metadata. That is deliberate: it means a pattern read off a
-// stranger's reel goes through the SAME binder as the engine's own foundations,
+// third-party reel goes through the SAME binder as the engine's own foundations,
 // so "combine regardless of what reel they came from" is a data question rather
 // than a code question. `scripts/audition-songs.mjs` opts.reelLayers is the whole
 // adapter.
 //
-// Rows are addressed BY NAME, never iterated or length-indexed (the techniques.js
-// rule, D95/D101), so adding one can never re-roll an existing song.
+// Rows are addressed BY NAME, never iterated or length-indexed (the same rule as
+// techniques.js), so adding one can never re-roll an existing song.
 //
 // ---------------------------------------------------------------------------
 // WHAT THE ENGINE OVERRULES
 // ---------------------------------------------------------------------------
 // `octaveVsLead` and `gainVsLead` are RELATIVE, and the adapter allocates
-// downward from the lead and caps under it (r29/D77). His four r28 "the high
-// synth is too loud" cards outrank a stranger's mix decision. Likewise the D102
-// metronome test applies to imported material: a pattern that is a pulse or a
-// gear change does not cast, however it was played on the reel.
+// downward from the lead and caps under it (support always sits under the
+// lead). Repeated listening notes that "the high synth is too loud" outrank a
+// source reel's mix decision. Likewise the metronome test applies to imported
+// material: a pattern that is a pulse or a gear change does not cast, however it
+// was played on the reel.
 //
-// `ratified: false` on every row. Only his ear promotes anything.
+// `ratified: false` on every row. A row is promoted only after a listening review.
 
 /**
- * MEASURED ACOUSTIC SIGNATURE OF HIS LABELS — and it refutes the obvious answer.
+ * MEASURED ACOUSTIC SIGNATURE OF THE VIBE LABELS — and it refutes the obvious answer.
  *
- * He asked in capitals: "LEARN HOW THIS SOUNDS HAPPY". The answer this project
- * would have assumed is MODE, and mode is wrong.
+ * The question: what makes the "LEARN HOW THIS SOUNDS HAPPY" reels sound happy?
+ * The obvious assumption is MODE, and mode is wrong.
  *
  * Reels 3, 5 and 8 all carry the same label (3, then 5 and 8 as "sounds like
  * 3"), which makes them the only vibe with independent replicates and therefore
@@ -61,14 +56,14 @@
  *   hi/lo     0.038, 0.082, 0.119    2.28x the other five
  *   onsets/s  3.9, 3.9, 3.4          a tight band
  *
- * So his "casual happy task" vibe is a TREBLE-AND-DENSITY property, not a modal
- * one. Two of his five happy-ish reels are minor-third dominant (0.50, 0.52) —
+ * So the "casual happy task" vibe is a TREBLE-AND-DENSITY property, not a modal
+ * one. Two of the five happy-ish reels are minor-third dominant (0.50, 0.52) —
  * indistinguishable from the industrial reel (0.54) on mode alone.
  *
- * And his labels order almost monotonically by brightness:
+ * And the labels order almost monotonically by brightness:
  *   614 dark_space | 1805 holiday | 2343 casual_bright | 2850 task_active
  *   2952 casual_task | 3304 industrial | 3567 + 3639 casual_task
- * The one reel he called DARK is a 25-100x outlier downward (hi/lo 0.001):
+ * The one reel labelled DARK is a 25-100x outlier downward (hi/lo 0.001):
  * darkness here is the ABSENCE OF HIGHS, not minor mode.
  *
  * CAVEATS, because a spectral centroid is a blunt instrument: it is raised by a
@@ -87,7 +82,7 @@ export const VIBE_ACOUSTICS = {
   casual_task: { centroid: 3386, hiLo: 0.080, majMin: 0.78, onsetsPerSec: 3.73, replicates: [3, 5, 8] },
 };
 
-/** His 8 labels, grouped. The vocabulary is HIS — these are his words. */
+/** The 8 reel labels, grouped. The `his` field quotes each label verbatim. */
 export const VIBE_CLASSES = {
   dark_space: {
     reels: [1],
@@ -103,7 +98,7 @@ export const VIBE_CLASSES = {
   },
   casual_task: {
     // THREE reels carry this label — 3, and then 5 and 8 as "sounds like 3".
-    // That repetition is the most useful thing in his whole export: it is the
+    // That repetition is the most useful thing in the whole label set: it is the
     // only vibe with independent replicates, so it is the only one where "what
     // do these share" is answerable rather than anecdotal.
     reels: [3, 5, 8],
@@ -131,18 +126,18 @@ export const VIBE_CLASSES = {
   },
 };
 
-/** Lanes no reel pattern may reach — his standing r27 ruling. */
+/** Lanes no reel pattern may reach (niche lanes keep their own idiom). */
 export const NICHE_LANES = new Set(['desert', 'jungle', 'manor', 'catacombs', 'citadel']);
 
 /**
- * One row per (reel, instrument). Filled by the r31 transcription pass; every
+ * One row per (reel, instrument). Filled by the transcription pass; every
  * row cites the reel and timestamp it was read from.
  * See the header for the field contract.
  */
 export const LAYER_PATTERNS = {
   // =========================================================================
   // REEL 1 — redbowmusic, "The most overpowered chord in all dark music"
-  // His label: "Dark and space ish ... good pattern for the genre as a
+  // Label: "Dark and space ish ... good pattern for the genre as a
   // supplement and also for energy vibes for dark vibes"
   //
   // 131 BPM (measured off the playhead at 151.4 px/s; one bar = 277.6 px =
@@ -151,13 +146,13 @@ export const LAYER_PATTERNS = {
   //
   // THE CHORD IS THE SUBJECT: R + 9 + b3 + 5, with the NINTH VOICED BELOW THE
   // MINOR THIRD, so a minor 2nd sits inside an otherwise consonant stack
-  // (F5/F#5, then C5/C#5). That is the same principle as D93's fifth pincer —
-  // the friction is BETWEEN two consonant intervals rather than smeared through
-  // the voicing — arrived at from a completely different direction.
+  // (F5/F#5, then C5/C#5). That is the same principle as the desert lane's fifth
+  // pincer — the friction is BETWEEN two consonant intervals rather than smeared
+  // through the voicing — arrived at from a completely different direction.
   //
-  // NOTE ON HIS OWN EXAMPLE: he wrote "D F F# A#", which is 0-3-4-8 and a
-  // strange set. The roll spells it D#4 F5 F#5 A#5 — he dropped a sharp. The
-  // real shape is 0-2-3-7.
+  // NOTE ON THE SPELLING: the chord is easy to misread as "D F F# A#", which is
+  // 0-3-4-8 and a strange set. The roll spells it D#4 F5 F#5 A#5 (a dropped
+  // sharp). The real shape is 0-2-3-7.
   //
   // ADVERSARIALLY VERIFIED, and the verify pass corrected three things:
   //  CONFIRMED  the interval set {0,+2,+3,+7} with the 9 voiced UNDER the b3
@@ -169,7 +164,7 @@ export const LAYER_PATTERNS = {
   //             (152.2 px/s, 4 bars in 7.32s) and audio onsets (0.46s IOI).
   //  CONFIRMED  NO PERCUSSION AT ALL: 3-8 kHz is ~2% of spectral energy and
   //             8-11 kHz ~0.06%. That independently confirms the hi/lo = 0.001
-  //             outlier in VIBE_ACOUSTICS — his "dark" reel has no kit, and
+  //             outlier in VIBE_ACOUSTICS — the "dark" reel has no kit, and
   //             darkness here really is the absence of highs.
   //  CORRECTED  the pedal sits 14-19 semitones under the arpeggio, not 15-17.
   //  CORRECTED  "4 layers" overstates independence. Layers 2/3/4 are three
@@ -206,8 +201,8 @@ export const LAYER_PATTERNS = {
     // what keeps it from reading as a pulse.
     rhythm: { bars: 1, grid: 16, onsets: ['0', '1/4', '3/4'], accents: [0.58, 0.42, 0.46], legato: false },
     // b3 first, then DOWN a semitone to the 9th, then up to the 5th. The reel's
-    // own arp is NOT bottom-to-top; that was his generalisation of it, and it is
-    // carried separately as opts.synthRise{direction:'up'}.
+    // own arp is NOT bottom-to-top; the bottom-to-top version is a generalisation
+    // of it, carried separately as opts.synthRise{direction:'up'}.
     intervals: ['3', 's2', '5'],
     frozen: false,
     octaveVsLead: -1, gainVsLead: [0.3, 0.55], minEnergy: 0,
@@ -235,14 +230,12 @@ export const LAYER_PATTERNS = {
   },
 
   // =========================================================================
-  // REEL 6 — isaac.horner. His label: "Sounds like 3. But more mission/task
+  // REEL 6 — isaac.horner. Label: "Sounds like 3. But more mission/task
   // focused like less passive and more like they just got assigned something"
   //
-  // MISLABELLED AS REEL 5 ON FIRST WRITE. The journal returns agents in
-  // completion order, not reel order, and I read the index instead of the `n`
-  // field. The transcription's own vibe reading — "a real functional dominant is
-  // what separates task-assigned from passive" — matches HIS reel-6 label, not
-  // his reel-5 one, which is what caught it.
+  // The transcription's own vibe reading — "a real functional dominant is what
+  // separates task-assigned from passive" — matches the reel-6 label, which
+  // cross-checks the reel assignment.
   //
   // 79 BPM, 4-bar loop played 3x, A NATURAL MINOR (every sounding pitch class is
   // a white note except one G#). No chord labels — harmony read from the bass
@@ -253,9 +246,10 @@ export const LAYER_PATTERNS = {
   // byte-identical to layer 3 — the piano roll does not change at all when the
   // card flips. HALF THIS REEL IS TIMBRAL LAYERING ON UNCHANGED NOTES. That is a
   // real technique and it is invisible if you count title cards, which is what
-  // his "they stack" description would lead you to do. It also corroborates
-  // D102 from the other side: there, sharing a TIMBRE was the defect; here,
-  // sharing the NOTES and changing only the timbre is the deliberate device.
+  // the "they stack" description would lead you to do. It also corroborates
+  // the legibility rule (no two groups share a voice) from the other side:
+  // there, sharing a TIMBRE was the defect; here, sharing the NOTES and changing
+  // only the timbre is the deliberate device.
   //
   // REGISTER HAS A DELIBERATE HOLE IN THE MIDDLE: bass MIDI 26-45, then keys
   // (50-69) and piano (52-76) almost on top of each other, then strings far
@@ -315,7 +309,7 @@ export const LAYER_PATTERNS = {
   },
 
   // =========================================================================
-  // REEL 2 — isaac.horner. His label: "casual day / menu / happy vibes
+  // REEL 2 — isaac.horner. Label: "casual day / menu / happy vibes
   // (LEARN HOW THIS SOUNDS HAPPY) / bright activity". E MAJOR — and this is the
   // one reel where the mode agrees with the label.
   // =========================================================================
@@ -324,7 +318,7 @@ export const LAYER_PATTERNS = {
     role: 'pluck', instrument: '5. String Pluck',
     // THE DEVICE: straight staccato 8ths with THE LAST 8TH OF EVERY BAR LEFT
     // EMPTY. Seven hits, one hole, every bar. The hole is what stops it reading
-    // as a machine — and it is the same instinct as D102's metronome test,
+    // as a machine — and it is the same instinct as the metronome test,
     // arrived at by a producer rather than by a rule.
     rhythm: { bars: 1, grid: 16, onsets: ['0', '1/8', '1/4', '3/8', '1/2', '5/8', '3/4'], accents: [0.6, 0.4, 0.46, 0.4, 0.52, 0.4, 0.44], legato: false },
     intervals: ['R', '3', '5', 'R+', 'R', '3', '5'],
@@ -350,7 +344,7 @@ export const LAYER_PATTERNS = {
   },
 
   // =========================================================================
-  // REEL 3 — isaac.horner. His label: "Feels like when you're playing Roblox ...
+  // REEL 3 — isaac.horner. Label: "Feels like when you're playing Roblox ...
   // you just get assigned a task in a casual happy game". F MAJOR, a 2-bar
   // circle-of-fifths cycle. THE HARMONIC RHYTHM IS DOTTED QUARTERS.
   // =========================================================================
@@ -359,8 +353,9 @@ export const LAYER_PATTERNS = {
     role: 'bass', instrument: '5. 808 — the transcription calls it "THE BOUNCE ENGINE"',
     // A CHAIN OF DOTTED QUARTERS: onsets every 3 eighths against a 4/4 bar, so
     // the pattern re-phases against the beat and realigns every 3 bars. That is
-    // R6 from the r22 reels (a cell length coprime with the bar) arriving from a
-    // third independent source, and here it is the BASS carrying it.
+    // the coprime-cell device from the earlier reel analysis (a cell length
+    // coprime with the bar) arriving from a third independent source, and here
+    // it is the BASS carrying it.
     rhythm: { bars: 2, grid: 8, onsets: ['0', '3/8', '6/8', '9/8'], accents: [0.64, 0.5, 0.54, 0.48], legato: false },
     intervals: ['R', 'R', 'R', 'R'],
     frozen: false,
@@ -373,8 +368,8 @@ export const LAYER_PATTERNS = {
     reel: 3, poster: 'isaac.horner', sourceAt: '91.9-135.8s',
     role: 'lead', instrument: '8. Digital Lead',
     // FROZEN: the same four pitches run unchanged across G, C, F and D, so their
-    // MEANING changes under them while the notes do not. Same principle as r30's
-    // frozen rise and r22's R2, here as a melodic hook. The reel plays it for
+    // MEANING changes under them while the notes do not. Same principle as the
+    // frozen rise and the "freeze the body" rule, here as a melodic hook. The reel plays it for
     // three bars then answers in the fourth — the classic 3+1 shape.
     rhythm: { bars: 1, grid: 8, onsets: ['0', '2/8', '4/8', '6/8'], accents: [0.6, 0.44, 0.5, 0.46], legato: false },
     intervals: ['5', '3', '6', '5'],
@@ -386,12 +381,12 @@ export const LAYER_PATTERNS = {
   },
 
   // =========================================================================
-  // REEL 4 — isaac.horner. His label: "Feels a bit more industrial like
+  // REEL 4 — isaac.horner. Label: "Feels a bit more industrial like
   // construction or a mission". B MINOR, DORIAN-INFLECTED — and that is the
   // finding: THE IV IS E MAJOR, NOT E MINOR. A raised 6th in a minor key is what
-  // keeps it from reading as sad, which is the mechanism his "LEARN HOW THIS
+  // keeps it from reading as sad, which is the mechanism the "LEARN HOW THIS
   // SOUNDS HAPPY" question is really about (see VIBE_ACOUSTICS: mode alone does
-  // not separate his labels, but MODE INFLECTION does).
+  // not separate the labels, but MODE INFLECTION does).
   // =========================================================================
   lp_r4_pushed_eighths: {
     reel: 4, poster: 'isaac.horner', sourceAt: '137.7-169.1s',
@@ -439,7 +434,7 @@ export const LAYER_PATTERNS = {
 
   // =========================================================================
   // REEL 5 — isaac.horner, "How to make charm beats in fl studio".
-  // His label: "Sounds like 3. Vibes". B minor / D major, 2-bar loop, ONE CHORD
+  // Label: "Sounds like 3. Vibes". B minor / D major, 2-bar loop, ONE CHORD
   // EVERY 2 BEATS. Eleven layers — the densest reel in the set.
   // =========================================================================
   lp_r5_offbeat_pluck: {
@@ -473,7 +468,7 @@ export const LAYER_PATTERNS = {
   },
 
   // =========================================================================
-  // REEL 7 — isaac.horner. His label: "Sounds like happy holiday vibes".
+  // REEL 7 — isaac.horner. Label: "Sounds like happy holiday vibes".
   // Gb major, harmonic rhythm ONE CHORD PER BEAT — four chords a bar, the
   // fastest in the set.
   // =========================================================================
@@ -505,7 +500,7 @@ export const LAYER_PATTERNS = {
   },
 
   // =========================================================================
-  // REEL 8 — isaac.horner. His label: "sounds like 3." D DORIAN over the
+  // REEL 8 — isaac.horner. Label: "sounds like 3." D DORIAN over the
   // C-major collection (tonic D, B and F both natural) — the third casual_task
   // replicate, and the second of the three to be DORIAN-INFLECTED rather than
   // plain minor.
@@ -537,31 +532,31 @@ export const LAYER_PATTERNS = {
   },
 
   // ==========================================================================
-  // r32 — THE REST OF WHAT WAS PLAYED
+  // THE REST OF WHAT WAS PLAYED
   // ==========================================================================
-  // The r31 library held 19 rows against ~60 transcribed layers: reel 5 has
+  // The first pass held 19 rows against ~60 transcribed layers: reel 5 has
   // ELEVEN parts and had 2 rows, reel 7 has eight and had 2. A combination
-  // cannot be faithful when most of what was played was never recorded, and
-  // that is the other half of his "the combination wasn't that good ... more
-  // faithfully to the reel".
+  // cannot be faithful when most of what was played was never recorded
+  // (listening note: "the combination wasn't that good ... more faithfully to
+  // the reel").
   //
-  // Authored one reel at a time straight from the transcriptions in
-  // scratch/r32/reel<N>.json, then checked: parses, no duplicate key, onsets
+  // Authored one reel at a time straight from the transcriptions, then
+  // checked: parses, no duplicate key, onsets
   // strictly increasing and inside [0, bars), onsets/intervals/accents equal
-  // length, the D102 metronome test, every `sound` and `synthSound` a real
+  // length, the metronome test, every `sound` and `synthSound` a real
   // INSTRUMENTS key, binds against the reel's own chordBeats harmony without
   // throwing, and the out-of-key rate measured.
   //
-  // VERIFICATION STATUS, honestly: reels 1 and 2 got an independent adversarial
-  // pass as well (a second agent trying to REFUTE each row against the source
-  // prose); reels 3, 4, 6 and 8 did not — that pass ran out of budget. Their
-  // rows carry the mechanical checks above and a fidelity spot-check, nothing
-  // more. Reels 5 and 7 got nothing and remain under-covered. Every row is
+  // VERIFICATION STATUS: reels 1 and 2 got an independent adversarial pass as
+  // well (a second reviewer trying to REFUTE each row against the source
+  // prose); reels 3, 4, 6 and 8 did not. Their rows carry the mechanical checks
+  // above and a fidelity spot-check, nothing more. Reels 5 and 7 got neither
+  // and remain under-covered. Every row is
   // `ratified: false, needsEar: true` and enters no retrieval pool: a row only
   // sounds when a card names it, so an unverified row cannot re-roll a song.
   //
-  // ONE MEASUREMENT WORTH KEEPING, refuted from my own first hypothesis: five of
-  // these rows carry bare `4`/`7` tokens, and the standing rule says those spell
+  // ONE MEASUREMENT WORTH KEEPING, refuting the first hypothesis: five of
+  // these rows carry bare `4`/`7` tokens, and the usual rule says those spell
   // foreign pitches. Measured, swapping them for `s4`/`s7` changed the
   // out-of-key rate by 0.0, 0.0, 0.0 and +2.5 points — it did not help and once
   // hurt. The high rates (reel 8 24-28%, reel 4 23-24%) are the REELS' OWN
@@ -569,10 +564,10 @@ export const LAYER_PATTERNS = {
   // out-of-key, because its bass IS a chromatic climb, and reel 4's chords carry
   // C#7's E#, F#7's A# and two passing dim7s. Faithful, not defective.
 
-  // ---- r32 · REEL 1, THE TWO GAPS THE r31 ROWS LEFT -----------------------
+  // ---- REEL 1, THE TWO GAPS THE FIRST-PASS ROWS LEFT ----------------------
   // Reel 1's four transcribed layers were all already covered (pedal + arp +
   // block stack), so nothing here is a NEW instrument. What was missing is
-  // SUSTAIN, and both gaps were measured against the r32 `chordBeats` harmony
+  // SUSTAIN, and both gaps were measured against the reel's `chordBeats` harmony
   // (rp_r1_iv_i_add9, two madd9 chords of 8 beats each):
   //   lp_r1_pedal    sounds 50.0% of the 4-bar loop. `bars: 2` with one onset
   //                  emits note-bar + REST-bar — the bound expression is
@@ -604,18 +599,19 @@ export const LAYER_PATTERNS = {
   // which is what an A/B against the incumbents needs anyway.
   // =========================================================================
   lp_r1_pedal_held: {
-    // r32: PRIMARY over lp_r1_pedal. Same pitches, same placement — it only
+    // PRIMARY over lp_r1_pedal. Same pitches, same placement — it only
     // closes the sustain gap (measured: lp_r1_pedal sounds 50.0% of its loop,
     // because a `bars: 2` figure whose onsets all fall in bar 1 emits a note-bar
     // and then a REST bar; the reel holds its root for the full 8 beats). The
     // arp pair is deliberately NOT re-flagged: lp_r1_arp keeps `primary` because
-    // it is what he heard on the card he said "I like the layering" about.
+    // it is what played on the card that drew the listening note "I like the
+    // layering".
     primary: true,
     reel: 1, poster: 'redbowmusic', sourceAt: '10.3-32.3s',
     role: 'bass', instrument: 'low root pedal (no track name shown — single piano roll)',
     // Identical to lp_r1_pedal in every sounding field except the second onset
     // (and the accent it needs). That is deliberate: it makes coverage the ONLY
-    // variable if his ear A/Bs the two.
+    // variable in an A/B listening test of the two.
     exclusiveWith: ['lp_r1_pedal'],
     rhythm: { bars: 2, grid: 16, onsets: ['0', '1'], accents: [0.55, 0.5], legato: true },
     intervals: ['R', 'R'],
@@ -638,7 +634,7 @@ export const LAYER_PATTERNS = {
       bars: 2, grid: 16,
       onsets: ['0', '1/4', '3/4', '1', '5/4', '7/4'],
       // the two dyad onsets are scaled by 1/sqrt(2) off the single-note values
-      // (0.42 -> 0.30, 0.58 -> 0.41): D98's rule that two notes at one gain read
+      // (0.42 -> 0.30, 0.58 -> 0.41): the rule that two notes at one gain read
       // as a +3dB accent.
       accents: [0.58, 0.30, 0.46, 0.41, 0.30, 0.46],
       // LEGATO, not detached. The source says the arp notes are half notes at
@@ -661,8 +657,8 @@ export const LAYER_PATTERNS = {
     read: 'onsets are the reel\'s exactly — beats 1, 2 and 4, gap on beat 3. What changes is that a HELD voice is re-struck under the entering one, because bindFigure releases every note at the next onset (measured: 0 overlapping pairs from lp_r1_arp at legato false AND true). Renders F#4 | F4+F#4 | A#4 || F#4+A#4 | F4+F#4 | A#4, then C#4 | C4+C#4 | F4 || C#4+F4 | C4+C#4 | F4 — the reel\'s sounding stack at every onset, 18 notes, 0 out-of-key, 100.0% sounding coverage. THE DEPARTURE: 4 of the 18 note attacks (12 onsets) re-articulate a note the reel is still holding, and legato carries the beat-2 dyad through beat 3, where the reel has released the b3 and only the 9 rings.',
     vibes: ['dark_space'], provenance: 'video-transcribed', ratified: false, needsEar: true,
   },
-  // --- r32 · REEL 2, THE SIX LAYERS r31 LEFT OUT ---------------------------
-  // The reel is TEN layers; r31 hardcoded two. Everything below is read off the
+  // --- REEL 2, THE SIX LAYERS THE FIRST PASS LEFT OUT ----------------------
+  // The reel is TEN layers; the first pass hardcoded two. Everything below is read off the
   // same transcription, in the reel's own 16-PULSE / 2-BAR frame (pulse = an
   // 8th at ~102.5 BPM), which is the frame `chordBeats` already uses for
   // rp_r2_e_major — 1.5 beats = 3 pulses. So a pulse p is bar-fraction p/8 and
@@ -674,10 +670,10 @@ export const LAYER_PATTERNS = {
   // Stab #2") is byte-identical MIDI to layer 6, verified note-for-note in the
   // source, so it is recorded as a `timbralDouble` rather than given a row.
   //
-  // ADVERSARIALLY VERIFIED (r32). All six bind against rp_r2_e_major's own
-  // chordBeats without throwing, all six pass the D102 metronome test, all six
+  // ADVERSARIALLY VERIFIED. All six bind against rp_r2_e_major's own
+  // chordBeats without throwing, all six pass the metronome test, all six
   // CAST in a live `REELS=1 node scripts/audition-songs.mjs` run, and npm test
-  // stayed 386/386. Two results worth recording:
+  // stayed green. Two results worth recording:
   //  CONFIRMED  the bare `7` in the G°7 slot of lp_r2_digital_pluck does NOT
   //             hit the foreign-pitch fallback — Go7 carries a diminished 7th,
   //             so `7` emits E and the voicing reproduces the source exactly.
@@ -689,11 +685,11 @@ export const LAYER_PATTERNS = {
   //             source's own note labels as pitch-class sets. The three that do
   //             not are the two compromises declared in `read` below.
   //  CAUTION    lp_r2_string_swells' two passes land 5-12 semitones apart
-  //             (C#4/E4 then G#3/E3 at the cast octave) because the D76 root
-  //             walk takes the descending fifth from C#. The reel has the G#
-  //             pass ABOVE the C# pass. Not fixable from the row — bars:4 with
-  //             both passes written out reproduces it identically, and the
-  //             shipped lp_r1_pedal behaves the same way. For his ear.
+  //             (C#4/E4 then G#3/E3 at the cast octave) because the
+  //             nearest-motion root walk takes the descending fifth from C#. The
+  //             reel has the G# pass ABOVE the C# pass. Not fixable from the row —
+  //             bars:4 with both passes written out reproduces it identically, and
+  //             the shipped lp_r1_pedal behaves the same way. Needs a listening check.
   lp_r2_digital_pluck: {
     reel: 2, poster: 'isaac.horner', sourceAt: '33.6-89.4s',
     role: 'chords', instrument: '1. Digital Pluck',
@@ -770,12 +766,13 @@ export const LAYER_PATTERNS = {
     },
     // The pulse-5 onset is the TOP VOICE ALONE re-struck over an unchanged
     // chord — a repeated chord returning with one voice re-added, which is the
-    // r17 "changes not just in strict section bar" mechanism played by hand.
+    // "changes not just in strict section bar" mechanism played by hand.
     intervals: ['R.3+', 'R.3.5', '5', 'R.3.5.s7', 'R.3.5.6', 'R.3.5'],
     frozen: false,
-    // NOTE (r32 verify): 0 is INERT. The caster clamps to leadOctave-1, so this
+    // NOTE: 0 is INERT. The caster clamps to leadOctave-1, so this
     // is indistinguishable from -1 and the row will never sit above the lead.
-    // Kept as written because the reel really is the top layer; D77 outranks it.
+    // Kept as written because the reel really is the top layer; the rule that
+    // support stays under the lead outranks it.
     octaveVsLead: 0, gainVsLead: [0.24, 0.44], minEnergy: 0,
     sound: 'gm_epiano1', synthSound: 'gm_pad_new_age',
     read: 'FL E6-D#7, the highest layer in the reel and an octave above everything else. Onsets at pulses '
@@ -802,8 +799,8 @@ export const LAYER_PATTERNS = {
     // it states the X chord ONCE (pulse 2) where the String Pluck states it
     // three times (0, 1, 2), so the bar opens thin and fills. Casting it beside
     // lp_r2_string_pluck is the reel as played — they share 11 of 12 onsets and
-    // are separated by OCTAVE and TIMBRE, which is exactly what D102 says
-    // separates two layers (rhythm does not).
+    // are separated by OCTAVE and TIMBRE, which is exactly what the legibility
+    // rule says separates two layers (rhythm does not).
     rhythm: {
       bars: 2, grid: 8,
       onsets: ['1/4', '3/8', '1/2', '5/8', '3/4', '1', '9/8', '5/4', '11/8', '3/2', '13/8', '7/4'],
@@ -812,7 +809,7 @@ export const LAYER_PATTERNS = {
     intervals: ['R.3.5.R+', 'R.3.5.s7', 'R.3.5.s7', 'R.3.5.s7', 'R.3.5.s7',
       'R.3.5.s7.s2+', 'R.3.5.s7.s2+', 'R.3.5.s7.s2+', 'R.3.5', 'R.3.5', 'R.3.5', 'R.3.5'],
     frozen: false,
-    // NOTE (r32 verify): 0 is INERT — the caster clamps to leadOctave-1.
+    // NOTE: 0 is INERT — the caster clamps to leadOctave-1.
     octaveVsLead: 0, gainVsLead: [0.26, 0.46], minEnergy: 0,
     sound: 'gm_harpsichord', synthSound: 'gm_lead_1_square',
     read: 'FL E5-G#6. Grid ..xxxxx.xxxxxxx. — 16th-length stabs ON 8th pulses, ~45-55% gate, voices '
@@ -839,7 +836,7 @@ export const LAYER_PATTERNS = {
     },
     intervals: ['R.3.5', 'R.3.5'],
     frozen: false,
-    // NOTE (r32 verify): 0 is INERT — the caster clamps to leadOctave-1.
+    // NOTE: 0 is INERT — the caster clamps to leadOctave-1.
     octaveVsLead: 0, gainVsLead: [0.2, 0.38], minEnergy: 0,
     sound: 'gm_string_ensemble_1', synthSound: 'gm_pad_bowed',
     read: 'FL C#5-D#6, ~1 pulse per note. This is the layer that EXPOSED the 4-bar alternation — its '
@@ -847,10 +844,10 @@ export const LAYER_PATTERNS = {
       + 'always the E triad. The plain R.3.5 is exact on the G#7 pass and the triad core of the C#m9 pass '
       + '(where the reel adds b7 and 9); one token cannot state both, and the alternation itself now comes '
       + 'from the progression underneath rather than from the row.',
-    verifyNote: 'FOR HIS EAR, measured. The two passes land 5-12 semitones apart — at the cast octave, '
+    verifyNote: 'NEEDS A LISTENING CHECK, measured. The two passes land 5-12 semitones apart — at the cast octave, '
       + 'cyc0 = C#4 E4 G#4 then E4 G#4 B4, cyc2 = G#3 C4 D#4 then E3 G#3 B3 — so the "invariant" E triad '
       + 'alternates E4/E3 and the G# pass sits BELOW the C# pass, where the reel has it above. Cause is the '
-      + 'D76 nearest-motion root walk taking the descending fifth from C#; the shipped lp_r1_pedal does the '
+      + 'nearest-motion root walk taking the descending fifth from C#; the shipped lp_r1_pedal does the '
       + 'same. NOT fixable from the row: bars:4 with both passes written out reproduces it identically, and '
       + 'bars:1 corrects the register only by doubling the onsets, which the source forbids ("TWO 8TH-LENGTH '
       + 'SWELLS PER 2-BAR LOOP, nothing else"). Bars 2 and 4 of the phrase are correctly SILENT.',
@@ -864,10 +861,9 @@ export const LAYER_PATTERNS = {
     // REEL it interlocks exactly: it leaves pulses 0, 7 and 8 empty, which are
     // the only four pulses the Synth Bass plays.
     //
-    // r32 VERIFY — CORRECTED, AND THE ORIGINAL CLAIM WAS FALSE. This comment
-    // read "Two basses, zero collisions — cast them together and that is the
-    // reel." Measured against the SHIPPED library, that is wrong: the reel's
-    // interlock is real, but `lp_r2_barline_bass` does not encode it. Its
+    // CAVEAT: "two basses, zero collisions" does NOT hold against the SHIPPED
+    // library. The reel's interlock is real, but `lp_r2_barline_bass` does not
+    // encode it. Its
     // onsets are '7/16' and '1/2' on a bars:1 row, which is 8th-pulses 3.5 and
     // 4 (and 11.5, 12), not 7 and 8 — off by a factor of two, and 3.5 is not on
     // the 8th grid at all. So the two rows COLLIDE at pulses 4 and 12, and this
@@ -899,9 +895,9 @@ export const LAYER_PATTERNS = {
     vibes: ['casual_bright'], provenance: 'video-transcribed', ratified: false, needsEar: true,
   },
   // -------------------------------------------------------------------------
-  // r32 — THE REST OF REEL 3. r31 hardcoded 2 of its 8 layers (the 808 and the
-  // Digital Lead). His note: "it should be hardcoded more faithfully to the reel
-  // in terms of combinations and such". These four are the pitched layers the
+  // THE REST OF REEL 3. The first pass hardcoded 2 of its 8 layers (the 808 and
+  // the Digital Lead). Listening note: "it should be hardcoded more faithfully to
+  // the reel in terms of combinations and such". These four are the pitched layers the
   // transcription resolves to note level; layer 4 (drums) is unpitched and layer
   // 7 ("808s") is Playlist-only glide 808s whose onsets do not resolve to a grid.
   //
@@ -917,13 +913,13 @@ export const LAYER_PATTERNS = {
   // order, for BOTH keys layers. The 2-bar cell and the 2-bar harmonic cycle
   // line up at period 2.
   lp_r3_synth_bass_roots: {
-    // r32: PRIMARY over lp_r3_bounce_808. The 808 row was an r31 approximation
+    // PRIMARY over lp_r3_bounce_808. The 808 row is an approximation
     // — roots on 8ths 0/3/6/9, i.e. the dotted-quarter rhythm starting on the
     // downbeat. The transcription's measured Synth Bass grids are
     // "......x.....x..." / "..x...x........." = 8ths 3, 6, 9, 11, which SKIPS
-    // the bar-1 downbeat and adds a third. Faithfulness is the whole point of
-    // the round, so the transcribed one wins. It also answers his card on this
-    // song directly: "there's also no active groove/bass which drives the
+    // the bar-1 downbeat and adds a third. Faithfulness to the source is the
+    // goal, so the transcribed one wins. It also addresses a listening note on
+    // this song directly: "there's also no active groove/bass which drives the
     // happiness a bit I think."
     primary: true,
     reel: 3, poster: 'isaac.horner', sourceAt: '91.9-135.8s',
@@ -932,7 +928,7 @@ export const LAYER_PATTERNS = {
     // 8th 3 and leaves beat 1 to the 808. Measured onset overlap with
     // lp_r3_bounce_808 is 3 of 4, which is why they exclude each other here even
     // though the reel plays both — two root lines an 8th apart is doubling in
-    // this engine, whatever a stranger's mix does with four bass elements.
+    // this engine, whatever the source mix does with four bass elements.
     exclusiveWith: ['lp_r3_bounce_808'],
     rhythm: { bars: 2, grid: 8, onsets: ['3/8', '3/4', '9/8', '11/8'], accents: [0.54, 0.6, 0.5, 0.42], legato: false },
     intervals: ['R', 'R', 'R', '3'],
@@ -994,8 +990,8 @@ export const LAYER_PATTERNS = {
     // genuinely different note content (rootless upper structures over the D, a
     // bare 3rd over the D7). But the transcription's word "interlocks"
     // OVERSTATES it — measured on the two grids they share 6 of 10 onsets (60%),
-    // and the interlock is real only at bar A's 8ths 0/1 and 6/7. Per D102 that
-    // is normal and it is not what separates them; the DECLARED VOICE is, so
+    // and the interlock is real only at bar A's 8ths 0/1 and 6/7. Per the
+    // legibility rule that is normal and it is not what separates them; the DECLARED VOICE is, so
     // this row takes a different one rather than a second epiano.
     rhythm: {
       bars: 2, grid: 8,
@@ -1022,12 +1018,12 @@ export const LAYER_PATTERNS = {
   lp_r3_catchy_pluck: {
     reel: 3, poster: 'isaac.horner', sourceAt: '91.9-135.8s',
     role: 'pluck', instrument: '6. Catchy Pluck',
-    // THE LAYER HIS LABEL LIVES IN, per the transcription: "it is the only layer
+    // THE LAYER THE LABEL LIVES IN, per the transcription: "it is the only layer
     // with a small, memorable, unchanging shape, and it is the one that reads as
     // 'you just got assigned a task'". FOUR PITCHES in the whole loop, spanning a
     // major 6th, FROZEN while the circle of fifths turns underneath — so one
     // two-note oscillation is a 9th, then a root, then a 5th, then a b3.
-    // Same principle as lp_r3_frozen_hook and r30's frozen rise; degrees are
+    // Same principle as lp_r3_frozen_hook and the frozen rise; degrees are
     // relative to the KEY's tonic, the convention lp_r3_frozen_hook uses.
     rhythm: {
       bars: 2, grid: 8, onsets: ['3/8', '1/2', '1', '11/8', '3/2', '7/4', '15/8'],
@@ -1052,20 +1048,20 @@ export const LAYER_PATTERNS = {
     vibes: ['casual_task'], provenance: 'video-transcribed', ratified: false, needsEar: true,
   },
   // ---------------------------------------------------------------------------
-  // r32 · REEL 4, THE OCTAVE STACK. The transcription's own headline: "The core
+  // REEL 4, THE OCTAVE STACK. The transcription's own headline: "The core
   // trick is brute octave stacking, not counterpoint: the Piano, the Talking
   // Synth and the Bells all play the IDENTICAL root-position R-3-5-7(-9)
   // voicing in three consecutive octaves — piano B2-C#4, synth B3-C#5, bells
   // B4-C#6 — verified numerically, every shared onset came out at exactly
   // +/-12 semitones. Register is the ONLY thing separating the parts."
   //
-  // r31 hardcoded the MIDDLE octave only (lp_r4_pushed_eighths), so the device
-  // his ear was hearing was not in the library at all — one voicing, one octave,
+  // The first pass hardcoded the MIDDLE octave only (lp_r4_pushed_eighths), so the
+  // device that defines the reel was not in the library at all — one voicing, one octave,
   // which is just a chord layer. These two rows are the octave above and the
   // octave below. They are NOT timbral doubles: each is at a different octave,
   // each has its own rhythm, and each adds notes the middle octave does not have.
   //
-  // BARE `7`, NOT `s7`, AND IT WAS MEASURED. CLAUDE.md prefers scale tokens
+  // BARE `7`, NOT `s7`, AND IT WAS MEASURED. The usual convention prefers scale tokens
   // because a bare 7 can spell a foreign pitch. Bound against this reel's own
   // 17-chord progression the opposite is true here: `7` resolves to the CHORD'S
   // OWN seventh on the nine seventh-chords, to the bb7 on both diminished
@@ -1144,7 +1140,7 @@ export const LAYER_PATTERNS = {
     // 0 is the REEL's placement — the bells sit at B4-E6 with the accordian's
     // F5-C6 on top of them. r28Band's hard ceiling clamps it to leadOctave-1,
     // which lands it at exactly the octave measured below; the value is left
-    // faithful so a future round that revisits the ceiling reads the truth.
+    // faithful so any later change to the ceiling sees the true placement.
     octaveVsLead: 0, gainVsLead: [0.22, 0.42], minEnergy: 0,
     sound: 'gm_tubular_bells', synthSound: 'gm_celesta',
     read: 'MEASURED NOTE-FOR-NOTE against the transcription\'s own voicing list, at its own written '
@@ -1156,8 +1152,8 @@ export const LAYER_PATTERNS = {
       + 'invented here. Bars 1-2 are transcribed in full and are what the row encodes.',
     vibes: ['industrial_mission'], provenance: 'video-transcribed', ratified: false, needsEar: true,
   },
-  // ---- r32 · REEL 6, THE MISSING HALF ---------------------------------------
-  // His note: "it should be hardcoded more faithfully to the reel in terms of
+  // ---- REEL 6, THE MISSING HALF --------------------------------------------
+  // Listening note: "it should be hardcoded more faithfully to the reel in terms of
   // combinations and such". Reel 6 shipped three rows, and each was a PARTIAL:
   // half a bar of the keys, one bar of the piano, one bar of the bass, and the
   // strings not at all. The transcription resolves all four in full, so these
@@ -1173,7 +1169,7 @@ export const LAYER_PATTERNS = {
   lp_r6_keys_full: {
     reel: 6, poster: 'isaac.horner', sourceAt: '225.7-262.4s',
     role: 'lead', instrument: '1. Digital Synth (and 2. "Layering Keys", which is the SAME MIDI on a second timbre)',
-    timbralDouble: '2. Layering Keys — byte-identical notes, a second patch over the same roll (r31 rule 5: no row of its own)',
+    timbralDouble: '2. Layering Keys — byte-identical notes, a second patch over the same roll (a timbral double gets no row of its own)',
     // THE COMPLETE BAR. lp_r6_keys carries onsets 0, 3/16, 6/16 and 8/16 only
     // and declares the rest unresolved; the transcription does resolve them —
     // slot 9 is the 5 alone and slots 10/12/14 are the A-C-E-G stack.
@@ -1205,7 +1201,7 @@ export const LAYER_PATTERNS = {
     caveat: 'TWO places a re-pitched single shape cannot follow the reel. (a) Over Fmaj7 the reel '
       + 'KEEPS the common tones A-C-E and moves one voice; a figure row transposes the whole shape, '
       + 'so it renders F-A-C-E-G and C-E-G-B instead of the reel\'s F-A-C-E and F-A-C-E-G. Every '
-      + 'pitch stays white-note/in-key, but the voice-leading is ours, not his. (b) The `3` token '
+      + 'pitch stays white-note/in-key, but the voice-leading is ours, not the reel\'s. (b) The `3` token '
       + 'over Esus warns ("carries no 3") and falls back to G#, so bar 4\'s sus is overwritten by '
       + 'the E7 third for its first half. The sus->3 resolution is carried correctly by '
       + 'lp_r6_piano_full instead. Bar 4 of THIS layer was never observed (the view switched).',
@@ -1244,8 +1240,8 @@ export const LAYER_PATTERNS = {
       + 'place it lands. Zero binder warnings.',
     caveat: 'THE SUS RESOLUTION IS THE REEL\'S VIBE MECHANISM — "a V7 makes the loop want to go '
       + 'somewhere, which is precisely the difference between passive and task-focused" — so this '
-      + 'row must be cast for the reel to read as his label. It depends on chordBeats [8,4,2,2] '
-      + 'being live (r32 subBarOn); without it bar 4 is one chord and the sus never resolves. '
+      + 'row must be cast for the reel to read as its label. It depends on chordBeats [8,4,2,2] '
+      + 'being live (the subBarOn path); without it bar 4 is one chord and the sus never resolves. '
       + 'Under `legato` the three roll voices before the last one sound one 16th each; the binder '
       + 'has no way to hold all four to the bar end from separate onsets.',
     vibes: ['casual_task_active'], provenance: 'video-transcribed', ratified: false, needsEar: true,
@@ -1287,8 +1283,8 @@ export const LAYER_PATTERNS = {
   lp_r6_scale_climb_strings: {
     reel: 6, poster: 'isaac.horner', sourceAt: '225.7-262.4s',
     role: 'counter', instrument: '6. Strings',
-    // THE LAYER r31 DECLINED TO WRITE, now authorable: the r31 comment said the
-    // transcription "gives its contour but not enough of its rhythm". It does —
+    // THE LAYER THE FIRST PASS DECLINED TO WRITE, now authorable: the earlier
+    // note said the transcription "gives its contour but not enough of its rhythm". It does —
     // bar by bar, x-grid by x-grid — and the 16 onsets below are those grids
     // read literally, with the 16 pitches assigned in the order the
     // transcription lists them (8 in bar 1, 3 in bar 2, 4 in bar 3, 1 in bar 4;
@@ -1297,7 +1293,7 @@ export const LAYER_PATTERNS = {
     //
     // ITS RHYTHM SLOWS AS IT CLIMBS: 16ths -> 8ths -> quarters -> a whole note,
     // landing on the dominant and staying there. That is the "setting off"
-    // gesture behind his label, and no other layer in the reel does anything
+    // gesture behind the reel's label, and no other layer in the reel does anything
     // like it.
     rhythm: {
       bars: 4, grid: 16,
@@ -1328,18 +1324,18 @@ export const LAYER_PATTERNS = {
       + 'transcribed line note for note.',
     caveat: 'THE REEL PUTS THIS TWO OCTAVES ABOVE EVERYTHING (written FL G6-E8 = MIDI 79-100) and '
       + 'the schema cannot: octaveVsLead is capped at 0 and r28Band hard-caps the realised octave '
-      + 'at leadOctave-1 (D77). At -1 the climb STARTS about an octave under the lead and ends '
+      + 'at leadOctave-1 (support stays under the lead). At -1 the climb STARTS about an octave under the lead and ends '
       + 'above it, which keeps the shape — a line that climbs and slows and stops — but not the '
       + 'reel\'s register separation. The transcription itself flags the written octave as '
       + 'unusable ("MIDI 100 is above any real string instrument"), so the patch would have been '
-      + 'transposed either way. Needs his ear on where it sits.',
+      + 'transposed either way. Needs a listening check on where it sits.',
     vibes: ['casual_task_active'], provenance: 'video-transcribed', ratified: false, needsEar: true,
   },
-  // ---- r32 second pass: the three layers the first pass left out ----------
+  // ---- REEL 8: the three layers the first pass left out --------------------
   // Reel 8 has SIX layers and only two were hardcoded (Synth Keys, Synth Bass).
   // The stack's whole point is the split the transcription names — layers 1/2
   // ATTACK and layers 4/5/6 HOLD — and with only one of each side present the
-  // "combination" he judged was half the reel. These three complete it.
+  // "combination" that was auditioned was half the reel. These three complete it.
   lp_r8_interlock_stab: {
     reel: 8, poster: 'isaac.horner', sourceAt: '307.6-333.5s',
     role: 'pluck', instrument: '2. Digital Stab',
@@ -1372,7 +1368,7 @@ export const LAYER_PATTERNS = {
       + 'Bound against rp_r8_dorian_chromatic the tokens emit exactly those pitches at octave 4.',
     verifyNote: 'octaveVsLead is -2, one lower than the reel’s own placement (same band as the Synth Keys '
       + 'stabs), because the top token is `s2+`, a 14-semitone reach — at -1 the realised top clears the lead '
-      + 'and breaks D77/D118. The reel has NO melody layer at all, so its register order carries no lead to sit under.',
+      + 'and breaks the rule that support stays under the lead. The reel has NO melody layer at all, so its register order carries no lead to sit under.',
     vibes: ['casual_task'], provenance: 'video-transcribed', ratified: false, needsEar: true,
   },
   lp_r8_sustain_pad: {
@@ -1413,8 +1409,8 @@ export const LAYER_PATTERNS = {
     // with its b3. Same hold schedule as Smooth Keys, but a two-handed voicing:
     // the root doubled in octaves below a close 4-note stack. That doubling is
     // the whole reason this is a separate row and not a timbral double of the
-    // pad — strip it and the two rows are the same pitches (r31 measured 9 of 60
-    // transcribed layers adding no new pitch or rhythm; this is not one of them).
+    // pad — strip it and the two rows are the same pitches (9 of 60 transcribed
+    // layers measured as adding no new pitch or rhythm; this is not one of them).
     // It also carries the A-version's extra Cmaj7 attack, which the pad does not.
     rhythm: {
       bars: 2, grid: 16,
@@ -1449,35 +1445,35 @@ export const LAYER_PATTERNS = {
 /** The chord progressions the reels were built on, one per reel. */
 export const REEL_PROGRESSIONS = {
   // ==========================================================================
-  // r32 — RE-TRANSCRIBED FAITHFULLY. His note: "i feel like the combination
+  // RE-TRANSCRIBED FAITHFULLY. Listening note: "i feel like the combination
   // wasn't that good. it should be hardcoded more faithfully to the reel in
   // terms of combinations and such".
   //
-  // The r31 rows compressed every reel to FOUR CHORDS, ONE BAR EACH, because
-  // that is all `barsPerChord` could express. Re-read against the source
+  // The first-pass rows compressed every reel to FOUR CHORDS, ONE BAR EACH,
+  // because that is all `barsPerChord` could express. Re-read against the source
   // transcriptions, that was wrong for six of the eight and it is the single
-  // largest fidelity loss in the whole library. `chordBeats` (r32, bind.js)
+  // largest fidelity loss in the whole library. `chordBeats` (bind.js)
   // gives each symbol a duration in BEATS, so a span may be half a bar, a
   // dotted quarter, or a single beat, and consecutive spans may cross the
   // barline exactly as the reels do.
   //
-  // TWO OF HIS CARDS ARE THAT FLATTENING HEARD DIRECTLY:
+  // TWO LISTENING NOTES ARE THAT FLATTENING HEARD DIRECTLY:
   //   reel 7  "G to G#m sounds like rising tension not happy festival"
   //           — the real chord is a PASSING G-DIMINISHED lasting ONE BEAT.
-  //             I spelled it a major triad and held it for a whole bar, which
-  //             turns a standard I–#i°–ii–V turnaround into a chromatic lurch.
+  //             Spelled as a major triad held for a whole bar, it turns a
+  //             standard I–#i°–ii–V turnaround into a chromatic lurch.
   //   reel 5  "third chord in the progression sounds weird because you added a
   //            note which makes it sounds dissonant"
   //           — the source says Am9's 9th sounds "on the second stab" only.
-  //             I wrote `m9`, which puts B in the chord's core on every hit;
-  //             in B minor that is the tonic droning under the bVII. `m7`.
+  //             `m9` puts B in the chord's core on every hit; in B minor that
+  //             is the tonic droning under the bVII. `m7`.
   // Reel 1 had the same class of error: `m9` carries a b7 the add9 stack does
   // not have. The dialect's own `madd9` (R 9 b3 5) is that chord exactly.
   // ==========================================================================
   rp_r1_iv_i_add9: {
     reel: 1, poster: 'redbowmusic', sourceAt: '8.8-32.3s',
     key: 'A#:minor', family: 'minor', bpm: 131,
-    // R 9 b3 5 — NO SEVENTH. r31 wrote m9, which adds one.
+    // R 9 b3 5 — NO SEVENTH. m9 would add one.
     degrees: '5:madd9 0:madd9', symbols: ['D#madd9', 'A#madd9'],
     chordBeats: [8, 8],
     read: 'iv -> i in A# minor, two chords of TWO BARS each. Both are the interval set '
@@ -1491,9 +1487,9 @@ export const REEL_PROGRESSIONS = {
     // A FOUR-bar phrase, not a 2-bar loop: the first chord ALTERNATES C#m9 / G#7.
     // Harmonic rhythm 3+5 eighths in bar 1, 3+3+2 (TRESILLO) in bar 2.
     degrees: '9:m9 0:^7 9:m9 2:6 3:o7 4:7 0:^7 9:m9 2:6 3:o7',
-    // NB the dialect is `E^7`, never `Emaj7` (CLAUDE.md): an unknown symbol does
-    // not throw, it silently renders R-3-5 and the major 7th disappears. My own
-    // r31 rows carried Emaj7 / Fmaj7 / Cmaj7 and all three were plain triads.
+    // NB the dialect is `E^7`, never `Emaj7`: an unknown symbol does not
+    // throw, it silently renders R-3-5 and the major 7th disappears (Emaj7 /
+    // Fmaj7 / Cmaj7 all render as plain triads).
     symbols: ['C#m9', 'E^7', 'C#m9', 'F#6', 'Go7', 'G#7', 'E^7', 'C#m9', 'F#6', 'Go7'],
     chordBeats: [1.5, 2.5, 1.5, 1.5, 1, 1.5, 2.5, 1.5, 1.5, 1],
     read: 'vi9 - I - vi9 - II(V/V) - #ii°7 - III7(V/vi) - I over a FOUR-bar phrase. The G°7 lasts only '
@@ -1515,20 +1511,20 @@ export const REEL_PROGRESSIONS = {
   rp_r4_dorian_major_iv: {
     reel: 4, poster: 'isaac.horner', sourceAt: '137.7-169.1s',
     key: 'B:minor', family: 'minor', bpm: 123,
-    // SEVENTEEN chords over four bars at uneven beat-level spans. r31 served 4.
+    // SEVENTEEN chords over four bars at uneven beat-level spans, not 4.
     degrees: '0:m9 3:7 5:6 3:7 2:7 7:m7 0:m9 3:7 4:o7 5:6 3:m7 3 2:m7 2:7 7:7 10 11:o7',
     symbols: ['Bm9', 'D7', 'E6', 'D7', 'C#7', 'F#m7', 'Bm9', 'D7', 'D#o7', 'E6', 'Dm7', 'D',
       'C#m7', 'C#7', 'F#7', 'A', 'A#o7'],
     chordBeats: [1, 1, 1.5, 0.5, 2, 2, 1, 0.5, 0.5, 1, 0.5, 0.5, 1, 1, 1, 0.5, 0.5],
     read: 'THE FINDING: the IV is E MAJOR (E6), not Em — a raised 6th in a minor key, i.e. DORIAN. '
-      + 'That is the mechanism his "sounds happy" label was pointing at. The motion is beat-level '
+      + 'That is the mechanism the "sounds happy" label was pointing at. The motion is beat-level '
       + 'and uneven, with passing diminished chords (D#o7, A#o7) on half-beats.',
     vibes: ['industrial_mission'], provenance: 'video-transcribed', ratified: false, needsEar: true,
   },
   rp_r5_two_beat_changes: {
     reel: 5, poster: 'isaac.horner', sourceAt: '171.3-223.6s',
     key: 'B:minor', family: 'minor', bpm: 148,
-    // HIS CARD: "third chord ... you added a note". The 9 is on the repeat stab
+    // Listening note: "third chord ... you added a note". The 9 is on the repeat stab
     // only; m7 is the chord. The D7's b9 is a VOICING detail, not a core tone.
     degrees: '0:m7 5:7 10:m7 3:7', symbols: ['Bm7', 'E7', 'Am7', 'D7'],
     chordBeats: [2, 2, 2, 2],
@@ -1552,9 +1548,9 @@ export const REEL_PROGRESSIONS = {
   rp_r7_beat_rate_changes: {
     reel: 7, poster: 'isaac.horner', sourceAt: '265-304.8s',
     key: 'Gb:major', family: 'major', bpm: 144,
-    // HIS CARD, ANSWERED: I - #i° - ii - V, ONE CHORD PER BEAT, with the beat-2
-    // chord alternating G°(odd bars) / Ebm9(even). r31 wrote a G MAJOR triad and
-    // held it a whole bar. bpm was also wrong — measured 144, r31 said 128.
+    // I - #i° - ii - V, ONE CHORD PER BEAT, with the beat-2 chord alternating
+    // G°(odd bars) / Ebm9(even) — not a G MAJOR triad held a whole bar.
+    // Tempo measured at 144 BPM, not 128.
     degrees: '0 1:o 2:m 7 0 9:m9 2:m 7 0 1:m 2:m 7 0 9:m9 2:m 7',
     symbols: ['Gb', 'Go', 'Abm', 'Db', 'Gb', 'Ebm9', 'Abm', 'Db',
       'Gb', 'Gm', 'Abm', 'Db', 'Gb', 'Ebm9', 'Abm', 'Db'],
@@ -1594,15 +1590,15 @@ export function layersFor({ vibe, role, environment, emotion } = {}) {
 }
 
 /**
- * HIS "which combos work well", made checkable.
+ * "Which combos work well", made checkable.
  *
  * Three things are verifiable without an ear, and each is a law this project
  * already learned the hard way:
- *   REGISTER   two layers in the same octave band muddy each other (r22 R4, and
- *              r29 measured the engine putting support ABOVE the lead on 11 of
- *              14 songs).
+ *   REGISTER   two layers in the same octave band muddy each other (the engine
+ *              was once measured putting support ABOVE the lead on 11 of 14
+ *              songs).
  *   INTERLOCK  layers that strike on the same subdivisions read as one layer
- *              (D100: the counterline and descant were one layer because they
+ *              (a counterline and descant were heard as one layer because they
  *              struck together on one voice).
  *   ROLES      a stack with no bass, or three leads, is not an arrangement.
  * Returns a score plus the reasons, so a bad combo says WHY.

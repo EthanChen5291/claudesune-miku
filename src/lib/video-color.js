@@ -1,15 +1,15 @@
-// r24 — GOOD COLOUR, RECOVERED FROM DATA WE ALREADY HAD.
+// GOOD COLOUR, RECOVERED FROM DATA WE ALREADY HAD.
 //
-// HIS RULING: "there's good color and bad color. the ones i mentioned are bad
+// Listening feedback: "there's good color and bad color. the ones i mentioned are bad
 // color. good color is like the songs in videolab.html of the songs i liked
 // (kpop, citypop, etc. should we save these as foundational chord patterns to
 // hardcode so we know what's going on)?"
 //
-// The answer to the question is: THEY ARE ALREADY SAVED. Every one of the 48
+// They are ALREADY SAVED. Every one of the 48
 // entries in progressions-videos.js carries a `voicedAs` array — the literal
 // chord spellings transcribed off the video, "G7(9,13)", "A7#5(#9)", "Gm7(9)",
-// "F7(b9)" — a test validates it chord-for-chord against the degrees, and he has
-// clicked KEEP on 12 of the 13 that reached a page.
+// "F7(b9)" — a test validates it chord-for-chord against the degrees, and 12 of
+// the 13 that reached a page were kept in listening.
 //
 // And NOTHING READ IT. Measured: `voicedAs` appears in the data file, in one
 // comment, and in one test. The generator retrieved the degree string, threw the
@@ -20,11 +20,11 @@
 // VERTICAL and part of the chord: an extension the source actually played, in
 // the harmony, where the ear hears it as the chord's own flavour. BAD colour is
 // HORIZONTAL: an ornament layer sounding a tone the chord does not contain, which
-// his r23 export called "a dissonance pass ... randomly add dissonance".
+// an earlier listening export called "a dissonance pass ... randomly add dissonance".
 //
 // This module recovers the vertical half. It is PURE and returns an UPGRADED
 // DIALECT TOKEN, never a new pool entry, so it cannot re-roll a retrieval
-// (D95) — the degrees keep their roots and their count; only the quality gets
+// — the degrees keep their roots and their count; only the quality gets
 // richer, and only where the transcription says so.
 
 /** extension spellings -> the dialect quality that carries them */

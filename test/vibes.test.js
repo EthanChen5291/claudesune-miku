@@ -1,4 +1,4 @@
-// D63: the vibe model — vocabulary closure and compile determinism.
+// The vibe model — vocabulary closure and compile determinism.
 // Closure is the design's core discipline: vibes.js only REFERENCES existing
 // vocabularies; a word with no consumer cannot enter the system.
 
@@ -24,7 +24,7 @@ test('emotions: 12 rows, words ⊆ instrument moods, tags ⊆ ldrolez tags', () 
     assert.equal(e.ratified, false);
     assert.equal(e.character, null);
   }
-  // MOOD CALIBRATION (D60): mysterious must out-pull every other emotion's chromaticism
+  // MOOD CALIBRATION: mysterious must out-pull every other emotion's chromaticism
   assert.ok(Object.entries(EMOTIONS).every(([n, e]) => n === 'mysterious' || e.colorBias < EMOTIONS.mysterious.colorBias));
 });
 

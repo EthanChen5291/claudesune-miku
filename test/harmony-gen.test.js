@@ -1,4 +1,4 @@
-// D49: the progression generator. These tests do two jobs — they check the
+// The progression generator. These tests do two jobs — they check the
 // mechanical contract (deterministic, renders, respects the declared filters)
 // and they check the CALIBRATION, i.e. that generated harmony resembles the
 // corpus on the statistics the design claims to reproduce. A generator that
@@ -22,14 +22,14 @@ const rootsOf = (degrees) => parseDegrees(degrees).map((t) => t.semis);
 /** many draws, for the statistical checks */
 const sample = (n, opts) => Array.from({ length: n }, (_, i) => generateProgression({ ...opts, seed: `t${i}` }));
 
-test('D49: generated entries are ordinary library entries and render into a key', () => {
+test('generated entries are ordinary library entries and render into a key', () => {
   for (const [family, key] of [['major', 'C:major'], ['minor', 'A:minor'], ['modal', 'D:dorian']]) {
     for (let i = 0; i < 40; i++) {
       const e = generateProgression({ family, length: 4, seed: `r${i}` });
       const symbols = renderProgression(e, key);
       assert.equal(symbols.length, 4, `${e.degrees} should render 4 symbols`);
       for (const s of symbols) assert.match(s, /^[A-G][#b]?/, `"${s}" is not a chord symbol`);
-      // A6.1 applies to machine output too: nothing generated is ratified.
+      // The candidate-pool rule applies to machine output too: nothing generated is ratified.
       assert.equal(e.ratified, false);
       assert.equal(e.needsEar, true);
       assert.equal(e.character, null);
@@ -38,7 +38,7 @@ test('D49: generated entries are ordinary library entries and render into a key'
   }
 });
 
-test('D49: generation is deterministic — same request, same progression', () => {
+test('generation is deterministic — same request, same progression', () => {
   const req = { family: 'minor', length: 8, style: 'undertale', colour: 0.6, seed: 'fixed' };
   const a = generateProgression(req);
   const b = generateProgression(req);
@@ -49,7 +49,7 @@ test('D49: generation is deterministic — same request, same progression', () =
   assert.notEqual(a.degrees, c.degrees);
 });
 
-test('D49: every request field changes the output (no ignored knobs)', () => {
+test('every request field changes the output (no ignored knobs)', () => {
   const base = { family: 'major', length: 4, seed: 'k' };
   const differs = (over) => {
     const set = new Set();
@@ -64,7 +64,7 @@ test('D49: every request field changes the output (no ignored knobs)', () => {
   }
 });
 
-test('D49: the home degree is the tonic and its third IS the family', () => {
+test('the home degree is the tonic and its third IS the family', () => {
   for (const [family, want] of [['major', 'maj'], ['minor', 'min']]) {
     for (const e of sample(60, { family, length: 4 })) {
       const first = parseDegrees(e.degrees)[0];
@@ -78,7 +78,7 @@ test('D49: the home degree is the tonic and its third IS the family', () => {
   }
 });
 
-test('D49: a degree keeps its third inside a cycle unless mixture is asked for', () => {
+test('a degree keeps its third inside a cycle unless mixture is asked for', () => {
   for (const family of ['major', 'minor', 'modal']) {
     for (const e of sample(80, { family, length: 8 })) {
       const seen = new Map();
@@ -105,13 +105,13 @@ test('D49: a degree keeps its third inside a cycle unless mixture is asked for',
   assert.ok(flips > 0, 'mixture: true never produced a borrowed third');
 });
 
-test('D49: mixture never touches the tonic — a cycle establishes its mode first', () => {
+test('mixture never touches the tonic — a cycle establishes its mode first', () => {
   for (const e of sample(120, { family: 'minor', length: 8, mixture: true })) {
     assert.equal(thirdClass(parseDegrees(e.degrees)[0].quality), 'min', e.degrees);
   }
 });
 
-test('D49: a requested voicing shape is a HARD filter, checked at generation', () => {
+test('a requested voicing shape is a HARD filter, checked at generation', () => {
   for (const shape of Object.keys(VOICINGS)) {
     for (const e of sample(25, { family: 'minor', length: 6, shape })) {
       assert.ok(playableWith(e, shape), `${e.degrees} is not playable with ${shape}`);
@@ -124,7 +124,7 @@ test('D49: a requested voicing shape is a HARD filter, checked at generation', (
   assert.ok(free.some((e) => !playableWith(e, 'shell_37')), 'the unrestricted generator never left the me_* subset');
 });
 
-test('D49: a requested cadence lands on the declared function class', () => {
+test('a requested cadence lands on the declared function class', () => {
   const D = new Set([6, 7, 11]);
   const S = new Set([1, 2, 5, 8, 9, 10]);
   for (const e of sample(40, { family: 'minor', length: 4, cadence: 'authentic' })) {
@@ -136,7 +136,7 @@ test('D49: a requested cadence lands on the declared function class', () => {
   assert.throws(() => generateProgression({ cadence: 'nonsense' }), /unknown cadence/);
 });
 
-test('D49: with no cadence asked for, the wrap prior still cadences home most of the time', () => {
+test('with no cadence asked for, the wrap prior still cadences home most of the time', () => {
   // The claim the `wrap` table exists to support: a generated loop returns to
   // its tonic by an idiomatic motion far more often than chance (1/12).
   const last = new Map();
@@ -151,7 +151,7 @@ test('D49: with no cadence asked for, the wrap prior still cadences home most of
   assert.ok(idiomatic > 0.6, `only ${(100 * idiomatic).toFixed(0)}% of loops cadence by an idiomatic motion`);
 });
 
-test('D49: colour moves the quality mix, and only the quality mix', () => {
+test('colour moves the quality mix, and only the quality mix', () => {
   const share = (colour) => {
     let ext = 0, all = 0;
     for (const e of sample(120, { family: 'major', length: 4, colour })) {
@@ -170,7 +170,7 @@ test('D49: colour moves the quality mix, and only the quality mix', () => {
   }
 });
 
-test('D49: long cycles are periodic, like the corpus', () => {
+test('long cycles are periodic, like the corpus', () => {
   // 68% of the corpus's length-8 entries have halves differing in <=2 of 4.
   let related = 0;
   const draws = sample(200, { family: 'minor', length: 8 });
@@ -182,7 +182,7 @@ test('D49: long cycles are periodic, like the corpus', () => {
   assert.ok(related / draws.length > 0.6, `only ${(100 * related / draws.length).toFixed(0)}% of length-8 cycles are periodic`);
 });
 
-test('D49: repetition tracks the corpus rather than collapsing onto one chord', () => {
+test('repetition tracks the corpus rather than collapsing onto one chord', () => {
   // Corpus distinct-degree ratio: 0.878 at length 4, 0.574 at length 8. The
   // generator sits a little below both (it is slightly more repetitive than the
   // corpus); what must NOT happen is a collapse.
@@ -194,7 +194,7 @@ test('D49: repetition tracks the corpus rather than collapsing onto one chord', 
   }
 });
 
-test('D49: the generator composes, it does not retrieve', () => {
+test('the generator composes, it does not retrieve', () => {
   // `novel` reports whether the root cycle already exists in the corpus up to
   // rotation. Colliding on a 4-chord loop is EXPECTED (I-V-vi-IV is the
   // vernacular) — what must be true is that the field is accurate and that a
@@ -214,13 +214,13 @@ test('D49: the generator composes, it does not retrieve', () => {
   assert.ok(long.filter((e) => e.novel).length / long.length > 0.9, 'length-8 output is mostly copied from the corpus');
 });
 
-test('D49: canonicalCycle is rotation-invariant, which is the point of it', () => {
+test('canonicalCycle is rotation-invariant, which is the point of it', () => {
   assert.equal(canonicalCycle([0, 7, 9, 5]), canonicalCycle([9, 5, 0, 7]));
   assert.equal(canonicalCycle([0, 7, 9, 5]), canonicalCycle([5, 0, 7, 9]));
   assert.notEqual(canonicalCycle([0, 7, 9, 5]), canonicalCycle([0, 5, 9, 7]));
 });
 
-test('D49: the derivation explains every slot that was chosen', () => {
+test('the derivation explains every slot that was chosen', () => {
   const e = generateProgression({ family: 'minor', length: 8, style: 'undertale', seed: 'd' });
   const n = rootsOf(e.degrees).length;
   const roots = e.derivation.filter((d) => d.kind !== 'quality' && d.chosen !== null);
@@ -234,13 +234,13 @@ test('D49: the derivation explains every slot that was chosen', () => {
   assert.equal(e.request.seed, 'd');
 });
 
-test('D49: bad requests fail loudly', () => {
+test('bad requests fail loudly', () => {
   assert.throws(() => generateProgression({ length: 1 }), /length must be/);
   assert.throws(() => generateProgression({ home: 12 }), /home must be/);
   assert.throws(() => generateProgression({ shape: 'no_such_shape' }), /unknown voicing shape/);
 });
 
-test('D49: the evidence gate keeps unsupported labels out of the model', () => {
+test('the evidence gate keeps unsupported labels out of the model', () => {
   // Rocket Man's every chord came out `-#5` over a filename reading I-IV-I-IV
   // (match.agree === 0). It must not be counted, and no counted table may carry
   // a quality that appears ONLY in an excluded entry.
@@ -253,9 +253,9 @@ test('D49: the evidence gate keeps unsupported labels out of the model', () => {
   assert.ok(HARMONY_MODEL.built.entries < Object.keys(ALL_PROGRESSIONS).length);
 });
 
-// --- D52: the VGMusic corpus -----------------------------------------------
+// --- the VGMusic corpus -----------------------------------------------
 
-test('D52: the corpus manifest credits every file it fetched', async () => {
+test('the corpus manifest credits every file it fetched', async () => {
   const { readFileSync } = await import('node:fs');
   const m = JSON.parse(readFileSync(join(ROOT, 'src/ingest/vgmusic-manifest.json'), 'utf8'));
   assert.equal(m.count, m.files.length);
@@ -270,10 +270,10 @@ test('D52: the corpus manifest credits every file it fetched', async () => {
   assert.ok(games.size > m.count * 0.6, `${games.size} games for ${m.count} files — too concentrated`);
 });
 
-test('D52: the melody profile is habits, never a tune', async () => {
+test('the melody profile is habits, never a tune', async () => {
   const { MELODY_PROFILE_VGMUSIC, MELODY_EVIDENCE_VGMUSIC } = await import('../src/lib/melody-profiles-vgmusic.js');
   const p = MELODY_PROFILE_VGMUSIC['game-midi'];
-  // D30: nothing here may be a sequence of notes. Every value is a scalar or a
+  // Nothing here may be a sequence of notes. Every value is a scalar or a
   // distribution over move TYPES — no pitches, no note lists.
   const flat = JSON.stringify(MELODY_PROFILE_VGMUSIC);
   assert.ok(!/"degrees"|"notes"|"midi"|"pitch"/.test(flat), 'the profile leaked note data');
@@ -289,14 +289,14 @@ test('D52: the melody profile is habits, never a tune', async () => {
   assert.ok(p.onsetsPerBar <= 8, `${p.onsetsPerBar} onsets/bar — is percussion leaking again?`);
 });
 
-// ── D96: the repaired loop extractor ──────────────────────────────────────
+// ── the repaired loop extractor ──────────────────────────────────────
 // 377 of 1786 corpus files extracted NO loop despite hundreds of melody notes.
 // Cause was here, not in the labeller: one-bar loops were never searched, and
 // a single differing half-bar vetoed an entire repeat. These pin BOTH halves
 // of the fix — that it recovers real loops, and that the frozen packs cannot
-// silently inherit it (which would re-roll judged songs, the D95 lesson).
+// silently inherit it (which would re-roll already-judged songs).
 
-test('D96: tolerant matching recovers loops that exact matching missed', async () => {
+test('tolerant matching recovers loops that exact matching missed', async () => {
   const { loadSong, chordLoops, LOOP_PROFILES } = await import('../src/ingest/corpus.js');
   const { existsSync } = await import('node:fs');
   // A file measured to hold a real repeating vamp that exact matching rejected
@@ -326,7 +326,7 @@ test('D96: tolerant matching recovers loops that exact matching missed', async (
   if (checked >= 5) assert.equal(regressions, 0, `${regressions}/${checked} files lost their loop under the repair`);
 });
 
-test('D96: a degenerate time signature is ignored, not obeyed', async () => {
+test('a degenerate time signature is ignored, not obeyed', async () => {
   const { readMidi } = await import('../src/ingest/midi.js');
   const { existsSync } = await import('node:fs');
   // A 0/1 time signature makes barTicks 0, every bar index Infinity, and used

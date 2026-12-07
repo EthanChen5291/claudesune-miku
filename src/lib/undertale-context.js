@@ -1,13 +1,13 @@
-// Song context for the Undertale corpus (D35 §1.2 "context" axis) — the one
+// Song context for the Undertale corpus (the atlas "context" axis) — the one
 // atlas axis no computation can produce. HAND-CURATED, not generated:
 // build-atlas.mjs merges this into src/lib/atlas.js by song name but never
 // writes this file.
 //
-// Curation policy (D35): every field is stated only where a documented source
+// Curation policy: every field is stated only where a documented source
 // backs it — the community Leitmotif Index (jcoxeye.github.io/leitmotif-index),
 // Jason M. Yu's "Leitmotifs in UNDERTALE" analyses (jasonyu.me), and the
 // Undertale Wiki. A field the sources don't settle stays null/[] — an invented
-// character association is worse than an empty one (the A6.1 spirit). Obscure
+// character association is worse than an empty one. Obscure
 // or unused tracks are left uncurated and say so in `notes`.
 //
 // role:   battle | boss | town | overworld | character | cutscene | menu |

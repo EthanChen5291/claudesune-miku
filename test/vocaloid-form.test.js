@@ -1,6 +1,6 @@
-// r38 — the Vocaloid form tables (src/lib/vocaloid-form.js) and the page that
-// uses them. The properties pinned here are the ones that keep the module free
-// of D95/D119 blast radius and keep the loops in the engine's chord dialect.
+// The Vocaloid form tables (src/lib/vocaloid-form.js) and the page that
+// uses them. The properties pinned here are the ones that keep the module from
+// re-rolling already-judged songs and keep the loops in the engine's chord dialect.
 import { auditionSource } from './helpers/audition-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -43,14 +43,14 @@ test('vocaloid-form: forms are 8-bar-grid, name a silent verse inside their tune
   for (const [name, F] of Object.entries(VOCALOID_FORMS)) {
     assert.ok(F.intro % 4 === 0, `${name} intro ${F.intro}`);
     assert.ok(F.sections.every((L) => /^[ABC]$/.test(L)), `${name} letters`);
-    // r43: vf_form_flat has no B on purpose. A B section binds the CHORUS loop
+    // vf_form_flat has no B on purpose. A B section binds the CHORUS loop
     // (the one place a vocaloid form's loops reach the harmony), and the
-    // combination lab needs ONE progression per bed — that is the axis his notes
-    // asked to test ("also depends on the chord progression"). Named, so a form
+    // combination lab needs ONE progression per bed — that is the axis the
+    // listening notes asked to test ("also depends on the chord progression"). Named, so a form
     // cannot lose its chorus by accident.
     if (name !== 'vf_form_flat') assert.ok(F.sections.includes('B'), `${name} has no chorus`);
     else assert.ok(new Set(F.sections).size === 1 && F.intro === 0, 'vf_form_flat must be one letter with no intro');
-    // r42: `silentVerse: null` is "this form has none" — the generator already
+    // `silentVerse: null` is "this form has none" — the generator already
     // reads it that way (`vf.form.silentVerse != null`), and the pattern lab's
     // form wants it, because thinning one section under one card and not
     // another is a second variable on a page whose point is one figure.
@@ -63,10 +63,10 @@ test('vocaloid-form: forms are 8-bar-grid, name a silent verse inside their tune
   assert.throws(() => vocaloidFormSpec({ verse: 'vf_nope' }), /unknown verse loop/);
 });
 
-// r39 — the intro is the row's (figure, voice, loop) and the energy tier picks
+// The intro is the row's (figure, voice, loop) and the energy tier picks
 // the synth figure; every row on the vocarock page names a DISTINCT intro
-// (his "the exact same beginning progression used for all the songs???")
-test('vocaloid-form r39: intro fields and energy tiers resolve by name; the page rows name distinct intros', () => {
+// (listening note: "the exact same beginning progression used for all the songs???")
+test('vocaloid-form: intro fields and energy tiers resolve by name; the page rows name distinct intros', () => {
   const hi = vocaloidFormSpec({ energy: 'high', introFig: 'vf_intro_octaves', introSound: 'gm_electric_guitar_muted', introLoop: 'chorus' });
   assert.equal(hi.synthFig.name, 'vf_syn_hook');
   assert.equal(hi.introLoop, 'chorus');

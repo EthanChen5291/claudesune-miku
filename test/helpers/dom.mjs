@@ -84,7 +84,7 @@ export function runPage(path, { breakStrudel = false, failSamples = null, failSo
     document,
     setTimeout: (fn, ms) => 0,
     Promise,
-    // Real read/write, not a no-op: the facets page (D53) records its verdicts
+    // Real read/write, not a no-op: the facets page records its verdicts
     // here and nowhere else, so a stub that swallows setItem would let a page
     // that saves nothing pass every test.
     localStorage: {

@@ -1,4 +1,4 @@
-// r20/D101 — the technique library defends the same thing the video pack does:
+// The technique library defends the same thing the video pack does:
 // the HONESTY of the record. These rows are the place extracted craft lives, so
 // a row that cannot say where it came from is worse than no row at all.
 import { auditionSource } from './helpers/audition-source.mjs';
@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { TECHNIQUES, technique, wiredTechniques, pendingTechniques } from '../src/lib/techniques.js';
 
-// 'bass' and 'percussion' added r23. The taxonomy was written when no row
+// 'bass' and 'percussion' were added later. The taxonomy was written when no row
 // covered either part; the battle analysis produced one of each (a repeated-root
 // pedal and a tom kit) and folding them into 'acc'/'timbre' would have made the
 // vocabulary lie about what the row is. Unlike a retrieval pool, this set is
@@ -15,7 +15,7 @@ import { TECHNIQUES, technique, wiredTechniques, pendingTechniques } from '../sr
 // NAME" test below is what guarantees that).
 const ROLES = new Set(['harmony', 'voicing', 'acc', 'bass', 'percussion', 'melody', 'layering', 'timbre', 'form']);
 
-test('D101: every technique states an intent, a role and its evidence', () => {
+test('every technique states an intent, a role and its evidence', () => {
   assert.ok(TECHNIQUES.length >= 10, `only ${TECHNIQUES.length} techniques`);
   const seen = new Set();
   for (const t of TECHNIQUES) {
@@ -29,9 +29,9 @@ test('D101: every technique states an intent, a role and its evidence', () => {
     // evidence must name a source that can be re-checked
     const KINDS = new Set(['reel', 'ear', 'midi-set']);
     assert.ok(t.evidence && KINDS.has(t.evidence.kind),
-      `${t.id}: evidence must be a reel, his ear, or a named MIDI set`);
+      `${t.id}: evidence must be a reel, a listening verdict, or a named MIDI set`);
     if (t.evidence.kind === 'midi-set') {
-      // r22: he hand-imports MIDI and asks for it to be analysed. That is a
+      // MIDI is hand-imported for analysis. That is a
       // re-checkable source like a reel is — but only if the row names WHICH
       // files and WHAT WINDOW inside them, because a whole-file average over a
       // medley measures the format instead of the music.
@@ -40,18 +40,18 @@ test('D101: every technique states an intent, a role and its evidence', () => {
       assert.ok(t.evidence.read && t.evidence.read.length > 40, `${t.id}: a midi-set row must say what was actually measured, with numbers`);
       assert.match(String(t.evidence.read), /\d/, `${t.id}: a midi-set row's read must carry the measurement`);
     } else if (t.evidence.kind === 'reel') {
-      assert.ok(t.evidence.poster, `${t.id}: a reel row must name who posted it — that is how he finds it in his DMs`);
+      assert.ok(t.evidence.poster, `${t.id}: a reel row must name who posted it — that is how the source is found again`);
       assert.match(String(t.evidence.file ?? ''), /\.(mp4|MP4|mov|MOV)$/, `${t.id}: reel row without a file`);
       assert.match(String(t.evidence.at ?? ''), /^\d+(-\d+)?s$/, `${t.id}: reel row without a timestamp`);
       assert.ok(t.evidence.read || t.evidence.onScreen, `${t.id}: a reel row must say what was actually READ off the frame`);
     } else {
       assert.ok(t.evidence.song, `${t.id}: an ear row must name the song`);
-      assert.ok(t.evidence.hisComment, `${t.id}: an ear row exists because he said something — quote it`);
+      assert.ok(t.evidence.hisComment, `${t.id}: an ear row exists because of a listening comment — quote it`);
     }
   }
 });
 
-test('D101: status is honest — wired points at code, recorded says what blocks it', () => {
+test('status is honest — wired points at code, recorded says what blocks it', () => {
   for (const t of TECHNIQUES) {
     assert.ok(t.status === 'wired' || t.status === 'recorded', `${t.id}: bad status "${t.status}"`);
     if (t.status === 'wired') {
@@ -67,7 +67,7 @@ test('D101: status is honest — wired points at code, recorded says what blocks
   for (const p of pendingTechniques()) assert.ok(p.blocked, `${p.id}: pending row lost its blocker`);
 });
 
-test('D101: a wired technique names an implementation that exists', () => {
+test('a wired technique names an implementation that exists', () => {
   const gen = auditionSource();
   const bind = readFileSync(new URL('../src/binder/bind.js', import.meta.url), 'utf8');
   const prog = readFileSync(new URL('../src/lib/progressions-videos.js', import.meta.url), 'utf8');
@@ -81,8 +81,8 @@ test('D101: a wired technique names an implementation that exists', () => {
   }
 });
 
-test('D101: rows are addressed by NAME, never indexed — adding one cannot re-roll a song', () => {
-  // The D95 law: anything a song retrieves by `fnv % pool.length` moves every
+test('rows are addressed by NAME, never indexed — adding one cannot re-roll a song', () => {
+  // The pool-growth law: anything a song retrieves by `fnv % pool.length` moves every
   // unpinned song when the pool grows. This library must never be that pool, so
   // the generator may look rows up by id but must not iterate or length-index it.
   const gen = auditionSource();
@@ -92,7 +92,7 @@ test('D101: rows are addressed by NAME, never indexed — adding one cannot re-r
   assert.ok(technique('walk_into_next_root'), 'lookup by id must work');
 });
 
-test('D101: his words are quoted, never paraphrased into existence', () => {
+test('listening comments are quoted, never paraphrased into existence', () => {
   // every row that claims a verdict or a comment must carry it as a string;
   // an empty quote is worse than none because it reads as endorsement
   for (const t of TECHNIQUES) {
@@ -101,7 +101,7 @@ test('D101: his words are quoted, never paraphrased into existence', () => {
     }
     if (t.evidence.hisComment !== undefined && t.evidence.hisComment !== null) {
       assert.ok(typeof t.evidence.hisComment === 'string' && t.evidence.hisComment.length > 2,
-        `${t.id}: hisComment must be his words or explicitly null`);
+        `${t.id}: hisComment must be a verbatim quote or explicitly null`);
     }
   }
 });

@@ -1,18 +1,18 @@
-// Foundational accompaniment canon (D61) — pack `fnd_`, provenance 'canon'.
+// Foundational accompaniment canon — pack `fnd_`, provenance 'canon'.
 //
 // HAND-WRITTEN from research/accomp-research.md: 29 historically attested
 // accompaniment structures from across music (classical, jazz, latin, pop,
 // folk, 12/8, game staples), encoded in the corpus figuration grammar so the
 // pattern pool stops being a one-composer monoculture. These are STRUCTURES,
 // not taste facts: every entry is `ratified: false`, `needsEar: true`,
-// `character: null` (A6.1 — a character line is earned by ear). `proposal` is
+// `character: null` (a character line is earned by listening). `proposal` is
 // the research's triage guess at what the pattern is for; it is NOT a
 // character line and carries no authority.
 //
 // Audition: audition/foundations.html (5 click-kept progressions × a button
 // per pattern). Verdicts land in verdicts.js as FIGURE_VERDICTS via
 // scripts/import-verdicts.mjs and are overlaid here at load, same discipline
-// as the D51 progression overlay: a verdict judges the music that played, so
+// as the progression verdict overlay: a verdict judges the music that played, so
 // it snapshots the figure and goes stale if the tokens change.
 
 import * as V from './verdicts.js';
@@ -167,9 +167,9 @@ export const FIGURATIONS_FOUNDATION = {
   },
 
   fnd_funk_bounce: {
-    // D87: promoted from the vl_funkbounce card HIS EAR KEPT ("I like this
-    // a lot. it's the most official song we've had so far") — the exact
-    // grid that card plays; ratified by that keep, not by the D62 blanket.
+    // Promoted from the vl_funkbounce card that was KEPT in listening ("I like
+    // this a lot. it's the most official song we've had so far") — the exact
+    // grid that card plays; ratified by that keep, not by the blanket keep.
     role: 'accompaniment', pack: 'foundation', style: 'funk', class: 'dance_bass',
     provenance: 'card-keep', ratified: true,
     bars: 1, grid: 8, meter_class: '4/4',
@@ -430,7 +430,7 @@ export const FIGURATIONS_FOUNDATION = {
   },
 };
 
-// D51-style overlay: FIGURE_VERDICTS in verdicts.js (written by
+// Verdict overlay: FIGURE_VERDICTS in verdicts.js (written by
 // import-verdicts.mjs from a foundations.html export) ratify or kill entries
 // here. Namespace import: the bag may not exist until the first import runs.
 // A verdict snapshots the figure it judged; if the tokens have since changed,

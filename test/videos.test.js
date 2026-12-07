@@ -1,4 +1,4 @@
-// D57: the hand-transcribed video pack. These entries have NO MIDI behind them
+// The hand-transcribed video pack. These entries have NO MIDI behind them
 // (transcribed by eye from igexport-*.mp4), so the tests defend the honesty of
 // the record rather than agreement with a source that cannot be checked.
 
@@ -16,7 +16,7 @@ import { readdirSync } from 'node:fs';
 const videoFiles = new Set(readdirSync(new URL('../', import.meta.url))
   .filter((f) => /\.(mp4|MP4)$/.test(f)));
 
-test('D57: the pack is registered, parseable, and renders in both keys', () => {
+test('video pack: the pack is registered, parseable, and renders in both keys', () => {
   for (const [name, e] of Object.entries(PROGRESSIONS_VIDEOS)) {
     assert.ok(ALL_PROGRESSIONS[name], `${name} not in the registry`);
     assert.equal(ALL_PROGRESSIONS[name].pack, 'igvideo');
@@ -30,8 +30,8 @@ test('D57: the pack is registered, parseable, and renders in both keys', () => {
   }
 });
 
-test('D57: sections of one song are linked so they can be recombined', () => {
-  // Ethan: "note that they can be mixed" — mixing needs the link
+test('video pack: sections of one song are linked so they can be recombined', () => {
+  // sections are meant to be mixed — mixing needs the link
   const bySong = new Map();
   for (const [name, e] of Object.entries(PROGRESSIONS_VIDEOS)) {
     bySong.set(e.song, (bySong.get(e.song) ?? 0) + 1);
@@ -40,7 +40,7 @@ test('D57: sections of one song are linked so they can be recombined', () => {
   assert.ok(multi >= 4, `only ${multi} songs carry multiple sections — the section cutting was lost`);
 });
 
-test('D57: flourishes are placed events, and they play', async () => {
+test('video pack: flourishes are placed events, and they play', async () => {
   for (const [name, e] of Object.entries(FIGURATIONS_VIDEOS)) {
     // a flourish without a stated placement is just another loop — the whole
     // point of the record is WHERE and WHY ("this shouldnt be included in the
@@ -56,7 +56,7 @@ test('D57: flourishes are placed events, and they play', async () => {
   }
 });
 
-test('D57: the dim run is all chord tones — fast but consonant, as observed', async () => {
+test('video pack: the dim run is all chord tones — fast but consonant, as observed', async () => {
   // The reason the run works at speed is that every note is a member of the o7.
   const e = FIGURATIONS_VIDEOS.vid_run_dim_ascent;
   for (const tok of e.figure) assert.match(tok, /^(R|3|5|7)\+*$/, `${tok} is not a chord member`);

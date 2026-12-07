@@ -1,4 +1,4 @@
-// D62: the relationship graph over the foundational canon — quality compat,
+// The relationship graph over the foundational canon — quality compat,
 // travel edges, layer pairs.
 
 import test from 'node:test';

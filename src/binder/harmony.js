@@ -1,4 +1,4 @@
-// Progression rendering (D28): a library progression is semitones-above-the-tonic
+// Progression rendering: a library progression is semitones-above-the-tonic
 // + quality; a song's `key` turns it into the chord symbols the compiler emits.
 //
 // This is the ONLY place numerals become notes. The library never stores a key,

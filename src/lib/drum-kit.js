@@ -1,11 +1,11 @@
-// r37/D142 — THE KIT WRITER. His ask, verbatim: "i want to explore drums, like
+// THE KIT WRITER. Requirement: "i want to explore drums, like
 // actually good drum vsts ... and then how to make good beats on top of it, like
 // more complex ones as well that flow with the song", and on a card:
 // "abstract to all of them but drums can totally be better and more complex/
 // immersive".
 //
-// WHAT THE MEASUREMENT SAID (research/drums-r37.md, 718,475 drum MIDI files
-// from the archive he attached, against our own 68 songs carrying drums):
+// WHAT THE MEASUREMENT SAID (a drum MIDI archive of 718,475 files, against
+// our own 68 songs carrying drums):
 //
 //                                   corpus      motif-engine
 //   snare present                    85.8%           7.4%
@@ -22,8 +22,8 @@
 //
 // WHY A WRITER AND NOT A BIGGER POOL. The old selector took up to three
 // UNRELATED library rows by band (`byBand('low')`, a mid, `byBand('high')`) and
-// capped at two for most of its life — the "missing snare" defect that has now
-// failed four times (r16, r22, D100, and again here). Three unrelated rows can
+// capped at two for most of its life — the recurring "missing snare" defect,
+// which earlier fixes to the selector never cured. Three unrelated rows can
 // never give the corpus's two defining properties: pieces that strike TOGETHER
 // (they were written apart) and bars that DIFFER (each row is one bar looped).
 // So the kit is composed as a set of COORDINATED LANES from one seed.
@@ -31,7 +31,7 @@
 // LANES, NOT ONE ROW. Each lane is an ordinary RHYTHMS-shaped row with its own
 // sound, and they are stacked by the existing compiler. That is deliberate:
 // emitting one row with colliding onsets would hit `drumExpr`'s single overlay
-// slot (D123's "last writer wins" fix holds exactly two sounds per instant), and
+// slot (its "last writer wins" rule holds exactly two sounds per instant), and
 // a real kit puts three on a downbeat. Lanes give simultaneity for free with no
 // change to the compiler at all.
 //
@@ -53,7 +53,7 @@ function fnv(str) {
   return h >>> 0;
 }
 
-// A lane's sounds. `deep` picks his Miraleste pack (r24); the stock fallbacks
+// A lane's sounds. `deep` picks the Miraleste sample pack; the stock fallbacks
 // keep a page that has not loaded the sample pack audible rather than silent.
 const VOICE = {
   kick: { deep: 'md_kick', stock: 'bd' },
@@ -67,7 +67,7 @@ const VOICE = {
 
 // ---------------------------------------------------------------------------
 // THE GENRE TABLE. Every row is a median measured off the archive's own
-// genre folders (the per-genre table in research/drums-r37.md), not invented:
+// genre folders (the per-genre table of the drum-archive measurement), not invented:
 // `onsets` is that folder's median onsets/bar, `odd16` its median share of
 // onsets on an odd 16th (the "e"/"a"), `openHat`/`tom` the share of its files
 // carrying one. A lane is written to hit its row's numbers, so "funk" is funk
@@ -92,18 +92,18 @@ export const KIT_STYLES = {
   shuffle: { onsets: 14.5, odd16: 0, openHat: 0.05, ghost: 0.4, kick: 'four', hat: 'shuffle' },
   // Rock:Indie n=268 read quiet — a held-back kit for ballad and scene lanes
   ballad: { onsets: 8, odd16: 0.05, openHat: 0.15, ghost: 0.3, kick: 'sparse', hat: '8th' },
-  // r41/D146 — THE CINEMATIC KIT. His serious export, four cards: "the
+  // THE CINEMATIC KIT. Listening notes on four serious-page cards: "the
   // percussion isn't serious. think the percussion in movie soundtracks, or
   // maybe even the percussion of the SAC with an actual complex beat" (x3) and
   // "the drums are too casual (just a normal beat)".
   //
   // Every drummed serious song was running `rock` or `ballad` — a drum-kit
   // kick, a drum-kit snare and a hi-hat. The sample pack has carried the whole
-  // orchestral battery since D93 and the serious page never reached for it:
+  // orchestral battery, and the serious page never reached for it:
   // vc_wardrum (+cresc), vc_timpani, vc_snare_mil, vc_snare_roll, vc_gong,
   // vc_frame, vc_log_hi/lo. There is no hi-hat in a film cue.
   //
-  // The numbers are the practitioner consensus in research/serious-r40.md §1.8,
+  // The numbers are practitioner consensus from the serious-music research,
   // not a genre-folder median like the rows above — stated plainly because this
   // row is NOT measured off the archive the way the others are: orchestral bass
   // drum on the downbeats, a steady accented ostinato instead of a hat, a
@@ -136,7 +136,7 @@ const KICKS = {
  */
 export function writeKit({ seed = 'kit', style = 'rock', bars = 4, fill = true, deep = true } = {}) {
   const st = KIT_STYLES[style] ?? KIT_STYLES.rock;
-  // r41: a style may name its own voices (the cinematic battery). Stock
+  // A style may name its own voices (the cinematic battery). Stock
   // one-shots are unchanged — those are the browser fallback, and no local
   // sample exists there to swap to.
   const v = (k) => (deep ? (st.voices?.[k] ?? VOICE[k].deep) : VOICE[k].stock);
@@ -164,8 +164,7 @@ export function writeKit({ seed = 'kit', style = 'rock', bars = 4, fill = true, 
     // THE BAR-TO-BAR LAW (corpus: 89.4% of multi-bar loops have every bar
     // different, 1.8% repeat one exactly; ours was 0% and 66.2%). Every bar
     // after the first takes a displacement drawn from its own hash, so no two
-    // bars of a phrase carry the same kick — this is the drum equivalent of
-    // D97's composite, and for the same reason: repeating one bar reads as a
+    // bars of a phrase carry the same kick: repeating one bar reads as a
     // machine, and "1 interval randomly" is not a variation.
     if (!isFill) {
       const base = KICKS[st.kick] ?? KICKS.four;
@@ -192,8 +191,8 @@ export function writeKit({ seed = 'kit', style = 'rock', bars = 4, fill = true, 
       for (const beat of [4, 12]) {
         snareOn.push(at(bar, Math.round(beat * scale)));
         snareAcc.push(1.0); snareSnd.push(v('snare'));
-        // the clap LAYERS with the snare rather than replacing it (D123's
-        // same-slot law) — it is a second lane, so no overlay is involved
+        // the clap LAYERS with the snare rather than replacing it (drumExpr's
+        // same-slot rule) — it is a second lane, so no overlay is involved
       }
       const ghosts = Math.round(st.ghost * 4);
       // The ghost SET is rotated by the bar index, not only hashed: hashing
@@ -253,7 +252,7 @@ export function writeKit({ seed = 'kit', style = 'rock', bars = 4, fill = true, 
     onsets, accents, bars, meter_class: '4/4',
     ...(sounds ? { sounds } : { sound }),
     tags: ['kit', name, style],
-    character: `${name} lane, ${style} — written from the r37 drum-archive medians`,
+    character: `${name} lane, ${style} — written from the drum-archive medians`,
   } : null);
 
   const lanes = [
@@ -266,7 +265,7 @@ export function writeKit({ seed = 'kit', style = 'rock', bars = 4, fill = true, 
   // LINEAR MEANS NO TWO PIECES EVER STRIKE TOGETHER, and the flag was declared
   // in the table and never read — the first build measured simultaneity 0.400
   // on the one style whose entire definition is 0.00. That is the same class of
-  // defect as a pool of one (D119): a parameter that looks like it is doing
+  // defect as a pool of one: a parameter that looks like it is doing
   // something and is not. Later lanes yield the slot to earlier ones, in kit
   // priority order (kick > snare > hat > tom), which is how a linear drummer
   // actually resolves it.

@@ -1,7 +1,7 @@
-// What the ear verdicts actually say (D51).
+// What the ear verdicts actually say.
 //
 // Computed from src/lib/verdicts.js at load, never hard-coded, so it moves when
-// Ethan judges more cards. Everything here reports its own n, because the honest
+// more cards are judged. Everything here reports its own n, because the honest
 // summary of the first pass is "36 verdicts, 11 keeps, treat as a hint".
 //
 // THE HEADLINE, AND IT IS NOT A TASTE FINDING. The single strongest separator
@@ -10,8 +10,8 @@
 // measure of TRANSCRIPTION QUALITY, not of music. Six of the kills sit below
 // 0.80 (Your Best Nightmare twice at 0.57, Amalgam 0.65, Ghouliday 0.65,
 // Waterfall 0.67, Undertale 0.74). So a large share of the first ear pass was
-// Ethan rejecting bad transcriptions rather than expressing preference, and the
-// fix for those is the D45 labeller, not the generator.
+// rejecting bad transcriptions rather than expressing preference, and the
+// fix for those is the chord labeller, not the generator.
 //
 // THE REAL TASTE FINDING is simplicity of chord quality, and it shows up three
 // independent ways: kept progressions are 84% plain triads against 59% for
@@ -22,7 +22,7 @@
 //
 // WHAT DOES **NOT** PREDICT ANYTHING: cadence strength, transition plausibility,
 // chords per bar, whether the loop starts on the tonic. All at |d| < 0.1. Those
-// are exactly what D49's verifier measures, so the verifier is orthogonal to the
+// are exactly what the counted-prior verifier measures, so the verifier is orthogonal to the
 // only taste data that exists. Worth knowing before trusting it.
 
 import { VERDICTS } from './verdicts.js';
@@ -89,8 +89,8 @@ export function tasteProfile() {
       'every verdict came from audition/undertale.html, which plays a FULL '
         + 'arrangement: the judgment mixes harmony with instruments, form and mix',
       'the strongest separator (coverage 0.95 vs 0.84) measures transcription '
-        + 'quality, not taste — those kills are the D45 labeller\'s problem',
-      'all verdicts are Undertale-idiom, so the profile is that idiom\'s, not Ethan\'s in general',
+        + 'quality, not taste — those kills are the chord labeller\'s problem',
+      'all verdicts are Undertale-idiom, so the profile is that idiom\'s, not the listener\'s in general',
     ],
   };
   return PROFILE;

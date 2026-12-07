@@ -1,9 +1,8 @@
-// r43 — the COMBINATION LAB's page (audition/mixlab.html). HIS ASK, verbatim:
+// The COMBINATION LAB's page (audition/mixlab.html). Requirements:
 //
-//   "next lab, allow me to combine different layers by enabling multiple at a
-//    time, then press something to leave a note either individually for that
-//    song or for the group, and i can do this multiple times with an extensive
-//    list with a diversity of serious ones"
+//   combine different layers by enabling several at a time, then leave a note
+//   either individually for that song or for the group, repeatedly, over an
+//   extensive and diverse list of serious-lane layers.
 //
 // Every other audition page renders a list of finished mixes. This one renders
 // a MIXER: the bed picks the harmony, the checkboxes pick the layers, and the
@@ -12,16 +11,16 @@
 //
 //   * no keep/kill buttons. A verdict on "the mix I happened to have ticked"
 //     is not a verdict on anything reproducible. Notes are the output here, and
-//     every note RECORDS ITS SELECTION so it stays readable a round later.
+//     every note RECORDS ITS SELECTION so it stays readable later.
 //   * no HQ badge. There is nothing to pre-render; see the page header.
-//   * notes accumulate in a LIST rather than overwriting one box — his "i can
-//     do this multiple times". A note is never edited by the next one.
+//   * notes accumulate in a LIST rather than overwriting one box, so a
+//     listener can note repeatedly. A note is never edited by the next one.
 //
-// The three note targets are his three words: "individually for that song" =
+// The three note targets follow the requirement: "individually for that song" =
 // COMBINATION (this bed + this exact selection), and "for the group" = GROUP
 // (all the basses, all the cells...). LAYER sits between them because a layer
-// is the thing actually being judged, and on the r42 page he had to type the
-// same sentence onto four separate bass cards to say one thing about the group.
+// is the thing actually being judged, and on the previous page the same sentence
+// had to be typed onto four separate bass cards to say one thing about the group.
 export const MIXLAB_PAGE_JS = String.raw`
 const LS = 'motif-engine:mixlab-notes';
 const LSSEL = 'motif-engine:mixlab-sel';
@@ -37,7 +36,7 @@ const bed = function () { return DATA.beds[bedIx]; };
 function save() { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} }
 function saveSel() { try { localStorage.setItem(LSSEL, JSON.stringify(sel)); } catch (e) {} }
 // the selection is PER BED, because the same ticks over a different progression
-// is exactly the comparison his notes asked for ("also depends on the chord
+// is exactly the comparison the listening notes asked for ("also depends on the chord
 // progression") and losing it on every bed switch would make that comparison
 // impossible to do twice the same way.
 function selOf(b) { if (!sel[b.name]) sel[b.name] = b.preset.slice(); return sel[b.name]; }
@@ -63,7 +62,7 @@ function setAll(on) {
   saveSel(); render(); if (playing) play();
 }
 function preset() { const b = bed(); sel[b.name] = b.preset.slice(); saveSel(); render(); if (playing) play(); }
-// r43 — HIS NOTE: "control dynamics - they're all pretty med-soft dynamics and
+// Listening note: "control dynamics - they're all pretty med-soft dynamics and
 // as i combine them it balances so i can actually hear the combinations."
 //
 // Every layer's level is a fixed fraction of the lead, which is right for ONE
@@ -71,27 +70,27 @@ function preset() { const b = bed(); sel[b.name] = b.preset.slice(); saveSel(); 
 // checkbox. Seven ticked and it sits where it was designed to; thirty ticked and
 // it is a wash, three ticked and it is too quiet to judge. So the stack is
 // normalised by how many layers are ticked: equal-power (1/sqrt(n)) against the
-// suggested stack, which holds the summed level roughly constant as he adds and
-// removes. Clamped so a single layer cannot clip and a full tick is still
+// suggested stack, which holds the summed level roughly constant as layers are
+// added and removed. Clamped so a single layer cannot clip and a full tick is still
 // audible. ".mul(gain())" and never ".gain()" — the second REPLACES every
-// per-note accent underneath it, which is the bug r33 had to unpick.
+// per-note accent underneath it, which is an earlier bug that had to be unpicked.
 var BAL_REF = 7, balance = true;
 function balFactor(n) {
   if (!balance || !n) return 1;
   return Math.round(Math.min(2, Math.max(0.4, Math.sqrt(BAL_REF / n))) * 100) / 100;
 }
-// r43 — TWO KNOBS, because the fix for "it's held for so long and is really wet"
+// TWO KNOBS, because the fix for "it's held for so long and is really wet"
 // had to be made without a browser to hear it in. Room and note length are the
-// two things he described, so they are controls rather than my guess: the page
-// ships dry with every layer clipped, and if that is too dry or too clipped it
-// is a click instead of a round.
+// two things the note described, so they are controls rather than a guess: the
+// page ships dry with every layer clipped, and if that is too dry or too clipped
+// it is a click instead of a code change.
 //
 // NOTE LENGTH is an absolute .clip() and therefore REPLACES each layer's own
 // articulation (a sustained pad and a sixteenth ostinato end up equal) — the
 // button says so. "as built" appends nothing and leaves the per-layer values.
 var ROOMS = [['dry', 0], ['a little', 0.1], ['more', 0.22], ['ambient / moody', 0.35]];
 var LENS = [['shorter', 0.45], ['as built', null], ['longer', 1.2]];
-// r43 SECOND PASS — ARTICULATION. The reason the labs sounded wet was never the
+// SECOND PASS — ARTICULATION. The reason the labs sounded wet was never the
 // reverb: MEASURED, the VSCO sustain banks barely decay (2.7-8.5 dB below their
 // own peak half a second later, against 16.9-50.5 for the struck banks; the
 // cello is LOUDER at +0.5 s than +0.25 s) and the HQ patch they render
@@ -99,14 +98,14 @@ var LENS = [['shorter', 0.45], ['as built', null], ['longer', 1.2]];
 // and one cello layer sounds about 8 notes at once. A struck sample decays by
 // itself, at every pitch in the bank.
 //
-// It is a BUTTON and not just a new default because of his own next sentence:
+// It is a BUTTON and not just a new default because of the follow-up note:
 // "although this level of reverb sounds good for really ambiant vibes actually
 // and moody days - it does fit a genre". So the sustained banks stay reachable,
 // and the wet end of the reverb control is now NAMED for that genre rather than
 // being the thing to get away from.
 var ARTICS = [['spiccato (struck)', 'spic'], ['pizzicato (plucked)', 'pizz'], ['sustained — the ambient one', 'sus']];
-// r43 SECOND PASS — HIS ASK: "maybe just slow the tempo down by like 50%".
-// Default 50%, because that is what he asked for, and the two faster settings
+// SECOND PASS — TEMPO: "maybe just slow the tempo down by like 50%".
+// Default 50%, because that is what was requested, and the two faster settings
 // are one click away. Slower is not just easier to follow: at half tempo a
 // sixteenth is 0.21 s instead of 0.107, so consecutive notes of one cell stop
 // overlapping at all and the layers separate for real rather than by taste.
@@ -258,7 +257,7 @@ $('tempo').onclick = function () { tempoIx = (tempoIx + 1) % TEMPOS.length; rend
 $('combonote').onclick = function () { addNote('combo'); };
 $('export').onclick = async function () {
   const out = { page: 'r43-mixlab', generated: new Date().toISOString(),
-    // r43 SECOND PASS: the playback settings go in the export. A note that says
+    // The playback settings go in the export. A note that says
     // "too wet" is unreadable a week later without knowing which articulation,
     // reverb, note length and tempo were on when it was written.
     playback: { strings: ARTICS[articIx][0], reverb: ROOMS[roomIx][0], noteLength: LENS[lenIx][0], tempo: TEMPOS[tempoIx][0], balance: balance },
@@ -277,7 +276,7 @@ export function mixlabPage(DATA, RUNTIME_JS, WEB_BUNDLE) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>r43 — the combination lab (tick any layers, note the combination)</title>
+<title>The combination lab (tick any layers, note the combination)</title>
 <style>
   :root { color-scheme: dark; --bg:#14141a; --panel:#1b1b24; --line:#2b2b36; --fg:#e8e8ee; --dim:#9a9ab0; --accent:#4c6ef5; --on:#37b24d; }
   * { box-sizing: border-box; }
@@ -319,7 +318,7 @@ export function mixlabPage(DATA, RUNTIME_JS, WEB_BUNDLE) {
 <body>
 <header>
   <div class="row">
-    <h1>r43 — the combination lab</h1>
+    <h1>The combination lab</h1>
     <span class="now" id="now">— tick some layers and press play —</span>
     <button id="play">▶ play the ticked layers</button>
     <button id="stop">■ stop</button>
@@ -327,7 +326,7 @@ export function mixlabPage(DATA, RUNTIME_JS, WEB_BUNDLE) {
   </div>
   <div class="row" style="margin-top:6px">
     <span class="dim">Every layer below is bound separately over this bed’s harmony and they all play the whole 32 bars — <b>what you tick is exactly what you hear</b>, in any combination. Nine beds, nine progressions, nine tempos.
-    Within a group every layer shares ONE voice so swapping them is a pattern test; across groups the voices differ so a combination stays legible. The ACC group is the exception — there it is one figure on four voices, because that is your “the pitched percussion in the harmony should be replaced with another instrument”.
+    Within a group every layer shares ONE voice so swapping them is a pattern test; across groups the voices differ so a combination stays legible. The ACC group is the exception — there it is one figure on four voices, because that answers the note “the pitched percussion in the harmony should be replaced with another instrument”.
     <b>There is no HQ button here and there cannot be</b> — 64 togglable layers is more combinations than can be pre-rendered. So instead of rendering the mixes, the STRINGS have been moved onto the renderer’s own samples: every cello, violin, viola and bass layer plays the VSCO sections straight from the sample pack, de-swelled by the same measurement sfizz uses. 44 of the 64 layers are those. The brass, guitar and keyboards are still the browser soundfont — if any of those is what sounds wrong, say which and it can have the same treatment.</span>
   </div>
   <div class="row" style="margin-top:7px" id="beds"></div>
@@ -342,7 +341,7 @@ export function mixlabPage(DATA, RUNTIME_JS, WEB_BUNDLE) {
     <button id="balance" class="on" title="equal-power normalise the stack by how many layers are ticked, so adding a layer does not just make everything louder. Off = every layer at its own fixed level.">auto-balance</button>
     <button id="room" title="the page ships DRY on purpose — a reverb send outlives the stop button, which is why it kept ringing after you hit stop. Click to add some back.">reverb: dry</button>
     <button id="notelen" title="how long each note is held. 'as built' keeps each layer's own articulation (a pad sustains, an ostinato is detached); 'shorter' and 'longer' OVERRIDE all of them with one value.">note length: as built</button>
-    <button id="artic" title="which string samples play. Spiccato and pizzicato are STRUCK — they decay on their own, which is what a sixteenth-note cell needs; the sustains do not decay at all (measured: the violin bank holds full level for its whole length), which is what was filling everything up. 'Sustained' is that sound, kept because you said it fits ambient and moody.">strings: spiccato (struck)</button>
+    <button id="artic" title="which string samples play. Spiccato and pizzicato are STRUCK — they decay on their own, which is what a sixteenth-note cell needs; the sustains do not decay at all (measured: the violin bank holds full level for its whole length), which is what was filling everything up. 'Sustained' is that sound, kept because it fits ambient and moody material.">strings: spiccato (struck)</button>
     <button id="tempo" title="scales the bed's tempo. At 50% a sixteenth is 0.21 s rather than 0.107, so notes of one cell stop overlapping and the layers separate.">tempo: 50%</button>
   </div>
   <div id="layers"></div>

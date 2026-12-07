@@ -1,4 +1,4 @@
-// D61: the foundational accompaniment canon (pack fnd_), its audition page,
+// The foundational accompaniment canon (pack fnd_), its audition page,
 // and the FIGURE_VERDICTS loop through import-verdicts.mjs.
 
 import test from 'node:test';
@@ -14,14 +14,14 @@ import { bindFigure } from '../src/binder/bind.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MET = new Set(['4/4', '3/4', '2/4', '2/2', '6/8', '12/8']);
 
-test('canon shape: 30 entries, A6.1 discipline, aligned arrays', () => {
+test('canon shape: 30 entries, candidate discipline, aligned arrays', () => {
   const entries = Object.entries(FIGURATIONS_FOUNDATION);
-  // 29 D61 canon + fnd_funk_bounce (D87, ratified by his vl_funkbounce keep)
+  // 29 canon entries + fnd_funk_bounce (ratified by the vl_funkbounce card keep)
   assert.equal(entries.length, 30);
   for (const [name, e] of entries) {
     assert.ok(name.startsWith('fnd_'), `${name} lacks the fnd_ prefix`);
     assert.equal(e.pack, 'foundation');
-    // 'card-keep' (D87): ratified by a videolab card keep, not the D61 canon
+    // 'card-keep': ratified by a videolab card keep, not part of the canon
     assert.ok(['canon', 'card-keep'].includes(e.provenance), `${name}: provenance ${e.provenance}`);
     assert.equal(e.character, null, `${name}: character is earned by ear, never at authoring`);
     assert.equal(e.figure.length, e.onsets.length, `${name}: figure/onsets mismatch`);

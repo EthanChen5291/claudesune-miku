@@ -1,4 +1,4 @@
-// Standard MIDI File reader — no dependencies (A6.6: ingest tooling stays small).
+// Standard MIDI File reader — no dependencies (ingest tooling stays small).
 // Reads only what extraction needs: note events with tick, duration, pitch and
 // VELOCITY (velocity is the whole reason to prefer MIDI over a chord chart), plus
 // tempo and time signature. Format 0 and 1; SMPTE division is rejected rather
@@ -69,7 +69,7 @@ export function readMidi(path) {
           if (tempoBpm == null && usPerQuarter > 0) tempoBpm = 60000000 / usPerQuarter;
         } else if (meta === 0x58 && mlen >= 2 && timeSig == null) {
           // A numerator of 0 is meaningless but does occur in the wild (one
-          // Genesis rip in the r15 corpus declares 0/1). Taken at face value it
+          // Genesis rip in the vgmusic corpus declares 0/1). Taken at face value it
           // makes barTicks 0, and every downstream bar index becomes Infinity —
           // which crashed the whole ingest run rather than skipping one file.
           // Ignore the event and let the 4/4 default stand.
@@ -109,7 +109,7 @@ export function readMidi(path) {
 }
 
 /**
- * A6.2 ingest triage. Quantized MIDI (velocity variance ~0 OR every onset dead on
+ * Ingest triage. Quantized MIDI (velocity variance ~0 OR every onset dead on
  * the grid) is VALID FOR PITCH-SIDE EXTRACTION ONLY — its accents and microtiming
  * are the sequencer's, not a performance's. Returns the verdict plus the numbers
  * behind it, so a file is never silently trusted for feel it does not carry.
@@ -126,7 +126,7 @@ export function triage({ notes, ppq }, { grid = 16 } = {}) {
   const offGridRatio = offGrid / notes.length;
   const flatVelocity = stdev < 1 || uniqueVels === 1;
   const onGrid = offGridRatio < 0.02;
-  // A6.2 splits into TWO independent questions, because a file can carry one kind
+  // Triage splits into TWO independent questions, because a file can carry one kind
   // of feel and not the other: a hat line with authored swing but every note at
   // velocity 127 has real microtiming and no dynamics. Collapsing both into one
   // "quantized" flag would throw away the half that IS faithful.
@@ -143,7 +143,7 @@ export function triage({ notes, ppq }, { grid = 16 } = {}) {
 const round = (x) => Math.round(x * 1000) / 1000;
 
 /**
- * Smallest number of bars after which the pattern repeats (A6.5 repetition
+ * Smallest number of bars after which the pattern repeats (repetition
  * detection — "the most repeated bar-level segment is almost always the riff").
  * A 16-bar export of a 2-bar loop should enter the library as 2 bars, not 16.
  */

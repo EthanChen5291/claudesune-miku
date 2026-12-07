@@ -1,7 +1,7 @@
-// Flourishes and connective figures observed in the video corpus (D57).
+// Flourishes and connective figures observed in the video corpus.
 //
 // HAND-WRITTEN from frame reads of igexport-*.mp4 (see progressions-videos.js
-// for the transcription provenance). Ethan's brief: "each song will also have
+// for the transcription provenance). The brief: "each song will also have
 // their own special thing like a quick arpeggio in the middle of the chord
 // progression ... this shouldnt be included in the chord progression but should
 // be noted somewhere in our arpeggios for possible arpeggios and how they used
@@ -54,7 +54,7 @@ export const FIGURATIONS_VIDEOS = {
    * HOW FAST: 3–5 eighth-ish notes — half the speed of the dim run; it walks,
    * it does not sprint.
    * FUNCTION: connective tissue between chords. The chord layer sustains, the
-   * lead is sparse, and this line supplies all the motion — Ethan's corpus has
+   * lead is sparse, and this line supplies all the motion — the existing corpus has
    * arps that LOOP but nothing whose job is to travel between two chords.
    */
   vid_walkup_connector: {
@@ -75,7 +75,7 @@ export const FIGURATIONS_VIDEOS = {
   },
 
   // ==========================================================================
-  // BATCH 2 (D68) — the "extra stuff between chords" Ethan asked for by name,
+  // BATCH 2 — the "extra stuff between chords" that was requested by name,
   // read out of the new reels. Two families dominate the batch: CLIMBS (the
   // voicing taken up the octaves) and TAGS (one or two notes placed after or
   // between chords). Every entry names its source video(s).
@@ -83,7 +83,7 @@ export const FIGURATIONS_VIDEOS = {
 
   /**
    * The octave-climb BLOCK RESTRIKE (igexport-DceNMCmuYZV, the G#m9 reel —
-   * his named ask; also igexport-DYP1T7zRAYJ and the sr2027 Fm7(11) bar).
+   * requested by name; also igexport-DYP1T7zRAYJ and the sr2027 Fm7(11) bar).
    *
    * NOT an arpeggio: the entire rootless upper voicing (9-b3-5-b7-9, the 9 a
    * half-step under the b3) is restruck as a solid block one octave higher on
@@ -153,7 +153,7 @@ export const FIGURATIONS_VIDEOS = {
   },
 
   /**
-   * The Tyler sus-melt dyad (igexport-DcY-6NdSCFY — his named ask).
+   * The Tyler sus-melt dyad (igexport-DcY-6NdSCFY — requested by name).
    *
    * Strike the sus chord and hold it one beat; then strike TWO EXTRA NOTES
    * together, each exactly a half-step below the two notes simultaneously
@@ -204,8 +204,8 @@ export const FIGURATIONS_VIDEOS = {
   },
 
   /**
-   * The bronik add9 climb (sr 13-25-13, @bronikbeats "Impossible" — his
-   * named ask; Ethan on the opening figure: "that sounds good").
+   * The bronik add9 climb (sr 13-25-13, @bronikbeats "Impossible" —
+   * requested by name; listening note on the opening figure: "that sounds good").
    *
    * A two-octave broken-chord climb in straight 8ths: root, 9, b3, 5, then
    * the same four tones an octave up — 1-9-b3-5-8-9'-b3'-5', topping out on
@@ -261,7 +261,7 @@ export const FIGURATIONS_VIDEOS = {
     legato: true, octave: 2,
     seen: 10, songs: ['Aquatic Ambience cover (igexport-DZKQMVQsj79)'],
     placement: 'one chord owns two bars: the ladder climbs bar 1 (straight 8ths, LH then RH), bar 2 is the pedal wash holding',
-    function: 'the water texture as a single line: stacked 5ths + the 9-under-b3 blur; the chord is never blocked, it accumulates. The source ends its cycle with a falling b6-5-b3 cascade from the top — an ending tag to pair with it. D71, his keep note on vl_aquatic_ladder: "ensure that in songs it\'s lots of reverb and damper though" — bind with generous .room() and legato pedal whenever this enters a song',
+    function: 'the water texture as a single line: stacked 5ths + the 9-under-b3 blur; the chord is never blocked, it accumulates. The source ends its cycle with a falling b6-5-b3 cascade from the top — an ending tag to pair with it. Keep note on vl_aquatic_ladder: "ensure that in songs it\'s lots of reverb and damper though" — bind with generous .room() and legato pedal whenever this enters a song',
     needsEar: true, character: null,
   },
 };

@@ -10,10 +10,6 @@ arrangement, and optionally a sung Vocaloid-style vocal with real Japanese
 lyrics. Generation is deterministic — the same prompt and name always give the
 same song — so revision is reproducible rather than a re-roll.
 
-> **Naming:** this skill is being rebranded around its Vocaloid focus. The name
-> above is the current invocation address; update it and this note together,
-> since renaming changes how the skill is called.
-
 ## The one thing to understand first
 
 **This engine is driven by ear, iteratively. That is the whole method, not a
@@ -230,7 +226,7 @@ the rhythm too and you are no longer varying the pattern, you are replacing it.
 One caution, learned by getting it wrong: **verify a transcription against the
 file before you build a card on it.** "That riff descends" survived a first pass
 and did not survive re-measurement — the bars in question repeat a FROZEN cell
-whose contour turns, and the descent was mine. A card that tells someone a shape
+whose contour turns, and the descent was a misreading. A card that tells someone a shape
 came from a particular piece, when it did not, poisons the verdict it exists to
 collect.
 
@@ -332,7 +328,7 @@ seek plus a fade, and a seek that happens on the OUTPUT while the fade is comput
 SOURCE timeline will fade the audio out before the surviving audio begins — silence, with
 no error anywhere. This produced 20 silent notes out of 88 in one pack, an entire
 instrument among them, and the silence then measured as "this bank never decays", which
-became the headline finding of the round until a verify pass decoded the bytes. A test
+became a headline finding until a verify pass decoded the bytes. A test
 that asserts declarations will not catch it; **decode one sample per bank and assert
 non-zero RMS.** And treat an extreme measurement as a bug report about the measurement:
 "never decays" is not a plausible property of a recorded note.
@@ -374,7 +370,7 @@ declared as the violin played cello samples on 93% of its onsets, and no patch i
 used a viola sample at all. A pitch split is right for an ensemble name and wrong wherever
 the name already says which instrument plays. Check the same table for RANGE: notes past a
 patch's top fold by octaves silently, which turns a doubling into a unison — 1,338 notes
-in one round, found by comparing realized pitch against each patch's declared key span.
+in one batch, found by comparing realized pitch against each patch's declared key span.
 
 ### Check that a written dynamic survives into the mix, not just that it exists
 
@@ -414,7 +410,7 @@ countermelody) before changing anything else.
 
 Three attempts at the same one-line change. Keyed on the LANE, it moved nine songs
 instead of six — three of them things the listener had already praised, plus every
-card of a lab page he had just judged. Switched to the project's standard "pin this
+card of a lab page that had just been judged. Switched to the project's standard "pin this
 song at round N" mechanism, it was **worse**: that flag is read by other gates as
 "this song is pinned", and several capabilities switch themselves off when they see
 it, so the pin moved two of the songs it was added to protect — one of them on its
@@ -456,15 +452,15 @@ These came from ear verdicts but hold as general practice:
   backtick from silence.** Writing the page's JavaScript inside a `String.raw`
   template means a backtick anywhere — including inside an explanatory COMMENT —
   ends the template early, and the failure surfaces as a syntax error pointing at
-  ordinary prose. Quote identifiers in those comments instead. (Cost this twice
-  in one round.) Have the generator parse its own emitted script before writing
+  ordinary prose. Quote identifiers in those comments instead. (This has
+  happened more than once.) Have the generator parse its own emitted script before writing
   the file, so the build says so rather than the browser.
 - **Measure in the mix, not in solos.** Solo layers are unmasked, so they
   over-report density and overlap. Any claim about how loud or busy something is
   must be checked on the full mix.
 - **A clean number is a bug until proven otherwise.** A beautiful 0.0% is
   usually a swallowed error, not a result.
-- **A suspiciously BAD number is a bug too.** The same round that measured a
+- **A suspiciously BAD number is a bug too.** The same pass that measured a
   layer at "55% out of chord" found the layer plays only chord roots — the
   probe was reading a solo (unmasked, bound to the verse harmony) against a
   mix-accurate reference. Both directions of implausible deserve the same

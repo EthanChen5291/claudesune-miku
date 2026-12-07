@@ -1,5 +1,5 @@
-// D29: material extracted from the Unison packs in audios/ — the MIDI reader, the
-// A6.2 triage that decides what may be taken from a file, and the three generated
+// Material extracted from the Unison packs in audios/ — the MIDI reader, the
+// triage that decides what may be taken from a file, and the three generated
 // candidate libraries.
 
 import test from 'node:test';
@@ -25,7 +25,7 @@ const KEYS = ['C:minor', 'D:dorian', 'Eb:major', 'F:minor', 'A:major', 'Bb:major
 
 const GENERATED = ['src/lib/progressions-unison.js', 'src/lib/rhythms-unison.js', 'src/lib/voicings-unison.js'];
 
-test('D29: numerals parse out of filenames, including nested 6(9) groups', () => {
+test('numerals parse out of filenames, including nested 6(9) groups', () => {
   assert.deepEqual(numeralsFromFilename('Minor Prog 06 (VImaj9-VII6(9)-vm7add11-im7-IIImaj7).mid').tokens,
     ['VImaj9', 'VII6(9)', 'vm7add11', 'im7', 'IIImaj7']);
   assert.equal(numeralsFromFilename('Post Malone - Circles (Imaj7-iii-IV-iv) .mid').label, 'Post Malone - Circles');
@@ -40,18 +40,18 @@ test('D29: numerals parse out of filenames, including nested 6(9) groups', () =>
   assert.deepEqual(parseKeyDir('04 - Eb Major - C Minor'), { majorRoot: 'Eb', minorRoot: 'C', majorPc: 3, minorPc: 0 });
 });
 
-test('D29: bestQuality names a chord from its pitch classes', () => {
+test('bestQuality names a chord from its pitch classes', () => {
   assert.equal(bestQuality([0, 4, 7]).quality, '');
   assert.equal(bestQuality([0, 3, 7]).covers, true);
   assert.equal(bestQuality([0, 4, 7, 11]).quality, '^7');
 });
 
-test('D29: every extracted progression resolves to playable symbols in every key', () => {
+test('every extracted progression resolves to playable symbols in every key', () => {
   assert.equal(Object.keys(PROGRESSIONS_UNISON).length, 72);
   const bad = [];
   for (const [name, e] of Object.entries(PROGRESSIONS_UNISON)) {
     assert.equal(e.provenance, 'transcribed', `${name}: provenance`);
-    // A6.1: nothing is ratified AT IMPORT — but the D51 verdict overlay ratifies
+    // Nothing is ratified AT IMPORT — but the verdict overlay ratifies
     // kept entries at load, so ratified must equal exactly "the ear kept it"
     assert.equal(e.ratified, e.verdict === 'keep', `${name}: ratified without a keep verdict`);
     assert.equal(e.character, null, `${name}: character is earned by ear, never generated`);
@@ -64,7 +64,7 @@ test('D29: every extracted progression resolves to playable symbols in every key
   assert.deepEqual(bad, []);
 });
 
-test('D29: entries whose label disagrees with the notes are FLAGGED, not silently trusted', () => {
+test('entries whose label disagrees with the notes are FLAGGED, not silently trusted', () => {
   const flagged = Object.values(PROGRESSIONS_UNISON).filter((e) => e.needsEar);
   assert.ok(flagged.length > 0 && flagged.length < 30, `expected a minority flagged, got ${flagged.length}`);
   for (const e of flagged) {
@@ -82,7 +82,7 @@ test('D29: entries whose label disagrees with the notes are FLAGGED, not silentl
   assert.equal(findProgressions({ needsEar: true, pack: packs }).length, flagged.length);
 });
 
-test('D29: rhythms carry accents only where the source has dynamics to carry', () => {
+test('rhythms carry accents only where the source has dynamics to carry', () => {
   assert.equal(Object.keys(RHYTHMS_UNISON).length, 12);
   let bindable = 0;
   for (const [name, r] of Object.entries(RHYTHMS_UNISON)) {
@@ -92,11 +92,11 @@ test('D29: rhythms carry accents only where the source has dynamics to carry', (
     assert.ok(r.onsets.length > 0);
     if (r.accents) {
       assert.equal(r.needsAccents, false);
-      assert.ok(new Set(r.accents).size > 1, `${name}: a uniform profile is a bug (§3.4)`);
+      assert.ok(new Set(r.accents).size > 1, `${name}: a uniform profile is a bug`);
       normalizeRhythm(r);   // must survive the real binder, microtiming included
       bindable++;
     } else {
-      // A6.2: flat velocity means the file cannot teach accents. Nothing invented.
+      // Flat velocity means the file cannot teach accents. Nothing invented.
       assert.equal(r.needsAccents, true, `${name}`);
       assert.equal(r.triage === 'quantized-flat' || r.triage === 'timing-only', true);
     }
@@ -104,7 +104,7 @@ test('D29: rhythms carry accents only where the source has dynamics to carry', (
   assert.equal(bindable, 3);
 });
 
-test('D29: microtiming is representable by the binder (grid <= 192)', () => {
+test('microtiming is representable by the binder (grid <= 192)', () => {
   for (const [name, r] of Object.entries(RHYTHMS_UNISON)) {
     if (!r.microtiming) continue;
     assert.equal(r.microtiming.length, r.onsets.length, `${name}`);
@@ -112,7 +112,7 @@ test('D29: microtiming is representable by the binder (grid <= 192)', () => {
   }
 });
 
-test('D29: parts of one loop are declared co-designed (A5.3)', () => {
+test('parts of one loop are declared co-designed', () => {
   assert.ok(INTERLOCKS_UNISON.length >= 12);
   for (const i of INTERLOCKS_UNISON) {
     assert.equal(i.kind, 'co-designed');
@@ -121,9 +121,9 @@ test('D29: parts of one loop are declared co-designed (A5.3)', () => {
   }
 });
 
-test('D29: observed voicings cover qualities the library has no shape for', () => {
+test('observed voicings cover qualities the library has no shape for', () => {
   const gaps = new Set(FILLS_GAPS);
-  assert.ok(gaps.size >= 4, `expected the records to fill several D28 gaps, got ${[...gaps]}`);
+  assert.ok(gaps.size >= 4, `expected the records to fill several voicing-library gaps, got ${[...gaps]}`);
   for (const q of gaps) {
     assert.ok(!(q in VOICINGS.shell_37.shapes), `${q} is supposedly a gap but shell_37 already has it`);
     assert.ok(VOICING_OBSERVATIONS[q]?.length, `${q} has no observation`);
@@ -137,17 +137,17 @@ test('D29: observed voicings cover qualities the library has no shape for', () =
   }
 });
 
-test('D29: both corpora share one retrieval entry point, distinguishable by pack', () => {
-  // 188 ldrolez + 72 unison + the undertale pool (D30) + the vgmusic pool (D52)
-  // + the video pool (D57), each counted by its own tests
+test('both corpora share one retrieval entry point, distinguishable by pack', () => {
+  // 188 ldrolez + 72 unison + the undertale pool + the vgmusic pool
+  // + the video pool, each counted by its own tests
   assert.equal(Object.keys(ALL_PROGRESSIONS).length,
     260 + findProgressions({ pack: 'undertale' }).length + findProgressions({ pack: 'vgmusic' }).length
       + findProgressions({ pack: 'igvideo' }).length);
   assert.equal(findProgressions({ pack: 'ldrolez' }).length, 188);
   assert.equal(findProgressions({ pack: ['unison-famous', 'unison-dark', 'unison-emotional'] }).length, 72);
   assert.equal(findProgressions({ pack: 'unison-dark' }).every((r) => r.entry.moods.includes('Dark')), true);
-  // D51: every ratified entry came from a keep verdict —
-  // KEPT minus any whose verdict a re-transcription voided (D52)
+  // Every ratified entry came from a keep verdict —
+  // KEPT minus any whose verdict a re-transcription voided
   assert.ok(findProgressions({ ratifiedOnly: true }).length <= KEPT.length);
   assert.ok(findProgressions({ ratifiedOnly: true }).length > 0);
   const kept = new Set(KEPT);

@@ -1,4 +1,4 @@
-// Vibe = EMOTION × ENVIRONMENT (D63; design: research/design-vibes.md).
+// Vibe = EMOTION × ENVIRONMENT (design: research/design-vibes.md).
 //
 // EMOTION is a TRANSFORM (mode, tempo multiplier, register shift, percussion
 // scaling, chromaticism pull); ENVIRONMENT is the MATERIAL (role, tempo range,
@@ -6,15 +6,15 @@
 // model's proof case is Undertale's genocide shops: same environment material,
 // the sad transform applied (×0.65 tempo, −1 octave, percussion stripped).
 //
-// Every entry is a CANDIDATE (A6.1): `ratified: false`, `character: null`
-// until generated songs pass the ear. Vocabulary discipline (D46): every leaf
+// Every entry is a CANDIDATE: `ratified: false`, `character: null`
+// until generated songs pass the ear. Vocabulary discipline: every leaf
 // word here already exists elsewhere — moods ⊆ instruments.js words, tags ⊆
 // the ldrolez tag set, roles ⊆ arrange.js roles, figClasses ⊆ the figuration
 // class vocabulary (foundation pack included), percussion.patterns ⊆
 // rhythms.js `role:'percussion'` names. Nothing is renamed; this file only
 // REFERENCES. test/vibes.test.js enforces closure.
 //
-// ENSEMBLE (D62): size is a DIAL, not an enum — `layers: [lo, hi]` is the
+// ENSEMBLE: size is a DIAL, not an enum — `layers: [lo, hi]` is the
 // range of ADDED voices (beyond the piano accompaniment + lead) a section may
 // carry; compileVibe hash-picks a count in range. Named anchors (solo/duet/
 // groove/bed/full) survive as requestable configurations.
@@ -60,7 +60,7 @@ export const EMOTIONS = {
     ratified: false, character: null,
   },
   mysterious: {
-    // MOOD CALIBRATION (D60): the Mysterious tags read too consonant — this
+    // MOOD CALIBRATION: the Mysterious tags read too consonant — this
     // row must pull MORE chromaticism than the tag delivers, hence the 0.6
     family: 'modal', tempoMul: 0.9, registerDelta: 0, percMul: 0.5, colorBias: 0.6,
     artic: 'legato', pedal: true,
@@ -183,8 +183,8 @@ export const ENVIRONMENTS = {
     ratified: false, character: null,
   },
   water: {
-    // D65: leadOctave 6 — his second calm-water kill repeated "a bit too low
-    // to represent water"; the shimmer register IS the environment
+    // leadOctave 6 — a second rejected calm-water song repeated "a bit too
+    // low to represent water"; the shimmer register IS the environment
     role: 'overworld', bpm: [60, 90], meters: ['4/4'], family: 'major',
     register: { accOctave: 3, leadOctave: 6, accFloor: 3 }, salience: 'background',
     envMoods: ['dreamy', 'spacious', 'calm', 'airy', 'ethereal'],
@@ -206,7 +206,7 @@ export const ENVIRONMENTS = {
       avoid: ['gm_epiano1', 'gm_lead_1_square', 'gm_celesta'],
     },
     figClasses: ['dance_bass', 'sustain', 'walk'],
-    // genre-expansion round (his desert-vs-space complaint): the desert floor
+    // genre expansion (desert and space sounded alike): the desert floor
     // is a hand-drum iqa', not a Latin kick — ayyub caravan gallop by
     // default, riq jingles above; per-song opts pin maqsum/masmoudi
     // (research/env-desert-jungle.md §2, midi-desert-analysis.md §1.7).
@@ -224,8 +224,8 @@ export const ENVIRONMENTS = {
     },
     figClasses: ['sustain', 'arp'],
     percussion: { presence: 'none', patterns: [] },
-    // D65: floor raised to 1 — his cave note asked for background strings he
-    // could actually hear, and a 0-voice roll left nothing to cast
+    // floor raised to 1 — a cave listening note asked for background strings
+    // that could actually be heard, and a 0-voice roll left nothing to cast
     ensemble: { layers: [1, 2], anchor: 'duet' }, loopHint: [60, 120],
     ratified: false, character: null,
   },
@@ -330,19 +330,19 @@ export const ENVIRONMENTS = {
     },
     figClasses: ['block', 'arp'],
     percussion: { presence: 'none', patterns: [] },
-    // D65: [2,3] — round 2: "still a bit too uniform ... more layers I think
-    // as soft support" (round 1 had already lifted it once)
+    // [2,3] — listening note: "still a bit too uniform ... more layers I think
+    // as soft support" (an earlier pass had already lifted it once)
     ensemble: { layers: [2, 3], anchor: 'duet' }, loopHint: [30, 60],
     ratified: false, character: null,
   },
 
-  // ---- genre-expansion environments (2026-08-27 round) ---------------------
+  // ---- genre-expansion environments ----------------------------------------
   // Researched in research/env-space.md, env-desert-jungle.md, env-horror.md,
   // midi-desert-analysis.md, choir-research.md. The three horror LANES are
   // three places: manor = horror ambience (exploration), catacombs = horror
   // action (chase), citadel = epic horror (boss/main-theme). shrine is the
-  // sacred/magical choir home (his mid-round ask: "1 soft song that uses
-  // choir (magical)").
+  // sacred/magical choir home (requested: "1 soft song that uses choir
+  // (magical)").
   space: {
     // Mass Effect / FTL / Metroid recipe: slow harmonic rhythm over a pedal,
     // arp pulse + slow detuned pad, sensor blips, sparse electronic drums.
@@ -361,7 +361,7 @@ export const ENVIRONMENTS = {
   jungle: {
     // DKC/Crash recipe: percussion-forward (tumbao/martillo hand drums),
     // marimba/kalimba ostinati, pentatonic-friendly, groove-first.
-    // r16 (jungle-tempo: "widen to [100,152]"). Groove references sit at
+    // jungle tempo widened to [100,152]. Groove references sit at
     // 100-122, but the action ones — Sburban 140, Contra 152 — sat outside the
     // band and were being forced down to a groove tempo. Per-environment, so
     // widening this moves jungle songs only (measured: 2 songs, both unfrozen).
@@ -451,7 +451,7 @@ export const KEY_POOLS = {
 
 const PRESENCE = ['none', 'light', 'driving', 'foreground'];
 // how the accompaniment speaks when NO emotion says otherwise: wet spaces and
-// tender scenes get the damper pedal; kinetic floors play short (D63)
+// tender scenes get the damper pedal; kinetic floors play short
 const ENV_ARTIC = {
   water: ['legato', true], cave: ['legato', true], rest: ['legato', true],
   menu: ['legato', true], aftermath: ['legato', true], snow: ['legato', true],
@@ -459,7 +459,7 @@ const ENV_ARTIC = {
   construction: ['detached', false], lab: ['detached', false], boss: ['detached', false],
   shop: ['detached', false], casino: ['detached', false], festival: ['detached', false],
   desert: ['legato', false], stealth: ['detached', false],
-  // genre-expansion round
+  // genre-expansion environments
   space: ['legato', true], manor: ['legato', true], shrine: ['legato', true],
   jungle: ['detached', false], catacombs: ['staccato', false], citadel: ['detached', false],
 };
@@ -473,7 +473,7 @@ const weightedPick = (pool, h) => {
 
 /** compileVibe({ emotion?, environment?, name, ...overrides }) → params patch.
  *  Environment material → emotion transform → explicit overrides. All picks
- *  hash on `name` (D32: no dice). Either axis may be null. */
+ *  hash on `name` (no dice). Either axis may be null. */
 export function compileVibe(spec = {}) {
   const { emotion = null, environment = null, name = 'song' } = spec;
   const emo = emotion ? EMOTIONS[emotion] : null;
@@ -537,8 +537,8 @@ export function compileVibe(spec = {}) {
     articulation: (() => {
       const style = emo ? emo.artic : (ENV_ARTIC[environment] ?? ['detached', false])[0];
       const pedal = emo ? emo.pedal : (ENV_ARTIC[environment] ?? ['detached', false])[1];
-      // D64/D65 (songs rounds 1-2): the lead's own manner. Round 2 replaced
-      // the repeat CAP (re-pitching) with the MERGE — his spec: "if there are
+      // the lead's own manner. A later pass replaced the repeat CAP
+      // (re-pitching) with the MERGE — requested: "if there are
       // consecutive notes, just combine them and make them hold" — on every
       // style; pedal vibes also play softer/sparser ("less velocity", ×3
       // songs), staccato vibes thinner still ("STILL way too hyper").

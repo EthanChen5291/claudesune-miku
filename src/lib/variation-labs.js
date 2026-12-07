@@ -1,26 +1,22 @@
-// r33 — VARIATION LABS (audition/variations.html data).
+// VARIATION LABS (audition/variations.html data).
 //
-// HIS RULING (export-5 message, verbatim): "variation labs should be a
-// different page. moreover there should be many many more variations.
-// experiment as much as you can with not just the samples and changing
-// intervals/notes/order in the samples but also combos of instruments and
-// also trying to compose in speicifc ways with respect to the samples and how
-// mixing samples mixes their genres/vibes and composing with respect to that.
-// there's so many."
+// A dedicated page of variation experiments: changing intervals / notes /
+// order within a sample, combining instruments, composing with respect to a
+// sample, and testing how mixing samples mixes their genres and vibes.
 //
-// His two laws every entry must honor:
-//   VARIATION LAW: "this variation does NOT mean randomly changing some
+// Two rules every entry must honor:
+//   VARIATION RULE: "this variation does NOT mean randomly changing some
 //   notes, it means like actually creating another flow bound within the
 //   sample that works" — every variant names its mechanism.
-//   QUESTION LAW: "ask targeted questions when im verifying so u can prove
-//   your hypothesis" — every card carries a falsifiable hypothesis.
+//   QUESTION RULE: every card carries a falsifiable hypothesis and a
+//   targeted question for the listener.
 //
-// Entries are addressed BY NAME and never iterated by the engine (the D95
-// boundary: nothing here feeds retrieval; a ratified finding is promoted by
-// hand in a later round). lab_stack variants may REFERENCE catalog cards by
+// Entries are addressed BY NAME and never iterated by the engine (analysis-only
+// boundary: nothing here feeds retrieval; a confirmed finding is promoted into
+// the libraries by hand). lab_stack variants may REFERENCE catalog cards by
 // id string — resolved only by scripts/audition-variations.mjs.
 //
-// Batches append only: his queue position on the page never shifts.
+// Batches append only: the listener's queue position on the page never shifts.
 
 export const VARIATION_META = { round: 'r33' };
 
@@ -34,7 +30,7 @@ export const VARIATION_LABS = {
       "cand_b6_vl_pendulum_bright_third"
     ],
     "his_words": "if 3 is high 2 is middle and 1 is low, instead of 321232123 repeatedly it could be 3213232123232 or something right? percussive and stuff. just make sure it actually sounds groovy. this could also be added later into the song as a variation / the variation in the third measure or something doesn't match the happy vibe (rl_r6)",
-    "hypothesis": "The pendulum's identity is three registers of one chord (root high, 5th mid, root low) on a straight-8th staccato grid, so any reordering of the SAME three tones that keeps a danceable grouping (3+3+2, or his 13-digit string with a breath after each digit group) still reads as \"the pendulum varying\". Separately, the darkness he flagged in the chord-change bar was the E-natural (#11 over Bb, present only in the reference variant), not the act of varying: bright3rd swaps only that tone for the 3rd (d4) — if that bar still reads dark, the problem is the variation slot itself.",
+    "hypothesis": "The pendulum's identity is three registers of one chord (root high, 5th mid, root low) on a straight-8th staccato grid, so any reordering of the SAME three tones that keeps a danceable grouping (3+3+2, or the listener's 13-digit string with a breath after each digit group) still reads as \"the pendulum varying\". Separately, the darkness flagged in the chord-change bar was the E-natural (#11 over Bb, present only in the reference variant), not the act of varying: bright3rd swaps only that tone for the 3rd (d4) — if that bar still reads dark, the problem is the variation slot itself.",
     "question": "Do regroup332, literal13 and pairdouble each still read as THE pendulum varying, or does one become a different figure? Is literal13 — your exact 3213232123232 — actually groovy with rests after each digit group, or does it stumble? Does bright3rd finally match the happy vibe in the third measure? And is enterslater (2 bars plain, then the 3+3+2 takes over) the right way for the variation to arrive mid-song?",
     "key_tonic": "A#",
     "key_mode": "major",
@@ -61,7 +57,7 @@ export const VARIATION_LABS = {
       },
       {
         "id": "literal13",
-        "name": "his literal 3213232123232 (13-in-16)",
+        "name": "the literal 3213232123232 (13-in-16)",
         "render": {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"[a#4 f4 a#3 ~ a#4 f4 a#4 ~ f4 a#3 f4 a#4 ~ f4 a#4 f4]\",\"sound\":\"gm_string_ensemble_1\",\"gain\":0.45},{\"mini\":\"[[a#1,a#2] a#2 a#2 a#2 [a#1,a#2] [a#1,a#2] a#2 a#2]\",\"sound\":\"gm_synth_bass_1\",\"gain\":0.7}],\"bpm\":140,\"bars\":2}"
@@ -364,7 +360,7 @@ export const VARIATION_LABS = {
       },
       {
         "id": "every4th",
-        "name": "his literal recipe (lift 1 in 4)",
+        "name": "the literal recipe (lift 1 in 4)",
         "render": {
           "kind": "note_mini",
           "spec": "{\"mini\":\"<[[~ b4] [~ b4] [~ b4] ~] [[~ b4] [~ b4] [~ b4] ~] [[~ b4] [~ b4] [~ b4] ~] [[~ b4] [~ b4] [~ c#5] ~]>\",\"sound\":\"gm_pizzicato_strings\",\"bpm\":102,\"bars\":4}"
@@ -580,7 +576,7 @@ export const VARIATION_LABS = {
       "cand_b6_vl_pkmn_dyads_lift"
     ],
     "his_words": "I feel like the chords are beat not in sync with the sample which makes it seem off. otherwise it'd fit ... it shouldn't repeat, maybe it could go higher for the last chord in a safe valid chord or something occasionally too (like go up a note instead of back down)",
-    "hypothesis": "Two candidate causes for \"beat not in sync\", separated one per variant: the @14+@2 anticipation push (the transcribed device — aligned removes only that, landing every change ON the barline) versus the falling-back resolution (vllift changes only that, resolving UP to c4-f4-a4, an F-triad \"safe valid chord\"). If aligned fixes the off feel, the anticipation itself was the problem; if vllift does, the push was fine and the repeat-and-fall was. occasionallift then doses the lift at every second pass, per his \"occasionally\".",
+    "hypothesis": "Two candidate causes for \"beat not in sync\", separated one per variant: the @14+@2 anticipation push (the transcribed device — aligned removes only that, landing every change ON the barline) versus the falling-back resolution (vllift changes only that, resolving UP to c4-f4-a4, an F-triad \"safe valid chord\"). If aligned fixes the off feel, the anticipation itself was the problem; if vllift does, the push was fine and the repeat-and-fall was. occasionallift then doses the lift at every second pass, per the \"occasionally\" note.",
     "question": "A or B: does aligned (changes on the beat) or vllift (push kept, resolution up) fix the out-of-sync feeling? And is occasionallift's every-second-pass the right amount of \"occasionally\", or should the lift be rarer?",
     "key_tonic": "F",
     "key_mode": "major",
@@ -686,7 +682,7 @@ export const VARIATION_LABS = {
       "cand_b6_vl_premonition_safe_swell"
     ],
     "his_words": "feels mysterious and ambient... should be varied in rhythm or structure but use this for tension or mystery or scary / when paired with more harmonic layers ... it actually makes it less scary and strengthens its other vibes",
-    "hypothesis": "The clash was swell 2's NEW pitch set (the whole-step plane onto d#/a#, deliberately out of A major — that device is why chromatic_ok is set), never the repetition: safeswell rebuilds swell 2 from the SAME chord, one chord-tone higher per voice, in-harmony by construction. Independently, his \"varied in rhythm or structure\" gets one variable per variant: rolltight moves ONLY the roll spacing (same pitches, four entries compressed into beat 1) and everybar removes ONLY the silent bars (swell every bar, alternating low and high octaves).",
+    "hypothesis": "The clash was swell 2's NEW pitch set (the whole-step plane onto d#/a#, deliberately out of A major — that device is why chromatic_ok is set), never the repetition: safeswell rebuilds swell 2 from the SAME chord, one chord-tone higher per voice, in-harmony by construction. Independently, the \"varied in rhythm or structure\" note gets one variable per variant: rolltight moves ONLY the roll spacing (same pitches, four entries compressed into beat 1) and everybar removes ONLY the silent bars (swell every bar, alternating low and high octaves).",
     "question": "Does safeswell keep the mystery, or did the out-of-chord drift PROVIDE it? Does rolltight's snapped bloom still feel like a swell or become a chord stab? And does everybar — no silence, low/high alternation — build tension, or kill the ambient breathing that makes this work under more harmonic layers?",
     "key_tonic": "A",
     "key_mode": "major",
@@ -738,7 +734,7 @@ export const VARIATION_LABS = {
       "cand_cw_rush_layering"
     ],
     "his_words": "the first two were fine but the third and fourth sounded slower and lower/more offkey. should be the same speed and a different note for variation and softer.",
-    "hypothesis": "The slower/lower he heard is the bass cycle's own bars 3-4: bar 4 drops the floor to a#1 and parks on repeated same-pitch hits, which reads as a tempo drop even though bpm never moves. Rebuilding bars 3-4 on bars 1-2's EXACT onset slots (same speed by construction, 9 and 6 onsets), holding the c2-f2 register, and carrying the variation in note choice alone (eb2/f2 - C natural minor color, no chromatics) should fix all three complaints at once; the displacement variant tests whether rhythm-order is a second legal variation axis for this two-pitch machine or whether note-choice is the only one his ear accepts.",
+    "hypothesis": "The slower/lower that was heard is the bass cycle's own bars 3-4: bar 4 drops the floor to a#1 and parks on repeated same-pitch hits, which reads as a tempo drop even though bpm never moves. Rebuilding bars 3-4 on bars 1-2's EXACT onset slots (same speed by construction, 9 and 6 onsets), holding the c2-f2 register, and carrying the variation in note choice alone (eb2/f2 - C natural minor color, no chromatics) should fix all three complaints at once; the displacement variant tests whether rhythm-order is a second legal variation axis for this two-pitch machine or whether note-choice is the only one the ear accepts.",
     "question": "recipe vs orig: are bars 3-4 now the same speed and register with the variation carried by the new notes (eb2/f2), and softer the right amount at 0.55? Then displace: same notes as bars 1-2 with beats 2-3 onsets nudged one 16th later - does that also read as valid variation, or does note-choice beat rhythm-shift for this machine?",
     "key_tonic": "C",
     "key_mode": "minor",
@@ -751,11 +747,11 @@ export const VARIATION_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[c2 d2 ~ d2 d2 ~ d2 ~ ~ c2 ~ d2 ~ c2 ~ c2] [~ ~ d2 ~ d2 ~ ~ ~ c2 ~ d2 ~ c2 ~ d2 ~] [d2 d2 ~ d2 ~ ~ ~ c2 ~ d2 c2 ~ c2 d2 ~ d2] [d2 ~ d2 ~ ~ ~ c2 d2 ~ c2 ~ a#1 a#1 ~ a#1 a#1]>\",\"sound\":\"gm_synth_bass_1\",\"gain\":0.7},{\"mini\":\"<c4 ~ c4 ~ a#3 ~ a#3 ~>\",\"sound\":\"gm_pad_warm\",\"gain\":0.3}],\"bpm\":120,\"bars\":8,\"note\":\"bass doubled an octave down at gain 0.5 in source; horn entries are off-grid (every ~1.85 bars) — the drift against the barline is part of the effect; horn = slow-attack swell\"}"
         },
-        "note": "verbatim Rush machine: the bass cycles 4 bar-patterns twice (9/6/9/9 onsets per bar), bar 4 dropping to a#1 and ending on repeated same-pitch hits - the bars he flagged; pad swells c4/a#3 above, unchanged in every variant."
+        "note": "verbatim Rush machine: the bass cycles 4 bar-patterns twice (9/6/9/9 onsets per bar), bar 4 dropping to a#1 and ending on repeated same-pitch hits - the flagged bars; pad swells c4/a#3 above, unchanged in every variant."
       },
       {
         "id": "recipe",
-        "name": "his recipe: same speed, new note, softer",
+        "name": "the recipe: same speed, new note, softer",
         "render": {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[c2 d2 ~ d2 d2 ~ d2 ~ ~ c2 ~ d2 ~ c2 ~ c2] [~ ~ d2 ~ d2 ~ ~ ~ c2 ~ d2 ~ c2 ~ d2 ~] [c2 eb2 ~ d2 eb2 ~ d2 ~ ~ c2 ~ f2 ~ eb2 ~ c2] [~ ~ eb2 ~ d2 ~ ~ ~ c2 ~ f2 ~ eb2 ~ d2 ~]>\",\"sound\":\"gm_synth_bass_1\",\"gain\":0.55},{\"mini\":\"<c4 ~ c4 ~ a#3 ~ a#3 ~>\",\"sound\":\"gm_pad_warm\",\"gain\":0.3}],\"bpm\":120,\"bars\":8}"
@@ -781,7 +777,7 @@ export const VARIATION_LABS = {
       "cand_b2_ly_lb3_swing_arp_swap"
     ],
     "his_words": "sounds good, but should be really soft if it's a layer... should also be varied in terms of intervals or order in which intervals are played to create variation / the second increasing by one doesn't fit this chord (r14)",
-    "hypothesis": "The arp's identity is its cell TEMPLATE (a 3-note top-voice cell on the swing grid with the inner pair swapping on beats 2 and 4), not the fixed c6-b5-g5 assignment - so rotating the cell order (rotate) or swapping the 7th for the 6th (sixth) varies intervals/order exactly as he asked while never touching the rhythm he likes. Both new flows deliberately stay on the C-major bars and drop the source's +3 re-seat, per his r14 \"increasing by one doesn't fit this chord\". Softness is an independent axis: the verbatim notes at gain 0.3 test whether level alone fixes the layer-fit.",
+    "hypothesis": "The arp's identity is its cell TEMPLATE (a 3-note top-voice cell on the swing grid with the inner pair swapping on beats 2 and 4), not the fixed c6-b5-g5 assignment - so rotating the cell order (rotate) or swapping the 7th for the 6th (sixth) varies intervals/order exactly as requested while never touching the rhythm that works. Both new flows deliberately stay on the C-major bars and drop the source's +3 re-seat, per the earlier note \"increasing by one doesn't fit this chord\". Softness is an independent axis: the verbatim notes at gain 0.3 test whether level alone fixes the layer-fit.",
     "question": "rotate: does each bar's rotated cell (cbg then bgc then gcb then home) still read as THE same swing arp varying? Which reads better as within-song variation - rotate (order) or sixth (the b5 replaced by a5, 1-6-5 color in alternate bars)? And soft: at 0.3, does the verbatim original finally sit right as a layer under a song?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -794,7 +790,7 @@ export const VARIATION_LABS = {
           "kind": "note_mini",
           "spec": "{\"mini\":\"<[c6 b5 g5 c6 g5 b5 c6 b5 g5 c6 g5 b5] [c6 b5 g5 c6 g5 b5 c6 d6 c6 b5 c6 g5] [d#6 d6 a#5 d#6 a#5 d6 d#6 d6 a#5 d#6 a#5 d6] [d#6 d6 a#5 d#6 a#5 d6 d#6 f6 d#6 d6 d#6 d6]>\",\"sound\":\"gm_epiano1\",\"bpm\":144,\"bars\":4,\"gain\":0.5}"
         },
-        "note": "verbatim lb3 engine: C-major cell with beat-2/4 inner swap and every-second-bar escape through the 9th, then the +3 re-seat onto the Cm7 shape (the d#/a# bars - his r14 \"doesn't fit\" note lives there). (carries the source's own +3 re-seat bars — the thing your r14 note flagged; rotate/sixth drop them)",
+        "note": "verbatim lb3 engine: C-major cell with beat-2/4 inner swap and every-second-bar escape through the 9th, then the +3 re-seat onto the Cm7 shape (the d#/a# bars - the \"doesn't fit\" note lives there). (carries the source's own +3 re-seat bars — the thing the earlier note flagged; rotate/sixth drop them)",
         "chromatic_ok": true
       },
       {
@@ -822,7 +818,7 @@ export const VARIATION_LABS = {
           "kind": "note_mini",
           "spec": "{\"mini\":\"<[c6 b5 g5 c6 g5 b5 c6 b5 g5 c6 g5 b5] [c6 b5 g5 c6 g5 b5 c6 d6 c6 b5 c6 g5] [d#6 d6 a#5 d#6 a#5 d6 d#6 d6 a#5 d#6 a#5 d6] [d#6 d6 a#5 d#6 a#5 d6 d#6 f6 d#6 d6 d#6 d6]>\",\"sound\":\"gm_epiano1\",\"bpm\":144,\"bars\":4,\"gain\":0.3}"
         },
-        "note": "identical notes to the original, gain 0.3 instead of 0.5 - his \"should be really soft if it's a layer\", tested with nothing else changed. (carries the source's own +3 re-seat bars — the thing your r14 note flagged; rotate/sixth drop them)",
+        "note": "identical notes to the original, gain 0.3 instead of 0.5 - the note \"should be really soft if it's a layer\", tested with nothing else changed. (carries the source's own +3 re-seat bars — the thing the earlier note flagged; rotate/sixth drop them)",
         "chromatic_ok": true
       }
     ],
@@ -835,7 +831,7 @@ export const VARIATION_LABS = {
       "cand_b5_sp_daydreamer_bass"
     ],
     "his_words": "happy bass. should also explore variations for bass (however bear in mind the last measure may clash with some pieces since it does its own thing)",
-    "hypothesis": "The clash risk he flagged lives entirely in bar 4: it is the only bar that leaves the low register (climbs to f3) and its top note f3 sits outside E natural minor (a b2 color) - both properties absent from the happy bars 1-3. tame4 keeps his bars and swaps only bar 4 for a low-register stepwise cadence home (b2-a2-g2-f#2 landing e2), so if it keeps the happy while killing the clash risk, the bass becomes host-safe. reattack varies rhythm only (the g2@4 holds re-struck as g2@2 g2@2); newflow reorders the same e/g/d/a/b vocabulary into a fresh flow whose bar 4 also stays low - two different variation mechanisms on one skeleton.",
+    "hypothesis": "The flagged clash risk lives entirely in bar 4: it is the only bar that leaves the low register (climbs to f3) and its top note f3 sits outside E natural minor (a b2 color) - both properties absent from the happy bars 1-3. tame4 keeps the liked bars and swaps only bar 4 for a low-register stepwise cadence home (b2-a2-g2-f#2 landing e2), so if it keeps the happy while killing the clash risk, the bass becomes host-safe. reattack varies rhythm only (the g2@4 holds re-struck as g2@2 g2@2); newflow reorders the same e/g/d/a/b vocabulary into a fresh flow whose bar 4 also stays low - two different variation mechanisms on one skeleton.",
     "question": "tame4 vs orig: does bar 4 cadencing home low keep the happy-bass feel while removing the does-its-own-thing risk? Does reattack read as added drive or as stutter? And is newflow still THIS bass (the daydreamer) or already a different bass?",
     "key_tonic": "E",
     "key_mode": "minor",
@@ -848,7 +844,7 @@ export const VARIATION_LABS = {
           "kind": "note_mini",
           "spec": "{\"mini\":\"<[e2@2 d2@2 e2@2 g2@4 e2@2 g2@4] [e2@2 d2@2 e2@2 g2@4 e2@2 g2@4] [e2@2 d2@2 e2@2 g2@4 e2@2 a2@2 ~@2] [b2@2 a2@2 c3@2 d3@2 e3@2 d3@2 e3@2 f3@2]>\",\"sound\":\"gm_acoustic_bass\",\"bpm\":130,\"bars\":4}"
         },
-        "note": "verbatim daydreamer bass: three bars of the e-pedal walk, then bar 4 does its own thing - the climbing line b2-a2-c3-d3-e3-d3-e3-f3 he warned may clash (f3 is the one out-of-key note in the whole pattern). (bar 4 keeps the source's f-natural — the \"does its own thing\" tone you warned about; tame4/newflow remove it)",
+        "note": "verbatim daydreamer bass: three bars of the e-pedal walk, then bar 4 does its own thing - the climbing line b2-a2-c3-d3-e3-d3-e3-f3 flagged as a possible clash (f3 is the one out-of-key note in the whole pattern). (bar 4 keeps the source's f-natural — the \"does its own thing\" tone you warned about; tame4/newflow remove it)",
         "chromatic_ok": true
       },
       {
@@ -892,7 +888,7 @@ export const VARIATION_LABS = {
       "cand_b6_sp_bkmansion_updown_arp"
     ],
     "his_words": "can be separated into the 4 different sections because the left hand is trying a bunch of different things as you can see which you can study and vary and build variations of",
-    "hypothesis": "His ask verbatim: split the LH's experiments, study each, vary each by its own logic. The three studies are the source's textures verbatim, each already carrying the source's own variation curve (one voice moves g to g#, return, whole-shape semitone plane to F#). chromatic_ok because the F# tritone plane, the g/f# semitone trill and its chromatic run-up are the source's own gothic devices - kept, never added. widen applies the source's exact curve to the up-down arp with its arch extended one chord rung (apex c4-to-g5 instead of d#5), so if it reads as the same texture varying, \"vary by its own logic\" is a general recipe. chain plays the source's actual join - 2 bars of trill shiver straight into 2 bars of stabs - the way the piece itself moves between LH experiments.",
+    "hypothesis": "The request: split the LH's experiments, study each, vary each by its own logic. The three studies are the source's textures verbatim, each already carrying the source's own variation curve (one voice moves g to g#, return, whole-shape semitone plane to F#). chromatic_ok because the F# tritone plane, the g/f# semitone trill and its chromatic run-up are the source's own gothic devices - kept, never added. widen applies the source's exact curve to the up-down arp with its arch extended one chord rung (apex c4-to-g5 instead of d#5), so if it reads as the same texture varying, \"vary by its own logic\" is a general recipe. chain plays the source's actual join - 2 bars of trill shiver straight into 2 bars of stabs - the way the piece itself moves between LH experiments.",
     "question": "Which LH study is the spooky core worth building on - trill, stabs, or updown? Does widen still read as the up-down arp varying by its own logic (one-voice move, then the F# plane, on the taller arch)? And does chain prove 2-bar section joins are how these textures should combine inside a song?",
     "key_tonic": "C",
     "key_mode": "minor",
@@ -953,7 +949,7 @@ export const VARIATION_LABS = {
       "cand_b2_hm_grief_staircase"
     ],
     "his_words": "I feel like this grief should be played slower if it's just the chord. too fast makes it less sad ish and grievy",
-    "hypothesis": "Tempo is the ONLY variable - degrees, chordBeats, family and symbols are byte-identical across all three variants - so any change in grief is the chord RATE, nothing else. His words state the mechanism: solo-chord grief needs slowness. Claim: 72 reads meaningfully sadder than 100, and there is a floor - below it (60) the extra slowness stops adding grief and starts dragging, because the staircase's ascent needs enough motion to still read as walking somewhere. (Probe note: the page renders this card in the C frame — Eb/Fm/G/Cm... — and the G major's b-natural is the harmonic-minor V's leading tone, the progression's own.)",
+    "hypothesis": "Tempo is the ONLY variable - degrees, chordBeats, family and symbols are byte-identical across all three variants - so any change in grief is the chord RATE, nothing else. The listening note states the mechanism: solo-chord grief needs slowness. Claim: 72 reads meaningfully sadder than 100, and there is a floor - below it (60) the extra slowness stops adding grief and starts dragging, because the staircase's ascent needs enough motion to still read as walking somewhere. (Probe note: the page renders this card in the C frame — Eb/Fm/G/Cm... — and the G major's b-natural is the harmonic-minor V's leading tone, the progression's own.)",
     "question": "Is bpm72 clearly sadder/grievier than bpm100 (the original)? And does bpm60 add real grief over bpm72, or is 72 already the floor where slower just drags?",
     "key_tonic": "C",
     "key_mode": "minor",
@@ -1095,7 +1091,7 @@ export const VARIATION_LABS = {
       "cand_un_indie_backbeat"
     ],
     "his_words": "also best percussion too - relaxing and old classic. double be combined with indie",
-    "hypothesis": "The combination works because the two grooves own different lanes: lofi supplies the half-time clap frame plus the syncopated low pushes (15/8, 23/8), indie supplies the 8th carpet and the quarter-note backbeat. But stacked raw they collide - 5 same-voice tom double-hits (slots 0, 1, 3/2, 2, 3) and 7 cross-voice pile-ups - the same-slot problem D123 found inside the drum compiler, here at the combo level. Claim: raw reads as two drummers, and resolving every contested slot to ONE voice (groomed) makes it read as one drummer who is both lofi and indie.",
+    "hypothesis": "The combination works because the two grooves own different lanes: lofi supplies the half-time clap frame plus the syncopated low pushes (15/8, 23/8), indie supplies the 8th carpet and the quarter-note backbeat. But stacked raw they collide - 5 same-voice tom double-hits (slots 0, 1, 3/2, 2, 3) and 7 cross-voice pile-ups - the same-slot problem found inside the drum compiler, here at the combo level. Claim: raw reads as two drummers, and resolving every contested slot to ONE voice (groomed) makes it read as one drummer who is both lofi and indie.",
     "question": "stack vs the two references: does raw stacking read as two drummers fighting (listen for the doubled toms on the downbeats of bars 1-4)? Does groomed read as ONE groove that is still recognizably both? And which parent does the combo lean toward - the lofi half-time relax or the indie drive?",
     "variants": [
       {
@@ -1146,7 +1142,7 @@ export const VARIATION_LABS = {
       "cand_b2_dr_sq_credits_skiphat"
     ],
     "his_words": "could be layered with the other b2 wily and ffmq stuff I feel like when it's called for like over time",
-    "hypothesis": "His \"over time\" is a staging claim: the same three lanes entering 2 bars apart read as development because each entry re-frames an unchanged floor, while the identical material from bar 1 (control) reads as a static, busier loop - staged entry is what makes layers read as EVENTS. reverse tests whether entry ORDER matters too: hat first and the kick/snare floor last should feel unmoored until the floor lands. Lane content at any given bar is identical across all three variants (the tom line rotates +1/8 per bar as a function of the bar index, so bar N's toms match everywhere) - only entry timing changes. The wily/ffmq/sq source specs are not in the refs file, so these are simple faithful skeletons authored per their descriptions, at a chosen 120bpm.",
+    "hypothesis": "The \"over time\" note is a staging claim: the same three lanes entering 2 bars apart read as development because each entry re-frames an unchanged floor, while the identical material from bar 1 (control) reads as a static, busier loop - staged entry is what makes layers read as EVENTS. reverse tests whether entry ORDER matters too: hat first and the kick/snare floor last should feel unmoored until the floor lands. Lane content at any given bar is identical across all three variants (the tom line rotates +1/8 per bar as a function of the bar index, so bar N's toms match everywhere) - only entry timing changes. The wily/ffmq/sq source specs are not in the refs file, so these are simple faithful skeletons authored per their descriptions, at a chosen 120bpm.",
     "question": "Does staged read as a build - each entry landing as a real event over the snare-answer floor? Does control confirm your \"over time\" instinct (all-at-once = clutter/static)? And does reverse (skipping hat first, floor last) feel like suspense resolving, or just backwards?",
     "variants": [
       {
@@ -1184,7 +1180,7 @@ export const VARIATION_LABS = {
     "lane": "perc",
     "source_cards": [],
     "his_words": "very relaxing, low energy (7thsaga triangle) / 6/10 (gradius) / 6-7/10 (ballad) / high energy (yukon)",
-    "hypothesis": "Percussion pattern alone carries a legible energy arc: the four tiers are mechanically ordered by onset density and kick rate (2, 10, 12, 24 onsets/bar; kicks 0, 1, 2, 4 per bar) at one fixed bpm (116), with no pitched material at all - so if his tier labels are right, the ladder must read as a rise from pattern choice alone. The middle pair is the hard test: gradius and ballad differ by only 2 onsets/bar (the second kick and the bar-end tom fill), the closest spacing in the ladder - if any adjacent pair fails to order, it should be that one. The 7thsaga/gradius/ballad/yukon source specs are not in the refs file; these are simple skeletons authored to honor his descriptions (claves standing in for the triangle clock).",
+    "hypothesis": "Percussion pattern alone carries a legible energy arc: the four tiers are mechanically ordered by onset density and kick rate (2, 10, 12, 24 onsets/bar; kicks 0, 1, 2, 4 per bar) at one fixed bpm (116), with no pitched material at all - so if the tier labels are right, the ladder must read as a rise from pattern choice alone. The middle pair is the hard test: gradius and ballad differ by only 2 onsets/bar (the second kick and the bar-end tom fill), the closest spacing in the ladder - if any adjacent pair fails to order, it should be that one. The 7thsaga/gradius/ballad/yukon source specs are not in the refs file; these are simple skeletons authored to honor the listener's descriptions (claves standing in for the triangle clock).",
     "question": "Does ladder read low-to-high the whole way up with no pitched help? In middles, is ballad hearably above gradius (your 6 vs 6-7), or do they tie? And does reverse read as a wind-down, or fall apart into four unrelated grooves?",
     "variants": [
       {
@@ -1729,7 +1725,7 @@ export const VARIATION_LABS = {
       "cand_cw_shenightfall_drums"
     ],
     "his_words": "like if it's just the harp and piano then it feels like a relaxing/calm vibe. for more energy, add like the air-pirate bass and energetic pizzicato",
-    "hypothesis": "This is YOUR recipe rendered literally: the calm core (prog + hexarp) plus the two energizers you named. If it works, 'energy = add a driving bass + a sparse plucked pusher over an unchanged core' becomes a compilable rule — the first vibe-algebra rule taken from your own words rather than my guesses.",
+    "hypothesis": "This is YOUR recipe rendered literally: the calm core (prog + hexarp) plus the two energizers you named. If it works, 'energy = add a driving bass + a sparse plucked pusher over an unchanged core' becomes a compilable rule — the first vibe-algebra rule taken from listening notes rather than guesses.",
     "question": "v1 = the calm core. v2 = your recipe exactly (bass + pizzicato added). v3 = recipe + the nightfall drums. Is v2 the energy lift you meant? And does v3 tip it into the 'timelapse / passive running minigame' zone you described, or is that zone only reached with even more layers?",
     "key_tonic": "C",
     "key_mode": "minor",
@@ -1773,7 +1769,7 @@ export const VARIATION_LABS = {
       "cand_cw_desert_groove"
     ],
     "his_words": "mysterious desert vibe",
-    "hypothesis": "The second swell's d#/a# pitches — the ones that CLASHED on every tonal host — sit a semitone off the tonic frame, which is exactly the desert bII pincer (the D93 law). Prediction: over a bare tonic drone with the desert groove, the clash tones become the style, so the swell needs NO safe-swell fix here.",
+    "hypothesis": "The second swell's d#/a# pitches — the ones that CLASHED on every tonal host — sit a semitone off the tonic frame, which is exactly the desert bII pincer (the desert-lane rule). Prediction: over a bare tonic drone with the desert groove, the clash tones become the style, so the swell needs NO safe-swell fix here.",
     "question": "v1 = the pair as the page played it. v2 adds a low tonic drone (the desert floor). v3 adds sparse zill/riq sparkle. Does the second swell — the one that clashed everywhere else — sound RIGHT in this frame? If yes, the rule is: a device's clash tones can be re-framed as modal color instead of fixed.",
     "key_tonic": "A",
     "key_mode": "major",
@@ -1992,7 +1988,7 @@ export const VARIATION_LABS = {
       "cand_un_indie_backbeat"
     ],
     "his_words": "air voyage pendulum adds a 'stakes' feel / (indie backbeat) best percussion... it's like relaxing and old classic",
-    "hypothesis": "Two of your deltas point in different directions on the same host: the pendulum adds stakes (tension-ward), the indie backbeat adds relaxed-classic (ease-ward). Stacking them tests which delta dominates — my bet: percussion sets the floor mood and the pendulum reads as motion on top, i.e. 'relaxed but something's at stake'. (Probe note: the pendulum's dark-bar e-natural seats to f# here — its own transcribed variation tone, as ticked.)",
+    "hypothesis": "Two of your deltas point in different directions on the same host: the pendulum adds stakes (tension-ward), the indie backbeat adds relaxed-classic (ease-ward). Stacking them tests which delta dominates — the bet: percussion sets the floor mood and the pendulum reads as motion on top, i.e. 'relaxed but something's at stake'. (Probe note: the pendulum's dark-bar e-natural seats to f# here — its own transcribed variation tone, as ticked.)",
     "question": "v1 = royalroad + pendulum (stakes). v2 = + indie backbeat. Does v2 read 'relaxed with stakes' (both deltas audible), or does the backbeat neutralize the stakes? This decides whether opposing vibe layers blend or cancel.",
     "key_tonic": "C",
     "key_mode": "major",
@@ -2940,7 +2936,7 @@ export const VARIATION_LABS = {
       "cand_vg_rd_nocturne_bed"
     ],
     "his_words": "I like it! learn how to make melodies like these. very nice, very good!!! just melody generation like this is good - sounds human",
-    "hypothesis": "Both the falling and the rising versions passed, so answer DIRECTION is not what made it human. Three rules remain: the neighbor ROCKING, the SPARSE one-gesture-per-half-bar pacing, and the wide EMPTY-MIDDLE frame. Removing one at a time should show which is load-bearing — my bet is rocking first, sparseness second, the frame least.",
+    "hypothesis": "Both the falling and the rising versions passed, so answer DIRECTION is not what made it human. Three rules remain: the neighbor ROCKING, the SPARSE one-gesture-per-half-bar pacing, and the wide EMPTY-MIDDLE frame. Removing one at a time should show which is load-bearing — the bet is rocking first, sparseness second, the frame least.",
     "question": "v1 is the melody you called human, verbatim. v2 replaces every rocking pair with a leap. v3 fills the gestures into continuous 8ths. v4 keeps the melody but fills the empty middle with a pad. Which one STOPS sounding human? That is the rule the generator must never break.",
     "key_tonic": "E",
     "key_mode": "minor",
@@ -3110,7 +3106,7 @@ export const VARIATION_LABS = {
           "kind": "note_mini",
           "spec": "{\"mini\":\"<[c2 eb2 f2 gb2] [g2 gb2 f2 bb1] [c2 eb2 f2 gb2] [g2 gb2 f2 bb1] [c2 eb2 f2 gb2] [g2 gb2 f2 bb1] [c2 d2 eb2 g2] [ab2 g2 f2 d2]>\",\"sound\":\"gm_acoustic_bass\",\"bpm\":150,\"bars\":8}"
         },
-        "note": "change arrives only in the last 2 bars — the D88 turnaround shape"
+        "note": "change arrives only in the last 2 bars — the turnaround shape"
       }
     ]
   },
@@ -3803,7 +3799,7 @@ export const VARIATION_LABS = {
       "cand_cw_shenightfall_prog"
     ],
     "his_words": "the melody variations and generations have been really good. experiment more to test more hypothesis and learn more for what sounds human, and try to create more variations and experimenting. / do more and experiment with much more! these are really good / just melody generation like this is good - sounds human",
-    "hypothesis": "The grammar places every gesture on the 8th-note grid after a breath. v2 starts every gesture an 8th EARLY (its landing holds longer to compensate), v3 a 16th early - so every gesture begins on an odd 16th, the exact shape your \"shifted off by like a sixteenth\" cards named in the songs (r33 melody grid law). Prediction: v2 reads as pickups and stays human, v3 reads as off-grid jitter.",
+    "hypothesis": "The grammar places every gesture on the 8th-note grid after a breath. v2 starts every gesture an 8th EARLY (its landing holds longer to compensate), v3 a 16th early - so every gesture begins on an odd 16th, the exact shape your \"shifted off by like a sixteenth\" cards named in the songs (the melody grid rule). Prediction: v2 reads as pickups and stays human, v3 reads as off-grid jitter.",
     "question": "Same notes. v1 on the grid, v2 every gesture an 8th early, v3 a 16th early. Does v2 feel like natural pickups or like rushing? Does v3 sound \"off by a sixteenth\" the way the songs did?",
     "key_tonic": "C",
     "key_mode": "minor",
@@ -3833,7 +3829,7 @@ export const VARIATION_LABS = {
           "kind": "lab_stack",
           "spec": "{\"refs\":[{\"id\":\"cand_cw_shenightfall_prog\",\"gain\":1}],\"parts\":[{\"mini\":\"<[~ g5@2 f5@2 g5@2 eb5@5 f5@2 eb5@2] [~ eb5@2 f5@2 eb5@2 g5@2 ab5@7] [~ bb5@2 ab5@2 bb5@2 g5@5 ab5@2 g5@2] [~ g5@2 ab5@2 g5@2 c6@9]>\",\"sound\":\"piano\",\"gain\":0.62}],\"bpm\":78,\"bars\":4}"
         },
-        "note": "the D123 shape on purpose; 21 notes · 80% stepwise · 0 leaps · landings 4/4 chord tones · 4 duration values · 6% rest"
+        "note": "the off-grid shape on purpose; 21 notes · 80% stepwise · 0 leaps · landings 4/4 chord tones · 4 duration values · 6% rest"
       }
     ]
   },
@@ -3975,7 +3971,7 @@ export const VARIATION_LABS = {
       "cand_ut_raining_jazz_walk"
     ],
     "his_words": "the melody variations and generations have been really good. experiment more to test more hypothesis and learn more for what sounds human, and try to create more variations and experimenting. / do more and experiment with much more! these are really good / just melody generation like this is good - sounds human",
-    "hypothesis": "Over the raining-jazz left hand (Dm | Bb | Gm7 | A7 at 110) you called my hand-written right hand \"sounds really good!\". The algorithm now writes that right hand: two seeds at one gesture a bar (v1, v2) and seed 1 at two gestures a bar (v3 - the busier jazz line). Bar 4's c# is A7's own third (chromatic_ok). Prediction: v1/v2 relax like the hand-written one; v3 is where jazz can afford density and it still reads human at 110.",
+    "hypothesis": "Over the raining-jazz left hand (Dm | Bb | Gm7 | A7 at 110) the hand-written right hand was judged \"sounds really good!\". The algorithm now writes that right hand: two seeds at one gesture a bar (v1, v2) and seed 1 at two gestures a bar (v3 - the busier jazz line). Bar 4's c# is A7's own third (chromatic_ok). Prediction: v1/v2 relax like the hand-written one; v3 is where jazz can afford density and it still reads human at 110.",
     "question": "v1 and v2 two seeds, one gesture a bar; v3 two gestures a bar. Do the generated right hands relax the way the hand-written one did? Is v3 the right density for jazz or too busy?",
     "key_tonic": "D",
     "key_mode": "minor",
@@ -4822,7 +4818,7 @@ export const VARIATION_LABS = {
       "cand_b6_vl_pkmn_dyads_lift"
     ],
     "his_words": "pretty good variartions! / make it intentional and layer / barely different I feel like (on the gijoe octave-addition arc)",
-    "hypothesis": "The gijoe arc read \"barely different\" because each 2-bar block changed only REGISTER over a frozen rhythm. Here the material is the four pkmn flows you passed, laid out as 2-bar blocks of ONE 8-bar development over the pad's own harmonic loop played twice (Bb C | Bb^7 C/G | Bb C | Bb^7 C): block 1 orig, block 2 arpeggio (two held chords become nine quarter-note attacks — 8 of 9 events differ from the reference bars), block 3 triads (a top voice on every chord, 3 of 3 chords change), block 4 pulse332 with the ending lift (3+3+2 re-attacks and the last chord rising to c4-e4-g4 — 6 of 7 events differ). Each block changes SURFACE, PITCH SET or RHYTHM, never register alone, so by the batch-2 finding every block should be audible. orig is the static control (the judged pad looping unchanged — 8 bars of it are the reference twice). layered keeps the judged pad byte-identical for all 8 bars and ADDS the judged arpeggio on gm_celesta at 0.3 from bar 5 in the pad's own register; layered_8va is the identical celesta part moved up an octave (add 12). D102 says register and timbre separate a layer and rhythm does not: prediction — arc reads as one pad developing; layered's celesta doubles pitches the pad already holds (a#3, d4, c4, e4) and is partly masked, so it reads weaker than layered_8va, whose celesta sits above the pad in a free register. If both register equally, the celesta's percussive attack alone separates the layer and register is optional for a layer with a different timbre.",
+    "hypothesis": "The gijoe arc read \"barely different\" because each 2-bar block changed only REGISTER over a frozen rhythm. Here the material is the four pkmn flows you passed, laid out as 2-bar blocks of ONE 8-bar development over the pad's own harmonic loop played twice (Bb C | Bb^7 C/G | Bb C | Bb^7 C): block 1 orig, block 2 arpeggio (two held chords become nine quarter-note attacks — 8 of 9 events differ from the reference bars), block 3 triads (a top voice on every chord, 3 of 3 chords change), block 4 pulse332 with the ending lift (3+3+2 re-attacks and the last chord rising to c4-e4-g4 — 6 of 7 events differ). Each block changes SURFACE, PITCH SET or RHYTHM, never register alone, so by the batch-2 finding every block should be audible. orig is the static control (the judged pad looping unchanged — 8 bars of it are the reference twice). layered keeps the judged pad byte-identical for all 8 bars and ADDS the judged arpeggio on gm_celesta at 0.3 from bar 5 in the pad's own register; layered_8va is the identical celesta part moved up an octave (add 12). The layering rule says register and timbre separate a layer and rhythm does not: prediction — arc reads as one pad developing; layered's celesta doubles pitches the pad already holds (a#3, d4, c4, e4) and is partly masked, so it reads weaker than layered_8va, whose celesta sits above the pad in a free register. If both register equally, the celesta's percussive attack alone separates the layer and register is optional for a layer with a different timbre.",
     "question": "arc = the four judged flows as 2-bar blocks of one 8-bar development (orig → arpeggio → triads → 3+3+2 with the lift); orig is the same pad looping unchanged. Does arc read as ONE pad that develops, or as four different pads stitched together — and does the lift on the last chord register now that the whole block moves with it? layered adds the arpeggio on celesta from bar 5 in the pad's own register; layered_8va is the same celesta an octave up. Which one is the \"intentional layer\" — is the same-register celesta audible at all under the pad it doubles, or does the added layer need its own register?",
     "key_tonic": "F",
     "key_mode": "major",
@@ -4862,7 +4858,7 @@ export const VARIATION_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[[a#3,d4]@14 [c4,e4]@2] [[c4,e4]@16] [[a#3,d4,f4]@14 [g3,c4,e4]@2] [[g3,c4,e4]@16] [[a#3,d4]@14 [c4,e4]@2] [[c4,e4]@16] [[a#3,d4,f4]@14 [g3,c4,e4]@2] [[g3,c4,e4]@16]>\",\"sound\":\"gm_pad_warm\",\"gain\":0.5},{\"mini\":\"<~ ~ ~ ~ [a#3@4 d4@4 a#3@4 d4@2 [c4,e4]@2] [c4@4 e4@4 c4@4 e4@4] [a#3@4 d4@4 f4@4 d4@2 [g3,c4,e4]@2] [g3@4 c4@4 e4@4 c4@4]>\",\"sound\":\"gm_celesta\",\"gain\":0.3,\"add\":12}],\"bpm\":130,\"bars\":8}"
         },
-        "note": "identical to layered except the celesta part carries add 12: the same arpeggio an octave higher (a#4 d5 a#4 d5 …), above the pad instead of inside it. The register-separation control (D102)."
+        "note": "identical to layered except the celesta part carries add 12: the same arpeggio an octave higher (a#4 d5 a#4 d5 …), above the pad instead of inside it. The register-separation control."
       }
     ]
   },

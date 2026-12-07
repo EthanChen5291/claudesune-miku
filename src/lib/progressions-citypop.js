@@ -1,16 +1,15 @@
-// City-pop / K-pop progressions, hand-authored — r27.
+// City-pop / K-pop progressions, hand-authored.
 //
-// HIS ASK, verbatim: "in terms of the 'casual', 'lobby' kinda chord progressions
-// like the one from my reels, i liked citypop and kpop a lot (it's hard to make
-// it yourself generated though so let's trying hardcoding a lot of chord
-// progressions, tagging them with emtadata of when to apply, and then applying
-// them in songs (with other stuff of course)."
+// Purpose: the "casual" / "lobby" kind of progression heard in the reference
+// reels. City-pop and K-pop harmony is hard to generate, so this pack hardcodes
+// many progressions, tags each with metadata about when it applies, and lets
+// songs draw on them alongside their other material.
 //
 // So this file is deliberately NOT generated, NOT counted, and NOT retrieved by
 // hash. It is a hand-written vocabulary with an explicit `appliesWhen` on every
 // entry, and a selector (`citypopFor`) that reads those tags. That is the whole
-// design: he is telling us the engine cannot invent this idiom, so we should stop
-// trying to and instead carry it as knowledge.
+// design: the engine cannot invent this idiom, so instead of trying to, it
+// carries the idiom as knowledge.
 //
 // ---------------------------------------------------------------------------
 // WHAT IS IN HERE AND WHERE IT COMES FROM
@@ -23,7 +22,7 @@
 // hotel/neo-soul turnaround) are cross-referenced to their source entries in
 // progressions-vanriver.js rather than duplicated here.
 //
-// The reels he handed over are what made this worth writing: measured across
+// The reference reels are what made this worth writing: measured across
 // them, the royal road turned up as the backbone of the set, and the two
 // structural devices below turned up in almost every entry.
 //
@@ -31,7 +30,7 @@
 // THE TWO DEVICES THAT MAKE IT SOUND LIKE THE IDIOM
 // ---------------------------------------------------------------------------
 // 1. EVERY CHORD CARRIES A SEVENTH OR A SIXTH. A plain triad is what makes our
-//    generated harmony read "generic" (his standing note, D88). In this idiom the
+//    generated harmony read "generic" in listening tests. In this idiom the
 //    triad is essentially absent: the tonic is Δ7 or 6/9, the subdominant is Δ7,
 //    the minor chords are m7 or m9, the dominant is 7sus or 7(b9) or omitted
 //    entirely. `degrees` below therefore carries a quality on nearly every token.
@@ -44,7 +43,7 @@
 //    than as another chord in the list.
 //
 // ---------------------------------------------------------------------------
-// `appliesWhen` — the metadata he asked for
+// `appliesWhen` — when an entry applies
 // ---------------------------------------------------------------------------
 //   emotions      the vibe emotions this progression suits
 //   environments  the lanes it suits. NEVER a niche lane — see the gate below.
@@ -54,19 +53,19 @@
 //   idiom         which tradition, so a K-pop and a city-pop entry are not
 //                 silently interchangeable
 //
-// THE NICHE GATE IS PART OF THE DATA, NOT A CONVENTION. His ruling this round:
-// "note that engine changes as a result of this should not affect the niche
-// genres". Desert, jungle and the three horror lanes have their own researched
-// vocabulary (D93/D94/D97) and their own judged material. `NICHE_LANES` below is
+// THE NICHE GATE IS PART OF THE DATA, NOT A CONVENTION. Requirement: engine
+// changes made for this pack must not affect the niche genres. Desert, jungle
+// and the three horror lanes have their own researched vocabulary and their
+// own judged material. `NICHE_LANES` below is
 // the closed set, `citypopFor()` refuses to return anything for them, and
 // test/citypop.test.js pins that refusal. A list of PERMITTED environments is
-// used rather than a list of forbidden ones, because a forbidden-name list has
-// failed five times in this project.
+// used rather than a list of forbidden ones, because a forbidden-name list
+// silently admits any lane added later.
 //
 // ---------------------------------------------------------------------------
 // STATUS: NOTHING HERE IS RATIFIED AND NOTHING IS IN A RETRIEVAL POOL.
 // Not merged into ALL_PROGRESSIONS — merging restages the counted harmony model
-// and re-rolls `treat` on judged songs, which is the documented D95 failure.
+// and re-rolls `treat` on judged songs, silently changing approved material.
 // Entries are reachable by NAME (via `opts.basePin`) or through `citypopFor()`,
 // which a song opts into explicitly.
 // ---------------------------------------------------------------------------
@@ -160,7 +159,7 @@ export const PROGRESSIONS_CITYPOP = {
       environments: ['snow', 'rest', 'aftermath', 'shop', 'water'],
       bpm: [70, 110], energy: 'mid', idiom: 'city-pop',
     },
-    notes: "The MINOR IV is the sound. Bass walks F-Fb/E-E-D#/Eb-D-G in C: a chromatic descent under mostly-static upper voices, which is the device our engine has never had (r16: 99.3% of accompaniment notes were {0,3,4,7}). The `m6` quality only became spellable in the dialect at r16 — this entry is the first thing to actually need it.",
+    notes: "The MINOR IV is the sound. Bass walks F-Fb/E-E-D#/Eb-D-G in C: a chromatic descent under mostly-static upper voices, which is the device our engine has never had (a corpus measurement: 99.3% of accompaniment notes were {0,3,4,7}). The `m6` quality only became spellable in the dialect recently — this entry is the first thing to actually need it.",
   },
 
   // =========================================================================
@@ -197,11 +196,11 @@ export const PROGRESSIONS_CITYPOP = {
       environments: ['festival', 'shop', 'casino', 'menu', 'training'],
       bpm: [105, 145], energy: 'high', idiom: 'k-pop',
     },
-    notes: "The V is voiced over its own 7th so the bass steps C-B-A-F rather than leaping. Our engine writes slash chords as root-position (D98's silent trap: chordRootPc returns the UPPER root), so this entry's bass motion must be pinned in the figure, not left to the symbol.",
+    notes: "The V is voiced over its own 7th so the bass steps C-B-A-F rather than leaping. Our engine writes slash chords as root-position (a silent trap: chordRootPc returns the UPPER root), so this entry's bass motion must be pinned in the figure, not left to the symbol.",
   },
 
   // =========================================================================
-  // LOBBY / LOUNGE — his "casual day", "shop vibes", "hotel" labels. Low energy,
+  // LOBBY / LOUNGE — the "casual day", "shop vibes", "hotel" labels. Low energy,
   // no dominant, nothing that resolves hard.
   // =========================================================================
 
@@ -218,7 +217,7 @@ export const PROGRESSIONS_CITYPOP = {
       environments: ['shop', 'menu', 'rest', 'lab', 'construction'],
       bpm: [80, 115], energy: 'low', idiom: 'city-pop',
     },
-    notes: "TWO chords, held two units each — the sparsest entry in the pack and the one closest to his 'casual day / shop vibes' label. Sparsity is a legitimate ensemble shape (his standing note). Everything interesting has to come from the FIGURE, which is exactly the r27 subdivision finding: ~6 attacks per chord, and the figure does not stop at the change.",
+    notes: "TWO chords, held two units each — the sparsest entry in the pack and the one closest to the 'casual day / shop vibes' label. Sparsity is a legitimate ensemble shape (a standing listening note). Everything interesting has to come from the FIGURE, which is exactly the reel subdivision finding: ~6 attacks per chord, and the figure does not stop at the change.",
   },
 
   cp_lobby_sixnine: {
@@ -302,7 +301,7 @@ export const PROGRESSIONS_CITYPOP = {
       environments: ['shop', 'casino', 'festival', 'kitchen', 'menu'],
       bpm: [90, 135], energy: 'mid', idiom: 'j-pop',
     },
-    notes: "Every second chord is a secondary dominant and every one of them is SHORT. This is the shape r26 measured him complaining about when it goes wrong — a secondary dominant is theoretically correct and still reads as out-of-key if a support layer doubles down on it (D116). Keep the flare in the piano and the bass; the woodwinds stay diatonic.",
+    notes: "Every second chord is a secondary dominant and every one of them is SHORT. This is the shape listening tests flagged as out-of-key when it goes wrong — a secondary dominant is theoretically correct and still reads as out-of-key if a support layer doubles down on it. Keep the flare in the piano and the bass; the woodwinds stay diatonic.",
   },
 
   cp_sus_float: {
@@ -325,7 +324,7 @@ export const PROGRESSIONS_CITYPOP = {
 /**
  * Pick the city-pop / K-pop progressions that suit a vibe.
  *
- * REFUSES the niche lanes outright — his r27 ruling. That refusal is the reason
+ * REFUSES the niche lanes outright, by design. That refusal is the reason
  * this is a function rather than a plain object lookup: a caller cannot
  * accidentally reach into the pack for a desert song without going around the
  * gate, and going around it is visible in a diff.
@@ -334,7 +333,7 @@ export const PROGRESSIONS_CITYPOP = {
  * picks the first is deterministic. Scoring is additive and deliberately simple:
  * the tags either match or they do not, and nothing is weighted by a hash,
  * because a hash-ranked pool is a retrieval pool and retrieval pools re-roll
- * judged songs when they grow (D95).
+ * judged songs when they grow.
  */
 export function citypopFor({ emotion, environment, bpm, energy, idiom } = {}) {
   if (environment && NICHE_LANES.has(environment)) return [];

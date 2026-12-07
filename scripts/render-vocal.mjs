@@ -14,17 +14,17 @@
 //   <song>.withvocal.wav      HQ mix + vocal, -16 LUFS (only if <song>.wav exists)
 //   *.verify.json             pitch-vs-score measurements for both wavs
 //
-// Stages 1 AND 2 run with KMP_DUPLICATE_LIB_OK=TRUE and OMP_NUM_THREADS=1 (r36;
-// stage 1 was added after a `recursive_mutex lock failed` crash under render
+// Stages 1 AND 2 run with KMP_DUPLICATE_LIB_OK=TRUE and OMP_NUM_THREADS=1 (stage
+// 1 was added after a `recursive_mutex lock failed` crash under render
 // contention — same double-OpenMP cause, different stage): faiss and
 // torch each bundle an OpenMP runtime on macOS and the RMVPE constructor
 // segfaults (exit 139) when both are live. CPU by default — MPS works with
 // the same env but is not faster on this pipeline; --gpu opts in.
 //
-// Balance: the vocal is levelled by GATED loudness (EBU R128, the D83 rule)
+// Balance: the vocal is levelled by GATED loudness (EBU R128, as render-hq levels stems)
 // to `--vocal-db` relative to the HQ mix's integrated loudness, then the sum
 // is normalised to -16 LUFS like every HQ render. Support stays under the
-// lead (D77): the vocal IS the lead here, so it sits a little under the full
+// lead: the vocal IS the lead here, so it sits a little under the full
 // mix's level rather than on top of it.
 
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -54,33 +54,33 @@ const { values, positionals } = parseArgs({
     'vocal-db': { type: 'string' }, // vocal over the band in the sung spans, dB; default: the song's own `vocalDb` pin on the page, else +3
     'no-mix': { type: 'boolean', default: false },
     force: { type: 'boolean', default: false },
-    lyrics: { type: 'string', default: 'ja' },   // r34: ja | none
+    lyrics: { type: 'string', default: 'ja' },   // ja | none
     'render-hq': { type: 'boolean', default: true }, // render the HQ mix from the page if missing
-    // r35: re-render the HQ mix even when one exists (the page's mix or an HQ
+    // re-render the HQ mix even when one exists (the page's mix or an HQ
     // patch changed); render-hq's stem cache keeps the unchanged stems
     rehq: { type: 'boolean', default: false },
-    // r35: a second SUNG voice. `--line _vocal_harmony --tag .harmony --no-mix`
+    // a second SUNG voice. `--line _vocal_harmony --tag .harmony --no-mix`
     // sings the harmony solo into <song>.harmony.vocal.wav; the plain run then
-    // mixes that stem under the lead vocal when it exists (his poplab note:
+    // mixes that stem under the lead vocal when it exists (listening note:
     // "by chorus I meant like the harmony for voice — … singing multiple voices")
     line: { type: 'string', default: '_lead_mix' },
     tag: { type: 'string', default: '' },
     'harmony-db': { type: 'string', default: '-4' }, // the harmony voice under the lead voice, dB
-    // r39 — his first vocarock export, nine cards of ten: "too loud and too
-    // much reverb". The vocal takes the LEAD LAYER's room unless the page pins
+    // Listening notes on nine vocarock cards of ten: "too loud and too much
+    // reverb". The vocal takes the LEAD LAYER's room unless the page pins
     // `vocalRoom` (vocarock rows: 0.1) or `--vocal-room` is passed
     'vocal-room': { type: 'string' },
-    // r39 — "increase autotune if you can": `--tune 0..1` pulls the sung
+    // Requested: "increase autotune if you can": `--tune 0..1` pulls the sung
     // pitch curve toward the score inside each note (vocal-sing.py); the
     // page pin is `vocalTune`; 0 = the pitch model as it comes
     tune: { type: 'string' },
-    // r36 — his villain/cafe/sugar note: "for scary and just different vibes in
+    // Listening note (villain/cafe/sugar): "for scary and just different vibes in
     // general you can also make vocals like just another layer or whisper or
     // something". `layer` = the voice as a texture: low-passed at 4.5 kHz, the
     // room 1.6x wetter, and (on the page) a lower `vocalDb`. Default: the
     // song's own `vocalStyle` on the page, else `lead`.
     'vocal-style': { type: 'string' },
-    melisma: { type: 'string', default: '0' }, // r36: see export-vocal.mjs
+    melisma: { type: 'string', default: '0' }, // see export-vocal.mjs
   },
 });
 const NAME = positionals[0];
@@ -100,11 +100,11 @@ const secs = () => `${((Date.now() - t0) / 1000).toFixed(0)}s`;
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: ['ignore', 'inherit', 'inherit'], ...opts });
 
 // stage 0: score (+ generated lyrics)
-// r35: a score whose SUNG NOTES changed (a re-rolled tune, a folded ceiling,
+// A score whose SUNG NOTES changed (a re-rolled tune, a folded ceiling,
 // a handoff removed) forces stages 1-2 by itself — the kept .dry/.raw would
 // otherwise be a recording of the old line under the new mix
 const prevNotes = existsSync(score) ? JSON.stringify(JSON.parse(readFileSync(score, 'utf8')).notes.map((n) => [n.start, n.dur, n.midi, n.syl ?? null])) : null;
-// r36 — a second voice sings the LEAD's words ("if there are multiple voices,
+// A second voice sings the LEAD's words ("if there are multiple voices,
 // even if notes are different they should be saying the same lyrics"): the
 // harmony pass exports the lead's score to a scratch path (never the lead's
 // own score file — that would defeat the lead pass's changed-score check) and
@@ -135,7 +135,7 @@ if ((values.rehq || !existsSync(mixIn)) && values['render-hq'] && !values['no-mi
 }
 
 // stage 1: sing
-// r36 — A FAILED SING MUST NOT LEAVE A "KEPT" STATE. The score is written at
+// A FAILED SING MUST NOT LEAVE A "KEPT" STATE. The score is written at
 // stage 0, so after a transient vocal-sing failure the next run's changed-
 // score check saw no change and KEPT whatever dry wav the failed run left
 // (vo_reflection: a dry file from the failed run over a conversion from
@@ -143,8 +143,8 @@ if ((values.rehq || !existsSync(mixIn)) && values['render-hq'] && !values['no-mi
 // rethrown; a conversion older than its dry input is re-run.
 const mtime = (p) => (existsSync(p) ? statSync(p).mtimeMs : 0);
 const OMP_ENV = { ...process.env, KMP_DUPLICATE_LIB_OK: 'TRUE', OMP_NUM_THREADS: '1' };
-// per-song pins (his notes on a card become data on the page: `vocalDb`,
-// `vocalStyle`, and from r39 `vocalRoom` / `vocalTune`) — read before stage 1
+// per-song pins (listening notes on a card become data on the page: `vocalDb`,
+// `vocalStyle`, `vocalRoom` / `vocalTune`) — read before stage 1
 // because the tune setting is a SING-time parameter
 const pageSong = (() => {
   const html = readFileSync(join(ROOT, values.page), 'utf8');
@@ -152,13 +152,13 @@ const pageSong = (() => {
   return (JSON.parse(html.slice(di + 13, html.indexOf(';\n', di))).songs ?? []).find((s) => s.name === NAME) ?? {};
 })();
 const tune = values.tune != null ? Number(values.tune) : (pageSong.vocalTune ?? 0);
-if (tune > 0) console.log(`  pitch tune ${tune} (${values.tune != null ? '--tune' : 'page pin vocalTune'}) — r39`);
+if (tune > 0) console.log(`  pitch tune ${tune} (${values.tune != null ? '--tune' : 'page pin vocalTune'})`);
 if (values.force || !existsSync(dry)) {
   try {
-    // r36 — the same two OpenMP vars stage 2 has carried since r34. They were
+    // the same two OpenMP vars stage 2 carries. They were
     // documented for RVC only because RMVPE is where the double runtime first
     // segfaulted, but the cause (onnxruntime + torch each loading their own
-    // libomp) is not RVC's: measured 17:24, a stage-1 sing died with
+    // libomp) is not RVC's: observed, a stage-1 sing died with
     // `libc++abi: recursive_mutex lock failed` while a second render batch was
     // running, AFTER writing its dry wav — so the guard above deleted the dry,
     // the pass aborted, and the run that followed mixed a two-hour-stale
@@ -184,15 +184,15 @@ if (values.force || !existsSync(raw)) {
 
 const style = values['vocal-style'] ?? pageSong.vocalStyle ?? 'lead';
 const layer = style === 'layer';
-if (layer) console.log('  vocal style: layer (low-passed 4.5 kHz, room x1.6) — r36');
+if (layer) console.log('  vocal style: layer (low-passed 4.5 kHz, room x1.6)');
 // resample to 44.1k + the vocal's room (the same IR and wet law as render-hq's applyRoom).
-// r39: the room is the VOCAL's own setting (pin / flag / default 0.1), no longer the
+// The room is the VOCAL's own setting (pin / flag / default 0.1), no longer the
 // lead layer's — measured on the judged vocarock page the 0.25-room voices carried a
-// tail 19–21 dB under the sung level and the 0.7-room ones 10.6 dB under, and he
-// heard "too much reverb" on nine of ten either way; the tail is now ~-27 dB (0.1)
-// The FALLBACK stays the lead layer's room: a sung song he has already judged
-// (vocal.html / vocaloid.html keeps and praises) must re-render as he heard
-// it (D91 through the render tier — both peer sessions' catch). "Lower reverb
+// tail 19–21 dB under the sung level and the 0.7-room ones 10.6 dB under, and
+// listening flagged "too much reverb" on nine of ten either way; the tail is now ~-27 dB (0.1)
+// The FALLBACK stays the lead layer's room: a sung song already judged
+// (vocal.html / vocaloid.html keeps) must re-render as it was heard (a judged
+// song must not change under re-rendering). "Lower reverb
 // by default" is therefore a PAGE decision: every vocarock row pins
 // `vocalRoom: 0.1`, and a new sung page should do the same.
 const room = values['vocal-room'] != null ? Number(values['vocal-room']) : (pageSong.vocalRoom ?? sc.room ?? 0);
@@ -226,8 +226,8 @@ const lufs = (p) => {
 };
 if (values['no-mix']) { console.log(`wrote ${vocal} (${secs()}); no mix requested`); process.exit(0); }
 if (!existsSync(mixIn)) { console.log(`wrote ${vocal} (${secs()}); no HQ mix at ${mixIn} to lay it over — run render-hq first`); process.exit(0); }
-// BALANCE IN THE SUNG SPANS, NOT BY WHOLE-SONG LOUDNESS. His "i dont hear the
-// vocals": levelling the vocal's gated integrated LUFS to the mix's put it
+// BALANCE IN THE SUNG SPANS, NOT BY WHOLE-SONG LOUDNESS. Listening note: "i
+// dont hear the vocals": levelling the vocal's gated integrated LUFS to the mix's put it
 // 1-3 dB UNDER the band where it actually sings (fit of withvocal = a*mix +
 // b*vocal over the sung spans: calm_water vocal -24.5 dB vs band -21.7,
 // festival -21.2 vs -20.2, tense_fight -22.2 vs -19.8) — a vocal's breaths,
@@ -258,13 +258,13 @@ const vocalDbUsed = values['vocal-db'] != null ? Number(values['vocal-db']) : (p
 values['vocal-db'] = String(vocalDbUsed);
 const target = bandDb + vocalDbUsed;
 const gain = Math.pow(10, (target - vocDb) / 20);
-// r35: the harmony voice (a second sung stem, the writer's line a third below
+// The harmony voice (a second sung stem, the writer's line a third below
 // in the chorus bars) rides `--harmony-db` under the LEAD voice's level
 const withHarmony = !TAG && existsSync(harmonyStem);
 const hGain = withHarmony ? gain * Math.pow(10, Number(values['harmony-db']) / 20) * Math.pow(10, (vocDb - sungRmsDb(harmonyStem)) / 20) : 0;
 if (withHarmony) console.log(`  harmony voice: ${harmonyStem} mixed ${values['harmony-db']} dB under the lead voice (x${hGain.toFixed(2)})`);
-// r36 — THE STALE-SIBLING TRAP, MADE LOUD. The two sung voices must say the
-// same words (his vo_chase card). Measured 17:24: vo_sugar's harmony sing
+// THE STALE-SIBLING TRAP, MADE LOUD. The two sung voices must say the
+// same words (vo_chase card). Observed: vo_sugar's harmony sing
 // crashed and aborted its pass, and the lead run that followed mixed a
 // harmony stem two hours older than the lead it sat under — the lead singing
 // "la la la", the harmony singing the words it had replaced. Nothing in the
@@ -275,7 +275,7 @@ if (withHarmony) {
   const hScore = join(HQ, `${NAME}.harmony.vocal-score.json`);
   // NOT a timestamp check: the documented order renders the harmony pass FIRST,
   // so its stem is always older than the lead's dry and an mtime rule fires on
-  // every healthy song (tried it — false on both correct songs).
+  // every healthy song (it misfired on both correct songs).
   if (existsSync(hScore) && existsSync(score)) {
     try {
       const L = JSON.parse(readFileSync(score, 'utf8')).notes ?? [];
@@ -290,7 +290,7 @@ if (withHarmony) {
   }
 }
 run('ffmpeg', ['-v', 'error', '-y', '-i', mixIn, '-i', vocal, ...(withHarmony ? ['-i', harmonyStem] : []), '-filter_complex',
-  // r35: a 20 ms fade-in on the head. His vx_romantic_rest card: "at the very
+  // a 20 ms fade-in on the head. vx_romantic_rest listening note: "at the very
   // beginning, there's a bit of a glitch" — the mix opens on a piano chord at
   // sample 0 (measured: -18 dB RMS in the first 50 ms, first sample non-zero),
   // which is a hard edge for any player to start on; nothing else in the
@@ -302,10 +302,10 @@ run('ffmpeg', ['-v', 'error', '-y', '-i', mixIn, '-i', vocal, ...(withHarmony ? 
 const outL = lufs(out);
 console.log(`  balance (sung spans): band ${bandDb.toFixed(1)} dB, vocal ${vocDb.toFixed(1)} -> ${target.toFixed(1)} dB (x${gain.toFixed(2)}, ${Number(values['vocal-db']) >= 0 ? '+' : ''}${values['vocal-db']} dB over the band); sum ${outL?.toFixed(1)} LUFS`);
 console.log(`wrote ${out} (${secs()})`);
-// r41/D146 — RECORD WHICH VERSION OF THE MIX THIS RENDER CAME FROM. The page's
+// RECORD WHICH VERSION OF THE MIX THIS RENDER CAME FROM. The page's
 // CHANGED badge tracks the mix; without this it says nothing about whether the
-// WAV matches it, and he judged a mix of two builds for a whole export because
-// of that (HQ on = old audio, HQ off = new mix). The page already publishes
+// WAV matches it, so a listener can end up judging a mix of two builds
+// (HQ on = old audio, HQ off = new mix). The page already publishes
 // `sig` per song, so the renderer records THAT rather than recomputing a hash —
 // one definition, no chance of the two drifting apart.
 if (pageSong.sig) {

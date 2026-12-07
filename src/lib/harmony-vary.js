@@ -1,9 +1,10 @@
-// Exemplar-based harmony variation (D50).
+// Exemplar-based harmony variation.
 //
-// THE STRATEGY, AND WHY IT BEATS THE D49 SAMPLER. D49 composes a progression
+// THE STRATEGY, AND WHY IT BEATS THE COUNTED-PRIOR SAMPLER. The sampler
+// (harmony-prior.js) composes a progression
 // from counted transition statistics. That maximizes TYPICALITY, not quality:
 // every move is locally likely and the whole can still add up to nothing, which
-// is the classic failure of Markov music and is exactly what Ethan heard from
+// is the classic failure of Markov music and is exactly what listening found in
 // the generated MIDI chord sets ("legal but didn't sound good"). Worse, the
 // prior is fitted to what EXISTS in the corpus, not to what WORKS — 161 of the
 // 421 entries are simply whatever repeated in an Undertale file. There is no
@@ -11,15 +12,15 @@
 //
 // So: start from a progression with outside evidence that it works, and change
 // it with operations that are known to preserve what makes it work. Quality is
-// INHERITED rather than synthesized. This is also what the atlas ruling already
+// INHERITED rather than synthesized. This is also what the atlas already
 // said — "an entry is an example of a family; the family is the unit of style" —
-// and D49 drifted from it.
+// and the sampler drifted from it.
 //
 // THE HARD PART is that a harmonic edit is not small. One chord of a four-chord
 // loop is 25% of the harmony. Hence harmony-ops.js: a closed set of typed
 // substitutions, each declaring what it preserves, rather than a perturbation.
 //
-// D49 IS NOT WASTED — it becomes the verifier. After each operator the result is
+// THE SAMPLER IS NOT WASTED — it becomes the verifier. After each operator the result is
 // scored against the counted model, and the bar is set BY THE EXEMPLAR ITSELF:
 // a variation may not be less idiomatic than the progression it came from. That
 // is a non-arbitrary threshold, which a hand-picked constant would not be.
@@ -58,23 +59,23 @@ const QUALITY_SLACK = 1.0;
  * an exemplar pool, since nothing in the corpus records quality.
  *
  * Priority order:
- *  1. entries Ethan has ratified by ear (A6.1), via scripts/import-verdicts.mjs.
+ *  1. entries ratified by ear, via scripts/import-verdicts.mjs.
  *  2. the `unison-famous` pack, whose provenance IS commercial success — these
  *     are transcriptions of charting songs, so "known to be successful" is a
- *     property of the source rather than a taste claim of mine. Used alone
+ *     property of the source rather than a taste claim. Used alone
  *     while nothing is ratified, and as a supplement while the ear pool is thin.
  *
  * Returns { entries, basis, caveat } so a caller can report which it got.
  */
 export function exemplarPool({ family = null, minCount = 20 } = {}) {
-  // D51: a low-coverage entry is a TRANSCRIPTION failure, not a musical one,
+  // A low-coverage entry is a TRANSCRIPTION failure, not a musical one,
   // and it turned out to be the single strongest predictor of a kill (0.84 for
   // killed entries against 0.95 for kept). An exemplar should be a correct
   // reading of its source before it can be a good progression.
   //
   // BUT THE EAR OUTRANKS THE PROXY. Coverage is a stand-in for "is this
-  // transcription right", and Ethan listening to the card is the real test. Two
-  // entries he KEPT sit below the floor (Gaster's Theme 0.83, Alphys 0.84); the
+  // transcription right", and listening to the card is the real test. Two
+  // entries KEPT by ear sit below the floor (Gaster's Theme 0.83, Alphys 0.84); the
   // gate excluded them and that was the gate overruling the evidence it exists
   // to approximate. It now applies only to entries nobody has judged.
   const pick = (test) => Object.entries(ALL_PROGRESSIONS)
@@ -84,7 +85,7 @@ export function exemplarPool({ family = null, minCount = 20 } = {}) {
   const ratified = pick((e) => e.ratified);
   const famous = pick((e) => e.pack === 'unison-famous'
     // the entries whose labeller agreed with nothing are not exemplars of
-    // anything (D49's evidence gate — Rocket Man's every chord came out `-#5`)
+    // anything (the prior's evidence gate — Rocket Man's every chord came out `-#5`)
     && !(e.match && e.match.chords > 0 && e.match.agree === 0));
 
   if (!ratified.length) {
@@ -92,7 +93,7 @@ export function exemplarPool({ family = null, minCount = 20 } = {}) {
       entries: famous,
       basis: 'the unison-famous pack (provenance: charting songs)',
       caveat: 'NO entry in the library is ratified yet — this pool stands in for '
-        + 'Ethan\'s ear. Run scripts/import-verdicts.mjs on an audition page\'s '
+        + 'listening verdicts. Run scripts/import-verdicts.mjs on an audition page\'s '
         + 'exported JSON and this function returns those instead.',
     };
   }
@@ -101,7 +102,7 @@ export function exemplarPool({ family = null, minCount = 20 } = {}) {
   // until the ear pool is broad enough to stand alone. Ratified entries come
   // first, so a caller taking the head of the list gets the ear.
   if (ratified.length >= minCount) {
-    return { entries: ratified, basis: `${ratified.length} entries ratified by ear (A6.1)`, caveat: null };
+    return { entries: ratified, basis: `${ratified.length} entries ratified by ear`, caveat: null };
   }
   const have = new Set(ratified.map(([n]) => n));
   return {
@@ -201,7 +202,7 @@ export function varyProgression(exemplar, {
       // An operator may declare extra slack on ONE gate term when its own
       // legality rule is the real guard — alter_dominant's point is a quality
       // the corpus plays rarely, so the frequency check would veto the device
-      // as such rather than any particular application of it (D59).
+      // as such rather than any particular application of it.
       const qSlack = QUALITY_SLACK + (OPS[c.op]?.gateSlack?.quality ?? 0);
       if (s.worstQual < floor.worstQual - qSlack) {
         rejected.push(`${where}: chord quality ${s.worstQual.toFixed(2)} vs exemplar ${floor.worstQual.toFixed(2)}`);

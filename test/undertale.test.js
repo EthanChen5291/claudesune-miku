@@ -1,4 +1,4 @@
-// D30: material extracted from audios/Undertale MIDI — the piano-arrangement
+// Material extracted from audios/Undertale MIDI — the piano-arrangement
 // analysis (hand split, chord solve, key solve), the figuration abstraction and
 // its binder, and the three generated candidate libraries.
 
@@ -24,7 +24,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 const GENERATED = ['src/lib/progressions-undertale.js', 'src/lib/figurations-undertale.js', 'src/lib/rhythms-undertale.js'];
 
-test('D30: memberToken abstracts chord tones and keeps literal colours', () => {
+test('memberToken abstracts chord tones and keeps literal colours', () => {
   // over a C major chord rooted at C3 (48): E3 is the third, Bb3 a literal ~10
   const rel = new Set([0, 4, 7]);
   assert.equal(memberToken(52, 48, rel).token, '3');
@@ -35,7 +35,7 @@ test('D30: memberToken abstracts chord tones and keeps literal colours', () => {
   assert.equal(bb.chordTone, false);
 });
 
-test('D30: bindFigure re-voices one figure across qualities (the portability contract)', async () => {
+test('bindFigure re-voices one figure across qualities (the portability contract)', async () => {
   const entry = {
     name: 'test_fig', bars: 1, onsets: ['0', '1/4', '1/2', '3/4'],
     figure: ['R', '3', '5', 'R+'], accents: [1, 0.8, 0.9, 0.8], octave: 3, legato: false,
@@ -51,7 +51,7 @@ test('D30: bindFigure re-voices one figure across qualities (the portability con
   assert.equal(h.haps.length, 8);
 });
 
-test('D30: bindFigure renders literal colours and octave marks', async () => {
+test('bindFigure renders literal colours and octave marks', async () => {
   const entry = {
     name: 'test_colour', bars: 1, onsets: ['0', '1/2'],
     figure: ['~10', '5.R+'], accents: [1, 0.8], octave: 3, legato: false,
@@ -61,7 +61,7 @@ test('D30: bindFigure renders literal colours and octave marks', async () => {
   assert.deepEqual(notes, ['Bb3', 'G3', 'C4']); // literal b7 (spelled for the key), then fifth + octave-root together
 });
 
-test('D30: every figuration entry binds green over a progression', async () => {
+test('every figuration entry binds green over a progression', async () => {
   const ctx = { harmony: ['Cm', 'Ab', 'Eb', 'Bb'], barsPerChord: 1, key: 'C:minor' };
   for (const [name, e] of Object.entries(FIGURATIONS_UNDERTALE)) {
     const { expr, period } = bindFigure(e, ctx, e.meter_class);
@@ -71,9 +71,9 @@ test('D30: every figuration entry binds green over a progression', async () => {
   }
 });
 
-test('D30: figuration entries carry the discipline fields', () => {
+test('figuration entries carry the discipline fields', () => {
   for (const [name, e] of Object.entries(FIGURATIONS_UNDERTALE)) {
-    assert.equal(e.ratified, false, `${name} must land unratified (A6.1)`);
+    assert.equal(e.ratified, false, `${name} must land unratified`);
     assert.equal(e.character, null, `${name} character is earned by ear, not import`);
     assert.equal(e.pack, 'undertale', name);
     assert.equal(e.onsets.length, e.figure.length, name);
@@ -84,10 +84,10 @@ test('D30: figuration entries carry the discipline fields', () => {
   }
 });
 
-test('D30: undertale progressions render in any key and every quality resolves', () => {
+test('undertale progressions render in any key and every quality resolves', () => {
   for (const [name, e] of Object.entries(PROGRESSIONS_UNDERTALE)) {
     assert.equal(e.pack, 'undertale', name);
-    // D51: ratified iff Ethan kept it. An entry he has not heard stays false.
+    // ratified iff a listening verdict kept it. An entry nobody has heard stays false.
     assert.equal(e.ratified, VERDICTS[name]?.verdict === 'keep', name);
     const chords = parseDegrees(e.degrees);
     assert.ok(chords.length >= 2, `${name} has ${chords.length} chords`);
@@ -101,7 +101,7 @@ test('D30: undertale progressions render in any key and every quality resolves',
   }
 });
 
-test('D30: the undertale pool is queryable next to the others', () => {
+test('the undertale pool is queryable next to the others', () => {
   const ut = findProgressions({ pack: 'undertale' });
   assert.equal(ut.length, Object.keys(PROGRESSIONS_UNDERTALE).length);
   assert.ok(ut.every(({ entry }) => entry.song && entry.sourceKey));
@@ -109,7 +109,7 @@ test('D30: the undertale pool is queryable next to the others', () => {
   assert.ok(Object.keys(ALL_PROGRESSIONS).length > 400);
 });
 
-test('D30: development moves reference emitted figures', () => {
+test('development moves reference emitted figures', () => {
   for (const m of DEVELOPMENT_UNDERTALE) {
     assert.ok(FIGURATIONS_UNDERTALE[m.from], `${m.from} missing from figurations`);
     assert.ok(FIGURATIONS_UNDERTALE[m.to], `${m.to} missing from figurations`);
@@ -117,7 +117,7 @@ test('D30: development moves reference emitted figures', () => {
   }
 });
 
-test('D30: rhythm skeletons normalize through the standard binder path', () => {
+test('rhythm skeletons normalize through the standard binder path', () => {
   for (const [name, e] of Object.entries(RHYTHMS_UNDERTALE)) {
     const r = normalizeRhythm(e);
     assert.ok(r.onsets.length >= 2, name);
@@ -125,8 +125,8 @@ test('D30: rhythm skeletons normalize through the standard binder path', () => {
   }
 });
 
-test('D34: a progression\'s ownFigure round-trips to the source notes', async () => {
-  // The harmony of these songs IS its deployment (Ethan, audition round 3):
+test('a progression\'s ownFigure round-trips to the source notes', async () => {
+  // The harmony of these songs IS its deployment (a listening-test finding):
   // rendering the extracted interval pattern over the extracted chords must
   // reproduce the source accompaniment — including the bass line's register
   // walk (D3 C3 B2 Bb2, not roots snapped into one octave) and mid-bar chord
@@ -148,12 +148,12 @@ test('D34: a progression\'s ownFigure round-trips to the source notes', async ()
   assert.deepEqual(cyc(3), ['Bb2', 'Bb2', 'Bb2', 'Bb2', 'C3', 'C3', 'C3', 'C3', 'C3', 'C3']);
 });
 
-test('D34: chord qualities come from the accompaniment, not the melody riff', () => {
+test('chord qualities come from the accompaniment, not the melody riff', () => {
   const e = PROGRESSIONS_UNDERTALE.ut_megalovania_p1;
   // the riff (D-A-Ab-G-F over each pedal) used to dress these labels as
   // D5/Csus/Do/Co7; accompaniment-only voting + octave-double reassignment +
   // diatonic completion must yield the plain famous descent.
-  // The last chord is Bb, NOT Bb^7 (D45): the accompaniment sounds only Bb and
+  // The last chord is Bb, NOT Bb^7: the accompaniment sounds only Bb and
   // C there — no A anywhere — so the major 7th was never earned. The riff's F
   // likewise may not turn the bare B pedal into B-diminished: colour is the
   // accompaniment's word, and the melody's only vote is the binary third.
@@ -161,7 +161,7 @@ test('D34: chord qualities come from the accompaniment, not the melody riff', ()
 });
 
 // ---------------------------------------------------------------------------
-// D45: a chord label is a claim, and .voicing() will PLAY every tone it names.
+// A chord label is a claim, and .voicing() will PLAY every tone it names.
 // ---------------------------------------------------------------------------
 
 // one bar of notes at a fixed grid; `spans` is [[startBeat, endBeat, midis]]
@@ -174,7 +174,7 @@ function bar(spans, { ppq = 96 } = {}) {
 }
 const C_MAJOR = { tonicPc: 0, mode: 'major' };
 
-test('D45: a colour the accompaniment never sounds is not part of the label', () => {
+test('a colour the accompaniment never sounds is not part of the label', () => {
   // one bar of a fully voiced Cmaj7 (C E G B), then one bar of bare F octaves.
   // The first has earned its seventh; the second has not, and the old labeller
   // handed it one anyway — a root plus one tone can out-score a plain triad on
@@ -185,10 +185,10 @@ test('D45: a colour the accompaniment never sounds is not part of the label', ()
     'a bare octave claimed a colour it never plays');
 });
 
-test('D45: colour is the accompaniment’s word — a melody sweep cannot alter a chord', () => {
+test('colour is the accompaniment’s word — a melody sweep cannot alter a chord', () => {
   // bare C pedal in the left hand; the right hand runs C-D-E-Gb over it. Let
   // the melody vote on colour and that Gb makes the bar C-diminished. It is a
-  // run: the melody's only vote is the binary third (D34), never the fifth.
+  // run: the melody's only vote is the binary third, never the fifth.
   const acc = bar([[0, 4, [36, 48]]]);
   const riff = bar([[0, 1, [72]], [1, 2, [74]], [2, 3, [76]], [3, 4, [78]]]);
   const tl = chordTimeline([...acc, ...riff], 96 * 4, 1, { key: C_MAJOR, melody: new Set(riff) });
@@ -196,29 +196,29 @@ test('D45: colour is the accompaniment’s word — a melody sweep cannot alter 
     'the riff dressed a bare C pedal as something exotic');
 });
 
-test('D45: a bass walk under a ringing harmony is not a chord of its own', () => {
+test('a bass walk under a ringing harmony is not a chord of its own', () => {
   // Dating Start, bars 36-38: Ab -> A -> Bb walking into the tonic. The A got
   // labelled A^7 in a Bb major song — an A, a C#, an E and a G# where the
-  // accompaniment sounded Ab/D/Eb/F/A. This is the card Ethan heard go wrong.
+  // accompaniment sounded Ab/D/Eb/F/A. This was caught in a listening test.
   const e = PROGRESSIONS_UNDERTALE.ut_dating_start_p3;
   const syms = renderProgression(e, e.sourceKey);
   assert.ok(!syms.some((s) => /^A(?![b#])/.test(s)), `an A chord survived in Bb major: ${syms.join(' ')}`);
   // ...but a bass walk that IS the harmony still reads as chords: Megalovania's
-  // D-C-B-Bb is four bare octave pedals and must stay four chords (D30 above).
+  // D-C-B-Bb is four bare octave pedals and must stay four chords (see the round-trip test above).
   // The two are told apart by coverage, not by chromaticism — the A in Bb major
   // is diatonic, and the B in D minor is not.
   const m = PROGRESSIONS_UNDERTALE.ut_megalovania_p1;
   assert.equal(new Set(renderProgression(m, m.sourceKey).slice(0, 4)).size, 4);
 });
 
-test('D45: coverage describes the label the entry actually carries', () => {
+test('coverage describes the label the entry actually carries', () => {
   for (const [name, entry] of Object.entries(PROGRESSIONS_UNDERTALE)) {
     assert.ok(entry.coverage > 0 && entry.coverage <= 1, `${name}: coverage ${entry.coverage}`);
     // `needsEar` is a REQUEST for a listen, so an entry that has been listened
-    // to is answered whichever way the verdict went (D51). Only unjudged
+    // to is answered whichever way the verdict went. Only unjudged
     // entries still follow the automatic honesty numbers.
     const v = VERDICTS[name];
-    // ...unless the verdict was voided by a re-transcription (D52), in which
+    // ...unless the verdict was voided by a re-transcription, in which
     // case the entry is back to its automatic honesty numbers.
     if (v && (v.judged == null || v.judged === entry.degrees)) {
       assert.equal(entry.needsEar, false, `${name}: judged, but still asking for an ear`);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# r37 — ONE-TIME GUI handshake for a sampler whose kit is not a parameter.
+# ONE-TIME GUI handshake for a sampler whose kit is not a parameter.
 #
 #   vendor/pyenv/bin/python scripts/plugin-handshake.py \
 #     --plugin "/Library/Audio/Plug-Ins/VST3/SSDSampler5.vst3" \
@@ -9,8 +9,8 @@
 # (measured: 2081 params on SSD5, exactly ONE of them non-CC). The loaded kit
 # lives in opaque plugin STATE, so a freshly instantiated plugin has no kit and
 # renders pure silence — measured across all 48 of SSD5's output channels, peak
-# 0.0, even after a 3 s warmup. That is D85's trap exactly: the render "worked"
-# and produced nothing.
+# 0.0, even after a 3 s warmup. That is the silent-render trap exactly: the
+# render "worked" and produced nothing.
 #
 # The fix is a handshake done once by a human: open the editor, load a kit,
 # close the window. The state is then frozen to a file and every later render

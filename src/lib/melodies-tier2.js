@@ -1,4 +1,4 @@
-// Tier-2 melodies (D38): AUTHORED by the model (Claude), not sampled — each
+// Tier-2 melodies: AUTHORED by the model (Claude), not sampled — each
 // spec was composed reduction-first (target notes per bar, then the surface)
 // against one extracted progression, and renders ONLY through the
 // bindMelodySpec() guard (anchors snap, colors declared, off-supply notes
@@ -6,12 +6,12 @@
 // edit and re-audition freely.
 //
 // These are ORIGINAL melodies over the extracted chord loops — NOT
-// transcriptions of the songs' actual melodies (D30's ruling: extracting "the
+// transcriptions of the songs' actual melodies (extracting "the
 // melody of X" would be copying a tune, not abstracting a habit).
 //
-// A6.1 discipline: model output is a CANDIDATE like any import — every entry
+// Model output is a CANDIDATE like any import — every entry
 // lands ratified:false / needsEar:true / character:null, and enters the
-// library only through Ethan's ear.
+// library only through a listening test.
 //
 // degrees: scale degrees relative to the solved key (int, or 'b<n>'/'#<n>'
 // for declared color — e.g. '#5' in D minor = B natural over Bm).
@@ -105,10 +105,10 @@ export const MELODIES_TIER2 = {
     character: null,
   },
 
-  // ---- round 2 of authoring: a spread wide enough to judge tier 2 by ear ----
+  // ---- second authoring pass: a spread wide enough to judge tier 2 by ear ----
   // meters 3/4, 6/8, 2/4, 2/2, 5/4 alongside 4/4; tempos 70-175; both modes;
   // diatonic loops and chromatic ones (where the chord's own tones are written
-  // as DECLARED colour — 'b<n>'/'#<n>' — which the guard lets stand, D26).
+  // as DECLARED colour — 'b<n>'/'#<n>' — which the guard lets stand).
 
   // Abm7 Abm7 Dbm7 Dbm (Ab:minor) — lazy jazz fall, answered lower, a rising
   // line over the iv7, settling on the fifth.
@@ -158,8 +158,8 @@ export const MELODIES_TIER2 = {
   // downbeat of each pulse; the IV bar's major third written as colour ('#5').
   // The cadence bar turns UP to the third of the bIII rather than descending
   // past it: NGAHHH's accompaniment is a bare bass line with no thirds and no
-  // sevenths anywhere, so the B chord it walks to is a plain triad (D45 pulled
-  // the invented ^7 off it) and the old descent's last note was its maj7.
+  // sevenths anywhere, so the B chord it walks to is a plain triad (the transcriber's
+  // evidence gate pulled the invented ^7 off it) and the old descent's last note was its maj7.
   ut_ngahhh_p3: {
     for: 'ut_ngahhh_p3', style: 'toby-fox', pack: 'undertale',
     provenance: 'authored-tier2', author: 'claude', ratified: false, needsEar: true,
@@ -266,7 +266,7 @@ export const MELODIES_TIER2 = {
     character: null,
   },
   // Gm7 | Dm | Bb^7 | Am, twice (D:minor, 4/4, 114bpm) — noble march. Rewritten
-  // for D45: the old spec was authored against a Bb2/D7 loop that turned out to
+  // after a transcriber fix: the old spec was authored against a Bb2/D7 loop that turned out to
   // be a mislabelling, and the loop finder now lands on this one instead. Rising
   // arpeggio through the first half, stepwise fall off the peak in the second,
   // both halves closing on the natural-minor dominant.
@@ -339,7 +339,7 @@ export const MELODIES_TIER2 = {
   // Bb Fm7 Ab Gm7 (Bb:major) — bright and chatty; the same X-Y-X-Z chatter
   // shape in every bar, re-voiced per chord. Bar 2 used to sit on a chromatic
   // A^7 written as declared colour; that chord was the Ab->A->Bb bass walk the
-  // labeller mistook for a harmony (D45 — this is the card Ethan heard go
+  // labeller mistook for a harmony (this card was flagged by ear as
   // wrong), so the bar now takes the bVII's own tones and the A naturals go.
   ut_dating_start_p3: {
     for: 'ut_dating_start_p3', style: 'toby-fox', pack: 'undertale',

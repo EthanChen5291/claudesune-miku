@@ -1,9 +1,9 @@
-// r36 — REAL Japanese lyrics, written from grammar + vocabulary and BOUND to
-// the melody (his "currently, our vocaloid produces random japanese syllables.
+// REAL Japanese lyrics, written from grammar + vocabulary and BOUND to
+// the melody (requirement: "currently, our vocaloid produces random japanese syllables.
 // it should actually produce real japanese lyrics, of course with parts bound
 // to the melody").
 //
-// What the r34 pool did: pick words by hash until the mora count was met, so
+// What the earlier word pool did: pick words by hash until the mora count was met, so
 // a line read "ka ze ga a sa wa ta shi" — words, not a sentence, and the word
 // boundaries fell wherever the count ran out, across rests and off the held
 // notes. What this module does instead:
@@ -17,7 +17,7 @@
 //      ichidan / kuru / au: dictionary, -te, -ta, -tai, -nai, volitional,
 //      -teru), so "kimi no koe ga hibiku" and "sora o koete ikou" are the
 //      grammar's output, not stored lines. NOTHING IN THIS FILE IS A LINE FROM
-//      A SONG (D137's "patterns yes, tunes no", on the text side): only single
+//      A SONG ("patterns yes, tunes no", on the text side): only single
 //      words and ordinary set phrases (arigatou, mou ichido) are stored.
 //
 //   2. BOUND TO THE MELODY. A phrase is cut into SEGMENTS at its rests (any
@@ -29,7 +29,7 @@
 //      vowel HELD over its last note (a chōon, 'ー' — what a singer does with a
 //      long note), never by a stray syllable. A phrase whose final note is long
 //      may take a line-ending particle (yo / ne / sa) on that note. Every note
-//      still takes exactly one mora (the r36 melisma law: `melismaUnder` 0).
+//      still takes exactly one mora (the melisma rule: `melismaUnder` 0).
 //
 //   3. THE FORM WRITES THE REFRAIN. With the page's `sections` on the score
 //      (letter, role, bars — vocal pages only), a CHORUS phrase is keyed by its
@@ -37,7 +37,7 @@
 //      (re-bound to that statement's rhythm; a fresh variant only when the
 //      sentence cannot be re-bound); a VERSE statement is keyed by statement,
 //      so verse 2 has new words over verse 1's tune; a bridge is its own. With
-//      no sections (songs.html), the r34 contour key stands in.
+//      no sections (songs.html), the contour key stands in.
 //
 //   4. THE PROMPT PICKS THE WORDS. The environment, the emotion and the
 //      description's own nouns (rain, station, fireworks, robot, mirror …) map
@@ -53,7 +53,7 @@
 // vowel on a new note; を is sung [oo]). Kana is derived from the moras
 // (hiragana; loanwords too — the voice sings hiragana anyway).
 //
-//   5. NOT ALWAYS WORDS (his "it doesnt have to always be lyrics though. like
+//   5. NOT ALWAYS WORDS (requested: "it doesnt have to always be lyrics though. like
 //      sometimes it could be la la la or meow meow meow etc - depends on the
 //      genre and user wants"). A VOCALISE is a mode with a SET (la / na / oh /
 //      hum / nyan / meow / doo / pa / babble) chosen by the description's own
@@ -67,7 +67,7 @@
 //      note holds the vowel, the chorus tag returns with the refrain.
 //
 // Determinism: a pure function of (seed, phrase key, theme). Word choice is a
-// hash-rotated POOL (D95): adding a word re-rolls unpinned lines. Nothing here
+// hash-rotated POOL: adding a word re-rolls unpinned lines. Nothing here
 // reaches the judged instrumental pages; the lines land only in a song's
 // vocal score.
 
@@ -314,7 +314,7 @@ export function themeTags(theme = {}) {
 
 // ---- vocalise -----------------------------------------------------------------------
 // a set = a cell of moras repeated over the segment; `hold` = a long note may
-// hold the vowel; `gloss` for the sheet. 'babble' is the r34 pool (words with
+// hold the vowel; `gloss` for the sheet. 'babble' is the earlier word pool (words with
 // no grammar) — the one place it is the right tool: a tongue-twister jingle.
 export const VOCALISE_SETS = {
   la: { cell: ['la'], alt: [['la', 'la', 'la', 'ー']], gloss: 'la la la', hold: true },
@@ -716,7 +716,7 @@ export function writeLyrics(score, { seed = score.name ?? 'song', melismaUnder =
   const hookOn = plan.mode === 'mixed' && (fnv(`${seed}|vochook`) % 1000) / 1000 < plan.rate;
   // The TAG is the LAST line of a chorus or bridge statement — never a whole
   // section: tagging every bridge line put 8 of 16 lines wordless on two songs
-  // (the r34-lead pages call every letter past B a bridge, so C+D is half the
+  // (the vocal-lead pages call every letter past B a bridge, so C+D is half the
   // song). Capped at a third of the phrases, so a hook stays a hook.
   const cap = Math.max(1, Math.ceil(phrases.length / 3));
   const tagged = new Set();

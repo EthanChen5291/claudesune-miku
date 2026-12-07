@@ -1,4 +1,4 @@
-// src/index.js — the PUBLIC package surface (r38 packaging).
+// src/index.js — the PUBLIC package surface.
 //
 // WHY THIS FILE EXISTS. src/cli.js ends in `main().catch(...)`, so importing it
 // RUNS the CLI. It can be a `bin`, never the module entry. This is the entry.
@@ -18,9 +18,10 @@
 //     vendor/vocal/rvc-models is not licensable at all.
 //   - src/lib/sample-pack-def.js. Seven of its rows (md_*) are the commercial
 //     Miraleste kit and cannot be redistributed.
-//   - scripts/audition-songs.mjs, the full prompt->song generator. It is a
-//     10k-line PAGE BUILDER carrying every per-song pin in SONG_OPTS, not a
-//     library function. Exposing it as an API is its own piece of work; until
+//   - scripts/audition-songs.mjs (entry) plus scripts/audition/ (build-song.mjs,
+//     experiment-pages.mjs, page-template.mjs, default-songs.mjs), the full
+//     prompt->song generator. It is a ~12k-line PAGE BUILDER carrying every
+//     per-song pin in SONG_OPTS, not a library function. Exposing it as an API is its own piece of work; until
 //     then consumers drive the four stages below the way cli.js `generate`
 //     does, which is the path that is actually exercised by the test suite.
 //
@@ -36,8 +37,8 @@ export { compile } from './compiler/compile.js';
 export { makeBindFn, makeTransitionFn } from './binder/adapter.js';
 
 // --- stage 3: measurement. The most reusable thing in the repo: it evaluates
-// Strudel source to timed events, which is how every claim in DECISIONS.md was
-// checked. `evaluateSong` + `hapsByLabel` are the documented probe pattern. ---
+// Strudel source to timed events, which is how the engine's measured claims
+// are checked. `evaluateSong` + `hapsByLabel` are the documented probe pattern. ---
 export { verifySong, checkEdit } from './harness/index.js';
 export { evaluateSong, hapsByLabel, songHaps } from './harness/evaluate.js';
 

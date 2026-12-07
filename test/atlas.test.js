@@ -1,4 +1,4 @@
-// D35: the Pattern Atlas — generated feature records, sections, neighborhoods,
+// The Pattern Atlas — generated feature records, sections, neighborhoods,
 // and the hand-curated Undertale context axis.
 
 import test from 'node:test';
@@ -15,7 +15,7 @@ import { UNDERTALE_CONTEXT } from '../src/lib/undertale-context.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
-test('D35: every progression across all pools has a record, a section, and neighbors', () => {
+test('every progression across all pools has a record, a section, and neighbors', () => {
   for (const name of Object.keys(ALL_PROGRESSIONS)) {
     const r = ATLAS.progressions[name];
     assert.ok(r, `${name} missing from the atlas`);
@@ -26,7 +26,7 @@ test('D35: every progression across all pools has a record, a section, and neigh
   assert.equal(Object.keys(ATLAS.progressions).length, Object.keys(ALL_PROGRESSIONS).length);
 });
 
-test('D35: sections are real groupings, not one giant bucket', () => {
+test('sections are real groupings, not one giant bucket', () => {
   for (const [kind, secs] of Object.entries(ATLAS_SECTIONS)) {
     const pools = new Map();
     for (const s of Object.values(secs)) {
@@ -40,7 +40,7 @@ test('D35: sections are real groupings, not one giant bucket', () => {
   }
 });
 
-test('D35: the anti-copy-paste contract — retrieval returns a family', () => {
+test('the anti-copy-paste contract — retrieval returns a family', () => {
   const hood = neighborhood('progressions', 'ut_megalovania_p1', 'vibe');
   assert.ok(Array.isArray(hood) && hood.length >= 2, 'a neighborhood is plural');
   assert.ok(!hood.includes('ut_megalovania_p1'), 'an entry is not its own neighbor');
@@ -50,14 +50,14 @@ test('D35: the anti-copy-paste contract — retrieval returns a family', () => {
   assert.throws(() => pickFrom([], 1));
 });
 
-test('D35: vibe features read the harmony honestly (Megalovania as ground truth)', () => {
+test('vibe features read the harmony honestly (Megalovania as ground truth)', () => {
   const v = ATLAS.progressions.ut_megalovania_p1.vibe;
   assert.equal(v.family, 'minor');
   assert.equal(v.rootMotion.step, 1); // the D-C-B-Bb lament walks entirely by step
   assert.equal(v.cadence, 'loop');
 });
 
-test('D35: uncurated songs stay honestly empty (empty beats invented)', () => {
+test('uncurated songs stay honestly empty (empty beats invented)', () => {
   for (const [song, c] of Object.entries(UNDERTALE_CONTEXT)) {
     if (c.role === null) {
       assert.ok(/not curated/.test(c.notes ?? ''), `${song}: null role needs the not-curated note`);
@@ -66,7 +66,7 @@ test('D35: uncurated songs stay honestly empty (empty beats invented)', () => {
   }
 });
 
-test('D35: sectionOf and neighborhood throw on unknown entries', () => {
+test('sectionOf and neighborhood throw on unknown entries', () => {
   assert.throws(() => sectionOf('progressions', 'nope'));
   assert.throws(() => neighborhood('figures', 'nope'));
   const s = sectionOf('figures', Object.keys(ATLAS.figures)[0]);

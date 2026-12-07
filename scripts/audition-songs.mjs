@@ -25,22 +25,20 @@ for (const [name, tid, expr, bpm, beats, totalBars] of CHECKS) {
   checked++;
 }
 
-// D81: songs with an HQ render (audition/hq/<name>.wav, scripts/render-hq.mjs)
+// Songs with an HQ render (audition/hq/<name>.wav, scripts/render-hq.mjs)
 // get an hq flag — the page offers the same HQ playback mode as videolab
 for (const s of songs) s.hq = existsSync(join(OUT, 'hq', `${s.name}.wav`));
-// Vocal tier (r34): a song with audition/hq/<name>.withvocal.wav (scripts/
+// Vocal tier: a song with audition/hq/<name>.withvocal.wav (scripts/
 // render-vocal.mjs — the tune sung by a DiffSinger voice, timbre-converted
 // with RVC, laid over the HQ mix) gets a vocal flag; the page's "Vocal"
 // toggle swaps it in when HQ mode is on. The field is only SET when the file
 // exists, so songs without a vocal render keep their DATA byte-identical.
 for (const s of songs) if (existsSync(join(OUT, 'hq', `${s.name}.withvocal.wav`))) s.vocal = true;
-// r41/D146 — THE PLAY SIGNATURE, AND WHETHER THE RENDER STILL MATCHES IT.
-// His ask was the CHANGED badge; this is the half of it I missed first time,
-// and missing it cost him a whole export. The badge tracks the MIX, but HQ mode
-// plays a WAV, and a wav can be older than the mix it was rendered from — which
-// is exactly what happened between his two serious exports: HQ on played 12:17
-// audio against a 14:32 page, so half his notes were about a build that no
-// longer existed and two repeated a complaint I had already fixed.
+// THE PLAY SIGNATURE, AND WHETHER THE RENDER STILL MATCHES IT.
+// The CHANGED badge tracks the MIX, but HQ mode plays a WAV, and a wav can be
+// older than the mix it was rendered from: with HQ on, a page can play audio
+// from an earlier build, so listening notes end up describing a build that no
+// longer exists.
 //
 // `render-vocal.mjs` writes the page's own `sig` to <name>.mixsig when it
 // renders. One definition of the signature, computed here and consumed there,
@@ -49,12 +47,12 @@ for (const s of songs) {
   s.sig = fnv(`${s.mix}|${s.mixInstrumental ?? ''}|${(s.drums ?? []).join('|')}`).toString(36);
   if (!s.hq) continue;
   const sigPath = join(OUT, 'hq', `${s.name}.mixsig`);
-  // no sidecar at all = a render from before r41: unknown, not stale. Claiming
+  // no sidecar at all = a render from before signatures existed: unknown, not stale. Claiming
   // staleness we cannot prove would cry wolf on every older page.
   if (!existsSync(sigPath)) continue;
   if (readFileSync(sigPath, 'utf8').trim() !== s.sig) s.hqStale = true;
 }
-// r36 — the LYRIC SHEET: a vocal-suite song whose exported score carries the
+// The LYRIC SHEET: a vocal-suite song whose exported score carries the
 // writer's lines (src/lib/lyrics-ja-writer.js: kana / romaji / gloss per
 // 2-bar phrase, keyed by section) shows them on its card. Read from the score
 // file only, set only when it exists and only on vocal-suite songs — the
@@ -67,7 +65,7 @@ for (const s of songs) {
     const sc = JSON.parse(readFileSync(p, 'utf8'));
     if (sc.lyricMode !== 'ja' || !Array.isArray(sc.lyrics) || !sc.lyrics.some((l) => l.kana)) continue;
     s.lyricSheet = sc.lyrics.map((l) => ({ t: +l.start.toFixed(1), s: l.section ?? '', k: l.kana ?? '', r: l.romaji ?? l.text, g: l.gloss ?? '', f: l.refrain ? 'r' : l.variant ? 'v' : '', v: l.vocalise ?? '' }));
-    // r36 — the vocalise plan (his "it doesnt have to always be lyrics"): which
+    // the vocalise plan (listening note: "it doesnt have to always be lyrics"): which
     // set, chosen how, and where it lands
     if (sc.vocalise) s.lyricVoc = `${sc.vocalise.mode}${sc.vocalise.set ? ` · ${sc.vocalise.set}` : ''} · ${sc.vocalise.hook} · ${sc.vocalise.why}`;
   } catch { /* a half-written score mid-render: no sheet this build */ }
@@ -81,10 +79,9 @@ mkdirSync(OUT, { recursive: true });
 // array would append 16 unjudged cards to the judged baseline. The comparison
 // mode writes its own JSON (above) and leaves songs.html alone.
 if (SUITE) {
-  // Same card UI as the judged page — he judges these the way he judges
-  // everything — but rekeyed so a paste from here can never be imported as a
-  // judged-suite export, and so its localStorage cannot collide with his
-  // in-progress verdicts on songs.html.
+  // Same card UI as the judged page, but rekeyed so a paste from here can never
+  // be imported as a judged-suite export, and so its localStorage cannot collide
+  // with in-progress verdicts on songs.html.
   //
   // ONLY the su_* songs. `buildSong` appends to the shared `songs` array, so the
   // page built above carries all 47 judged cards as well; rendering that would
@@ -95,7 +92,7 @@ if (SUITE) {
     .replace(/motif-engine:song-notes/g, 'motif-engine:suite-notes')
     .replace(/motif-engine:song-cards/g, 'motif-engine:suite-cards')
     .replace("page: 'songs'", "page: 'r23-suite'")
-    .replace('<title>vibe songs — audition</title>', '<title>r23 suite — everything wired</title>');
+    .replace('<title>vibe songs — audition</title>', '<title>suite — everything wired</title>');
   writeFileSync(join(OUT, 'suite.html'), suiteHtml);
   const inl = suiteHtml.slice(suiteHtml.lastIndexOf('<script>') + 8, suiteHtml.lastIndexOf('</script>'));
   acorn.parse(inl, { ecmaVersion: 'latest' });
@@ -110,7 +107,7 @@ if (SUITE) {
     .replace(/motif-engine:song-notes/g, 'motif-engine:chordcam-notes')
     .replace(/motif-engine:song-cards/g, 'motif-engine:chordcam-cards')
     .replace("page: 'songs'", "page: 'r26-chordcam'")
-    .replace('<title>vibe songs — audition</title>', '<title>r26 — songs on the @ChordCamera progressions</title>');
+    .replace('<title>vibe songs — audition</title>', '<title>songs on the @ChordCamera progressions</title>');
   writeFileSync(join(OUT, 'chordcam.html'), ccHtml);
   const inl2 = ccHtml.slice(ccHtml.lastIndexOf('<script>') + 8, ccHtml.lastIndexOf('</script>'));
   acorn.parse(inl2, { ecmaVersion: 'latest' });
@@ -121,7 +118,7 @@ if (SUITE) {
     .replace(/motif-engine:song-notes/g, 'motif-engine:reels-notes')
     .replace(/motif-engine:song-cards/g, 'motif-engine:reels-cards')
     .replace("page: 'songs'", "page: 'r31-reels'")
-    .replace('<title>vibe songs — audition</title>', '<title>r31 — the reel layer patterns, recombined</title>');
+    .replace('<title>vibe songs — audition</title>', '<title>the reel layer patterns, recombined</title>');
   writeFileSync(join(OUT, 'reels.html'), rlHtml);
   const inl6 = rlHtml.slice(rlHtml.lastIndexOf('<script>') + 8, rlHtml.lastIndexOf('</script>'));
   acorn.parse(inl6, { ecmaVersion: 'latest' });
@@ -138,7 +135,7 @@ if (SUITE) {
     .replace(/motif-engine:songs-hq/g, 'motif-engine:vocal-hq')
     .replace(/motif-engine:songs-vocal/g, 'motif-engine:vocal-vocal')
     .replace("page: 'songs'", "page: 'r34-vocal'")
-    .replace('<title>vibe songs — audition</title>', '<title>r34 — the vocal suite</title>');
+    .replace('<title>vibe songs — audition</title>', '<title>the vocal suite</title>');
   writeFileSync(join(OUT, 'vocal.html'), vxHtml);
   const inlv = vxHtml.slice(vxHtml.lastIndexOf('<script>') + 8, vxHtml.lastIndexOf('</script>'));
   acorn.parse(inlv, { ecmaVersion: 'latest' });
@@ -152,7 +149,7 @@ if (SUITE) {
     .replace(/motif-engine:song-cards/g, 'motif-engine:vocaloid-cards')
     .replace(/motif-engine:songs-vocal/g, 'motif-engine:vocaloid-vocal')
     .replace("page: 'songs'", "page: 'r35-vocaloid'")
-    .replace('<title>vibe songs — audition</title>', '<title>r35 — the Vocaloid suite (description prompts)</title>');
+    .replace('<title>vibe songs — audition</title>', '<title>the Vocaloid suite (description prompts)</title>');
   writeFileSync(join(OUT, 'vocaloid.html'), voHtml);
   const inlvo = voHtml.slice(voHtml.lastIndexOf('<script>') + 8, voHtml.lastIndexOf('</script>'));
   acorn.parse(inlvo, { ecmaVersion: 'latest' });
@@ -166,7 +163,7 @@ if (SUITE) {
     .replace(/motif-engine:song-cards/g, 'motif-engine:band-cards')
     .replace(/motif-engine:songs-vocal/g, 'motif-engine:band-vocal')
     .replace("page: 'songs'", "page: 'r37-band'")
-    .replace('<title>vibe songs — audition</title>', '<title>r37 — the band page (scene prompts, sung, written kits)</title>');
+    .replace('<title>vibe songs — audition</title>', '<title>the band page (scene prompts, sung, written kits)</title>');
   writeFileSync(join(OUT, 'band.html'), bdHtml);
   const inlbd = bdHtml.slice(bdHtml.lastIndexOf('<script>') + 8, bdHtml.lastIndexOf('</script>'));
   acorn.parse(inlbd, { ecmaVersion: 'latest' });
@@ -180,7 +177,7 @@ if (SUITE) {
     .replace(/motif-engine:song-cards/g, 'motif-engine:serious-cards')
     .replace(/motif-engine:songs-vocal/g, 'motif-engine:serious-vocal')
     .replace("page: 'songs'", "page: 'r40-serious'")
-    .replace('<title>vibe songs — audition</title>', '<title>r40 — serious songs (the layer stack, the slow theme)</title>');
+    .replace('<title>vibe songs — audition</title>', '<title>serious songs (the layer stack, the slow theme)</title>');
   writeFileSync(join(OUT, 'serious.html'), srHtml);
   const inlsr = srHtml.slice(srHtml.lastIndexOf('<script>') + 8, srHtml.lastIndexOf('</script>'));
   acorn.parse(inlsr, { ecmaVersion: 'latest' });
@@ -188,12 +185,12 @@ if (SUITE) {
   console.log(`wrote audition/serious.html — ${built.length} songs, page script parses clean, ${(inlsr.length / 1024).toFixed(0)} KB`);
   for (const b of built) console.log(`   ${b.name.padEnd(14)} ${String(b.bpm).padStart(3)}bpm ${String(b.key).padEnd(9)} ${b.totalBars}b  ${b.parsed}`);
 } else if (MIXLAB_PAGE) {
-  // r43 — the combination lab's DATA is not a list of mixes, it is a list of
+  // The combination lab's DATA is not a list of mixes, it is a list of
   // BEDS each carrying its layers as separate expressions. The page stacks the
   // ticked ones at listen time; `mix` is never played here and is not emitted,
   // which is also what keeps the file from being several megabytes.
   const ML_GROUPS = {
-    cell: { what: 'the mid-register ostinato you named in r42 — “the one where it’s rising and repeating”, and every variation of it', voice: 'vsco_cello (the VSCO section, same samples the renderer uses — not the browser soundfont)' },
+    cell: { what: 'the mid-register ostinato named on the pattern lab — “the one where it’s rising and repeating”, and every variation of it', voice: 'vsco_cello (the VSCO section, same samples the renderer uses — not the browser soundfont)' },
     bass: { what: 'the low layer — “they also do the bass too in the attack on titan”, plus the four lines that answer “can also have its own melody”', voice: 'vsco_bass (the VSCO contrabass, same samples the renderer uses)' },
     riff: { what: 'the upper-mid driving figure: gallops, motors, runs', voice: 'gm_electric_guitar_muted (the staccato you liked)' },
     stabs: { what: 'chords that ANSWER rather than accompany — short, on the beat, brass', voice: 'gm_french_horn' },
@@ -242,18 +239,18 @@ if (SUITE) {
       const expr = S.solos[`_sr_${e.id}`];
       if (!expr) { console.log(`  ${S.name}: layer ${e.id} NOT CAST`); continue; }
       const F = e.kind === 'figure' ? SERIOUS_FIGURES[e.fig] : null;
-      // r44 VERIFY CATCH: the chip printed the FIGURE ROW's octave while the
-      // binder seats the layer at the ENTRY's (`e.octave`), so 117 cards read
-      // "octave 2" for a layer realized an octave higher — measured at a +12.0
+      // The chip prints the ENTRY's octave (`e.octave`), because that is where
+      // the binder seats the layer. Printing the FIGURE ROW's octave made 117
+      // cards read "octave 2" for a layer realized an octave higher — a +12.0
       // median on 9 of 9 beds, and on exactly the +8ve violin group that exists
-      // to answer his "along with cello there should also be a repeat on violin
-      // like an octave up". The chip said the double was in the cell's octave.
+      // to answer the request "along with cello there should also be a repeat on
+      // violin like an octave up": the chip said the double was in the cell's octave.
       const stat = F
-        ? `${Math.round((F.onsets.length / F.bars) * 10) / 10} onsets/bar · ${F.bars}-bar figure · octave ${e.octave ?? F.octave} · ${F.invented ? 'HIS ASK' : 'MEASURED'}`
+        ? `${Math.round((F.onsets.length / F.bars) * 10) / 10} onsets/bar · ${F.bars}-bar figure · octave ${e.octave ?? F.octave} · ${F.invented ? 'REQUESTED' : 'MEASURED'}`
         : 'the theme itself, shifted';
       push(e.id, groupOf(e.id), ML_LABEL[e.id] ?? e.id, F ? F.source : 'the tune doubled — the same line at a fixed interval, never a new rhythm', stat, expr);
     }
-    // r43 VERIFY CATCH, and this lab found it on its first build: the THIRD
+    // Known issue, found on this lab's first build: the THIRD
     // BELOW is sometimes a SIXTH ABOVE. Measured across the nine beds, 0-22% of
     // its shared onsets sit above the lead, and every one of them is exactly
     // (the correct third below) + 12 — the writer's degree shift wraps inside
@@ -261,9 +258,9 @@ if (SUITE) {
     // numbers are bit-identical with gm_bassoon (range [2,4]) in place of
     // gm_viola ([3,5]). serious.html shows 0% only because theme3 enters late
     // there and never covers the bars where the tune dips. Left in with the
-    // caveat on the chip rather than silently dropped — it is one of his
-    // measured support devices, and a layer he judges badly for a reason that
-    // is not the pattern is worse than one he judges knowing.
+    // caveat on the chip rather than silently dropped — it is one of the
+    // measured support devices, and a layer judged badly for a reason that is
+    // not the pattern is worse than one judged with the caveat known.
     const t3 = layers.find((l) => l.id === 'theme3');
     if (t3) t3.what += ' — CAVEAT: a known engine bug puts this a sixth ABOVE the tune on a few notes per song (the degree shift wraps); judge the DEVICE, not those notes';
     push('acc_engine', 'acc', 'the engine’s own harmony hand', 'not the chorale — this is the accompaniment the generator writes for every song, here on the piano rather than the electric piano', '', S.solos._acc_mix ?? S.solos._acc);
@@ -289,11 +286,11 @@ if (SUITE) {
     .replace(/motif-engine:song-cards/g, 'motif-engine:cells-cards')
     .replace(/motif-engine:songs-vocal/g, 'motif-engine:cells-vocal')
     .replace("page: 'songs'", "page: 'r42-cells'")
-    .replace('<title>vibe songs — audition</title>', '<title>r42 — the pattern lab (the cell, the bass, one variable a card)</title>')
-    // the page's own header, so what he is listening FOR is on screen: one bed,
+    .replace('<title>vibe songs — audition</title>', '<title>the pattern lab (the cell, the bass, one variable a card)</title>')
+    // the page's own header, so what the listener is listening FOR is on screen: one bed,
     // one figure per card, and the tested layer alone for the first eight bars
     .replace('<h1>vibe songs — 10 environmental + emotional prompts</h1>',
-      '<h1>r42 — the pattern lab: 23 cards, one variable each</h1>')
+      '<h1>the pattern lab: 23 cards, one variable each</h1>')
     .replace(/each song: varied click-kept harmony[\s\S]*?b-52's note/,
       'ONE bed on every card — same key, tempo, harmony, kit and tune — with exactly ONE figure swapped. '
       + 'The layer under test plays ALONE for the first 8 bars (the way attack on titan introduces its own cell), '
@@ -316,7 +313,7 @@ if (SUITE) {
     .replace(/motif-engine:song-cards/g, 'motif-engine:vocarock-cards')
     .replace(/motif-engine:songs-vocal/g, 'motif-engine:vocarock-vocal')
     .replace("page: 'songs'", "page: 'r38-vocarock'")
-    .replace('<title>vibe songs — audition</title>', '<title>r38 — the Vocaloid form (verse/chorus loops, line/block figures, a bass, an intro riff)</title>');
+    .replace('<title>vibe songs — audition</title>', '<title>the Vocaloid form (verse/chorus loops, line/block figures, a bass, an intro riff)</title>');
   writeFileSync(join(OUT, 'vocarock.html'), vrHtml);
   const inlvr = vrHtml.slice(vrHtml.lastIndexOf('<script>') + 8, vrHtml.lastIndexOf('</script>'));
   acorn.parse(inlvr, { ecmaVersion: 'latest' });
@@ -330,7 +327,7 @@ if (SUITE) {
     .replace(/motif-engine:song-cards/g, 'motif-engine:vocalab-cards')
     .replace(/motif-engine:songs-vocal/g, 'motif-engine:vocalab-vocal')
     .replace("page: 'songs'", "page: 'r35-vocalab'")
-    .replace('<title>vibe songs — audition</title>', '<title>r35 — the vocal lab (one variable per card, sung)</title>');
+    .replace('<title>vibe songs — audition</title>', '<title>the vocal lab (one variable per card, sung)</title>');
   writeFileSync(join(OUT, 'vocalab.html'), vlHtml);
   const inlvl = vlHtml.slice(vlHtml.lastIndexOf('<script>') + 8, vlHtml.lastIndexOf('</script>'));
   acorn.parse(inlvl, { ecmaVersion: 'latest' });
@@ -343,7 +340,7 @@ if (SUITE) {
     .replace(/motif-engine:song-notes/g, 'motif-engine:energy-notes')
     .replace(/motif-engine:song-cards/g, 'motif-engine:energy-cards')
     .replace("page: 'songs'", "page: 'r30-energy'")
-    .replace('<title>vibe songs — audition</title>', '<title>r30 — his labels, served at a higher energy</title>');
+    .replace('<title>vibe songs — audition</title>', '<title>the labelled songs, served at a higher energy</title>');
   writeFileSync(join(OUT, 'energy.html'), enHtml);
   const inl5 = enHtml.slice(enHtml.lastIndexOf('<script>') + 8, enHtml.lastIndexOf('</script>'));
   acorn.parse(inl5, { ecmaVersion: 'latest' });
@@ -360,7 +357,7 @@ if (SUITE) {
     .replace(/motif-engine:song-notes/g, 'motif-engine:layerstack-notes')
     .replace(/motif-engine:song-cards/g, 'motif-engine:layerstack-cards')
     .replace("page: 'songs'", "page: 'r28-layerstack'")
-    .replace('<title>vibe songs — audition</title>', '<title>r28 — the layer stack, all seven reel rules</title>');
+    .replace('<title>vibe songs — audition</title>', '<title>the layer stack, all seven reel rules</title>');
   writeFileSync(join(OUT, 'layerstack.html'), lsHtml);
   const inl4 = lsHtml.slice(lsHtml.lastIndexOf('<script>') + 8, lsHtml.lastIndexOf('</script>'));
   acorn.parse(inl4, { ecmaVersion: 'latest' });
@@ -383,7 +380,7 @@ if (SUITE) {
     .replace(/motif-engine:song-notes/g, 'motif-engine:vanriver-notes')
     .replace(/motif-engine:song-cards/g, 'motif-engine:vanriver-cards')
     .replace("page: 'songs'", "page: 'r27-vanriver'")
-    .replace('<title>vibe songs — audition</title>', '<title>r27 — songs on the @vanrivermusic progressions</title>');
+    .replace('<title>vibe songs — audition</title>', '<title>songs on the @vanrivermusic progressions</title>');
   writeFileSync(join(OUT, 'vanriver.html'), vrHtml);
   const inl3 = vrHtml.slice(vrHtml.lastIndexOf('<script>') + 8, vrHtml.lastIndexOf('</script>'));
   acorn.parse(inl3, { ecmaVersion: 'latest' });

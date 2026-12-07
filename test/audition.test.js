@@ -2,7 +2,7 @@
 // they get executed: load each page's inline script under a DOM shim, click every
 // tab and a card in each, and put the emitted Strudel source through the engine's
 // own evaluator. A page that renders but cannot play is the failure mode this
-// catches (and did catch — see D29).
+// catches (and has caught before).
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -37,12 +37,12 @@ async function playable(code) {
   return haps.haps.length;
 }
 
-test('audition pages: a blocked bundle host falls back to a mirror (D52)', async () => {
+test('audition pages: a blocked bundle host falls back to a mirror', async () => {
   const { WEB_BUNDLE_URLS } = await import('../scripts/audition-runtime.js');
   assert.ok(WEB_BUNDLE_URLS.length >= 2, 'the bundle needs at least one mirror');
   assert.ok(WEB_BUNDLE_URLS.some((u) => u.includes('unpkg.com')));
   assert.ok(WEB_BUNDLE_URLS.some((u) => u.includes('jsdelivr')));
-  // all mirrors must name the same pinned version (D1), or a fallback silently
+  // all mirrors must name the same pinned version, or a fallback silently
   // swaps the engine underneath the page
   const versions = new Set(WEB_BUNDLE_URLS.map((u) => /@strudel\/web@([^/]+)/.exec(u)[1]));
   assert.equal(versions.size, 1, `mirrors disagree on version: ${[...versions].join(', ')}`);
@@ -52,10 +52,10 @@ test('audition pages: a blocked bundle host falls back to a mirror (D52)', async
 });
 
 // ---------------------------------------------------------------------------
-// D48: the General MIDI bank has to actually load.
+// The General MIDI bank has to actually load.
 // ---------------------------------------------------------------------------
 
-test('D48: every bare import in the soundfont module is repointed at a real URL', () => {
+test('soundfonts: every bare import in the soundfont module is repointed at a real URL', () => {
   // @strudel/soundfonts ships unbundled. A browser cannot resolve "@strudel/core",
   // so a plain import() throws and every gm_* voice degrades to the triangle
   // fallback — 43 instruments that all sound like one synth.
@@ -78,7 +78,7 @@ test('D48: every bare import in the soundfont module is repointed at a real URL'
   assert.equal(specs.filter((s) => s === 'blob:sfumato').length, 2);
 });
 
-test('D48: an unknown new dependency is reported, not silently half-imported', () => {
+test('soundfonts: an unknown new dependency is reported, not silently half-imported', () => {
   const shims = { sfumato: 'blob:sfumato' };
   for (const spec of Object.keys(SHIM_EXPORTS)) shims[spec] = 'blob:shim';
   assert.throws(
@@ -89,7 +89,7 @@ test('D48: an unknown new dependency is reported, not silently half-imported', (
   assert.ok(rewriteSoundfontSource('import { a } from "./local.js";\nimport { b } from "https://x/y.mjs";', shims));
 });
 
-test('D48: the shim re-exports exactly what the module imports, off the LIVE instance', () => {
+test('soundfonts: the shim re-exports exactly what the module imports, off the LIVE instance', () => {
   // registering a sound into a second copy of @strudel/webaudio writes it to a
   // registry the running scheduler never reads, so the shim must resolve to the
   // already-loaded bundle rather than to another download of the package
@@ -100,7 +100,7 @@ test('D48: the shim re-exports exactly what the module imports, off the LIVE ins
   }
 });
 
-test('D48 addendum: soundfont2 is reached through its UMD global, not its exports', () => {
+test('soundfonts: soundfont2 is reached through its UMD global, not its exports', () => {
   // soundfont2's package.json points "module" at a UMD bundle with no export
   // statements in it, so every CDN autobuild yields a module with a default and
   // nothing named — and the browser refuses sfumato with "Importing binding
@@ -115,15 +115,15 @@ test('D48 addendum: soundfont2 is reached through its UMD global, not its export
   assert.ok(SOUNDFONT2_EXPORTS.includes('DEFAULT_GENERATOR_VALUES'), 'the binding that broke must stay covered');
 });
 
-test('D48 addendum: the whole dependency chain is fetched, with mirrors at every hop', () => {
+test('soundfonts: the whole dependency chain is fetched, with mirrors at every hop', () => {
   for (const urls of [SFUMATO_URLS, SOUNDFONT2_URLS]) {
     assert.ok(urls.length >= 2, 'every hop needs a mirror — one flaky host must not mean one synth');
     assert.equal(new Set(urls.map((u) => new URL(u).host)).size, urls.length, 'mirrors must be on distinct hosts');
   }
 });
 
-// ── the r15 ear-test page (D95) ───────────────────────────────────────────
-// It is the only page whose whole point is that Ethan can PLAY each option
+// ── the ear-test page ─────────────────────────────────────────────────────
+// It is the only page whose whole point is that the listener can PLAY each option
 // before answering, so a demo that renders but cannot sound is the exact
 // failure this catches. The generator already re-evaluates every snippet at
 // build time; this proves the browser path — click handler, sound

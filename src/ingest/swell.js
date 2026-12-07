@@ -1,4 +1,4 @@
-// The de-swell measurement, shared by the two builders that need it (r43).
+// The de-swell measurement, shared by the two builders that need it.
 //
 // It lived inside scripts/build-sfz.mjs, and build-sample-pack.mjs importing it
 // from there re-ran that script's whole top-level body as a side effect — a
@@ -6,7 +6,7 @@
 // moved, but a build step that rebuilds an unrelated tier when imported is a
 // trap waiting for the day the library underneath it changes.
 //
-// WHY IT EXISTS (r35/D138, his cards): "starts really soft and then becomes
+// WHY IT EXISTS (listening notes on the cards): "starts really soft and then becomes
 // really loud over time rather than more flowy", "violin much too loud".
 import { execFileSync } from 'node:child_process';
 

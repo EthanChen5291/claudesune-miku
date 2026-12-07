@@ -2,11 +2,11 @@ import { RUNTIME_JS } from '../audition-runtime.js';
 import { WEB_BUNDLE, fnv } from './build-song.mjs';
 
 export function page(DATA) {
-  // r41 — HIS ASK: "can you add a label if you change a song? like a 'changed'
-  // if i havent played it after the change". Every song carries a signature of
-  // what he would HEAR — the mix, the instrumental twin and the drum rows —
-  // and the page remembers the signature that was playing the last time he hit
-  // play. Card text, card notes, the `why` trace and the BUILD stamp are all
+  // The CHANGED badge (requested: "can you add a label if you change a song?
+  // like a 'changed' if i havent played it after the change"). Every song
+  // carries a signature of what the listener would HEAR — the mix, the
+  // instrumental twin and the drum rows — and the page remembers the signature
+  // that was playing the last time play was hit. Card text, card notes, the `why` trace and the BUILD stamp are all
   // deliberately excluded: a reworded explanation is not a changed song, and a
   // badge that cried wolf on every rebuild would be worse than no badge.
   DATA = { ...DATA, songs: DATA.songs.map((s) => ({
@@ -60,7 +60,7 @@ export function page(DATA) {
     <span class="now" id="now">— click ▶ on a card —</span>
     <button id="hqmode" title="play pre-rendered HQ wavs (audition/hq/) where available">HQ: off</button>
     <button id="vocalmode" title="with HQ on: play the render with the sung vocal (audition/hq/<song>.withvocal.wav) where one exists">Vocal: off</button>
-    <button id="instmode" title="r40: play the INSTRUMENTAL TWIN \u2014 the same mix with the melody instrument never ducked to its 0.45 guide. A sung song ducks its lead because the VOICE carries the tune, so in the browser (no vocal render) the tune is a hole. This plays the twin instead.">Instrumental: off</button>
+    <button id="instmode" title="play the INSTRUMENTAL TWIN \u2014 the same mix with the melody instrument never ducked to its 0.45 guide. A sung song ducks its lead because the VOICE carries the tune, so in the browser (no vocal render) the tune is a hole. This plays the twin instead.">Instrumental: off</button>
     <button id="stop">■ stop</button>
     <span class="dim" id="rtstatus">first play loads the instruments</span>
   </div>
@@ -85,14 +85,14 @@ let verdicts = {};
 try { verdicts = JSON.parse(localStorage.getItem(LS) || '{}'); } catch {}
 let notes = {};
 try { notes = JSON.parse(localStorage.getItem(LSN) || '{}'); } catch {}
-// D73 (the videolab export broke on a removed card's stale verdict): keys
-// that name no current card are pruned on load — they were imported the
-// round they were made, and dereferencing them breaks export.
+// Keys that name no current card are pruned on load (a removed card's stale
+// verdict once broke the videolab export): they were imported when they were
+// made, and dereferencing them breaks export.
 const known = {};
 DATA.songs.forEach(function (s) { known[s.name] = true; });
 Object.keys(verdicts).forEach(function (n) { if (!known[n]) delete verdicts[n]; });
 Object.keys(notes).forEach(function (n) { if (!known[n]) delete notes[n]; });
-// r41 — the CHANGED badge. The key is derived from LS, which every page
+// The CHANGED badge. The key is derived from LS, which every page
 // already rewrites to its own namespace, so this needs no per-page wiring and
 // cannot leak one page's listening history into another.
 const LSPLAY = LS.replace('-verdicts', '-played');
@@ -110,7 +110,7 @@ const $ = (id) => document.getElementById(id);
 const save = () => { localStorage.setItem(LS, JSON.stringify(verdicts)); localStorage.setItem(LSN, JSON.stringify(notes)); };
 const solo = {};
 
-// D81: HQ mode — play the pre-rendered wav where one exists (mix only;
+// HQ mode — play the pre-rendered wav where one exists (mix only;
 // solos use the browser synth unless a per-solo wav exists)
 const LSHQ = 'motif-engine:songs-hq';
 let hqMode = false;
@@ -123,12 +123,12 @@ const LSINST = 'audition:instrumental';
 let vocalMode = false;
 try { vocalMode = localStorage.getItem(LSVOC) === '1'; } catch {}
 function vocalButton() { $('vocalmode').textContent = 'Vocal: ' + (vocalMode ? 'ON' : 'off'); $('vocalmode').style.fontWeight = vocalMode ? 'bold' : ''; }
-// r40 — THE INSTRUMENTAL TWIN, reachable. mixInstrumental (r37) has been on
-// every sung song's DATA since D142 and nothing in the browser could play it:
+// THE INSTRUMENTAL TWIN, reachable. mixInstrumental is on every sung song's
+// DATA, and without this toggle nothing in the browser could play it:
 // a sung song ducks its melody instrument to a 0.45 guide because the VOICE
 // carries the tune, so with no vocal render (a fresh page) the browser mix has
-// a HOLE where the melody goes. That is what eleven of his twelve band cards
-// were written against. This toggle plays the twin — the same mix with the
+// a HOLE where the melody goes, and band-page listening notes were written
+// against that hole. This toggle plays the twin — the same mix with the
 // duck never applied.
 let instMode = false;
 try { instMode = localStorage.getItem(LSINST) === '1'; } catch {}
@@ -147,7 +147,7 @@ function codeFor(s) {
 }
 async function play(s) {
   const which = solo[s.name] || 'mix';
-  // r41: hearing the MIX is what clears the CHANGED badge. Auditioning one
+  // Hearing the MIX is what clears the CHANGED badge. Auditioning one
   // solo is not hearing the song, so a solo leaves the badge standing.
   if (which === 'mix') markPlayed(s);
   if (hqMode && s.hq && which === 'mix') {
@@ -172,13 +172,13 @@ async function play(s) {
   render();
 }
 function stop() { rtStop(); HQ_AUDIO.pause(); HQ_AUDIO.currentTime = 0; playing = null; $('now').textContent = '\\u2014 stopped \\u2014'; render(); }
-// r24 — HIS BUG REPORT: "when i put notes in and click play button on another
-// song, some text gets capped and after the cap it just disappears".
+// Bug report: "when i put notes in and click play button on another song, some
+// text gets capped and after the cap it just disappears".
 // div.textContent -> innerHTML escapes &, < and > but NOT the double quote, and
-// every note is written back into a value="..." attribute on re-render. His own
-// writing style is full of quotes — "somber aftermath", "forceful", "relaxed",
-// "tip toe-y" — so the attribute closed at his first quote and the rest of the
-// note was parsed as markup and dropped. It bit 7 of the 8 audition pages
+// every note is written back into a value="..." attribute on re-render. Notes
+// often contain quotes — "somber aftermath", "forceful", "relaxed", "tip toe-y"
+// — so the attribute closed at the first quote and the rest of the note was
+// parsed as markup and dropped. It bit 7 of the 8 audition pages
 // (audition-triage.mjs was the one that escaped quotes correctly).
 const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 function esc(t) { return t == null ? '' : String(t).replace(/[&<>"']/g, function (c) { return ESC_MAP[c]; }); }
@@ -190,23 +190,23 @@ function render() {
       return '<option' + ((solo[s.name] || 'mix') === k ? ' selected' : '') + '>' + k + '</option>';
     }).join('');
     return '<div class="card' + (playing === s.name ? ' playing' : '') + (v ? ' ' + v : '') + '">' +
-      // r37 — THE CARD SHOWED THE PARSED LABEL, NOT THE PROMPT. On the band
+      // THE CARD LEADS WITH THE PROMPT, NOT THE PARSED LABEL. On the band
       // page every row is a SCENE ("four kids in a garage playing their first
       // real song"), which describePrompt compiles down to an emotion x
-      // environment pair for the engine — and the card printed only the pair.
-      // So he judged that song against the words "happy shop" and wrote "this
-      // sounds like a tense mission rather than a happy shop"; three of his
-      // twelve cards are that mismatch. The scene is what he wrote, so the
-      // scene is what the card leads with; the compiled pair stays beside it,
-      // dimmed, because it is what the engine actually built from and he
-      // should be able to see when the parse is the thing that went wrong.
+      // environment pair for the engine. When the card printed only the pair, a
+      // song was judged against the words "happy shop" ("this sounds like a
+      // tense mission rather than a happy shop"); three of twelve band cards
+      // were that mismatch. The scene is what was written, so the scene is what
+      // the card leads with; the compiled pair stays beside it, dimmed, because
+      // it is what the engine actually built from and the listener should be
+      // able to see when the parse is the thing that went wrong.
       '<div class="row">' +
       (s.description
         ? '<span class="vibe" title="the prompt as written">' + esc(s.description) + '</span>'
           + '<span class="dim" title="what the engine compiled it to">' + esc((s.prompt.emotion ? s.prompt.emotion + ' \u00d7 ' : '') + s.prompt.environment) + '</span>'
         : '<span class="vibe">' + esc((s.prompt.emotion ? s.prompt.emotion + ' ' : '') + s.prompt.environment) + '</span>') +
       '<span class="dim">' + esc(s.name) + '</span>' +
-      // r41 (his ask): NEW = never played on this page; CHANGED = what you
+      // NEW = never played on this page; CHANGED = what you
       // last played is not what this card now plays. Cleared by playing the mix.
       (played[s.name] == null
         ? '<span class="dim" style="background:#2a2a3e;color:#a9b0dc;padding:0 6px;border-radius:3px" title="you have not played this song on this page yet">NEW</span>'
@@ -217,7 +217,7 @@ function render() {
         ? '<span class="dim" style="background:#4a1d1d;color:#f0a0a0;padding:0 6px;border-radius:3px;font-weight:600" title="the HQ wav was rendered from an OLDER mix than this card plays. HQ mode will play the stale audio — use HQ off, or ask for a re-render.">HQ STALE</span>'
         : '<span class="dim" style="background:#1d3a2a;color:#9fdcb0;padding:0 6px;border-radius:3px" title="has an HQ render, and it matches the current mix">HQ</span>') : '') +
       (s.vocal ? '<span class="dim" style="background:#3a1d3a;color:#dc9fdc;padding:0 6px;border-radius:3px" title="has a sung vocal render (HQ on + Vocal on)">VOCAL</span>' : '') +
-      // download links for the rendered wavs (his ask): the HQ mix and, where one
+      // download links for the rendered wavs: the HQ mix and, where one
       // exists, the HQ mix with the sung vocal — the same files HQ/Vocal play
       (s.hq ? '<a class="dl" href="hq/' + s.name + '.wav" download="' + s.name + '.wav" title="download the HQ render (no vocal)">\\u2b07 wav</a>' : '') +
       (s.vocal ? '<a class="dl" href="hq/' + s.name + '.withvocal.wav" download="' + s.name + '.withvocal.wav" title="download the HQ render with the sung vocal">\\u2b07 vocal wav</a>' : '') +
@@ -239,7 +239,7 @@ function render() {
       '<input class="notebox" data-note="' + s.name + '" placeholder="notes\\u2026 (what works, what breaks the vibe)" value="' + esc(notes[s.name] || '') + '">' +
       '</div>';
   }).join('');
-  // r41: how many still need an ear — never played, or changed since you did
+  // how many still need an ear — never played, or changed since you did
   const nNew = DATA.songs.filter(function (s) { return played[s.name] == null; }).length;
   const nChg = DATA.songs.filter(function (s) { return played[s.name] != null && played[s.name] !== s.sig; }).length;
   $('tally').textContent = Object.keys(verdicts).length + '/' + DATA.songs.length + ' judged \\u00b7 ' + Object.keys(notes).filter(function (k) { return notes[k]; }).length + ' notes'
@@ -296,8 +296,8 @@ hqButton();
 $('vocalmode').onclick = function () {
   vocalMode = !vocalMode;
   try { localStorage.setItem(LSVOC, vocalMode ? '1' : '0'); } catch {}
-  // the vocal lives in the HQ render: turning it on turns HQ on too (his
-  // "i dont hear the vocals" — HQ off plays the browser synth, which has none)
+  // the vocal lives in the HQ render: turning it on turns HQ on too (listening
+  // note: "i dont hear the vocals" — HQ off plays the browser synth, which has none)
   if (vocalMode && !hqMode) { hqMode = true; try { localStorage.setItem(LSHQ, '1'); } catch {} hqButton(); }
   vocalButton();
   stop();
@@ -316,12 +316,12 @@ if ($('instmode')) {
   instButton();
 }
 $('export').onclick = function () {
-  // DERIVED format (D60): page-local songs export degrees + exemplar base, so
+  // DERIVED format: page-local songs export degrees + exemplar base, so
   // import-verdicts.mjs lands them in DERIVED_VERDICTS unchanged
   const derived = {};
   Object.keys(verdicts).forEach(function (n) {
     const s = DATA.songs.find(function (x) { return x.name === n; });
-    if (!s) return; // stale key from an earlier round — already imported then
+    if (!s) return; // stale key from an earlier page build — already imported then
     derived[n] = { verdict: verdicts[n], family: s.family, degrees: s.degrees, base: s.exemplar };
   });
   const out = {

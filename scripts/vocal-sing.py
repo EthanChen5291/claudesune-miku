@@ -41,11 +41,11 @@ ap.add_argument('--consonant-ms', type=float, default=55.0)
 ap.add_argument('--phrase-gap', type=float, default=0.5)
 ap.add_argument('--breath-gap', type=float, default=0.10)
 ap.add_argument('--quiet', action='store_true')
-# r39 — "increase autotune if you can": 0..1 pulls the predicted pitch curve
+# "increase autotune if you can": 0..1 pulls the predicted pitch curve
 # toward the score INSIDE each note (the first 60 ms of a note — the glide in —
 # and every rest are left to the pitch model), so 1.0 is a hard-tuned Vocaloid
 # line with the model's own note-to-note transitions kept, 0 is the model as it
-# comes. Measured on vr_rooftop (dry, pyworld vs score): see the D-entry.
+# comes. Measured on vr_rooftop (dry, pyworld vs score).
 ap.add_argument('--tune', type=float, default=0.0)
 args = ap.parse_args()
 
@@ -90,7 +90,7 @@ SYL = {
     'lu': ('l', 'uw'), 'lo': ('l', 'ow'), 'no': ('n', 'ow'),
 }
 def syllable_for(i, note, prev):
-    # r34: a score with generated lyrics carries `ph` per note (consonants
+    # a score with generated lyrics carries `ph` per note (consonants
     # first, vowel last — src/lib/lyrics-ja.js); a melisma note continues the
     # previous vowel and takes no consonant
     if note.get('ph'):
@@ -114,7 +114,7 @@ score = json.load(open(args.score))
 notes = sorted(score['notes'], key=lambda n: n['start'])
 phrases, cur = [], []
 for n in notes:
-    # the score's own phrase index wins (2-bar lines with a breath trim, r34);
+    # the score's own phrase index wins (2-bar lines with a breath trim);
     # otherwise split at rests >= phrase_gap
     if cur and (n.get('phrase') != cur[0].get('phrase') if n.get('phrase') is not None else
                 n['start'] - (cur[-1]['start'] + cur[-1]['dur']) >= args.phrase_gap):
@@ -272,7 +272,7 @@ for pi, ph in enumerate(phrases):
         log(f'  phrase {pi}: predicted pitch median-deviates {np.nanmedian(dev):.2f} st from score; using hand curve')
         pmidi, base = hand_pitch(nmidi, nrest, ndur)
     if args.tune > 0:
-        # r39: inside each sung note, past its first 60 ms, blend the curve toward the score
+        # inside each sung note, past its first 60 ms, blend the curve toward the score
         glide = max(1, int(round(0.06 / FRAME)))
         pos = 0
         for m, r, d in zip(nmidi, nrest, ndur):

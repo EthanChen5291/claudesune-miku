@@ -1,4 +1,4 @@
-// r44 — HIS COMBINATION-LAB RULINGS, as tests.
+// The combination-lab listening notes, as tests.
 //
 // The three notes (verdicts.js COMBO_NOTES, audition/mixlab.html, 2026-09-14):
 //
@@ -10,7 +10,7 @@
 //   "…this group volume should be reduced"
 //
 // Each one is pinned here as the property it became, and two of these tests
-// exist because this round's own first build broke them.
+// exist because an early build broke them.
 import { auditionSource } from './helpers/audition-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,23 +24,23 @@ import { CARD_NOTES, DERIVED_VERDICTS, COMBO_NOTES } from '../src/lib/verdicts.j
 const GEN = auditionSource();
 const SHIPPED = ['sr_stack_titan', 'sr_stack_battle', 'sr_stack_additive', 'sr_stack_calm'];
 
-test('r44 pools: every member is a real figure, none is a partial, and no pool is a pool of one', () => {
+test('pools: every member is a real figure, none is a partial, and no pool is a pool of one', () => {
   for (const [slot, pool] of Object.entries(SERIOUS_POOLS)) {
-    assert.ok(pool.length >= 2, `${slot} is a pool of ${pool.length} — D119: a pool of one makes the rotation a no-op`);
+    assert.ok(pool.length >= 2, `${slot} is a pool of ${pool.length} — a pool of one makes the rotation a no-op`);
     for (const fig of pool) {
       const row = SERIOUS_FIGURES[fig];
       assert.ok(row, `${slot} names an unknown figure ${fig}`);
-      // D148's rest-anchor law: a figure that does not tile its own bar names
-      // the partner that fills it, and playing it alone is the defect he heard.
+      // The rest-anchor law: a figure that does not tile its own bar names
+      // the partner that fills it, and playing it alone is an audible defect.
       assert.ok(!row.partial, `${slot} carries ${fig}, which is partial — it needs its partner voice`);
     }
   }
 });
 
-test('r44 pools: membership is what HE ratified, not what the library holds', () => {
-  // D95 — only clicked entries enter a retrieval pool. Every pool member must
-  // be traceable to a keep on audition/cells.html (the cl_* cards), to a note
-  // he wrote there, or to a layer he ticked and praised in the combination lab.
+test('pools: membership is what listening ratified, not what the library holds', () => {
+  // Only clicked entries enter a retrieval pool. Every pool member must
+  // be traceable to a keep on audition/cells.html (the cl_* cards), to a
+  // listening note there, or to a layer ticked and praised in the combination lab.
   const cards = [...GEN.matchAll(/\{ id: '([a-z0-9_]+)', group: '([a-z]+)', fig: '([a-z0-9_]+)'/g)]
     .map(([, id, , fig]) => ({ card: `cl_${id}`, fig }));
   const judgedFigs = new Set(cards
@@ -54,24 +54,24 @@ test('r44 pools: membership is what HE ratified, not what the library holds', ()
   }
   for (const [slot, pool] of Object.entries(SERIOUS_POOLS)) {
     for (const fig of new Set(pool)) {
-      assert.ok(judgedFigs.has(fig), `${slot} carries ${fig}, which he has never judged — D95`);
+      assert.ok(judgedFigs.has(fig), `${slot} carries ${fig}, which has never been judged — only judged entries may enter a retrieval pool`);
     }
   }
 });
 
-test('r44 "bass melodies like the zoltraak one sound really good" — the moving pool leans melodic', () => {
+test('"bass melodies like the zoltraak one sound really good" — the moving pool leans melodic', () => {
   // a line with its own melody = three or more DISTINCT scale degrees in the
-  // figure (an octave double is not a move — D148's mining rule)
+  // figure (an octave double is not a move — the mining rule)
   const degrees = (fig) => new Set(SERIOUS_FIGURES[fig].figure
     .flatMap((tok) => String(tok).split('.')).map((t) => t.replace(/\+/g, '')));
   const melodic = SERIOUS_POOLS.push.filter((f) => degrees(f).size >= 3);
   assert.ok(melodic.length / SERIOUS_POOLS.push.length >= 0.3,
     `only ${melodic.length}/${SERIOUS_POOLS.push.length} of the moving-bass pool carries its own line`);
   assert.ok(SERIOUS_POOLS.push.filter((f) => f === 'sr_bass_walk_down').length >= 2,
-    'the Zoltraak walk he named is meant to appear twice — that repeat IS the lean');
+    'the Zoltraak walk named in the listening note is meant to appear twice — that repeat IS the lean');
 });
 
-test('r44 the rotation is deterministic, in-pool, and never doubles a figure inside one stack', () => {
+test('the rotation is deterministic, in-pool, and never doubles a figure inside one stack', () => {
   for (const stackName of SHIPPED) {
     const seen = new Map();
     for (let i = 0; i < 200; i++) {
@@ -93,7 +93,7 @@ test('r44 the rotation is deterministic, in-pool, and never doubles a figure ins
         seen.set(e.id, (seen.get(e.id) ?? new Set()).add(picks[e.id] ?? e.fig));
       }
     }
-    // D119 again, from the other side: a slot that always draws the same thing
+    // The pool-of-one rule again, from the other side: a slot that always draws the same thing
     // is a rotation that is not rotating
     for (const [slot, figs] of seen) {
       assert.ok(figs.size >= 2, `${stackName}/${slot} only ever draws ${[...figs][0]} over 200 names`);
@@ -101,7 +101,7 @@ test('r44 the rotation is deterministic, in-pool, and never doubles a figure ins
   }
 });
 
-test('r44 "dont overlay (comes up to be greater than 3)" — no shipped stack stacks a group deeper than 3', () => {
+test('"dont overlay (comes up to be greater than 3)" — no shipped stack stacks a group deeper than 3', () => {
   const groupOf = (e) => (e.kind !== 'figure' ? 'theme'
     : SERIOUS_FIGURES[e.fig]?.role === 'bass' ? 'bass'
       : SERIOUS_FIGURES[e.fig]?.role === 'pad' ? 'pad' : 'ostinato');
@@ -111,7 +111,7 @@ test('r44 "dont overlay (comes up to be greater than 3)" — no shipped stack st
       const g = groupOf(e);
       counts[g] = (counts[g] ?? 0) + 1;
       assert.ok(counts[g] <= OVERLAY_CAP,
-        `${stackName} stacks ${counts[g]} layers of ${g} — his cap is ${OVERLAY_CAP}`);
+        `${stackName} stacks ${counts[g]} layers of ${g} — the cap is ${OVERLAY_CAP}`);
     }
   }
   // the combination lab is a PALETTE and is exempt by construction (51 layers,
@@ -120,41 +120,41 @@ test('r44 "dont overlay (comes up to be greater than 3)" — no shipped stack st
   assert.ok(preset <= 7, `the lab's suggested stack is ${preset} layers`);
 });
 
-test('r44 "this group volume should be reduced" — D77 is checked on ENERGY, at the point the layer is built', () => {
+test('"this group volume should be reduced" — support-under-lead is checked on ENERGY, at the point the layer is built', () => {
   assert.match(GEN, /const ePerBar = figurePerBar\(e\.figure\);/, 'the energy term is gone');
   assert.match(GEN, /const eRatio = ePerBar \? \(e\.gain \* ePerBar\) \/ srLeadPB : 0;/,
-    'the ratio must be energy against the LEAD, never an absolute number (D119)');
-  // VERIFY-PASS FIX 1: scoped to a song he has never heard, not just to the
-  // round. Gated on ruleFresh alone the -0.6 dB trim reached four judged songs
+    'the ratio must be energy against the LEAD, never an absolute number');
+  // FIX 1: scoped to a song that has never been auditioned, not just to the
+  // rule's freshness. Gated on ruleFresh alone the -0.6 dB trim reached four judged songs
   // and re-rolled the entry choreography of 14 other layers through the
   // gain-hashing stagger — collateral 10x the intended effect.
   assert.match(GEN, /const srCapOn = ruleFresh\(44\) && neverAuditioned\(\);/,
-    'the energy cap must not reach a song he has already heard');
-  // VERIFY-PASS FIX 2: ONE multiplier per FIGURE. Per entry, a capped gain
+    'the energy cap must not reach a song that has already been heard');
+  // FIX 2: ONE multiplier per FIGURE. Per entry, a capped gain
   // becomes cap x leadPB / perBar — independent of e.gain — so the lab's cell
   // and its +8ve violin twin (same figure, 0.5 and 0.34) collapsed from 0.677
   // to 0.879, and to exactly 1.000 on neighbor_full: the double as loud as the
-  // line it doubles, which D77 and Belkin both forbid.
+  // line it doubles, which support-under-lead and Belkin both forbid.
   assert.match(GEN, /if \(prev == null \|\| mul < prev\) srFigMul\.set\(e\.fig, mul\);/,
     'the trim must be taken from the loudest entry binding a figure and shared by all of them');
   assert.match(GEN, /const energyMul = srFigMul\.get\(e\.fig\) \?\? 1;/, 'the per-entry cap is back');
-  // the cap must bite exactly where his ear drew the line: the 16th cells at
+  // the cap must bite exactly where the listening note drew the line: the 16th cells at
   // full gain, and nothing that plays at or near the tune's own rate
   const bites = (fig, gain) => (gain * figurePerBar(SERIOUS_FIGURES[fig])) / SERIOUS_THEME.notesPerBar > SUPPORT_ENERGY_CAP;
-  assert.ok(bites('sr_pedal_cell', 0.5), 'the cell group he asked to reduce must be over the cap');
-  assert.ok(!bites('sr_pedal_cell', 0.34), 'the +8ve violin level he did NOT complain about must be under it');
+  assert.ok(bites('sr_pedal_cell', 0.5), 'the cell group the listening note asked to reduce must be over the cap');
+  assert.ok(!bites('sr_pedal_cell', 0.34), 'the +8ve violin level that drew NO complaint must be under it');
   assert.ok(!bites('sr_bass_push', 0.55) && !bites('sr_gallop', 0.46) && !bites('sr_chorale_rotate', 0.34),
-    'the bass, the riff and the pad are not what he asked to reduce');
+    'the bass, the riff and the pad are not what the note asked to reduce');
 });
 
-test('r44 a song he has heard never re-rolls its pattern — the rotation gate ignores noteBlind', () => {
-  // THIS TEST EXISTS BECAUSE THE FIRST BUILD FAILED IT. Gated on historyLess(),
-  // the rotation moved TEN of the eleven judged serious rows — two of them
-  // pinned prose keeps — because the page sets `noteBlind` for every row, which
-  // is right for a capability gate (D118) and wrong for retrieval (D95).
+test('a song that has been heard never re-rolls its pattern — the rotation gate ignores noteBlind', () => {
+  // Gated on historyLess(), the rotation moved TEN of the eleven judged
+  // serious rows — two of them pinned prose keeps — because the page sets
+  // `noteBlind` for every row, which is right for a capability gate and wrong
+  // for retrieval.
   assert.match(GEN, /if \(srCfg\.rotate === true && neverAuditioned\(\)\) \{/,
     'the slot rotation must be opt-in AND gated on neverAuditioned(), not historyLess()');
-  // and OPT-IN, because the labs build every card under one shared name (D120)
+  // and OPT-IN, because the labs build every card under one shared name
   // so the per-song gate is blind there: a page-wide default re-rolled 14 of
   // the 23 judged cards on cells.html and 26 of the 64 palette layers on the
   // combination lab, where every checkbox names the figure it plays.
@@ -175,8 +175,8 @@ test('r44 a song he has heard never re-rolls its pattern — the rotation gate i
   }
 });
 
-test('r44 a rotated pick is WRITTEN INTO THE ROW — a computed pick reverts on his first note', () => {
-  // VERIFY-PASS FIX 3, and it is D91's keep-transition law one turn ahead: the
+test('a rotated pick is WRITTEN INTO THE ROW — a computed pick reverts on the first listening note', () => {
+  // FIX 3, and it is the keep-transition law one step ahead: the
   // rotation is gated on "never auditioned", so the instant a verdict or a note
   // lands on one of the five fresh rows the gate flips false and the slot falls
   // back to the STACK DEFAULT — a different figure, not a different gain. The
@@ -191,14 +191,14 @@ test('r44 a rotated pick is WRITTEN INTO THE ROW — a computed pick reverts on 
     const picks = rotateSeriousFigures(name, stack);
     for (const [slot, fig] of Object.entries(picks)) {
       assert.match(r.src, new RegExp(`figures: \\{[^}]*${slot}: '${fig}'`),
-        `${name} would draw ${slot}=${fig} but its row does not pin it — his first note reverts it`);
+        `${name} would draw ${slot}=${fig} but its row does not pin it — the first listening note reverts it`);
       pinned++;
     }
   }
   assert.ok(pinned >= 5, `only ${pinned} rotated picks are pinned into rows`);
 });
 
-test('r44 the cap never lets a doubling reach the line it doubles (mixlab, same figure two entries)', () => {
+test('the cap never lets a doubling reach the line it doubles (mixlab, same figure two entries)', () => {
   const p = new URL('../audition/mixlab.html', import.meta.url);
   let html; try { html = readFileSync(p, 'utf8'); } catch { return; }
   const d = JSON.parse(html.slice(html.indexOf('const DATA = ') + 13, html.indexOf(';\n', html.indexOf('const DATA = '))));

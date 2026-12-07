@@ -1,4 +1,4 @@
-// D43/D44: the arranger — which instruments join a song, what each plays, and
+// The arranger — which instruments join a song, what each plays, and
 // whether the plan carries enough about every choice to be edited later.
 
 import test from 'node:test';
@@ -22,13 +22,13 @@ const renderCtx = {
   figureFor: () => ({ name: 'fig', bars: 1, onsets: ['0', '1/2'], figure: ['R', '5'], accents: [0.8, 0.6], octave: 3, legato: false }),
 };
 
-test('D43: planning is deterministic — same song, same plan, forever', () => {
+test('planning is deterministic — same song, same plan, forever', () => {
   const a = planArrangement(SITUATION);
   const b = planArrangement(SITUATION);
   assert.deepEqual(a, b);
 });
 
-test('D43: every layer records what it is and what it contributes (edit-ready)', () => {
+test('every layer records what it is and what it contributes (edit-ready)', () => {
   const plan = planArrangement(SITUATION);
   assert.ok(plan.layers.length > 0, 'this situation should cast at least one layer');
   for (const l of plan.layers) {
@@ -43,7 +43,7 @@ test('D43: every layer records what it is and what it contributes (edit-ready)',
   assert.ok(plan.notes.length > 0, 'the plan must explain its own reasoning');
 });
 
-test('D43/D46: layers never double up on an instrument or a register', () => {
+test('layers never double up on an instrument or a register', () => {
   // The register a layer occupies is its OCTAVE, not the name of the lane that
   // proposed it: an instrument's range can clamp two different lanes onto the
   // same octave, and two lanes can survive as different octaves.
@@ -62,7 +62,7 @@ test('D43/D46: layers never double up on an instrument or a register', () => {
   }
 });
 
-test('D46: every layer plays in a register its instrument actually has', () => {
+test('every layer plays in a register its instrument actually has', () => {
   for (const role of ['boss', 'cutscene', 'town', 'joke', 'character', 'overworld', null]) {
     for (const bpm of [70, 112, 175]) {
       for (const accOctave of [2, 3, 4]) {
@@ -87,7 +87,7 @@ test('D46: every layer plays in a register its instrument actually has', () => {
   assert.ok(Math.max(...boxes) <= 5, `a music box was placed at octave ${Math.max(...boxes)} — that is the high-pitched ring`);
 });
 
-test('D46: a role does not arrange every one of its songs identically', () => {
+test('a role does not arrange every one of its songs identically', () => {
   // one fixed slate per role made harmony_support 54% of the whole corpus; the
   // slate is picked from the song's own name, so a role spreads across its
   // options without anything being sampled at random
@@ -102,7 +102,7 @@ test('D46: a role does not arrange every one of its songs identically', () => {
     planArrangement({ ...SITUATION, role: 'cutscene', name: 'v_7' }));
 });
 
-test('D43: a lane may only be shared with the piano when the touch contrasts', () => {
+test('a lane may only be shared with the piano when the touch contrasts', () => {
   for (const bpm of [70, 112, 175]) {
     for (const accOctave of [2, 3, 4]) {
       const plan = planArrangement({ ...SITUATION, bpm, accOctave, name: `sh_${bpm}_${accOctave}` });
@@ -114,7 +114,7 @@ test('D43: a lane may only be shared with the piano when the touch contrasts', (
   }
 });
 
-test('D43: a full bar buys sustain and doubling, never a new busy line', () => {
+test('a full bar buys sustain and doubling, never a new busy line', () => {
   // piano already spending everything: parts that introduce new onsets must not
   // be cast, but zero-onset parts still may be
   const crowded = planArrangement({ ...SITUATION, accDensity: 10, leadDensity: 9, name: 'crowded' });
@@ -126,7 +126,7 @@ test('D43: a full bar buys sustain and doubling, never a new busy line', () => {
   assert.ok(sparse.headroomStart > crowded.headroomStart);
 });
 
-test('D43: the whole arrangement renders green through the harness', async () => {
+test('the whole arrangement renders green through the harness', async () => {
   for (const role of ['boss', 'cutscene', 'town']) {
     const plan = planArrangement({ ...SITUATION, role, name: `r_${role}` });
     const { layers, warnings } = renderArrangement(plan, renderCtx);
@@ -141,7 +141,7 @@ test('D43: the whole arrangement renders green through the harness', async () =>
   }
 });
 
-test('D43: a sustained pad never invents a third the chord does not have', async () => {
+test('a sustained pad never invents a third the chord does not have', async () => {
   // sus chords have no third; a pad that supplied one would contradict the piano
   const plan = planArrangement({ ...SITUATION, role: 'credits', name: 'sus_test' });
   const pad = plan.layers.find((l) => l.derives === 'chords');
@@ -153,7 +153,7 @@ test('D43: a sustained pad never invents a third the chord does not have', async
     'the pad asked a thirdless chord for a third');
 });
 
-test('D44: repeat policy — a restatement may repeat exactly, vary, or fall silent', () => {
+test('repeat policy — a restatement may repeat exactly, vary, or fall silent', () => {
   const bars = (bm) => Array.from({ length: bm.period }, (_, c) =>
     bm.notes.filter((n) => n.cycle === c).map((n) => n.note).join(' '));
 
@@ -164,7 +164,7 @@ test('D44: repeat policy — a restatement may repeat exactly, vary, or fall sil
   const [vb, eb, rb] = [bars(vary), bars(exact), bars(rest)];
   // exact: the restatement is the statement, bar for bar — EXCEPT the final
   // cadence, which still resolves (an antecedent asks, the last consequent
-  // answers; that is D37's phrase rule and it outranks the repeat policy)
+  // answers; that is the phrase rule and it outranks the repeat policy)
   assert.deepEqual(eb.slice(4, 7), eb.slice(0, 3));
   assert.notEqual(eb[7], eb[3], 'the last cadence should close where the first stayed open');
   // vary: the answer bar is what changes on restatement
@@ -176,7 +176,7 @@ test('D44: repeat policy — a restatement may repeat exactly, vary, or fall sil
   assert.equal(melodyReport(rest).offKeyUnforced, 0);
 });
 
-test('D44: the repeat policy is derived deterministically and reported', () => {
+test('the repeat policy is derived deterministically and reported', () => {
   const a = bindMelody(RHYTHM, CTX, '4/4', { seed: 21 });
   const b = bindMelody(RHYTHM, CTX, '4/4', { seed: 21 });
   assert.equal(a.expr, b.expr);
@@ -186,7 +186,7 @@ test('D44: the repeat policy is derived deterministically and reported', () => {
   assert.equal(short.boundMeta.phrase.repeat, 'exact');
 });
 
-test('D44: a silent bar still evaluates and still holds the guard', async () => {
+test('a silent bar still evaluates and still holds the guard', async () => {
   const { expr, boundMeta } = bindMelody(RHYTHM, CTX, '4/4', { seed: 7, repeat: 'rest', sound: 'piano' });
   assert.equal(melodyReport(boundMeta).anchorViolations, 0);
   const ev = await evaluateSong(`setcpm(110/4)\np: ${expr}`);
@@ -195,7 +195,7 @@ test('D44: a silent bar still evaluates and still holds the guard', async () => 
 });
 
 // ---------------------------------------------------------------------------
-// D47: the form — who is playing WHEN.
+// The form — who is playing WHEN.
 // ---------------------------------------------------------------------------
 
 const ROLES = ['boss', 'battle', 'cutscene', 'character', 'town', 'overworld',
@@ -216,8 +216,8 @@ function everyForm() {
   return out;
 }
 
-test('D47: once the tune has arrived, something is always carrying it', () => {
-  // Ethan's round-10 note: "sometimes the lead melody just stops". A takeover
+test('once the tune has arrived, something is always carrying it', () => {
+  // Listening note: "sometimes the lead melody just stops". A takeover
   // is a HANDOFF at a section boundary; there is no such thing as a section
   // where the melody has been and then simply is not.
   for (const { form } of everyForm()) {
@@ -232,7 +232,7 @@ test('D47: once the tune has arrived, something is always carrying it', () => {
   }
 });
 
-test('D47: a voice cast to take the tune is given the tune, not stacked on the piano', () => {
+test('a voice cast to take the tune is given the tune, not stacked on the piano', () => {
   for (const { plan, form } of everyForm()) {
     for (const l of plan.layers.filter((x) => x.canLead)) {
       const leads = form.sections.filter((s) => s.leadLayerId === l.id);
@@ -251,7 +251,7 @@ test('D47: a voice cast to take the tune is given the tune, not stacked on the p
   }
 });
 
-test('D47: no section sounds the same as the one before it', () => {
+test('no section sounds the same as the one before it', () => {
   const state = (s) => `${[...s.active].sort().join(',')}|${s.lead}`;
   let dupes = 0, total = 0;
   for (const { form } of everyForm()) {
@@ -265,7 +265,7 @@ test('D47: no section sounds the same as the one before it', () => {
   assert.ok(dupes / total < 0.12, `${dupes}/${total} section transitions change nothing`);
 });
 
-test('D47: no section exceeds what the song can sound at once', () => {
+test('no section exceeds what the song can sound at once', () => {
   for (const { plan, form } of everyForm()) {
     for (const s of form.sections) {
       // the peak is allowed past the standing ceiling, and only the peak
@@ -280,7 +280,7 @@ test('D47: no section exceeds what the song can sound at once', () => {
   }
 });
 
-test('D47: every voice on the roster is heard somewhere', () => {
+test('every voice on the roster is heard somewhere', () => {
   for (const { plan, form } of everyForm()) {
     const heard = new Set(form.sections.flatMap((s) => s.active));
     for (const l of plan.layers) {
@@ -289,7 +289,7 @@ test('D47: every voice on the roster is heard somewhere', () => {
   }
 });
 
-test('D47: the form is deterministic and its sections tile the song exactly', () => {
+test('the form is deterministic and its sections tile the song exactly', () => {
   const plan = planArrangement({ ...SITUATION, leadPeriod: 8, name: 'tile' });
   assert.deepEqual(planForm(plan), planForm(plan));
   const f = planForm(plan);
@@ -305,7 +305,7 @@ test('D47: the form is deterministic and its sections tile the song exactly', ()
   assert.equal(f.sectionBars % plan.leadPeriod, 0);
 });
 
-test('D47: masks gate the right bars, and a full-time layer carries no mask', async () => {
+test('masks gate the right bars, and a full-time layer carries no mask', async () => {
   const plan = planArrangement({ ...SITUATION, leadPeriod: 8, name: 'mask_test' });
   const form = planForm(plan);
   const { layers, warnings } = renderArrangement(plan, renderCtx);
@@ -330,7 +330,7 @@ test('D47: masks gate the right bars, and a full-time layer carries no mask', as
   }
 });
 
-test('D47: the piano lead is masked to the sections the piano actually leads', async () => {
+test('the piano lead is masked to the sections the piano actually leads', async () => {
   // find a plan whose form really does hand the tune over, and prove the two
   // leads interlock: exactly one voice has the melody in every section
   const cases = everyForm().filter(({ form }) => form.sections.some((s) => s.leadLayerId));
@@ -347,7 +347,7 @@ test('D47: the piano lead is masked to the sections the piano actually leads', a
   }
 });
 
-test('D47: the arrangement rises — a form is a contour, not a plateau', () => {
+test('the arrangement rises — a form is a contour, not a plateau', () => {
   // measured as: the peak section sounds strictly more than the first one
   let rose = 0, flat = 0;
   for (const { plan, form } of everyForm()) {
@@ -359,7 +359,7 @@ test('D47: the arrangement rises — a form is a contour, not a plateau', () => 
 });
 
 // ---------------------------------------------------------------------------
-// D59: dialogue (call & response as lead-lane turn-taking) and the letter form
+// Dialogue (call & response as lead-lane turn-taking) and the letter form
 // (which MELODY is playing when), plus the placed harmony-variation flag.
 // ---------------------------------------------------------------------------
 
@@ -379,8 +379,8 @@ function dialogueCases() {
   return out;
 }
 
-test('D59: a dialogue is turn-taking — the two voices NEVER sound the lead together', () => {
-  // The video-corpus doctrine (D57, video 10): call & response is between
+test('a dialogue is turn-taking — the two voices NEVER sound the lead together', () => {
+  // From the video corpus (video 10): call & response is between
   // instruments, accordion asks two bars, whistle answers two — they take
   // turns owning the lead lane. Simultaneity would be a doubling, not a
   // dialogue.
@@ -402,7 +402,7 @@ test('D59: a dialogue is turn-taking — the two voices NEVER sound the lead tog
   }
 });
 
-test('D59: dialogue degrades to answer when nobody can answer or the section is too short', () => {
+test('dialogue degrades to answer when nobody can answer or the section is too short', () => {
   // planForm degrades shapes with no canLead layer; simulate by checking that
   // every dialogue section that exists has a real answering layer
   for (const { plan, form } of everyForm()) {
@@ -415,7 +415,7 @@ test('D59: dialogue degrades to answer when nobody can answer or the section is 
   }
 });
 
-test('D59: letters name melodies — tune sections lettered, reprises flagged, deterministic', () => {
+test('letters name melodies — tune sections lettered, reprises flagged, deterministic', () => {
   for (const { form } of everyForm()) {
     const a = planMelodyForm(form, { name: 'x' });
     const b = planMelodyForm(form, { name: 'x' });
@@ -431,7 +431,7 @@ test('D59: letters name melodies — tune sections lettered, reprises flagged, d
   }
 });
 
-test('D59: the harmony varies at the LAST REPRISE, and never in a no-reprise scheme', () => {
+test('the harmony varies at the LAST REPRISE, and never in a no-reprise scheme', () => {
   const form = everyForm().find(({ form: f }) => f.sections.filter((s) => s.lead !== 'none').length >= 4).form;
   const abab = planMelodyForm(form, { name: 'x', scheme: 'ABAB' });
   const lastTune = abab.sections.filter((s) => s.letter != null).at(-1);
@@ -442,7 +442,7 @@ test('D59: the harmony varies at the LAST REPRISE, and never in a no-reprise sch
   assert.ok(abcd.sections.every((s) => !s.varyHarmony));
 });
 
-test('D59: renderLetterLead partitions the piano-lead bars between the letters', async () => {
+test('renderLetterLead partitions the piano-lead bars between the letters', async () => {
   const { form } = everyForm().find(({ form: f }) => f.sections.filter((s) => s.lead !== 'none').length >= 4);
   const mf = planMelodyForm(form, { name: 'x', scheme: 'ABAB' });
   const calls = [];
@@ -464,7 +464,7 @@ test('D59: renderLetterLead partitions the piano-lead bars between the letters',
   }
 });
 
-test('D59: every letter scheme table entry is well-formed', () => {
+test('every letter scheme table entry is well-formed', () => {
   for (const [k, pool] of Object.entries(LETTER_SCHEMES)) {
     for (const scheme of pool) {
       assert.ok(scheme.length === Number(k), `${scheme} is not length ${k}`);

@@ -1,4 +1,4 @@
-// Vocal tier (r34): the score exporter lifts a song's TUNE as a singable line.
+// Vocal tier: the score exporter lifts a song's TUNE as a singable line.
 // Pins the invariants a singer needs — monophony, no overlaps, whole-octave
 // register placement, and "sing only where the mix plays the tune" — and that
 // the export is deterministic. Stages 1-2 (DiffSinger + RVC) need the local
@@ -42,7 +42,7 @@ test('vocal score: deterministic', () => {
   assert.equal(JSON.stringify(a.notes), JSON.stringify(b.notes));
 });
 
-// r34 — the Japanese mora lyrics (src/lib/lyrics-ja.js)
+// The Japanese mora lyrics (src/lib/lyrics-ja.js)
 const TIGER_PHONEMES = new Set('AP SP a aa ae ah ao aw ax ay b ch d dh dx dz ee eh er ey f fp g hh iy jh k kx l m n ng nn oo ow oy p px q rj s sh t th ts tx ux uw v w y z zh'.split(' '));
 test('lyrics-ja: every mora spells into the voicebank phoneme set, one mora per note, hooks repeat', async () => {
   const { assignLyrics, moraPhonemes } = await import('../src/lib/lyrics-ja.js');
@@ -79,17 +79,17 @@ test('vocal score: --octave pins the register', () => {
   const pinned = exportScore(join(dir, 'e.json'), ['--octave', '0']);
   assert.equal(pinned.shift, 0);
   assert.equal(pinned.notes.length, auto.notes.length);
-  // the global shift is pinned; per-phrase octave placement (r34) may still
+  // the global shift is pinned; per-phrase octave placement may still
   // move a phrase by whole octaves, so every note differs by a multiple of 12
   for (let i = 0; i < auto.notes.length; i++) assert.equal(Math.abs(pinned.notes[i].midi - auto.notes[i].midi) % 12, 0);
   assert.equal(auto.phraseBars, 2);
   assert.ok(auto.phraseCount >= 8, 'two-bar phrasing should split a 30-bar tune into many phrases');
 });
 
-// r35 (D138): the singer's ceiling is G#5 and it is duration-aware — both of
-// his "sounds like screaming" notes were A5 (81) held 0.70-0.74 s; the A#5/B5
-// passes under 0.45 s and the G#5 held 1.2 s he did not flag stay where they are.
-test('vocal score r35: no note over G#5 is held half a second or longer', () => {
+// The singer's ceiling is G#5 and it is duration-aware — both notes flagged in
+// listening as "sounds like screaming" were A5 (81) held 0.70-0.74 s; the A#5/B5
+// passes under 0.45 s and the G#5 held 1.2 s that were not flagged stay where they are.
+test('vocal score: no note over G#5 is held half a second or longer', () => {
   const out = join(dir, 'boss.json');
   execFileSync('node', ['scripts/export-vocal.mjs', 'vx_triumphant_boss', '--page', 'audition/vocal.html', '--out', out, '--quiet'], { stdio: 'pipe' });
   const sc = JSON.parse(readFileSync(out, 'utf8'));
@@ -101,11 +101,9 @@ test('vocal score r35: no note over G#5 is held half a second or longer', () => 
   assert.ok(sc.notes.some((n) => n.midi > 80), 'short passes above G#5 are still allowed');
 });
 
-// r36 — REAL lyrics (src/lib/lyrics-ja-writer.js): grammatical lines bound to
-// the melody. His "currently, our vocaloid produces random japanese
-// syllables. it should actually produce real japanese lyrics, of course with
-// parts bound to the melody".
-test('lyrics writer r36: sentences from grammar, bound to segments, refrain by section, deterministic', async () => {
+// REAL lyrics (src/lib/lyrics-ja-writer.js): grammatical lines bound to
+// the melody, replacing random Japanese syllables with real Japanese lyrics.
+test('lyrics writer: sentences from grammar, bound to segments, refrain by section, deterministic', async () => {
   const w = await import('../src/lib/lyrics-ja-writer.js');
   // tokeniser + conjugation are the grammar's floor
   assert.deepEqual(w.moras('arigato-'), ['a', 'ri', 'ga', 'to', 'ー']);
@@ -157,7 +155,7 @@ test('lyrics writer r36: sentences from grammar, bound to segments, refrain by s
   const out2 = join(dir, 'w2.json');
   execFileSync('node', ['scripts/export-vocal.mjs', 'vo_villain', '--page', 'audition/vocaloid.html', '--out', out2, '--quiet'], { stdio: 'pipe' });
   assert.deepEqual(JSON.parse(readFileSync(out2, 'utf8')).lyrics, sc.lyrics);
-  // the r34 pool lines are still reachable for a judged line
+  // the original pool lines are still reachable for a judged line
   const out3 = join(dir, 'w3.json');
   execFileSync('node', ['scripts/export-vocal.mjs', 'vo_villain', '--page', 'audition/vocaloid.html', '--out', out3, '--quiet', '--lyrics', 'pool'], { stdio: 'pipe' });
   const pool = JSON.parse(readFileSync(out3, 'utf8'));
@@ -165,7 +163,7 @@ test('lyrics writer r36: sentences from grammar, bound to segments, refrain by s
   assert.notDeepEqual(pool.lyrics.map((l) => l.text), sc.lyrics.map((l) => l.text));
 });
 
-test('lyrics writer r36: the lexicon stores words, never lines (D137 on the text side)', async () => {
+test('lyrics writer: the lexicon stores words, never lines (no stored phrases on the text side)', async () => {
   const src = readFileSync('src/lib/lyrics-ja-writer.js', 'utf8');
   // every lexicon romaji is short: a word or an ordinary set phrase, never a lyric line
   const entries = [...src.matchAll(/\b(?:N|V|A|ADV)\('([^']+)'/g)].map((m) => m[1]);
@@ -175,17 +173,16 @@ test('lyrics writer r36: the lexicon stores words, never lines (D137 on the text
   for (const e of sets) assert.ok(e.split(' ').length <= 2, `set phrase too long: ${e}`);
 });
 
-test('lyrics writer r36: the sections field is absent from every songs.html song', () => {
+test('lyrics writer: the sections field is absent from every songs.html song', () => {
   const html = readFileSync('audition/songs.html', 'utf8');
   const di = html.indexOf('const DATA = ');
   const data = JSON.parse(html.slice(di + 13, html.indexOf(';\n', di)));
   assert.ok(data.songs.every((s) => !('sections' in s)));
 });
 
-// r36 — his "it doesnt have to always be lyrics though. like sometimes it
-// could be la la la or meow meow meow etc - depends on the genre and user
-// wants": a vocalise is a MODE with a set, pinned or planned from the prompt.
-test('lyrics writer r36: vocalise sets — pinned all / none / the planned mixed tag', async () => {
+// It does not always have to be lyrics: sometimes it could be "la la la" or
+// "meow meow meow", depending on the genre and the request. A vocalise is a MODE with a set, pinned or planned from the prompt.
+test('lyrics writer: vocalise sets — pinned all / none / the planned mixed tag', async () => {
   const w = await import('../src/lib/lyrics-ja-writer.js');
   const sets = Object.keys(w.VOCALISE_SETS);
   for (const set of sets) {

@@ -1,4 +1,4 @@
-// Assertion families (§3.3), evaluated against a compiled song's meta:
+// Assertion families, evaluated against a compiled song's meta:
 //   - relational: each section's `must` constraints vs its partner sections
 //   - structural: withhold really silent + sets_up payoff exists
 //   - harmonic: accented onsets carry chord tones of the sounding chord
@@ -16,8 +16,8 @@ import { declaredPairsFor } from '../lib/interlocks.js';
 
 const METRIC_KEYS = {
   density: 'density',
-  gw_density: 'gwDensity',            // gain-weighted density (A1.3 — Goodhart-resistant "louder/fuller")
-  register_span: 'registerSpan',      // on the section AGGREGATE this is cross-layer register width (A1.3)
+  gw_density: 'gwDensity',            // gain-weighted density (Goodhart-resistant "louder/fuller")
+  register_span: 'registerSpan',      // on the section AGGREGATE this is cross-layer register width
   cross_register_width: 'registerSpan',
   register_center: 'registerCenter',
   register_max: 'registerMax',
@@ -75,7 +75,7 @@ function sectionMetric(hapsMap, metricKey, ranges, meter, meta, evaluated) {
     const chordsHaps = harmonyHaps(evaluated, meta, ranges);
     return harmonicRhythm(chordsHaps, { ranges }).perCycle;
   }
-  if (metricKey === 'active_layers') { // arrangement metric (A1.3)
+  if (metricKey === 'active_layers') { // arrangement metric
     let n = 0;
     for (const [, entry] of hapsMap) {
       if (entry.muted) continue;
@@ -199,7 +199,7 @@ export function runAssertions(evaluated, hapsMap, meta) {
     }
 
     // Free material: whole-song heuristic cutoff; warn-level — accented tensions
-    // are a legitimate authorial choice, but they get listed (documented exceptions, §3.3).
+    // are a legitimate authorial choice, but they get listed (documented exceptions).
     for (const [label, entry] of hapsMap) {
       if (entry.muted || boundLabels.has(label)) continue;
       const gains = entry.haps.map((h) => gainOf(h.value));
@@ -226,7 +226,7 @@ export function runAssertions(evaluated, hapsMap, meta) {
     if (p.comp) {
       // comp placement: the label also emits chord-voicing notes the binder never
       // resolved — check the BOUNCE line is present at its onsets instead of
-      // demanding every emitted note match (audition r1 feature)
+      // demanding every emitted note match (comp placements)
       let checked = 0, misses = 0, firstMiss = null;
       for (const [a, b] of ranges) {
         const shift = a % (p.period || 1) === 0 ? 0 : a; // mirrors the compiler's .late(start) alignment
@@ -294,7 +294,7 @@ export function runAssertions(evaluated, hapsMap, meta) {
     }
   }
 
-  // ---- style containment (addendum A5.4): bound entries must sit in the palette ----
+  // ---- style containment: bound entries must sit in the palette ----
   if (meta.styles?.length) {
     for (const p of meta.motifPlacements ?? []) {
       if (!p.style || p.style === 'universal') continue;
@@ -309,10 +309,10 @@ export function runAssertions(evaluated, hapsMap, meta) {
     }
   }
 
-  // ---- vertical interlock (interval-grammar §4/§8): b9 rule + low-interval limits + sub exclusion ----
+  // ---- vertical interlock (interval grammar): b9 rule + low-interval limits + sub exclusion ----
   results.push(...verticalInterlock(hapsMap, meta, timeline));
 
-  // ---- interval profiles (interval-grammar §7): measured per bound melodic placement ----
+  // ---- interval profiles (interval grammar): measured per bound melodic placement ----
   for (const p of meta.motifPlacements ?? []) {
     if (!p.notes || p.notes.length < 3 || p.archetype) continue;
     const ordered = [...p.notes].sort((a, b) => a.cycle - b.cycle || cmpFrac(a.t, b.t));
@@ -353,13 +353,13 @@ export function runAssertions(evaluated, hapsMap, meta) {
   return results;
 }
 
-// Vertical interlock (interval-grammar §4): checks between concurrently sounding
+// Vertical interlock (interval grammar): checks between concurrently sounding
 // voices across ALL layers — the harmonic sibling of the rhythmic complement score.
 //   4.1 b9 rule: no vertical minor-9th (semitone class 1 spanning > an octave)
 //       between voices, except root→b9 on a dominant chord.
 //   4.2 low-interval limits: simple intervals below their mud limit get flagged.
 //   4.3 sub exclusion: when a band:'sub' label sounds, no other pitched voice below E2.
-// Warn-level for now: the binder does not yet revoice to satisfy these (D19) —
+// Warn-level for now: the binder does not yet revoice to satisfy these —
 // flips to fail once binder-side revoicing lands.
 const LOW_LIMITS = { 1: 52, 2: 52, 3: 48, 4: 46, 5: 46, 6: 46, 7: 36, 8: 36, 9: 36, 10: 35, 11: 35, 0: 27 };
 function verticalInterlock(hapsMap, meta, timeline) {

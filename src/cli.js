@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// motif-engine CLI — the three commands (SESSIONS.md):
+// motif-engine CLI — the three commands:
 //   generate <spec.json> --out songs/<name>
 //   edit <songdir> (--file edited.strudel | --spec newspec.json) --allow ... --note "..."
 //   verify <songdir | file.strudel> [--meta meta.json]
 // Every accepted generate/edit emits: vN.strudel (paste-ready), vN.meta.json,
-// listen.html (per-label mutes + before/after A-B), report.md (§5.6).
+// listen.html (per-label mutes + before/after A-B), report.md.
 
 import { parseArgs } from 'node:util';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, appendFileSync } from 'node:fs';
@@ -133,7 +133,7 @@ async function edit(argv) {
   const oldSource = read(join(dir, `v${n}.strudel`));
   const oldMeta = readJson(join(dir, `v${n}.meta.json`));
 
-  // Divergence guard (addendum A1.1 adjudication): a hand edit on a spec-backed
+  // Divergence guard: a hand edit on a spec-backed
   // song marks it diverged; recompiling from spec would silently revert the hand
   // edit, so it is BLOCKED until the spec is reconciled.
   const state = songState(dir);
@@ -261,7 +261,7 @@ async function exportCmd(argv) {
 
   if (values.wav) {
     const wavPath = midPath.replace(/\.midi?$/i, '') + '.wav';
-    // r38 packaging: LAZY. render-wav.mjs lives in scripts/, which the published
+    // Packaging: LAZY. render-wav.mjs lives in scripts/, which the published
     // package does not ship (`files: [src, README.md]`) — and it needs fluidsynth
     // plus a soundfont besides, i.e. the render tier, not the engine. A static
     // import here would break `motif-engine generate|edit|verify|export` for every

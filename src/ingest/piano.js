@@ -1,8 +1,8 @@
-// Piano-arrangement analysis for full-song MIDI (the Undertale corpus, D30).
-// Unlike the Unison packs (D29), these files carry NO labels: no numerals in the
+// Piano-arrangement analysis for full-song MIDI (the Undertale corpus).
+// Unlike the Unison packs, these files carry NO labels: no numerals in the
 // filename, no per-part tracks, no trustworthy key directory. Everything here is
 // solved from the notes and every solve records the evidence behind it, so an
-// entry is never quietly trusted (A6.1) — low-confidence results are flagged,
+// entry is never quietly trusted — low-confidence results are flagged,
 // not dropped.
 //
 // What this module answers, in dependency order:
@@ -112,7 +112,7 @@ export function splitHands(midi, barTicks) {
 // Chord inference
 // ---------------------------------------------------------------------------
 
-// Small, curated template set in the ireal dialect (D28: one chord dialect).
+// Small, curated template set in the ireal dialect (one chord dialect everywhere).
 // Deliberately NO extended tensions: a fan piano arrangement's colour notes are
 // melody, not harmony, and bestQuality-style full-dictionary matching dressed
 // triads up as 13ths in early runs. Simpler labels win ties. '2' (sus2) earns
@@ -167,7 +167,7 @@ export function chordTimeline(notes, barTicks, totalBars, { melody = null, key =
 
   const templates = chordTemplates();
   // Chords are judged on the ACCOMPANIMENT alone wherever it sounds at all —
-  // audition round 3 (Ethan): melody tones were dressing the labels ("the
+  // in listening tests, melody tones were dressing the labels ("the
   // chords are incorporating the melody"). The melody-notes map is only the
   // fallback for windows where the accompaniment is silent (solo-melody
   // intros), and those windows wear their coverage honestly.
@@ -192,7 +192,7 @@ export function chordTimeline(notes, barTicks, totalBars, { melody = null, key =
     // (o7) tie plain triads on windows that only sound a root and one colour
     let s = inW - 0.7 * outW - 0.15 * ((pcs.size - present) / pcs.size) * total;
     if (win.bass != null && mod12(win.bass) === rootPc) s += 0.3 * total;
-    // Diatonic-root prior (D45). A chromatic root is a much bigger claim than a
+    // Diatonic-root prior. A chromatic root is a much bigger claim than a
     // diatonic one and is correspondingly rarer, so it has to be earned rather
     // than won on a coin-flip. This is small enough to only break near-ties: a
     // real secondary dominant still wins outright on its own evidence.
@@ -252,7 +252,7 @@ export function chordTimeline(notes, barTicks, totalBars, { melody = null, key =
   // a D-minor song labels 'D5', a bar whose melody brushes the 4th labels
   // 'Csus' — and .voicing() then PLAYS the bare fifth / sus wash: audibly wrong
   // chords (the audition round that caught this heard power chords all over
-  // Megalovania). Ruling: a '5'/'sus'/'2' label is kept only when the
+  // Megalovania). Rule: a '5'/'sus'/'2' label is kept only when the
   // ACCOMPANIMENT itself voices the colour (sus4's 4th, 2's 9th) while lacking
   // any third — Snowdin's Db-Eb-Ab really is a Db2 and stays one. Otherwise
   // the label completes to the solved key's diatonic triad for that root:
@@ -302,7 +302,7 @@ export function chordTimeline(notes, barTicks, totalBars, { melody = null, key =
       s.completed = true;
     }
 
-    // ---- Evidence gate on every OTHER quality (D45) ----------------------
+    // ---- Evidence gate on every OTHER quality ---------------------------
     // The rule above says "absence of evidence is not a sus chord". The corpus
     // audit says the same failure runs through every colour, only louder: 1014
     // of 1355 '^7' labels had no third anywhere in the accompaniment, and 'o'
@@ -311,7 +311,7 @@ export function chordTimeline(notes, barTicks, totalBars, { melody = null, key =
     // the tones the source never had — an A^7 in Bb major, four bars into
     // Dating Start, over an accompaniment sounding only Ab/D/Eb/F/A.
     //
-    // Generalised ruling: absence of evidence is not a colour of ANY kind. The
+    // Generalised rule: absence of evidence is not a colour of ANY kind. The
     // root and the key stand; every tone the label names has to be heard.
     //   third    3 vs 4 by weight; if neither sounds, the key's diatonic third
     //   fifth    b5 / #5 only when that tone sounds AND no perfect fifth does
@@ -335,9 +335,9 @@ export function chordTimeline(notes, barTicks, totalBars, { melody = null, key =
           relAcc.set(r, (relAcc.get(r) ?? 0) + wt); accTotal += wt;
         }
       }
-      // D34 stands: COLOUR is the accompaniment's word alone. The melody riff
+      // COLOUR is the accompaniment's word alone. The melody riff
       // over Megalovania's bare B pedal sweeps through F, and letting it vote
-      // turned that bar into B-diminished — precisely the failure D34 named.
+      // turned that bar into B-diminished — precisely the failure this rule prevents.
       // The melody keeps the one vote the completion rule already gave it: the
       // binary major/minor third, where the accompaniment is silent.
       const thirdW = accTotal > 0.05 ? relAcc : rel;
@@ -382,7 +382,7 @@ export function chordTimeline(notes, barTicks, totalBars, { melody = null, key =
     };
     for (const s of out) s.coverage = coverOf(s.rootPc, s.quality, s.start, s.end);
 
-    // ---- Passing sonorities are not chords (D45) --------------------------
+    // ---- Passing sonorities are not chords --------------------------------
     // What is left after the gate is the other half of the Dating Start defect:
     // a HALF-BAR whose label explains a third of the weight. Ab -> A -> Bb is a
     // bass walk into the tonic, and a walking bass note is not a harmony — but

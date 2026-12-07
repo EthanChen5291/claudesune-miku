@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# DawDreamer offline VST render (D80, tier 2): MIDI -> WAV through a plugin.
+# DawDreamer offline VST render (tier 2): MIDI -> WAV through a plugin.
 #
 #   vendor/pyenv/bin/python scripts/render-vst.py \
 #     --plugin "vendor/plugins/Surge XT.vst3" --midi stem.mid --out stem.wav \
@@ -7,7 +7,7 @@
 #
 # The plugin loads from a repo-local path (no system install).
 #
-# D85: DawDreamer's load_preset(.fxp) is a VST2-only code path — on a VST3
+# DawDreamer's load_preset(.fxp) is a VST2-only code path — on a VST3
 # plugin it returns False and applies NOTHING (every "patched" render before
 # this fix actually sounded Surge's init saw; the return value was never
 # checked). The working path for VST3 is load_vst3_preset(.vstpreset), so a
@@ -40,12 +40,12 @@ p.add_argument('--midi', required=True)
 p.add_argument('--out', required=True)
 p.add_argument('--duration', type=float, required=True)
 p.add_argument('--preset', default=None)
-# r37: a SAMPLER whose kit is not a parameter. SSD5 exposes 2081 parameters of
+# A SAMPLER whose kit is not a parameter. SSD5 exposes 2081 parameters of
 # which exactly ONE is not a MIDI CC, so the loaded kit lives in opaque plugin
 # state and a fresh instance renders pure silence — measured, peak 0.0 across
 # all 48 of its output channels even after a 3 s warmup. `--state` loads a blob
 # frozen once by scripts/plugin-handshake.py. Note that load_state returns None,
-# not a success flag: D85 again, so the caller must verify with AUDIO.
+# not a success flag: the same trap as load_preset, so the caller must verify with AUDIO.
 p.add_argument('--state', default=None)
 # a sampler streams its kit in; notes fired before it is ready are silent
 p.add_argument('--warmup', type=float, default=0.0)
@@ -84,7 +84,7 @@ if args.warmup:
 synth.load_midi(args.midi, clear_previous=True, beats=False, all_events=True)
 engine.render(args.duration)
 audio = engine.get_audio()  # float32, shape (2, N)
-# D85, made structural: a plugin that loaded and rendered nothing is the failure
+# The preset trap, made structural: a plugin that loaded and rendered nothing is the failure
 # mode this whole file exists to stop. A silent render is an ERROR, not a file.
 if float(np.abs(audio).max()) < 1e-6:
     raise SystemExit(f'SILENT render from {args.plugin}'

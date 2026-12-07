@@ -1,12 +1,12 @@
-// Compiler (§3.1/§3.2): song spec JSON -> labeled .strudel file + meta.json.
+// Compiler: song spec JSON -> labeled .strudel file + meta.json.
 //
-// Layout invariant (§3.1): every likely edit maps to ONE contiguous region —
+// Layout invariant: every likely edit maps to ONE contiguous region —
 //   - section material for one label = one hoisted `let <label>_<section>` binding
 //   - harmony = one hoisted binding per section (+ one combined `chords`)
 //   - form/arrangement = the spec (masks are compiled, marked do-not-hand-edit)
 //   - the label statement itself only combines material; sounds/fx live in material
 //
-// Alignment rule (D6): a multi-cycle material pattern masked by a section mask is
+// Alignment rule: a multi-cycle material pattern masked by a section mask is
 // emitted per-occurrence with .late(start) whenever an occurrence start is not a
 // multiple of the material's period.
 
@@ -28,8 +28,8 @@ export function compile(spec, { bindFn = null, transitionFn = null } = {}) {
   const layout = sectionLayout(spec);
   const resolved = {};
   for (const name of Object.keys(spec.sections)) resolved[name] = resolveSection(spec, name);
-  // Library progressions become plain chord symbols HERE, once, against spec.key
-  // (D28). Everything downstream — emission, binding, verification, the edit gate
+  // Library progressions become plain chord symbols HERE, once, against spec.key.
+  // Everything downstream — emission, binding, verification, the edit gate
   // — sees an ordinary harmony array and needs to know nothing about numerals.
   const harmonyLibOf = {};
   for (const [name, s] of Object.entries(resolved)) {
@@ -59,7 +59,7 @@ export function compile(spec, { bindFn = null, transitionFn = null } = {}) {
     bindings: {},      // bindingName -> { label, sections: [...] }
     labels: {},        // label -> { sections: [...], bindings: {section: bindingName} }
     motifPlacements: [], // filled by bindFn results
-    styles: spec.styles ?? null, // style palette (addendum A5.4)
+    styles: spec.styles ?? null, // style palette
     orbits: {},
   };
   for (const [name, s] of Object.entries(resolved)) {
@@ -83,7 +83,7 @@ export function compile(spec, { bindFn = null, transitionFn = null } = {}) {
   L.push('');
   L.push(`// ---- form masks (compiled from form: ${spec.form}; edit the SPEC, not these) ----`);
   // Keys must be bare identifiers: the strudel transpiler mini-fies double-quoted
-  // object keys, so "A'" would break IN THE REPL TOO (D12).
+  // object keys, so "A'" would break IN THE REPL TOO.
   L.push(`let form = {`);
   for (const name of Object.keys(layout.masks)) {
     const k = identOf(name);
@@ -159,9 +159,9 @@ export function compile(spec, { bindFn = null, transitionFn = null } = {}) {
   // ---- section material, grouped per label (one contiguous region per label) ----
   const labels = collectLabels(resolved, layout.order);
   const labelTerms = {}; // label -> [{term}]
-  // Orbit assignment must be a pure function of the label NAME (addendum A1.2:
-  // adding an fx layer elsewhere must not renumber other labels' orbits — byte
-  // identity of untouched sections). Hash the name into 2..9; resolve collisions
+  // Orbit assignment must be a pure function of the label NAME: adding an fx
+  // layer elsewhere must not renumber other labels' orbits (byte identity of
+  // untouched sections). Hash the name into 2..9; resolve collisions
   // by name-sorted probing.
   const orbitOf = stableOrbits(labels);
   for (const label of labels) {
@@ -279,7 +279,7 @@ function materialExpr(mat, ctx) {
 }
 
 // Emit mask terms for one binding over one section's occurrences, adding .late()
-// only when a multi-cycle period misaligns with an occurrence start (D6).
+// only when a multi-cycle period misaligns with an occurrence start.
 function sectionTerms(bname, sectionName, period, layout) {
   const ranges = layout.ranges[sectionName] ?? [];
   const p = period ?? 1;

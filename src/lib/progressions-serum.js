@@ -1,9 +1,7 @@
-// The Serum producer's own loops — r28, read off research/reel-layers-r22.json.
+// The Serum producer's own loops, read off research/reel-layers-r22.json.
 //
-// HIS ASK this round: "make a song suite learning and applying patterns and
-// layering and everything from the synth guy from earlier, in the genre his
-// songs are (think layer stack vibe). i feel like not enough of his techniques
-// were applied fully."
+// Purpose: build a song suite that applies this producer's patterns and
+// layering in the producer's own genre (a layer-stack sound).
 //
 // ---------------------------------------------------------------------------
 // READ THIS FIRST — THE RESEARCH REFUSES TO GENERALISE THESE
@@ -14,16 +12,16 @@
 //
 // So NOTHING here is offered as a law about game music, about minor keys, or
 // about what a progression should be. These are six loops that a specific
-// person actually wrote, recorded so a suite can be built IN HIS GENRE rather
-// than in ours. That is a different claim and a much weaker one, and it is the
+// person actually wrote, recorded so a suite can be built IN THAT PRODUCER'S
+// GENRE rather than in ours. That is a different claim and a much weaker one, and it is the
 // only claim this file makes. `ratified: false` on every entry, as always —
-// only Ethan's ear promotes anything.
+// only a listening test promotes anything.
 //
-// The layering research is the substance of the round (R1-R6 + the roles);
+// The layering research is the substance of this pack (R1-R6 + the roles);
 // the harmony is here so those layers have something to be layered ON.
 //
 // ---------------------------------------------------------------------------
-// SAFETY (D95, and the same shape as the r26/r27 packs)
+// SAFETY (analysis-only, the same shape as the other reel-derived packs)
 // ---------------------------------------------------------------------------
 // NOT merged into ALL_PROGRESSIONS, so build-harmony-model.mjs never counts it
 // and no judged song's `treat` op moves. NOT in any retrieval pool, so no
@@ -41,10 +39,10 @@
 // and is not transferable).
 //
 // ALL SIX ARE MINOR, because all nine reels are: "Zero major-key, zero modal,
-// zero non-Western evidence." That is also why this pack, like the r27 work, is
-// barred from the niche lanes.
+// zero non-Western evidence." That is also why this pack, like the other reel
+// packs, is barred from the niche lanes.
 
-/** Lanes this pack must never reach — his r27 ruling, still standing. */
+/** Lanes this pack must never reach (niche environments keep their own idiom). */
 export const NICHE_LANES = new Set(['desert', 'jungle', 'manor', 'catacombs', 'citadel']);
 
 export const PROGRESSIONS_SERUM = {
@@ -150,8 +148,8 @@ export const PROGRESSIONS_SERUM = {
     voicedAs: ['AbΔ7', 'EbΔ7', 'Em7', 'Fm9'],
     chordUnits: [1, 1, 1, 1],
     appliesWhen: {
-      // r29, RETAGGED BY HIS EAR — and the retag is better evidence than the
-      // original tags because he judged the SAME progression twice in one round:
+      // RETAGGED BY LISTENING — and the retag is better evidence than the
+      // original tags because the SAME progression was judged twice in one pass:
       //   casino/tense  "it feels like an unsettling casino. like a casino that
       //                  is happening where something is obviously wrong.
       //                  dissonance but patterns individually work fine"
@@ -160,8 +158,8 @@ export const PROGRESSIONS_SERUM = {
       // Same chords, same pack, opposite verdicts. MEASURED, vertical friction is
       // NOT the difference and in fact runs the wrong way: the casino song has
       // 38.53 close semitone/tritone pairs per bar and the lab song 20.84, and
-      // three songs he liked sit between them. That reproduces D115's own result
-      // (twenty dissonance measures, every |r| < 0.23) — the question is not how
+      // three well-received songs sit between them. That reproduces an earlier
+      // result (twenty dissonance measures, every |r| < 0.23) — the question is not how
       // much friction but WHETHER THE LANE WANTS IT.
       // So this entry keeps the lanes where "something is obviously wrong" is the
       // intent and gives up the ones where it is just wrong.
@@ -198,7 +196,7 @@ export function serumFor({ emotion, environment, bpm, energy } = {}) {
 
 /**
  * The measured tempo range of the six reels this pack is read from.
- * Used by the r28 page so its songs sit in the genre's own tempo band rather
+ * Used by the serum audition page so its songs sit in the genre's own tempo band rather
  * than in the engine's emotion-derived default.
  */
 export const SERUM_TEMPI = [63, 69, 75, 80, 91, 102, 122, 127];

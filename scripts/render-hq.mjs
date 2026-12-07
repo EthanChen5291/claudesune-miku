@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// HQ render tier (D80): song -> per-instrument stems -> sampled/synth render -> mix.
+// HQ render tier: song -> per-instrument stems -> sampled/synth render -> mix.
 //
 //   node scripts/render-hq.mjs <songdir | file.strudel> [--from a --to b]
 //        [--out out.wav] [--stems] [--gain 1.0]
@@ -33,7 +33,7 @@ const { values, positionals } = parseArgs({
   options: {
     out: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' },
     stems: { type: 'boolean', default: false }, gain: { type: 'string' },
-    // r35: reuse a stem wav from the stems dir when its haps, instrument
+    // reuse a stem wav from the stems dir when its haps, instrument
     // config and patch files are byte-for-byte what rendered it (a .key file
     // beside the wav records the hash) — a mix-stage or one-instrument change
     // no longer re-renders every sampler and synth stem of every song
@@ -124,11 +124,11 @@ function makeIR() {
 if (!existsSync(IR_PATH)) makeIR();
 
 // ---- patch key coverage -----------------------------------------------------
-// D83: a note outside an SFZ's sampled range renders as SILENCE — sfizz has no
+// A note outside an SFZ's sampled range renders as SILENCE — sfizz has no
 // fallback region and no error. festival_drop's trumpet played keys 79-98
 // against a patch that stops at 78: all 172 notes vanished from the mix. Notes
 // outside the range are folded back by octaves instead of disappearing.
-// r35 verify catch: the scan read only the TOP-LEVEL file, and the Unreal
+// Reading only the TOP-LEVEL file is not enough: the Unreal
 // guitar's 12,427 regions all live behind `#include` lines — so the range came
 // back [0,127], the fold never fired, and every palm-muted root under B1
 // (138 of vg_triumphant_training's 520 muted hits) rendered as SILENCE
@@ -177,7 +177,7 @@ function applyRoom(wavPath, room) {
 // far past what one ffmpeg filtergraph tolerates.
 const SAMPLE_CACHE = join(ROOT, 'vendor', 'build', 'sample-cache');
 const SR = 44100;
-// r38: `trimS` caps the PLAYED length. A trigger still plays once through, so
+// `trimS` caps the PLAYED length. A trigger still plays once through, so
 // an untrimmed concert sample overlaps itself — measured over the twelve band
 // songs, VCSL's raw 1.39 s closed hat gives a median 6.1 simultaneous hats and
 // its kick up to 12, against Miraleste's 0.6x (each hit decays before the
@@ -257,15 +257,15 @@ for (const [key, stem] of stems) {
   let stemMap;
   const allHaps = [...stem.labelMap.values()].flat();
   // room -> reverb wet amount for this stem (the page's .room() survives
-  // into hap values; the render finally honors it — D80 addendum, "it's
+  // into hap values; the render honors it — listening note: "it's
   // supposed to be water yet the piano is still very dry")
   const rooms = allHaps.map((h) => (typeof h.value?.room === 'number' ? h.value.room : 0));
   const meanRoom = rooms.length ? rooms.reduce((a, x) => a + x, 0) / rooms.length : 0;
   const gainsAll = allHaps.map((h) => (typeof h.value?.gain === 'number' ? h.value.gain : 0.8));
   const meanGain = gainsAll.reduce((a, x) => a + x, 0) / gainsAll.length;
-  // r35: the stem's identity — every input that shapes the wav
+  // the stem's identity — every input that shapes the wav
   const fileSig = (rel) => { try { const st = statSync(join(ROOT, rel)); return `${rel}:${st.size}:${Math.floor(st.mtimeMs)}`; } catch { return `${rel}:missing`; } };
-  // r35 verify catch: the key signed only the top-level patch file — a library
+  // A key that signed only the top-level patch file meant a library
   // whose regions live behind #include, or an amp-script change, reused a stale
   // stem. Included files and the amp script are signed too, and the fold law
   // carries a version wherever a note actually folds.
@@ -323,7 +323,7 @@ for (const [key, stem] of stems) {
       if (hs && m != null && m > hs.above) out -= (m - hs.above) * hs.per;
       return Math.min(0.98, Math.max(0.04, out));
     };
-    // fold out-of-range pitches by octaves (D83); highSoft then reads the
+    // fold out-of-range pitches by octaves (see patch key coverage above); highSoft then reads the
     // pitch the sampler will actually play
     const [kLo, kHi] = stem.inst.keyRange ?? (stem.inst.backend === 'sfz' ? sfzKeyRange(stem.inst.sfz) : [0, 127]);
     let folded = 0, unfoldable = 0;
@@ -336,7 +336,7 @@ for (const [key, stem] of stems) {
       folded++;
       return out;
     };
-    // r35 verify catch: folding NOTE BY NOTE collapsed voicings — the horn's
+    // Folding NOTE BY NOTE collapsed voicings — the horn's
     // harmony_support dyads (an octave doubler written 5+2+12 over a patch that
     // stops at B4) folded onto themselves: 40/40 events on training-vx became
     // unisons (+6 dB), 20 of boss's 48, and 22 inverted. Every note struck at
@@ -373,7 +373,7 @@ for (const [key, stem] of stems) {
     ]));
     if (folded) console.log(`  ${name.padEnd(22)} folded ${folded} note(s) into the patch range ${kLo}..${kHi} (would have been silent)`);
     if (unfoldable) console.log(`  ${name.padEnd(22)} WARNING ${unfoldable} note(s) outside ${kLo}..${kHi} and unfoldable — they will be silent`);
-    // r34: a keyswitched library (the Unreal guitar: sw_default is SILENT)
+    // a keyswitched library (the Unreal guitar: sw_default is SILENT)
     // gets its articulation switch as the FIRST note of the stem, held for
     // the whole render, so every region's `sw_last` is satisfied before the
     // first real onset (same tick, earlier in the track).
@@ -394,7 +394,7 @@ for (const [key, stem] of stems) {
   } else if (stem.inst.backend === 'sfz') {
     execFileSync(SFIZZ, ['--sfz', join(ROOT, stem.inst.sfz), '--midi', midPath, '--wav', wavPath, '--samplerate', '44100'], { stdio: 'pipe' });
     console.log(`  ${name.padEnd(22)} sfizz       ${String(notes).padStart(4)} notes  gain ${meanGain.toFixed(2)}  room ${meanRoom.toFixed(2)}  (${basename(stem.inst.sfz)})`);
-    // r34: an amp stage after the sampler (the DI guitar through a Neural Amp
+    // an amp stage after the sampler (the DI guitar through a Neural Amp
     // Modeler capture, scripts/guitar-amp.py in the vocal-tier env). A missing
     // env or capture degrades to the DI with a WARNING rather than failing —
     // the same policy as a missing patch.
@@ -414,7 +414,7 @@ for (const [key, stem] of stems) {
       } else console.log(`  ${name.padEnd(22)} WARNING no amp (${existsSync(AMP_PY) ? 'capture missing' : 'vendor/vocal env missing'}) — DI kept`);
     }
   } else {
-    // D85: +5s tail — the new palette carries releases (juno-strings,
+    // +5s tail — the new palette carries releases (juno-strings,
     // sparkle, epiano) that a +3 allowance audibly clipped
     const args = [RENDER_VST, '--plugin', join(ROOT, stem.inst.plugin), '--midi', midPath, '--out', wavPath, '--duration', String(seconds + 5)];
     if (stem.inst.preset && existsSync(join(ROOT, stem.inst.preset))) args.push('--preset', join(ROOT, stem.inst.preset));
@@ -427,12 +427,12 @@ for (const [key, stem] of stems) {
 }
 
 // ---- mix --------------------------------------------------------------------
-// D80 addendum: cross-stem balance by MEASURED loudness, not hope — a synth
+// Cross-stem balance by MEASURED loudness, not hope — a synth
 // patch can render 20 dB hotter than a sample library at the same velocity
 // ("absolutely drowned out by some synth"). Each stem is normalized to a
 // target level derived from the engine's own mean gain for that stem:
 // targetDb = -20 dBFS at gain 1.0, scaling with 20*log10(meanGain) + trimDb.
-// D83: level a stem by its GATED loudness (EBU R128 integrated), not by
+// Level a stem by its GATED loudness (EBU R128 integrated), not by
 // whole-file RMS. Rests are part of a stem's file but not part of how loud it
 // sounds: mysterious_cave's flute measured -50.4 dB RMS and -42.1 LUFS, an
 // 8 dB error that pushed every sparse voice under the always-playing piano.
@@ -448,7 +448,7 @@ const loudnessDb = (p) => {
 };
 const outWav = values.out ?? `${outBase}.wav`;
 const master = values.gain ? Number(values.gain) : 1.0;
-// D83: the ceiling was x6 (+15.6 dB) and 9 of the 11 songs hit it — the stage
+// The ceiling was x6 (+15.6 dB) and 9 of the 11 songs hit it — the stage
 // computed the right correction and then declined to apply it. x12 (+21.6 dB)
 // clears every measured case, and a clamp is now LOUD rather than silent.
 const MAX_BOOST = 12;

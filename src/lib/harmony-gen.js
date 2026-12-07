@@ -1,14 +1,14 @@
-// Harmony GENERATION (D49): compose a progression instead of replaying one.
+// Harmony GENERATION: compose a progression instead of replaying one.
 //
-// The output is an ordinary library entry — the same `degrees` grammar D28
-// settled on — so everything downstream (renderProgression, the voicing lint,
+// The output is an ordinary library entry — the same `degrees` grammar the
+// library uses — so everything downstream (renderProgression, the voicing lint,
 // the arranger, the audition pages) works on a generated progression without
 // knowing it was generated. What is added is `derivation`: every slot records
 // the candidates it ranked and why the winner won, because the point of
 // composing rather than retrieving is that the result can later be EDITED
 // (phase 3), and an edit needs to know what the choice was.
 //
-// THE PROCEDURE IS D32'S, unchanged: hard filter -> deterministic cost ranking
+// THE PROCEDURE IS THE ENGINE'S STANDARD ONE, unchanged: hard filter -> deterministic cost ranking
 // -> seeded choice among the ranked-legal. Nothing here rolls dice per chord.
 //
 // WHAT IS A LAW AND WHAT IS A COST. Candidate hard rules were tested against
@@ -137,8 +137,8 @@ export function canonicalCycle(roots) {
  *   seed     any string; the same seed always yields the same progression
  *
  * Returns an entry with `provenance: 'generated'`, `ratified: false` and
- * `needsEar: true` — A6.1 applies to machine output exactly as it applies to an
- * import. Nothing here has been heard.
+ * `needsEar: true` — ratification by listening applies to machine output exactly
+ * as it applies to an import. Nothing here has been heard.
  */
 export function generateProgression({
   family = 'major', length = 4, style = null, home = 0, shape = null,
@@ -300,7 +300,7 @@ function pickQuality(degree, slot, { ctx, playable, colour, mixture, needsThird,
   const fixed = thirds.get(degree) ?? null;
   const scored = [];
   for (const [q, p] of probs) {
-    if (playable && !playable.has(q)) continue;               // HARD (D28's lint, at generation)
+    if (playable && !playable.has(q)) continue;               // HARD (the voicing lint, at generation)
     const t = thirdClass(q);
     if (needsThird && t === 'none') continue;                 // HARD: the home chord states the mode
     // HARD unless the caller allowed mixture: a degree keeps its third. 'none'

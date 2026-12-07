@@ -1,11 +1,11 @@
-// r34 — the pop-pack labs page (audition/poplab.html).
+// The pop-pack labs page (audition/poplab.html).
 //
-// His ask: "just like variations.html, create another extensive variation lab
-// testing hypothesis combos, variations, etc." from the Top MIDI Tracks Pack
-// read-out. Same laws as the r33 labs (variation law + question law), one
-// difference in shape: a card answers a MEASURED FINDING from the pack (its
-// `finding` + `source_songs`) rather than a note of his. These tests pin the
-// data shape, the D95 boundary (nothing in the engine imports the labs), and
+// Like variations.html, an extensive variation lab testing hypothesis combos and
+// variations, built from the Top MIDI Tracks Pack read-out. Same laws as the
+// variation labs (variation law + question law), one difference in shape: a card
+// answers a MEASURED FINDING from the pack (its `finding` + `source_songs`)
+// rather than a listening note. These tests pin the data shape, the
+// analysis-only boundary (nothing in the engine imports the labs), and
 // that the built page carries verified playable code for every variant.
 
 import { auditionSource } from './helpers/audition-source.mjs';
@@ -17,7 +17,7 @@ import { POP_LABS, POP_LAB_META } from '../src/lib/pop-labs.js';
 const LANES = new Set(['prog', 'lh', 'melody', 'rhythm', 'form', 'mix', 'combo']);
 const KINDS = new Set(['degrees', 'note_mini', 'stack_mini', 'rhythm_onsets', 'lab_stack']);
 
-test('r34: pop labs are well-formed — every card is an experiment on a measured finding', () => {
+test('pop labs are well-formed — every card is an experiment on a measured finding', () => {
   const entries = Object.entries(POP_LABS);
   assert.ok(entries.length >= 30, `only ${entries.length} lab cards`);
   for (const [key, c] of entries) {
@@ -37,7 +37,7 @@ test('r34: pop labs are well-formed — every card is an experiment on a measure
       assert.ok(v.name, `${key}/${v.id}: variant needs a mechanism name`);
       assert.ok(KINDS.has(v.render?.kind), `${key}/${v.id}: unknown render kind`);
       JSON.parse(v.render.spec); // throws on malformed spec
-      // the D122 trap: `maj7` renders as a plain triad with the 7th silently gone
+      // the maj7 trap: `maj7` renders as a plain triad with the 7th silently gone
       assert.ok(!/maj7/.test(v.render.spec), `${key}/${v.id}: "maj7" in spec — write ^7`);
     }
   }
@@ -45,7 +45,7 @@ test('r34: pop labs are well-formed — every card is an experiment on a measure
   assert.equal(POP_LAB_META.page, 'poplab-r34');
 });
 
-test('r34: NOTHING in the engine imports the pop labs (D95 boundary)', () => {
+test('NOTHING in the engine imports the pop labs (analysis-only boundary)', () => {
   const offenders = [];
   const scan = (dir) => {
     for (const f of readdirSync(new URL(`../${dir}`, import.meta.url))) {

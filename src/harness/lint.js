@@ -1,8 +1,8 @@
-// Function-name validation (§3.6): every function called in a song must exist in
+// Function-name validation: every function called in a song must exist in
 // the installed pinned packages (ground truth) or be locally defined. Unknown
 // function → lint ERROR before evaluation, not a runtime surprise.
 // Also flags two Strudel gotchas: repeated single-use effects on one chain, and
-// same-orbit delay/reverb conflicts — and (D28) chord symbols that do not resolve,
+// same-orbit delay/reverb conflicts — and chord symbols that do not resolve,
 // which would otherwise drop out of verification without failing anything.
 
 import * as acorn from 'acorn';
@@ -36,7 +36,7 @@ function installedNames() {
 const INSTALLED = installedNames();
 const DOCUMENTED = new Set(Object.keys(reference ?? {}));
 
-// Effects that are single-use per pattern chain (§3.6 gotcha #1) — a repeat
+// Effects that are single-use per pattern chain (Strudel gotcha) — a repeat
 // silently overrides the earlier call.
 const SINGLE_USE = new Set(['lpf', 'hpf', 'bpf', 'cutoff', 'hcutoff', 'gain', 'pan', 'room',
   'delay', 'shape', 'distort', 'crush', 'coarse', 'speed', 'attack', 'decay', 'sustain',
@@ -126,11 +126,11 @@ export function lintSong(source) {
   if (unassigned.length > 1) {
     warnings.push({
       line: unassigned[1].line,
-      msg: `${unassigned.length} layers use delay/reverb without explicit .orbit() — one delay + one reverb per orbit; assign orbits deliberately (§3.6)`,
+      msg: `${unassigned.length} layers use delay/reverb without explicit .orbit() — one delay + one reverb per orbit; assign orbits deliberately`,
     });
   }
 
-  // ---- Harmony: every chord symbol must RESOLVE (D28) ----
+  // ---- Harmony: every chord symbol must RESOLVE ----
   // An unknown spelling fails SILENTLY today: chordTones() returns an empty set,
   // so the binder skips chord-tone snapping (bind.js warns, into console) and the
   // harmonic assertion skips the segment outright (`if (seg.pcs.size === 0)

@@ -1,25 +1,25 @@
-// Chord progressions transcribed from @vanrivermusic — r27.
+// Chord progressions transcribed from @vanrivermusic.
 //
-// SOURCE. One screen recording Ethan made on 2026-08-29 and handed over:
+// SOURCE. One screen recording dated 2026-08-29:
 // `ScreenRecording_08-29-2026 23-09-51_1.MP4`, 8m38s, 1290x2796 at 59.94 fps, in
-// which he scrolls an Instagram DM thread and opens each reel in turn. Most are
+// which an Instagram DM thread is scrolled and each reel opened in turn. Most are
 // from a single account, @vanrivermusic, all in the same format: an overhead shot
 // of two hands on a real keyboard, above it a diagram keyboard whose keys light
 // as they sound, the chord's NAME printed in large type, the note names printed
 // over the lit keys, and a list of alternate readings in small type.
 //
-// HIS OWN LABELS ARE IN THE THREAD. When he exits a reel the thread shows a
-// purple bubble he wrote describing the vibe he wants it used for. Those are
+// HUMAN LABELS ARE IN THE THREAD. After each reel the thread shows a
+// purple bubble describing the vibe it should be used for. Those are
 // reproduced verbatim in `hisLabel` below and are the most valuable field in this
-// file — they are a direct emotion/environment mapping from his ear, not mine.
-// He also left one compositional instruction, on the reel recorded here as
+// file — they are a direct emotion/environment mapping from a human listener.
+// The thread also carries one compositional instruction, on the reel recorded here as
 // `vid_vr_reflective`: "take note that it goes like pinky to thumb in terms of
 // playing the note intervals rather than just playing the full chord together".
 //
 // THE VIDEO IS NOT IN THE REPO and never will be: third-party copyrighted reels,
-// which his r16 licensing ruling puts under "local-only, never committed". Only
-// this hand-authored reading of them lives in src/lib. Same D95 line as the
-// vgmusic, manual-r22 and chordcamera material.
+// which the project's licensing policy keeps "local-only, never committed". Only
+// this hand-authored reading of them lives in src/lib (analysis-only, like the
+// vgmusic, manual-r22 and chordcamera material).
 //
 // ---------------------------------------------------------------------------
 // HOW THIS WAS READ, AND HOW FAR TO TRUST IT
@@ -47,9 +47,9 @@
 // `voicingRead` says which. No entry guesses a voicing.
 //
 // ---------------------------------------------------------------------------
-// THE FRAME-RATE ANSWER — his question, measured
+// THE FRAME-RATE QUESTION, measured
 // ---------------------------------------------------------------------------
-// He asked whether the previous round's capture rate was fast enough to catch the
+// Question: was the earlier capture rate fast enough to catch the
 // notes between chords. For THIS pack the answer is that frame rate is not the
 // limiting factor, and the reason is worth recording because it changes how any
 // future reel should be read:
@@ -61,7 +61,7 @@
 //   already lit produces no pixel change at any frame rate.
 //
 // So: chord identity and chord duration come from the video and are solid. Rhythm
-// and repetition come from the AUDIO or they do not come at all. The r26 pack was
+// and repetition come from the AUDIO or they do not come at all. The previous pack was
 // read at 8 fps and reported "block chords, complete 33 ms after the box moves" —
 // that statement is about the OVERLAY, not about the playing, and this pack's
 // audio measurement is what corrects it.
@@ -91,8 +91,8 @@
 //    the chord being travelled towards is the stable one; in `vid_vr_funky` it is
 //    the borrowed one, and the lengths flip to match.
 //    (b) is separately the most useful device here for us: a harmonic change that
-//    happens INSIDE a chord rather than at a chord boundary, which is r17's
-//    still-unbuilt "changes not just in strict section bar" ask.
+//    happens INSIDE a chord rather than at a chord boundary — the still-unbuilt
+//    "changes not just in strict section bar" request.
 //    Either way: a passing chord is not merely a different chord, it is a SHORTER
 //    one. Our generator gives every chord the same slot.
 //
@@ -102,23 +102,23 @@
 //    per second either way. The mean is 5.91 audible attacks per chord slot and
 //    only 17.1% of slots carry a single strike. A steady figure runs underneath
 //    and the harmony changes over it. Our accompaniment hand's median is ONE note
-//    per attack (r26) — this is D101's "the piano doesnt do any walking ... it's
+//    per attack — this is the listening note "the piano doesnt do any walking ... it's
 //    just chord bouncing" arriving from a second, independent source.
 //
-// A NOTE ON THE ROLL. His "pinky to thumb" instruction is recorded on its entry
+// A NOTE ON THE ROLL. The "pinky to thumb" instruction is recorded on its entry
 // and as a techniques.js row. It was NOT confirmed by measurement and it was not
 // refuted either: burst analysis found only 25 rapid groups in 1207 onsets and
-// direction split 7 down / 7 up, and on the reel he named the within-chord pitch
+// direction split 7 down / 7 up, and on the named reel the within-chord pitch
 // trace came out +0.08 (no direction). But the method is a spectral-peak tracker
 // on a polyphonic piano mix, which cannot reliably separate voices — it is not
-// evidence against his ear. What IS measured on that reel is a median inter-onset
+// evidence against the listener's ear. What IS measured on that reel is a median inter-onset
 // interval of 0.244 s against a 2.12 s chord, i.e. roughly EIGHT separate strikes
-// per chord rather than one block, which is the substance of what he described.
+// per chord rather than one block, which is the substance of the instruction.
 //
 // ---------------------------------------------------------------------------
 // STATUS: NOTHING HERE IS RATIFIED AND NOTHING IS IN A RETRIEVAL POOL.
 // This object is NOT merged into ALL_PROGRESSIONS. Merging it would restage the
-// counted harmony model and re-roll `treat` on judged songs — the D95 failure.
+// counted harmony model and re-roll `treat` on already-judged songs.
 // Entries are reachable ONLY by name, via `opts.basePin`, exactly like
 // PROGRESSIONS_CHORDCAMERA. test/vanriver.test.js pins that property.
 // ---------------------------------------------------------------------------
@@ -126,7 +126,7 @@
 export const PROGRESSIONS_VANRIVER = {
 
   // -------------------------------------------------------------------------
-  // reel @ 71.5-105s  —  his label: "romantic"
+  // reel @ 71.5-105s  —  label: "romantic"
   // -------------------------------------------------------------------------
   vid_vr_romantic: {
     family: 'major', pack: 'vanriver', role: 'harmony', style: 'city-pop',
@@ -148,11 +148,11 @@ export const PROGRESSIONS_VANRIVER = {
     dialectDrops: ['AΔ13(no9): the 13 (dialect has no ^13)', 'DΔ(b5) and D6(#11) both flattened to plain/6 — the b5/#11 is the SOUND and the dialect cannot spell it'],
     coverage: null, moods: ['warm', 'yearning', 'open'],
     character: null,
-    notes: "Two anchor chords of FOUR units each (AΔ13 and D6#11) with everything else at half a unit or less. That is a 4:1 length ratio inside one loop — the widest in the pack. The half-unit chords are all approach chords into the anchors. Note the pair Bm7(4) / Bm(add4/11): the same chord re-voiced rather than replaced, which is D98's 'inversions are TOKEN ORDER' asked for by a source. The #iii minor (Dbm) before I/III is the romantic move — a chromatic mediant that resolves by keeping Db as the bass of the tonic.",
+    notes: "Two anchor chords of FOUR units each (AΔ13 and D6#11) with everything else at half a unit or less. That is a 4:1 length ratio inside one loop — the widest in the pack. The half-unit chords are all approach chords into the anchors. Note the pair Bm7(4) / Bm(add4/11): the same chord re-voiced rather than replaced, the 'inversions are TOKEN ORDER' principle requested by a source. The #iii minor (Dbm) before I/III is the romantic move — a chromatic mediant that resolves by keeping Db as the bass of the tonic.",
   },
 
   // -------------------------------------------------------------------------
-  // reel @ 107-134.5s  —  his label: "casual day / shop vibes"
+  // reel @ 107-134.5s  —  label: "casual day / shop vibes"
   // -------------------------------------------------------------------------
   vid_vr_shop: {
     family: 'major', pack: 'vanriver', role: 'harmony', style: 'city-pop',
@@ -173,11 +173,11 @@ export const PROGRESSIONS_VANRIVER = {
     dialectDrops: ['FmΔ9(13) and DbmΔ7: minor-major sevenths have no dialect quality — recorded as m7, which LOSES the raised 7th that is the whole point', 'EΔ7b5 flattened to ^7'],
     coverage: null, moods: ['easy', 'bright', 'strolling'],
     character: null,
-    notes: "The only EVEN reel in the pack — every chord one unit, and the shortest unit here (0.50s), so it moves fast. Its interest is entirely the parallel-major/minor pivot: FΔ9(13) and FmΔ9(13) on the same root, one unit apart. That is the 'casual' quality he heard — no chord is emphasised, the colour does all the work. CAUTION: this entry's degrees lose the most in translation of anything in the pack (two minor-major 7ths), so it is the weakest candidate for a basePin until the dialect grows an mΔ7.",
+    notes: "The only EVEN reel in the pack — every chord one unit, and the shortest unit here (0.50s), so it moves fast. Its interest is entirely the parallel-major/minor pivot: FΔ9(13) and FmΔ9(13) on the same root, one unit apart. That is the 'casual' quality in the label — no chord is emphasised, the colour does all the work. CAUTION: this entry's degrees lose the most in translation of anything in the pack (two minor-major 7ths), so it is the weakest candidate for a basePin until the dialect grows an mΔ7.",
   },
 
   // -------------------------------------------------------------------------
-  // reel @ 137-155s  —  his label: "relaxing chord progression (cloudy/moody day)"
+  // reel @ 137-155s  —  label: "relaxing chord progression (cloudy/moody day)"
   // THE ROYAL ROAD. IV - V - iii - vi in Ab. See notes.
   // -------------------------------------------------------------------------
   vid_vr_cloudy: {
@@ -199,11 +199,11 @@ export const PROGRESSIONS_VANRIVER = {
     dialectDrops: ['DbΔ9(13): the 13', 'Fm7(11): the 11'],
     coverage: null, moods: ['nostalgic', 'overcast', 'sweet'],
     character: null,
-    notes: "This is the ROYAL ROAD (王道進行, IV-V-iii-vi) — the single most-used progression in J-pop and city-pop, and the reason the whole set reads the way he described it. Two structural details our generator does not do. (1) The iii chord is entered TWICE at half a unit each, as two different voicings of Cm7 rather than one held chord — the change happens INSIDE the harmony rather than at a chord boundary, which is r17's still-unbuilt 'changes not just in strict section bar' ask. (2) The second pass replaces Cm7-Cm7 with Fm7(11) held THREE units, so the loop's two statements are not the same length. Copy the iii/vi substitution, not just the chord list.",
+    notes: "This is the ROYAL ROAD (王道進行, IV-V-iii-vi) — the single most-used progression in J-pop and city-pop, and the reason the whole set reads the way its label describes it. Two structural details our generator does not do. (1) The iii chord is entered TWICE at half a unit each, as two different voicings of Cm7 rather than one held chord — the change happens INSIDE the harmony rather than at a chord boundary, which is the still-unbuilt 'changes not just in strict section bar' request. (2) The second pass replaces Cm7-Cm7 with Fm7(11) held THREE units, so the loop's two statements are not the same length. Copy the iii/vi substitution, not just the chord list.",
   },
 
   // -------------------------------------------------------------------------
-  // reel @ 157-191s  —  his label: "relaxing classy Libby music (hotel)"
+  // reel @ 157-191s  —  label: "relaxing classy Libby music (hotel)"
   // -------------------------------------------------------------------------
   vid_vr_hotel: {
     family: 'minor', pack: 'vanriver', role: 'harmony', style: 'neo-soul',
@@ -249,11 +249,11 @@ export const PROGRESSIONS_VANRIVER = {
     dialectDrops: ['every 9', 'Bb13#11 down to a plain 7'],
     coverage: null, moods: ['funky', 'cool', 'sliding'],
     character: null,
-    notes: "A CHROMATIC ROOT DESCENT — A, Ab, G — where only the middle chord is borrowed. The bass falls by semitone while the chord quality alternates minor/major/minor, so the ear hears one line rather than three chords. Note the attack counts: the first pass is sparse (2, 3, 1, 3) and the second is dense (10, 9) on the SAME chords. The figure thickens on repetition without the harmony changing, which is the 'a top voice is ADDED on every second pass of an unchanging loop' device r17 recorded and never built.",
+    notes: "A CHROMATIC ROOT DESCENT — A, Ab, G — where only the middle chord is borrowed. The bass falls by semitone while the chord quality alternates minor/major/minor, so the ear hears one line rather than three chords. Note the attack counts: the first pass is sparse (2, 3, 1, 3) and the second is dense (10, 9) on the SAME chords. The figure thickens on repetition without the harmony changing, which is the 'a top voice is ADDED on every second pass of an unchanging loop' device that was recorded earlier and never built.",
   },
 
   // -------------------------------------------------------------------------
-  // reel @ 265-291.5s  —  his label carries a compositional instruction
+  // reel @ 265-291.5s  —  the label carries a compositional instruction
   // -------------------------------------------------------------------------
   vid_vr_reflective: {
     family: 'major', pack: 'vanriver', role: 'harmony', style: 'neo-soul',
@@ -274,7 +274,7 @@ export const PROGRESSIONS_VANRIVER = {
     dialectDrops: ['F#Δ13, Ab13(b9), F#mΔ7(13) all reduced', 'the minor-major 7th is unspellable in the dialect'],
     coverage: null, moods: ['reflective', 'sleepy', 'hazy'],
     character: null,
-    notes: "THE REEL HE WROTE THE PLAYING INSTRUCTION ON. Six structural chords at exactly one unit (2.12s) each and one diminished passing chord at a QUARTER unit — the cleanest 4:1 statement of the length law in the pack. His instruction, verbatim in hisLabel, is that the chord is played finger by finger from the top down rather than struck together; what is MEASURED is a median inter-onset interval of 0.244s against a 2.12s chord, i.e. about eight separate strikes per chord, so the substance of his description holds even though the direction could not be confirmed from a polyphonic mix. The one voicing read here is the most useful single fact in the file: both hands play the SAME four pitch classes, offset by a third, rather than a bass hand and a chord hand.",
+    notes: "THE REEL THE PLAYING INSTRUCTION WAS WRITTEN ON. Six structural chords at exactly one unit (2.12s) each and one diminished passing chord at a QUARTER unit — the cleanest 4:1 statement of the length law in the pack. The instruction, verbatim in hisLabel, is that the chord is played finger by finger from the top down rather than struck together; what is MEASURED is a median inter-onset interval of 0.244s against a 2.12s chord, i.e. about eight separate strikes per chord, so the substance of the description holds even though the direction could not be confirmed from a polyphonic mix. The one voicing read here is the most useful single fact in the file: both hands play the SAME four pitch classes, offset by a third, rather than a bass hand and a chord hand.",
   },
 
   // -------------------------------------------------------------------------
@@ -303,7 +303,7 @@ export const PROGRESSIONS_VANRIVER = {
   },
 
   // -------------------------------------------------------------------------
-  // reel @ 400.5-445s  —  his label: "moody environment"
+  // reel @ 400.5-445s  —  label: "moody environment"
   // -------------------------------------------------------------------------
   vid_vr_moody: {
     family: 'minor', pack: 'vanriver', role: 'harmony', style: 'cinematic',

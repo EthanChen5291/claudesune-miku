@@ -1,4 +1,4 @@
-// The counted harmony prior, shared by the two things that need it (D49/D50):
+// The counted harmony prior, shared by the two things that need it:
 // the from-scratch generator (harmony-gen.js) and the exemplar varier
 // (harmony-vary.js). Extracted so there is exactly ONE opinion about how likely
 // a chord move is — a varier that judged plausibility differently from the
@@ -49,12 +49,12 @@ function styleTable({ family, style }) {
 /**
  * P(next root | from) under `table` ('inner' | 'wrap'), style -> family -> all.
  *
- * D53: ear votes are folded into the FAMILY row as pseudo-counts before the
+ * Ear votes are folded into the FAMILY row as pseudo-counts before the
  * blend, not applied to the result afterwards. That placement is the whole
  * design — a vote is evidence of the same kind as a corpus observation, so it
  * competes with the style row above it and gets diluted by the corpus row below
  * it exactly as a real observation would. Pass `ear: false` in ctx to reproduce
- * the pre-D53 model, which is how the A/B on the page is built.
+ * the corpus-only model, which is how the A/B on the page is built.
  */
 export function rootProbs(table, from, ctx) {
   const fam = HARMONY_MODEL.families[ctx.family] ?? HARMONY_MODEL.families.all;
@@ -89,9 +89,9 @@ export function qualityProbs(degree, ctx) {
  * Has this degree ever been played in this family? A data legality check, and
  * the one hard gate every operator passes through.
  *
- * D53: the EAR counts as attestation. If Ethan has vouched for a chord on a
+ * The EAR counts as attestation. If a listener has vouched for a chord on a
  * degree the corpus never used, refusing to let an operator reach it would be
- * the model telling him he did not hear what he heard — which is the exact
+ * the model overruling what was actually heard — which is the exact
  * failure this whole layer exists to prevent.
  */
 export function degreeAttested(degree, ctx) {
@@ -160,7 +160,7 @@ export function toDegrees(cycle) {
 /**
  * How idiomatic is this cycle under the counted model? Returns the per-
  * transition log-probabilities, the cadence (last -> first, the WRAP, which is
- * where a loop's cadence actually lives — see D49), and the QUALITY fit.
+ * where a loop's cadence actually lives), and the QUALITY fit.
  *
  * The quality term is not decoration. A substitution that changes only a
  * chord's colour — `mixture`, `recolour`, `suspend` — moves no root at all, so

@@ -1,4 +1,4 @@
-// Harness acceptance tests (§5): (a) scoped edit passes, (b) leaky edit rejected,
+// Harness acceptance tests: (a) scoped edit passes, (b) leaky edit rejected,
 // plus evaluator/metrics/lint invariants everything downstream leans on.
 // (Acceptance (c) — must-constraint violation flagged — lives in test/assertions.test.js.)
 
@@ -79,7 +79,7 @@ test('metrics: harmonic rhythm groups sonorities, ignores restatements', async (
   assert.equal(hr.changes, 8);
 });
 
-test('ACCEPTANCE (a): scoped edit passes containment', async () => {
+test('acceptance (a): scoped edit passes containment', async () => {
   const res = await checkEdit(V0, fx('toy_v1_scoped.strudel'), { allowLabels: ['hats'], cycles: 8 });
   assert.equal(res.ok, true, JSON.stringify(res.containment?.leaks));
   assert.deepEqual(res.containment.changed, ['hats']);
@@ -88,7 +88,7 @@ test('ACCEPTANCE (a): scoped edit passes containment', async () => {
   assert.match(hatLine, /timing changed/);
 });
 
-test('ACCEPTANCE (b): leaky edit is REJECTED with named leak', async () => {
+test('acceptance (b): leaky edit is REJECTED with named leak', async () => {
   const res = await checkEdit(V0, fx('toy_v1_leaky.strudel'), { allowLabels: ['hats'], cycles: 8 });
   assert.equal(res.ok, false);
   assert.equal(res.stage, 'containment');
@@ -135,7 +135,7 @@ test('lint: unknown function is an error; real functions are not', () => {
   assert.equal(good.errors.length, 0);
 });
 
-test('lint: repeated single-use effect warns (§3.6 gotcha)', () => {
+test('lint: repeated single-use effect warns (Strudel gotcha)', () => {
   const res = lintSong(`x: s("bd").lpf(100).distort(2).lpf(800)`);
   assert.ok(res.warnings.some((w) => /\.lpf\(\) applied 2/.test(w.msg)));
 });
@@ -165,7 +165,7 @@ test('aspect semantics: a pure timing change (swing) leaves pitch/sound/gain seq
   assert.equal(d.aspects.gain, false);
 });
 
-// Regression tests for the adversarial review's confirmed false-PASS holes (D25).
+// Regression tests for the adversarial review's confirmed false-PASS holes.
 test('REVIEW: sample-index (n) change cannot hide from aspect contracts', async () => {
   const res = await checkEdit(`lead: s("east*4").n("0 1 2 3")`, `lead: s("east*4").n("0 1 2 7")`,
     { allowLabels: ['lead'], allowAspects: ['gain'], cycles: 2 });

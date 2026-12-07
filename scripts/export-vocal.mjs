@@ -8,10 +8,10 @@
 // tune actually sounds: handoff letters carry it on another instrument at the
 // same (time, midi), breakdown bars strip it. So the score keeps a lead-solo
 // note only in bars where the mix plays that bar's tune on SOME instrument
-// (>= half of the bar's solo notes matched). Measured, not assumed — see
-// CLAUDE.md "measure in the mix, not the solos".
+// (>= half of the bar's solo notes matched). Measured, not assumed: measure
+// in the mix, not the solos.
 //
-// Monophony: chordTop (D98) thickens the bar's longest note with a chord tone;
+// Monophony: chordTop thickens the bar's longest note with a chord tone;
 // a singer takes the TOP pitch at each onset. Abutting legato haps are
 // truncated to the next onset so no two notes overlap.
 //
@@ -35,30 +35,30 @@ const { values, positionals } = parseArgs({
     octave: { type: 'string', default: 'auto' },
     lo: { type: 'string', default: '57' },
     hi: { type: 'string', default: '76' },
-    // r34: 'ja' = generated Japanese mora lyrics (src/lib/lyrics-ja.js);
+    // 'ja' = generated Japanese mora lyrics (src/lib/lyrics-ja.js);
     // 'none' = leave syllables to the singer's --syllable default
     lyrics: { type: 'string', default: 'ja' },
     'phrase-bars': { type: 'string', default: '2' },
     quiet: { type: 'boolean', default: false },
-    // r35 (his "by chorus I meant like the harmony for voice — instead of
+    // (requested: "by chorus I meant like the harmony for voice — instead of
     // voices just singing one note they're singing multiple voices"): the solo
     // key to sing — `_lead_mix` (the tune) or `_vocal_harmony` (the writer's
     // line a third below, chorus bars), rendered as a SECOND vocal stem
     line: { type: 'string', default: '_lead_mix' },
-    // r36 — HIS FOUR "INDIAN FLUCTUATION" CARDS (villain, cafe, sugar, march):
-    // "during the same lyric, it's held and different notes". Measured: those
-    // four had 46-66% of their sung notes as MELISMA (a note under 0.14 s
-    // continuing the previous vowel on a new pitch — r34's rule for the
-    // instrumental lead's ornaments); the songs he liked had 0-13%. A Vocaloid
+    // FOUR "INDIAN FLUCTUATION" CARDS (villain, cafe, sugar, march), listening
+    // note: "during the same lyric, it's held and different notes". Measured:
+    // those four had 46-66% of their sung notes as MELISMA (a note under 0.14 s
+    // continuing the previous vowel on a new pitch — the original rule for the
+    // instrumental lead's ornaments); the approved songs had 0-13%. A Vocaloid
     // line puts a mora on every note (the corpus's 16th pairs are two
     // syllables). Default 0 = every note takes its own mora; `--melisma 0.14`
-    // restores the r34 behaviour.
+    // restores the original behaviour.
     melisma: { type: 'string', default: '0' },
-    // r36 — "if there are multiple voices, even if notes are different they
+    // "if there are multiple voices, even if notes are different they
     // should be saying the same lyrics": a lead score whose moras this line
     // copies at shared onsets (the harmony voice sings the lead's words)
     'lyrics-from': { type: 'string' },
-    // r36 — his "it doesnt have to always be lyrics though. like sometimes it
+    // requested: "it doesnt have to always be lyrics though. like sometimes it
     // could be la la la or meow meow meow etc - depends on the genre and user
     // wants": auto = the writer's plan from the description + emotion (mixed:
     // words with a wordless chorus tag at a genre rate); none = words only;
@@ -94,7 +94,7 @@ const cpm = song.bpm / beats;             // one cycle = one bar
 const secPerBar = 60 / cpm;
 const bars = song.totalBars;
 
-// r34: a vocal-lead song carries `_lead_mix` — the lead AS THE MIX PLAYS IT
+// A vocal-lead song carries `_lead_mix` — the lead AS THE MIX PLAYS IT
 // (masked, per letter and statement, handoffs applied). It is the tune by
 // construction, so it is sung wherever it sounds and no mix-matching is
 // needed. The unmasked `_lead` is a LOOP that diverges from the mix in later
@@ -145,7 +145,7 @@ if (values.octave === 'auto') {
   for (let k = -4; k <= 4; k++) { const d = Math.abs(median + 12 * k - centre); if (d < best) { best = d; shift = 12 * k; } }
 } else shift = 12 * Number(values.octave);
 
-// ---- phrasing (r34, from the suite's first scores) -------------------------
+// ---- phrasing (from the vocal suite's first scores) -------------------------
 // A generated lead never rests (vx_tense_fight: one 46 s phrase, 60 moras),
 // and a singer phrases in 2-4 bar lines with a breath between. So: a phrase
 // closes at a rest >= 0.5 s OR after two bars, and the last note of a phrase
@@ -179,9 +179,9 @@ phrases.forEach((ph, pi) => {
     // is unsingable where it is, and one folded note costs less than a
     // whole phrase moved off the tune's register
     const m = n.midi + shift + k;
-    // r35 — THE CEILING IS G#5, AND IT IS DURATION-AWARE. His two "sounds like
+    // THE CEILING IS G#5, AND IT IS DURATION-AWARE. The two "sounds like
     // screaming" notes (vx_triumphant_boss #8, vg_excited_space #5) were both
-    // A5 (81) held 0.70-0.74 s; the notes he did NOT flag were A#5/B5 at
+    // A5 (81) held 0.70-0.74 s; the notes NOT flagged were A#5/B5 at
     // 0.22-0.44 s (vx_romantic_rest, "very good"), G5 held 1.3-1.8 s, and G#5
     // held 1.18 s twice (vg_nostalgic_shop, "the melody is good"). So a note
     // more than a MAJOR third over the target top (A5 and up) folds down an
@@ -224,9 +224,9 @@ const score = {
 };
 if (values.lyrics === 'ja' || values.lyrics === 'pool') {
   const { assignLyrics, copyLyricsFrom } = await import('../src/lib/lyrics-ja.js');
-  // r36 — real lyrics (src/lib/lyrics-ja-writer.js): the writer reads the
+  // real lyrics (src/lib/lyrics-ja-writer.js): the writer reads the
   // song's prompt + description for its vocabulary and the page's `sections`
-  // (vocal pages only) for verse/chorus keying; `--lyrics pool` = the r34 lines
+  // (vocal pages only) for verse/chorus keying; `--lyrics pool` = the original pooled lines
   score.theme = { emotion: song.prompt?.emotion ?? null, environment: song.prompt?.environment ?? null, description: song.description ?? null };
   if (Array.isArray(song.sections)) score.sections = song.sections;
   const vocalise = values.vocalise !== 'auto' ? values.vocalise : (song.lyricStyle ?? 'auto');

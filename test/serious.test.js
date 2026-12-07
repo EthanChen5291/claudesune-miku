@@ -1,11 +1,11 @@
-// r40 — the SERIOUS tier (src/lib/serious-layers.js + the SERIOUS=1 page).
+// The SERIOUS tier (src/lib/serious-layers.js + the SERIOUS=1 page).
 //
-// The invariants these pin are the ones the round's own mistakes would break:
-// rows must stay addressable BY NAME (D95/D119 — a pool is how library growth
+// The invariants these pin are the ones most easily broken:
+// rows must stay addressable BY NAME (a pool is how library growth
 // re-rolls judged songs), every figure must be legal in the dialect, every loop
 // must stay Aeolian (§2.6: the leading tone is 0–3% of pitch weight on nine of
-// his ten reference files), a stack must enter its layers ONE AT A TIME with
-// every gain a fraction of the lead's (D77 is relative), and the theme writer
+// the ten reference files), a stack must enter its layers ONE AT A TIME with
+// every gain a fraction of the lead's (gains are relative), and the theme writer
 // must actually write a theme rather than the syllable cell.
 import { auditionSource } from './helpers/audition-source.mjs';
 import test from 'node:test';
@@ -46,33 +46,33 @@ test('serious: figures are legal — matching lengths, in-bar onsets, no negativ
   for (const [name, F] of Object.entries(SERIOUS_FIGURES)) {
     assert.equal(F.onsets.length, F.figure.length, `${name} onsets vs figure`);
     assert.equal(F.onsets.length, F.accents.length, `${name} onsets vs accents`);
-    assert.equal(F.meter_class, '4/4', `${name} meter (D92: the engine is 4/4-only)`);
+    assert.equal(F.meter_class, '4/4', `${name} meter (the engine is 4/4-only)`);
     for (const o of F.onsets) { const [n, d] = o.split('/').map(Number); assert.ok(n / d < F.bars, `${name} onset ${o} lies outside its ${F.bars} bars`); }
     for (const tok of F.figure) {
       assert.ok(!/~-/.test(tok), `${name} has a negative semitone token ${tok}`);
       for (const part of tok.split('.')) {
         const bare = part.replace(/\+/g, '');
-        // CLAUDE.md: a bare 4/6/7 consults neither key nor chord-scale (the
+        // A bare 4/6/7 consults neither key nor chord-scale (the
         // foreign-pitch trap); s2/s4/s6/s7 are the safe way to reach them
         assert.ok(!['4', '7'].includes(bare), `${name} uses a bare ${bare} — use s4/s7`);
       }
     }
-    // r42 — PROVENANCE MUST BE HONEST AND MACHINE-CHECKED. A row is either
-    // measured off one of his reference files (it cites the read-out section)
-    // or one of the variations he asked for by name, and the second kind must
-    // SAY SO in both places: `invented: true` and a source that opens with HIS
-    // ASK. A variation presented as a measurement is how a lab card stops being
+    // PROVENANCE MUST BE HONEST AND MACHINE-CHECKED. A row is either
+    // measured off one of the reference files (it cites the read-out section)
+    // or one of the requested variations, and the second kind must
+    // SAY SO in both places: `invented: true` and a source that opens with
+    // REQUESTED or LISTENING NOTE. A variation presented as a measurement is how a lab card stops being
     // evidence about the references.
-    // r43 adds two more openings: `MEASURED <file> xN` for the rows mined out of
+    // Two more openings: `MEASURED <file> xN` for the rows mined out of
     // the energetic corpora (they cite a file and a repeat count rather than a
-    // read-out section) and `HIS NOTE on <card>` for a row written from one of
-    // his verdict-page notes, which is his ask arriving through a card.
-    assert.ok(F.source && /^§|literature|^MEASURED|^HIS ASK|^HIS NOTE/.test(F.source), `${name} must cite its measured source or say it is his ask`);
-    assert.equal(/^HIS ASK|^HIS NOTE/.test(F.source), F.invented === true, `${name}: the source and the invented flag disagree`);
+    // read-out section) and `LISTENING NOTE on <card>` for a row written from a
+    // verdict-page note, which is a request arriving through a card.
+    assert.ok(F.source && /^§|literature|^MEASURED|^REQUESTED|^LISTENING NOTE/.test(F.source), `${name} must cite its measured source or say it is a requested variation`);
+    assert.equal(/^REQUESTED|^LISTENING NOTE/.test(F.source), F.invented === true, `${name}: the source and the invented flag disagree`);
   }
 });
 
-test('serious: his named attack-on-titan cell is R R b3 5 with the top note raised on the second bar', () => {
+test('serious: the named attack-on-titan cell is R R b3 5 with the top note raised on the second bar', () => {
   const F = SERIOUS_FIGURES.sr_pedal_cell;
   assert.equal(F.bars, 2);
   assert.equal(F.onsets.length, 32, '16ths across two bars');
@@ -91,15 +91,15 @@ test('serious: a stack enters its layers ONE AT A TIME, every gain a fraction un
     for (const e of S.entries) {
       assert.ok(!seen.has(e.id), `${name} reuses the slot id ${e.id}`);
       seen.add(e.id);
-      assert.ok(e.gain > 0 && e.gain < 1, `${name}.${e.id} gain ${e.gain} must be a fraction of the lead's (D77 is relative)`);
+      assert.ok(e.gain > 0 && e.gain < 1, `${name}.${e.id} gain ${e.gain} must be a fraction of the lead's (gains are relative)`);
       assert.ok(['figure', 'themeOctave', 'themeThird'].includes(e.kind), `${name}.${e.id} kind`);
       if (e.kind === 'figure') assert.ok(SERIOUS_FIGURES[e.fig], `${name}.${e.id} names an unknown figure ${e.fig}`);
     }
     // at most ONE layer may enter at any one point, or they are not coming in
-    // one by one — which is the thing he pointed at in Attack on Titan
+    // one by one — which is the defining trait of Attack on Titan
     const counts = {};
     for (const a of ats) counts[a] = (counts[a] ?? 0) + 1;
-    // r43 — sr_stack_mixlab is the ONE stack this does not apply to, and the
+    // sr_stack_mixlab is the ONE stack this does not apply to, and the
     // exemption is the point of it: the combination lab's contract is that the
     // sounding layers are the TICKED layers, so every entry is at -1 and an
     // entry schedule would make its checkboxes lie. Named explicitly so a new
@@ -144,10 +144,10 @@ test('serious: the THEME writer writes a theme — slow, held, dotted, starting 
     return { perBar: notes / (40 * 4), dotted: dotted / tot, held: held / tot, startsOnBeat: onBeat / starts };
   };
   const th = stat(true), syl = stat(false);
-  // his set: 1.6–3.2 theme notes a bar, 15–54% dotted, 22–96% held a beat or
-  // longer, phrase starts on a beat 32–98%
+  // the reference set: 1.6–3.2 theme notes a bar, 15–54% dotted, 22–96% held a
+  // beat or longer, phrase starts on a beat 32–98%
   assert.ok(th.perBar >= 1.6 && th.perBar <= 3.4, `theme notes/bar ${th.perBar}`);
-  assert.ok(th.dotted >= 0.15, `theme dotted share ${th.dotted} (his set 15–54%; the engine wrote 0% on every song before r40)`);
+  assert.ok(th.dotted >= 0.15, `theme dotted share ${th.dotted} (reference set 15–54%)`);
   assert.ok(th.held >= 0.35, `theme held share ${th.held}`);
   assert.ok(th.startsOnBeat >= 0.75, `theme phrase starts on a beat ${th.startsOnBeat}`);
   // and the syllable writer is untouched — no judged sung line may move
@@ -177,14 +177,14 @@ test('serious: the page rows name distinct stacks-and-loops, pin their vibe, and
     seen.add(key);
   }
   // the generator must stand the form's own pad down where the stack fills it —
-  // two pads is what the r40 first build measured
+  // two pads is what the first build measured
   assert.ok(/stackIds\.has\('pad'\) \? \{ padFig: false \}/.test(GEN), 'the stack must stand the vocaloid pad down');
-  // r41 — THE BASS RULE IS NOT "ONE BASS", IT IS "ONE MOVING BASS". r40 stood
-  // the tier's bass down whenever the stack declared one, and on titan /
+  // THE BASS RULE IS NOT "ONE BASS", IT IS "ONE MOVING BASS". Standing
+  // the tier's bass down whenever the stack declares one fails because on titan /
   // additive / calm the stack's bass is `sr_octave_bass_hold` — ONE onset per
   // bar. That left seven of eleven songs, every energetic one included, with a
-  // held pedal and nothing moving underneath: his "i dont hear much bass -
-  // we've done lots of practice with bass remember". A pedal under a moving
+  // held pedal and nothing moving underneath (listening note: "i dont hear much
+  // bass"). A pedal under a moving
   // line is the orchestration default (research/serious-r40.md §2.5), so what
   // must never happen is TWO MOVING basses, not two bass parts.
   assert.ok(/stackIds\.has\('bass'\) && stackBassMoves \? \{ bass: false \}/.test(GEN),
@@ -207,13 +207,12 @@ test('serious: the page rows name distinct stacks-and-loops, pin their vibe, and
   }
 });
 
-test('serious/r40: the instrumental twin differs from the mix in the GUIDE FACTOR ALONE', () => {
+test('serious: the instrumental twin differs from the mix in the GUIDE FACTOR ALONE', () => {
   // `mixPartsInstrumental` is a shallow copy of an array of STRINGS, so any
-  // later edit that reassigns a slot reaches only one array. For three rounds
-  // the r25 piano trim and the r33 kit ride reached only the mix, and the twin
-  // played an untrimmed piano and kit — his "piano too loud" x7, undone in the
-  // one mix meant to be the honest instrumental. The generator's comment
-  // claimed a test pinned this; it did not exist.
+  // later edit that reassigns a slot reaches only one array. Previously the
+  // piano trim and the kit ride reached only the mix, and the twin played an
+  // untrimmed piano and kit — the "piano too loud" listening note (x7), undone
+  // in the one mix meant to be the honest instrumental.
   const src = auditionSource();
   const body = src.slice(src.indexOf('if (pianoTrim < 1) {'), src.indexOf('let mix = mixParts.length > 1'));
   const reassigns = [...body.matchAll(/mixParts\[[^\]]+\]\s*=/g)].length;
@@ -241,8 +240,8 @@ test('serious/r40: the instrumental twin differs from the mix in the GUIDE FACTO
   assert.ok(checked >= 5, `expected several twin songs to verify against, saw ${checked}`);
 });
 
-// ---- r41: the CHANGED badge (his ask: "can you add a label if you change a
-// song? like a 'changed' if i havent played it after the change") -----------
+// ---- the CHANGED badge: a label on any song that changed since it was last
+// played ---------------------------------------------------------------------
 test('every song carries a play signature, and it tracks the MIX not the prose', () => {
   const html = readFileSync(new URL('../audition/serious.html', import.meta.url), 'utf8');
   const i = html.indexOf('const DATA = ');
@@ -253,10 +252,10 @@ test('every song carries a play signature, and it tracks the MIX not the prose',
   // distinct songs must not collide, or a changed song would look unchanged
   const sigs = new Set(data.songs.map((s) => s.sig));
   assert.equal(sigs.size, data.songs.length, 'two songs share a signature');
-  // the signature is derived from what he HEARS: rewording a card must not
-  // raise the badge, and changing the mix must
+  // the signature is derived from what the listener HEARS: rewording a card
+  // must not raise the badge, and changing the mix must
   const gen = auditionSource();
-  // r41: the authoritative definition is the HOISTED one (page() only falls back
+  // The authoritative definition is the HOISTED one (page() only falls back
   // to it), because render-vocal records this same value as the render's
   // signature — anchor the test on the single source of truth.
   const at = gen.indexOf('s.sig = fnv(');
@@ -279,7 +278,7 @@ test('the changed badge is per-page and cleared only by playing the mix', () => 
   assert.match(html, /NEW<\/span>/);
 });
 
-// ---- r41: the render-staleness half of the CHANGED badge -------------------
+// ---- the render-staleness half of the CHANGED badge ------------------------
 test('the page can tell when an HQ render is older than the mix it plays', () => {
   const gen = auditionSource();
   const rv = readFileSync(new URL('../scripts/render-vocal.mjs', import.meta.url), 'utf8');
@@ -297,23 +296,23 @@ test('the page can tell when an HQ render is older than the mix it plays', () =>
   assert.match(html, /STALE RENDER, older than this mix/);
 });
 
-test('r43 the serious harmony hand is off the electric piano and under the tune', async () => {
-  // HIS NOTE, six cards over two rounds: "the pitched percussion in the harmony
+test('the serious harmony hand is off the electric piano and under the tune', async () => {
+  // Listening notes, six cards: "the pitched percussion in the harmony
   // should be replaced with another instrument" (x3), "I dont think it sounds
   // \"serious\" yet, this may be because the vibraphone isn't too serious", "the
   // vibraphone or whatever that pitched percussive instrument still makes it a
   // bit less serious (the one in the harmony that does the chord repeats and
-  // stuff, NOT the one that plays the melody)", and on the r42 pattern lab "I
+  // stuff, NOT the one that plays the melody)", and on the pattern lab "I
   // dont think the vibraphone conveys tense or fight at all".
   //
-  // r41 read this as the COMPANION and moved that pool; measured afterwards the
-  // vibraphone was gone from the companion on 10 of 11 rows and the complaint
-  // came back. The layer he describes is the ACCOMPANIMENT hand.
+  // An earlier fix read this as the COMPANION and moved that pool; measured
+  // afterwards the vibraphone was gone from the companion on 10 of 11 rows and
+  // the complaint came back. The layer described is the ACCOMPANIMENT hand.
   const page = new URL('../audition/serious.html', import.meta.url);
   let html; try { html = readFileSync(page, 'utf8'); } catch { return; }   // page not built in this checkout
   const data = JSON.parse(html.slice(html.indexOf('const DATA = ') + 13, html.indexOf(';\n', html.indexOf('const DATA = '))));
   const voicesOf = (e) => [...new Set([...(e ?? '').matchAll(/\.s\("([a-z0-9_]+)"\)/g)].map((m) => m[1]))];
-  // SCOPED TO THE SIX ROWS HIS NOTES NAME. The fix is an opt (`seriousAcc`) on
+  // SCOPED TO THE SIX ROWS THE NOTES NAME. The fix is an opt (`seriousAcc`) on
   // those rows, not a lane rule, because the first cut moved nine songs — the
   // three prose keeps among them ("I really like this a lot ... love the piano
   // vst", "I like it! no complaints") — and all 23 cards of the judged pattern
@@ -329,10 +328,10 @@ test('r43 the serious harmony hand is off the electric piano and under the tune'
   for (const s of data.songs) {
     if (!FIXED.includes(s.name.replace('sr_', ''))) continue;
     assert.ok(!voicesOf(s.solos._acc).includes('gm_epiano1'),
-      `${s.name}: the harmony hand is still on gm_epiano1 — his "pitched percussion in the harmony"`);
+      `${s.name}: the harmony hand is still on gm_epiano1 — the "pitched percussion in the harmony" note`);
   }
   // ...and the same layer was LOUDER THAN THE TUNE. Measured against the
-  // INSTRUMENTAL TWIN, never the ducked `_lead` (D145): before r43, 1.88-2.05x.
+  // INSTRUMENTAL TWIN, never the ducked `_lead`: before the fix, 1.88-2.05x.
   for (const s of data.songs) {
     const lead = voicesOf(s.solos._lead), acc = voicesOf(s.solos._acc);
     if (!FIXED.includes(s.name.replace('sr_', ''))) continue;
@@ -341,6 +340,6 @@ test('r43 the serious harmony hand is off the electric piano and under the tune'
     const haps = hapsByLabel(ev, 0, s.totalBars).get('p').haps;
     const mean = (f) => { const h = haps.filter(f); return h.length ? h.reduce((a, x) => a + (x.value.gain ?? 1), 0) / h.length : null; };
     const lg = mean((h) => lead.includes(h.value.s)), ag = mean((h) => acc.includes(h.value.s));
-    assert.ok(ag <= lg, `${s.name}: the harmony hand realizes ${(ag / lg).toFixed(2)}x the un-ducked tune (D77 is relative)`);
+    assert.ok(ag <= lg, `${s.name}: the harmony hand realizes ${(ag / lg).toFixed(2)}x the un-ducked tune (gains are relative)`);
   }
 });

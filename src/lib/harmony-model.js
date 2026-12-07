@@ -1,4 +1,4 @@
-// Counted harmony prior (D49): what the 421-entry progression corpus actually
+// Counted harmony prior: what the 421-entry progression corpus actually
 // does, as raw counts. The GENERATOR (src/lib/harmony-gen.js) ranks against
 // this; nothing here is a rule, and nothing here is normalized — smoothing and
 // backoff are the generator's job, so a reader can see the evidence n.

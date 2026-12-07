@@ -1,30 +1,28 @@
-// r34 — POP-PACK LABS (audition/poplab.html data).
+// POP-PACK LABS (audition/poplab.html data).
 //
-// HIS ASK (2026-09-12): "analyze the new folder, just like you analyzed all
-// the previous sample midi suites ... and then, just like variations.html,
-// create another extensive variation lab testing hypothesis combos,
-// variations, etc. just like we did previously to affirm and help the engine
-// learn."
+// A variation lab built from the pop MIDI pack analysis, in the same format as
+// variations.html: each card tests a hypothesis about how a measured figure
+// can vary while still working.
 //
 // The source is the "Top MIDI Tracks Pack (Free)" — 419 piano arrangements of
 // pop / film / classical / anime / Zelda OoT, labeled by TITLE, read in
-// research/toppack-r34.md. Unlike the r33 labs, a card here answers a
-// MEASURED FINDING (its `finding`, with `source_songs`) rather than a note of
-// his: the page is the ear test the analysis cannot settle.
+// research/toppack-r34.md. Unlike the variation labs, a card here answers a
+// MEASURED FINDING (its `finding`, with `source_songs`) rather than a
+// listening note: the page is the ear test the analysis cannot settle.
 //
-// His two laws every entry must honor:
-//   VARIATION LAW: "this variation does NOT mean randomly changing some
+// Two rules every entry must honor:
+//   VARIATION RULE: "this variation does NOT mean randomly changing some
 //   notes, it means like actually creating another flow bound within the
 //   sample that works" — every variant names its mechanism.
-//   QUESTION LAW: "ask targeted questions when im verifying so u can prove
-//   your hypothesis" — every card carries a falsifiable hypothesis.
+//   QUESTION RULE: every card carries a falsifiable hypothesis and a
+//   targeted question for the listener.
 //
-// Entries are addressed BY NAME and never iterated by the engine (the D95
-// boundary: nothing here feeds retrieval; a ratified finding is promoted by
-// hand in a later round). lab_stack variants may REFERENCE catalog cards by
+// Entries are addressed BY NAME and never iterated by the engine (analysis-only
+// boundary: nothing here feeds retrieval; a confirmed finding is promoted into
+// the libraries by hand). lab_stack variants may REFERENCE catalog cards by
 // id string — resolved only by scripts/audition-poplab.mjs.
 //
-// Batches append only: his queue position on the page never shifts.
+// Batches append only: the listener's queue position on the page never shifts.
 
 export const POP_LAB_META = { round: 'r34', page: 'poplab-r34' };
 
@@ -42,7 +40,7 @@ export const POP_LABS = {
       "alone_alan_walker"
     ],
     "finding": "The broken-chord 8ths wave R 5 R+ 5 3+ 5 R+ 5 (1-5-8-5-10-5-8-5) is the most-shared multi-onset LH figure in the pack: 7 of 249 4/4 songs carry it for >= 4 bars (pompeii 62 bars at flat velocity 80, lithium 23, enya_only_time 16), always at root octave 2 (pompeii low 38). Bar-to-bar the RHYTHM holds in 50-53% of ballad/pop bar pairs while the exact pitch shape holds in only 21%.",
-    "hypothesis": "The D97 rhythm block (hold / fill / push on bars 2-4) and the interval block (the arch 1-5-8-10-12 and the two-register 1-5-8-5 / 8-12-15-12) are both audible as another flow of the same figure; the surgical one-tone edit in bar 3 is inaudible (his r33 verdict), so the last variant will be judged identical to the reference.",
+    "hypothesis": "The engine's rhythm block (hold / fill / push on bars 2-4) and the interval block (the arch 1-5-8-10-12 and the two-register 1-5-8-5 / 8-12-15-12) are both audible as another flow of the same figure; the surgical one-tone edit in bar 3 is inaudible (an earlier listening verdict), so the last variant will be judged identical to the reference.",
     "question": "Which of the three flows still sounds like the SAME accompaniment developing, and which one sounds like a different figure? Can you hear the one-note change at all?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -59,7 +57,7 @@ export const POP_LABS = {
       },
       {
         "id": "rhythm_block",
-        "name": "D97 rhythm block: bar 2 HOLD (back half rings), bar 3 FILL (back half doubles with scale steps), bar 4 PUSH (back half a 16th early)",
+        "name": "rhythm block: bar 2 HOLD (back half rings), bar 3 FILL (back half doubles with scale steps), bar 4 PUSH (back half a 16th early)",
         "render": {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[c2 g2 c3 g2 e3 g2 c3 g2] [g2 d3 g3 d3 b3@4] [a2 e3 a3 e3 [c4 b3] [e3 d3] [a3 g3] [e3 d3]] [f2 c3 f3 [c3 a3] [~ c3] f3 c3 ~]>\",\"sound\":\"piano\",\"gain\":0.5},{\"mini\":\"<[e5 g5 a5@2] [g5@3 d5] [c5 e5 a5@2] [a5@2 g5 ~]>\",\"sound\":\"gm_flute\",\"gain\":0.62,\"room\":0.3}],\"bpm\":118,\"bars\":4}"
@@ -82,7 +80,7 @@ export const POP_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[c2 g2 c3 g2 e3 g2 c3 g2] [g2 d3 g3 d3 b3 d3 g3 d3] [a2 e3 a3 e3 c4 c4 a3 e3] [f2 c3 f3 c3 a3 c3 f3 c3]>\",\"sound\":\"piano\",\"gain\":0.5},{\"mini\":\"<[e5 g5 a5@2] [g5@3 d5] [c5 e5 a5@2] [a5@2 g5 ~]>\",\"sound\":\"gm_flute\",\"gain\":0.62,\"room\":0.3}],\"bpm\":118,\"bars\":4}"
         },
-        "note": "predicted inaudible: one 8th in 32 changed — his \"I can barely tell a difference\""
+        "note": "predicted inaudible: one 8th in 32 changed — listening note: \"I can barely tell a difference\""
       }
     ],
     "batch": 1
@@ -420,7 +418,7 @@ export const POP_LABS = {
       "deja_vu",
       "gurenge"
     ],
-    "finding": "The 3+3+2 tresillo is the pack's most common NON-8th LH rhythm and it hides inside the catch-all classes: 37 of another_love's bars strike on 0, 6/16, 12/16 (bass, then two chord answers), alone_pt2 57% of bars R 3+.5+ R+ on the same slots, shape_of_you 167 bars of R.5 on 0, 3/8, 6/8, deja_vu 100% of bars a doubled tresillo R 5 5 | R 5 5 on 0,3,6 | 8,11,14. Tresillo-slot share of LH onsets is 38-45% by lane. His ruling: groove regroupings are WRONG for calm/nature material — this card tests them where the groove is right.",
+    "finding": "The 3+3+2 tresillo is the pack's most common NON-8th LH rhythm and it hides inside the catch-all classes: 37 of another_love's bars strike on 0, 6/16, 12/16 (bass, then two chord answers), alone_pt2 57% of bars R 3+.5+ R+ on the same slots, shape_of_you 167 bars of R.5 on 0, 3/8, 6/8, deja_vu 100% of bars a doubled tresillo R 5 5 | R 5 5 on 0,3,6 | 8,11,14. Tresillo-slot share of LH onsets is 38-45% by lane. Listening rule: groove regroupings are WRONG for calm/nature material — this card tests them where the groove is right.",
     "hypothesis": "On a pop loop the tresillo comp reads as the genre's groove (better than straight quarters) when the figure is CHORDAL (bass + answers, or the R.5 dyad), and it fails when the same 3+3+2 regrouping is imposed on the flowing 8th wave, because the wave's sense comes from its evenness.",
     "question": "Which tresillo variant is the pop groove, and does the regrouped wave sound like a groove or like the pattern stumbling? Is straight quarters plainer or cleaner?",
     "key_tonic": "C",
@@ -465,7 +463,7 @@ export const POP_LABS = {
       },
       {
         "id": "regrouped_wave",
-        "name": "FALSIFICATION: the 8th wave regrouped 3+3+2 (his ruling on groove regroupings)",
+        "name": "FALSIFICATION: the 8th wave regrouped 3+3+2 (the listening rule on groove regroupings)",
         "render": {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[c2@3 g2@3 c3@2 g2@3 e3@3 g2@2] [g2@3 d3@3 g3@2 d3@3 b3@3 d3@2] [a2@3 e3@3 a3@2 e3@3 c4@3 e3@2] [f2@3 c3@3 f3@2 c3@3 a3@3 c3@2]>\",\"sound\":\"piano\",\"gain\":0.5},{\"mini\":\"<[e5 g5 a5@2] [g5@3 d5] [c5 e5 a5@2] [a5@2 g5 ~]>\",\"sound\":\"gm_flute\",\"gain\":0.62,\"room\":0.3}],\"bpm\":100,\"bars\":4}"
@@ -553,7 +551,7 @@ export const POP_LABS = {
       "all_of_me"
     ],
     "finding": "The pack HOLDS its LH rhythm across chord changes: at a chord change the onset grid is identical to the previous bar in 50-52% of ballad/pop bar pairs (44% rock, 59% classical) while the exact pitch shape holds in only 17-21% — the hand keeps the rhythm and re-roots or re-voices. Whole-song single figures are common: shape_of_you 167 bars of one shape, all_of_me 92 bars of a whole-note root, heart_attack 73 bars of R.3.5 R.3.5, someone_you_loved 63 of 79 bars alberti. Pompeii's only variant is its own first half held: R 5 R+ 3+ then ring (4 bars).",
-    "hypothesis": "A figure held for four bars and re-rooted per chord reads as the song; swapping the figure class every bar (the D62 rotation) reads as \"each iteration a different speed\"; swapping every two bars is tolerable; the pack's own turnaround (bar 4 = the first half of the figure, then held) reads as the most musical variation of the four because it is a hold, not a swap.",
+    "hypothesis": "A figure held for four bars and re-rooted per chord reads as the song; swapping the figure class every bar (the engine's per-bar rotation) reads as \"each iteration a different speed\"; swapping every two bars is tolerable; the pack's own turnaround (bar 4 = the first half of the figure, then held) reads as the most musical variation of the four because it is a hold, not a swap.",
     "question": "Does the per-bar figure swap sound like variety or like the accompaniment changing speed? Is the held half-bar in bar 4 a better turnaround than any swap?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -570,7 +568,7 @@ export const POP_LABS = {
       },
       {
         "id": "swap_per_bar",
-        "name": "FALSIFICATION: a different figure class every bar (wave, alberti, block, octaves) — the D62 rotation",
+        "name": "FALSIFICATION: a different figure class every bar (wave, alberti, block, octaves) — the engine's per-bar rotation",
         "render": {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[c2 g2 c3 g2 e3 g2 c3 g2] [[g2,b3] d3 b3 d3 b3 d3 b3 d3] [[a2,e3,a3,c4] [a2,e3,a3,c4]] [[f1,f2] [f1,f2] [f1,f2] [f1,f2]]>\",\"sound\":\"piano\",\"gain\":0.5},{\"mini\":\"<[e5 g5 a5@2] [g5@3 d5] [c5 e5 a5@2] [a5@2 g5 ~]>\",\"sound\":\"gm_flute\",\"gain\":0.62,\"room\":0.3}],\"bpm\":118,\"bars\":4}"
@@ -593,7 +591,7 @@ export const POP_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[c2 g2 c3 g2 e3 g2 c3 g2] [g2 d3 g3 d3 b3 d3 g3 d3] [a2 e3 a3 e3 c4 e3 a3 e3] [f2 c3 f3 a3@5]>\",\"sound\":\"piano\",\"gain\":0.5},{\"mini\":\"<[e5 g5 a5@2] [g5@3 d5] [c5 e5 a5@2] [a5@2 g5 ~]>\",\"sound\":\"gm_flute\",\"gain\":0.62,\"room\":0.3}],\"bpm\":118,\"bars\":4}"
         },
-        "note": "a HOLD, not a swap — the D97 hold form as the pack plays it"
+        "note": "a HOLD, not a swap — the rhythm block's hold form as the pack plays it"
       }
     ],
     "batch": 1
@@ -670,7 +668,7 @@ export const POP_LABS = {
       "someone_like_you"
     ],
     "finding": "Inside the ballad lane the LH density tracks the emotion label: ballad/sad (23 songs) 4.0 onsets/bar, top classes block/mixed, low midi 44; ballad/romantic (8) 5.5 onsets/bar, arp_mixed on 5 of 8; ballad/calm (6) 6.8 onsets/bar, alberti/arp; ballad/somber (3) 3.2 onsets/bar. young_and_beautiful holds a whole-bar R.3.5.R+ block on 57% of bars; someone_you_loved plays the pivot-on-the-fifth alberti R.3+ 5 3+ 5 3+ 5 3+ 5 on 63 of 79 bars.",
-    "hypothesis": "With one melody and one loop, the LH density alone moves the read from sad (held block) to romantic (8th wave) to calm/flowing (pivot alberti and the 16th two-register arp); the falsification — the held block's chord tones repeated as 16th block chords — reads as a piano exercise (his law: repeated uniform anything), not as calm, because density without contour is not flow.",
+    "hypothesis": "With one melody and one loop, the LH density alone moves the read from sad (held block) to romantic (8th wave) to calm/flowing (pivot alberti and the 16th two-register arp); the falsification — the held block's chord tones repeated as 16th block chords — reads as a piano exercise (listening rule: repeated uniform anything), not as calm, because density without contour is not flow.",
     "question": "Which LH makes the same melody sound sad, which romantic, which calm? Does the 16th block-chord variant sound calm or like an exercise?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -727,7 +725,7 @@ export const POP_LABS = {
   "pl_form_pop_build_verse_chorus": {
     "id": "pl_form_pop_build_verse_chorus",
     "worth": "skip",
-    "expected": "Known, and already your verdict: a chorus is a class change plus a register lift; a build made only by gain or only by an added octave does not read as a change (\"adding octaves is inaudible\"). The as-measured variant is the one the engine keeps.",
+    "expected": "Known, and already a listening verdict: a chorus is a class change plus a register lift; a build made only by gain or only by an added octave does not read as a change (\"adding octaves is inaudible\"). The as-measured variant is the one the engine keeps.",
     "lane": "form",
     "source_songs": [
       "call_me_maybe",
@@ -737,7 +735,7 @@ export const POP_LABS = {
       "hello"
     ],
     "finding": "Verse->chorus in the pack (n=52 pop songs with >=2 sections): the LH CLASS changes in 75% (comp->block 8ths in call_me_maybe: LH 5.7 -> 12 onsets/bar), the LH density rises 1.4x (50% >=1.3x), the RH register lifts +3.5 st median — but pop velocity rises only +2.5 (35% >= +10) against +23.6 for ballads. call_me_maybe bar 13 plays its chorus block 8ths SOFTER per note (v44-59) than its verse (v56-71).",
-    "hypothesis": "A pop chorus is heard as a class change (comp -> block 8ths in both hands) plus a register lift, at the SAME level; a build made only by adding an octave voice (his \"adding octaves is inaudible\") or only by gain will not read as a chorus, and the same-register block variant will read as a chorus with less lift.",
+    "hypothesis": "A pop chorus is heard as a class change (comp -> block 8ths in both hands) plus a register lift, at the SAME level; a build made only by adding an octave voice (listening note: \"adding octaves is inaudible\") or only by gain will not read as a chorus, and the same-register block variant will read as a chorus with less lift.",
     "question": "Which of these reads as a verse going into a chorus — and does the one that only gets louder (or only adds an octave) read as any change at all?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -763,7 +761,7 @@ export const POP_LABS = {
       },
       {
         "id": "octave_add_only",
-        "name": "verse texture + an added octave voice from bar 9 (his \"inaudible\" law)",
+        "name": "verse texture + an added octave voice from bar 9 (the \"inaudible\" rule)",
         "render": {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[c2 ~ ~ ~ ~ ~ [e3,g3,c4] ~ ~ ~ ~ c4 ~ ~ ~ ~] [g2 ~ ~ ~ ~ ~ [d3,g3,b3] ~ ~ ~ ~ b3 ~ ~ ~ ~] [a2 ~ ~ ~ ~ ~ [e3,a3,c4] ~ ~ ~ ~ c4 ~ ~ ~ ~] [f2 ~ ~ ~ ~ ~ [f3,a3,c4] ~ ~ ~ ~ c4 ~ ~ ~ ~] [c2 ~ ~ ~ ~ ~ [e3,g3,c4] ~ ~ ~ ~ c4 ~ ~ ~ ~] [g2 ~ ~ ~ ~ ~ [d3,g3,b3] ~ ~ ~ ~ b3 ~ ~ ~ ~] [a2 ~ ~ ~ ~ ~ [e3,a3,c4] ~ ~ ~ ~ c4 ~ ~ ~ ~] [f2 ~ ~ ~ ~ ~ [f3,a3,c4] ~ ~ ~ ~ c4 ~ ~ ~ ~] [c2 ~ ~ ~ ~ ~ [e3,g3,c4] ~ ~ ~ ~ c4 ~ ~ ~ ~] [g2 ~ ~ ~ ~ ~ [d3,g3,b3] ~ ~ ~ ~ b3 ~ ~ ~ ~] [a2 ~ ~ ~ ~ ~ [e3,a3,c4] ~ ~ ~ ~ c4 ~ ~ ~ ~] [f2 ~ ~ ~ ~ ~ [f3,a3,c4] ~ ~ ~ ~ c4 ~ ~ ~ ~] [c2 ~ ~ ~ ~ ~ [e3,g3,c4] ~ ~ ~ ~ c4 ~ ~ ~ ~] [g2 ~ ~ ~ ~ ~ [d3,g3,b3] ~ ~ ~ ~ b3 ~ ~ ~ ~] [a2 ~ ~ ~ ~ ~ [e3,a3,c4] ~ ~ ~ ~ c4 ~ ~ ~ ~] [f2 ~ ~ ~ ~ ~ [f3,a3,c4] ~ ~ ~ ~ c4 ~ ~ ~ ~]>\",\"sound\":\"piano\",\"gain\":0.5},{\"mini\":\"<[e4 e4 g4 g4 a4@2 g4 ~] [d4 d4 e4 d4 b3@3 ~] [c4 c4 e4 e4 g4 e4 d4@2] [c4@2 a3 c4 d4@3 ~] [e4 e4 g4 g4 a4@2 g4 ~] [d4 d4 e4 d4 b3@3 ~] [c4 c4 e4 e4 g4 e4 d4@2] [c4@2 a3 c4 d4@3 ~] [e4 e4 g4 g4 a4@2 g4 ~] [d4 d4 e4 d4 b3@3 ~] [c4 c4 e4 e4 g4 e4 d4@2] [c4@2 a3 c4 d4@3 ~] [e4 e4 g4 g4 a4@2 g4 ~] [d4 d4 e4 d4 b3@3 ~] [c4 c4 e4 e4 g4 e4 d4@2] [c4@2 a3 c4 d4@3 ~]>\",\"sound\":\"piano\",\"gain\":0.7},{\"mini\":\"<[e4 e4 g4 g4 a4@2 g4 ~] [d4 d4 e4 d4 b3@3 ~] [c4 c4 e4 e4 g4 e4 d4@2] [c4@2 a3 c4 d4@3 ~] [e4 e4 g4 g4 a4@2 g4 ~] [d4 d4 e4 d4 b3@3 ~] [c4 c4 e4 e4 g4 e4 d4@2] [c4@2 a3 c4 d4@3 ~] [e4 e4 g4 g4 a4@2 g4 ~] [d4 d4 e4 d4 b3@3 ~] [c4 c4 e4 e4 g4 e4 d4@2] [c4@2 a3 c4 d4@3 ~] [e4 e4 g4 g4 a4@2 g4 ~] [d4 d4 e4 d4 b3@3 ~] [c4 c4 e4 e4 g4 e4 d4@2] [c4@2 a3 c4 d4@3 ~]>\",\"sound\":\"piano\",\"gain\":0.4,\"add\":12,\"mask\":\"<0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1>\"}],\"bpm\":120,\"bars\":16}"
@@ -801,7 +799,7 @@ export const POP_LABS = {
       "let_her_go"
     ],
     "finding": "An interior section whose LH or RH density halves is RARE in pop (17% of 64 songs; ballads 35%, film 46%), sits at 0.5-0.7 of the form, and when it happens the LH thins while the RH KEEPS the tune (pop 11 LH-thins vs 5 RH-thins vs 0 both; ballad 27/14/4). someone_like_you bars 57-58: both hands drop to 2 attacks a bar, velocity 80 -> 49, nothing stops; call_me_maybe bars 60-62: LH block 8ths (12/bar) -> a 5-note rising arpeggio, RH held.",
-    "hypothesis": "A breakdown reads as music when the LH changes CLASS and thins while the tune continues at a lower level; the D122 full stop (everything but a held root) and the melody-alone cut will read as \"the piano disappears\", and the no-breakdown control will not read as a song section at all.",
+    "hypothesis": "A breakdown reads as music when the LH changes CLASS and thins while the tune continues at a lower level; the engine's full stop (everything but a held root) and the melody-alone cut will read as \"the piano disappears\", and the no-breakdown control will not read as a song section at all.",
     "question": "Bars 5-8 of each: which drop reads as a deliberate breakdown, which as the piano dropping out, and is the no-drop version missing anything?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -832,7 +830,7 @@ export const POP_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[[c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4]] [[g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3]] [[a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3]] [[f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3]] c2@4 g2@4 a2@4 f2@4 [[c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4]] [[g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3]] [[a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3]] [[f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3]]>\",\"sound\":\"piano\",\"gain\":0.5},{\"mini\":\"<[[g4,c5] [g4,c5] [a4,c5] [g4,c5] [e4,g4]@2 [g4,c5] ~] [[g4,b4] [g4,b4] [a4,d5] [g4,b4] [d4,g4]@3 ~] [[a4,c5] [a4,c5] [c5,e5] [a4,c5] [g4,c5]@2 [e4,a4] [g4,c5]] [[f4,a4]@2 [a4,c5] [a4,c5] [g4,c5]@3 ~] [[g4,c5] [g4,c5] [a4,c5] [g4,c5] [e4,g4]@2 [g4,c5] ~] [[g4,b4] [g4,b4] [a4,d5] [g4,b4] [d4,g4]@3 ~] [[a4,c5] [a4,c5] [c5,e5] [a4,c5] [g4,c5]@2 [e4,a4] [g4,c5]] [[f4,a4]@2 [a4,c5] [a4,c5] [g4,c5]@3 ~] [[g4,c5] [g4,c5] [a4,c5] [g4,c5] [e4,g4]@2 [g4,c5] ~] [[g4,b4] [g4,b4] [a4,d5] [g4,b4] [d4,g4]@3 ~] [[a4,c5] [a4,c5] [c5,e5] [a4,c5] [g4,c5]@2 [e4,a4] [g4,c5]] [[f4,a4]@2 [a4,c5] [a4,c5] [g4,c5]@3 ~]>\",\"sound\":\"piano\",\"gain\":0.7},{\"mini\":\"md_kick ~ ~ ~ ~ ~ md_kick ~ md_kick ~ ~ ~ ~ ~ ~ ~\",\"sound\":\"md_kick\",\"gain\":0.45,\"mask\":\"<1 1 1 1 0 0 0 0 1 1 1 1>\"},{\"mini\":\"~ md_snare ~ md_snare\",\"sound\":\"md_snare\",\"gain\":0.4,\"mask\":\"<1 1 1 1 0 0 0 0 1 1 1 1>\"},{\"mini\":\"md_hat*8\",\"sound\":\"md_hat\",\"gain\":0.22,\"mask\":\"<1 1 1 1 0 0 0 0 1 1 1 1>\"}],\"bpm\":120,\"bars\":12}"
         },
-        "note": "D122's device as shipped: the whole accompaniment is replaced by one held root a bar"
+        "note": "The engine's device as shipped: the whole accompaniment is replaced by one held root a bar"
       },
       {
         "id": "melody_alone_cut",
@@ -841,7 +839,7 @@ export const POP_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[[c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4]] [[g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3]] [[a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3]] [[f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3]] [[c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4]] [[g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3]] [[a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3]] [[f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3]] [[c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4]] [[g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3]] [[a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3]] [[f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3]]>\",\"sound\":\"piano\",\"gain\":0.5,\"mask\":\"<1 1 1 1 0 0 0 0 1 1 1 1>\"},{\"mini\":\"<[[g4,c5] [g4,c5] [a4,c5] [g4,c5] [e4,g4]@2 [g4,c5] ~] [[g4,b4] [g4,b4] [a4,d5] [g4,b4] [d4,g4]@3 ~] [[a4,c5] [a4,c5] [c5,e5] [a4,c5] [g4,c5]@2 [e4,a4] [g4,c5]] [[f4,a4]@2 [a4,c5] [a4,c5] [g4,c5]@3 ~] [[g4,c5] [g4,c5] [a4,c5] [g4,c5] [e4,g4]@2 [g4,c5] ~] [[g4,b4] [g4,b4] [a4,d5] [g4,b4] [d4,g4]@3 ~] [[a4,c5] [a4,c5] [c5,e5] [a4,c5] [g4,c5]@2 [e4,a4] [g4,c5]] [[f4,a4]@2 [a4,c5] [a4,c5] [g4,c5]@3 ~] [[g4,c5] [g4,c5] [a4,c5] [g4,c5] [e4,g4]@2 [g4,c5] ~] [[g4,b4] [g4,b4] [a4,d5] [g4,b4] [d4,g4]@3 ~] [[a4,c5] [a4,c5] [c5,e5] [a4,c5] [g4,c5]@2 [e4,a4] [g4,c5]] [[f4,a4]@2 [a4,c5] [a4,c5] [g4,c5]@3 ~]>\",\"sound\":\"piano\",\"gain\":0.7},{\"mini\":\"md_kick ~ ~ ~ ~ ~ md_kick ~ md_kick ~ ~ ~ ~ ~ ~ ~\",\"sound\":\"md_kick\",\"gain\":0.45,\"mask\":\"<1 1 1 1 0 0 0 0 1 1 1 1>\"},{\"mini\":\"~ md_snare ~ md_snare\",\"sound\":\"md_snare\",\"gain\":0.4,\"mask\":\"<1 1 1 1 0 0 0 0 1 1 1 1>\"},{\"mini\":\"md_hat*8\",\"sound\":\"md_hat\",\"gain\":0.22,\"mask\":\"<1 1 1 1 0 0 0 0 1 1 1 1>\"}],\"bpm\":120,\"bars\":12}"
         },
-        "note": "falsification: the r22 artefact — a hard cut of the whole base mix — predicted \"abrupt\""
+        "note": "falsification: the earlier artefact — a hard cut of the whole base mix — predicted \"abrupt\""
       },
       {
         "id": "no_breakdown",
@@ -850,7 +848,7 @@ export const POP_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[[c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4]] [[g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3]] [[a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3]] [[f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3]] [[c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4]] [[g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3]] [[a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3]] [[f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3]] [[c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4] [c3,e3,g3,c4]] [[g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3] [g2,b2,d3,g3]] [[a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3] [a2,c3,e3,a3]] [[f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3] [f2,a2,c3,f3]]>\",\"sound\":\"piano\",\"gain\":0.5},{\"mini\":\"<[[g4,c5] [g4,c5] [a4,c5] [g4,c5] [e4,g4]@2 [g4,c5] ~] [[g4,b4] [g4,b4] [a4,d5] [g4,b4] [d4,g4]@3 ~] [[a4,c5] [a4,c5] [c5,e5] [a4,c5] [g4,c5]@2 [e4,a4] [g4,c5]] [[f4,a4]@2 [a4,c5] [a4,c5] [g4,c5]@3 ~] [[g4,c5] [g4,c5] [a4,c5] [g4,c5] [e4,g4]@2 [g4,c5] ~] [[g4,b4] [g4,b4] [a4,d5] [g4,b4] [d4,g4]@3 ~] [[a4,c5] [a4,c5] [c5,e5] [a4,c5] [g4,c5]@2 [e4,a4] [g4,c5]] [[f4,a4]@2 [a4,c5] [a4,c5] [g4,c5]@3 ~] [[g4,c5] [g4,c5] [a4,c5] [g4,c5] [e4,g4]@2 [g4,c5] ~] [[g4,b4] [g4,b4] [a4,d5] [g4,b4] [d4,g4]@3 ~] [[a4,c5] [a4,c5] [c5,e5] [a4,c5] [g4,c5]@2 [e4,a4] [g4,c5]] [[f4,a4]@2 [a4,c5] [a4,c5] [g4,c5]@3 ~]>\",\"sound\":\"piano\",\"gain\":0.7},{\"mini\":\"md_kick ~ ~ ~ ~ ~ md_kick ~ md_kick ~ ~ ~ ~ ~ ~ ~\",\"sound\":\"md_kick\",\"gain\":0.45,\"mask\":\"<1 1 1 1 1 1 1 1 1 1 1 1>\"},{\"mini\":\"~ md_snare ~ md_snare\",\"sound\":\"md_snare\",\"gain\":0.4,\"mask\":\"<1 1 1 1 1 1 1 1 1 1 1 1>\"},{\"mini\":\"md_hat*8\",\"sound\":\"md_hat\",\"gain\":0.22,\"mask\":\"<1 1 1 1 1 1 1 1 1 1 1 1>\"}],\"bpm\":120,\"bars\":12}"
         },
-        "note": "his \"there doesn't have to be a beat drop in every song\": is anything missing?"
+        "note": "listening note: \"there doesn't have to be a beat drop in every song\": is anything missing?"
       }
     ],
     "batch": 1
@@ -914,7 +912,7 @@ export const POP_LABS = {
   "pl_form_drum_groove_ladder": {
     "id": "pl_form_drum_groove_ladder",
     "worth": "skip",
-    "expected": "Known: the backbeat snare is what makes it pop; kick+hat alone reads as a click track (the drum-default bug in CLAUDE.md); four-on-the-floor flips the same loop to EDM; 16th hats read busier, not more pop. The open decision (mid band replaces high, or a third pick) is mine to make and measure, not yours to hear here.",
+    "expected": "Known: the backbeat snare is what makes it pop; kick+hat alone reads as a click track (the known drum-default bug); four-on-the-floor flips the same loop to EDM; 16th hats read busier, not more pop. The open decision (mid band replaces high, or a third pick) is settled by measurement, not by listening here.",
     "lane": "form",
     "source_songs": [
       "every_breath_you_take",
@@ -1000,8 +998,8 @@ export const POP_LABS = {
       "all_of_me",
       "call_me_maybe"
     ],
-    "finding": "In 151 4/4 files with real velocity data (>=20 distinct values) the chorus section is louder than the verse by +22 velocity (64% of songs >= +8; median means 63.6 -> 85.7) while the WITHIN-section spread stays constant (p10-p90 = 24 in the verse, 22.5 in the chorus); inside a bar the median range is 27 velocity units over 10 distinct values; melody peaks are +2.9 louder than their neighbours (49% of songs > +3, 6% < -3), on-beats +1.8 over off-8ths, the LH -3.6 under the RH. The velocity peak of a form sits at 0.6-0.8 of the song (edm 0.8, rock 0.7). The engine realized ONE velocity per layer on all 47 songs until r33.",
-    "hypothesis": "A section-level terrace (+22 velocity, ~x1.3 gain) is what he hears as a build; per-bar crescendo ramps and within-bar accents add \"human\" but do not by themselves read as a section change; the falling arc reads as an outro, not a form.",
+    "finding": "In 151 4/4 files with real velocity data (>=20 distinct values) the chorus section is louder than the verse by +22 velocity (64% of songs >= +8; median means 63.6 -> 85.7) while the WITHIN-section spread stays constant (p10-p90 = 24 in the verse, 22.5 in the chorus); inside a bar the median range is 27 velocity units over 10 distinct values; melody peaks are +2.9 louder than their neighbours (49% of songs > +3, 6% < -3), on-beats +1.8 over off-8ths, the LH -3.6 under the RH. The velocity peak of a form sits at 0.6-0.8 of the song (edm 0.8, rock 0.7). The engine realized ONE velocity per layer on all 47 songs until per-section dynamics were added.",
+    "hypothesis": "A section-level terrace (+22 velocity, ~x1.3 gain) is what reads as a build; per-bar crescendo ramps and within-bar accents add \"human\" but do not by themselves read as a section change; the falling arc reads as an outro, not a form.",
     "question": "Which one has a chorus? Do the within-bar accents (variant 5) sound played rather than typed, and is the crescendo ramp (variant 3) a build or a fade-in?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -1009,7 +1007,7 @@ export const POP_LABS = {
     "variants": [
       {
         "id": "flat",
-        "name": "one gain for 16 bars (the engine before r33)",
+        "name": "one gain for 16 bars (the engine before section dynamics)",
         "render": {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[a2 e2 a3 c3 e3 c3 a3 e2] [f2 c2 f3 a3 c3 a3 f3 c2] [c2 g2 c3 e3 g3 e3 c3 g2] [g2 d2 g3 b3 d3 b3 g3 d2] [a2 e2 a3 c3 e3 c3 a3 e2] [f2 c2 f3 a3 c3 a3 f3 c2] [c2 g2 c3 e3 g3 e3 c3 g2] [g2 d2 g3 b3 d3 b3 g3 d2] [a2 e2 a3 c3 e3 c3 a3 e2] [f2 c2 f3 a3 c3 a3 f3 c2] [c2 g2 c3 e3 g3 e3 c3 g2] [g2 d2 g3 b3 d3 b3 g3 d2] [a2 e2 a3 c3 e3 c3 a3 e2] [f2 c2 f3 a3 c3 a3 f3 c2] [c2 g2 c3 e3 g3 e3 c3 g2] [g2 d2 g3 b3 d3 b3 g3 d2]>\",\"sound\":\"piano\",\"gain\":0.45},{\"mini\":\"<[e5@2 e5 d5 c5@3 ~] [a4 c5 d5 c5@3 a4@2] [e5@2 g5 e5 d5@2 c5@2] [d5 d5 e5 d5 b4@4] [e5@2 e5 d5 c5@3 ~] [a4 c5 d5 c5@3 a4@2] [e5@2 g5 e5 d5@2 c5@2] [d5 d5 e5 d5 b4@4] [e5@2 e5 d5 c5@3 ~] [a4 c5 d5 c5@3 a4@2] [e5@2 g5 e5 d5@2 c5@2] [d5 d5 e5 d5 b4@4] [e5@2 e5 d5 c5@3 ~] [a4 c5 d5 c5@3 a4@2] [e5@2 g5 e5 d5@2 c5@2] [d5 d5 e5 d5 b4@4]>\",\"sound\":\"piano\",\"gain\":0.62}],\"bpm\":88,\"bars\":16}"
@@ -1050,7 +1048,7 @@ export const POP_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[a2 e2 a3 c3 e3 c3 a3 e2] [f2 c2 f3 a3 c3 a3 f3 c2] [c2 g2 c3 e3 g3 e3 c3 g2] [g2 d2 g3 b3 d3 b3 g3 d2] [a2 e2 a3 c3 e3 c3 a3 e2] [f2 c2 f3 a3 c3 a3 f3 c2] [c2 g2 c3 e3 g3 e3 c3 g2] [g2 d2 g3 b3 d3 b3 g3 d2] [a2 e2 a3 c3 e3 c3 a3 e2] [f2 c2 f3 a3 c3 a3 f3 c2] [c2 g2 c3 e3 g3 e3 c3 g2] [g2 d2 g3 b3 d3 b3 g3 d2] [a2 e2 a3 c3 e3 c3 a3 e2] [f2 c2 f3 a3 c3 a3 f3 c2] [c2 g2 c3 e3 g3 e3 c3 g2] [g2 d2 g3 b3 d3 b3 g3 d2]>\",\"sound\":\"piano\",\"gainPattern\":\"0.5 0.36 0.42 0.36 0.46 0.36 0.42 0.36\"},{\"mini\":\"<[e5@2 e5 d5 c5@3 ~] [a4 c5 d5 c5@3 a4@2] [e5@2 g5 e5 d5@2 c5@2] [d5 d5 e5 d5 b4@4] [e5@2 e5 d5 c5@3 ~] [a4 c5 d5 c5@3 a4@2] [e5@2 g5 e5 d5@2 c5@2] [d5 d5 e5 d5 b4@4] [e5@2 e5 d5 c5@3 ~] [a4 c5 d5 c5@3 a4@2] [e5@2 g5 e5 d5@2 c5@2] [d5 d5 e5 d5 b4@4] [e5@2 e5 d5 c5@3 ~] [a4 c5 d5 c5@3 a4@2] [e5@2 g5 e5 d5@2 c5@2] [d5 d5 e5 d5 b4@4]>\",\"sound\":\"piano\",\"gainPattern\":\"0.72 0.55 0.6 0.5 0.66 0.55 0.6 0.5\"}],\"bpm\":88,\"bars\":16}"
         },
-        "note": "D123's question: the per-bar envelope alone — human, or still no form?"
+        "note": "The open question: the per-bar envelope alone — human, or still no form?"
       }
     ],
     "batch": 1
@@ -1066,7 +1064,7 @@ export const POP_LABS = {
       "the_way_it_is"
     ],
     "finding": "In the five pop multi-tracks, 43 layer entries after the first: 24 (56%) land on the 4-bar grid, 10 (23%) land ONE BAR EARLY as a pickup into the grid (listen_to_your_heart entries at bars 3, 15, 31 before its 4/16/32; drops_of_jupiter 47 before 48; love_song_bareilles 19 before 20), 9 (21%) mid-phrase. Over all 28 multi-tracks (121 entries): 36% on grid, 18% one bar early, 45% mid — the mid share is carried by classical/film files. Only 7% of entries coincide with a texture-segmenter boundary.",
-    "hypothesis": "A new layer entering one bar BEFORE the phrase boundary with a pickup reads as musical and \"not section-locked\" (the r17 ask); entering one bar AFTER the boundary reads as late; entering exactly on the boundary reads as correct but mechanical.",
+    "hypothesis": "A new layer entering one bar BEFORE the phrase boundary with a pickup reads as musical and \"not section-locked\" (an earlier listening request); entering one bar AFTER the boundary reads as late; entering exactly on the boundary reads as correct but mechanical.",
     "question": "Bars 4-6: which entry of the low counter-line sounds intended — on the downbeat of bar 5, the pickup from bar 4, or the bar-6 entry — and does any of them sound like a mistake?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -1191,7 +1189,7 @@ export const POP_LABS = {
       "the_scientist",
       "hello"
     ],
-    "finding": "ballad/sad (n=29) is 88 bpm, 72% MAJOR keys, the sparsest LH of the ballad cells (3.8 onsets/bar; block 7 / mixed 5 / arp 5 songs) and a lift of 8 st; film (n=28) is 79% minor, 5.4 LH onsets/bar with 28% odd-16th onsets (ballad 3%) — i.e. a driven cell, and its RH climax sits latest (0.57). The r30 synthRise reading: the film cell does NOT follow the chord (one 3-note cell over five basses).",
+    "finding": "ballad/sad (n=29) is 88 bpm, 72% MAJOR keys, the sparsest LH of the ballad cells (3.8 onsets/bar; block 7 / mixed 5 / arp 5 songs) and a lift of 8 st; film (n=28) is 79% minor, 5.4 LH onsets/bar with 28% odd-16th onsets (ballad 3%) — i.e. a driven cell, and its RH climax sits latest (0.57). The synthRise reading: the film cell does NOT follow the chord (one 3-note cell over five basses).",
     "hypothesis": "A frozen 8th cell under the sad-ballad loop turns it into film (Zimmer/Einaudi) at the same tempo, harmony and tune; the same cell re-pitched per chord is heard as a ballad arpeggio, not film; the frozen cell over the whole loop is the mechanism, not the density.",
     "question": "Bars 1-8 each: which is a sad ballad and which is a film cue — and is the re-pitched cell (variant 3) still film, or has it become an ordinary ballad arpeggio?",
     "key_tonic": "C",
@@ -1316,7 +1314,7 @@ export const POP_LABS = {
   "pl_combo_pop_pattern_voice_swap": {
     "id": "pl_combo_pop_pattern_voice_swap",
     "worth": "skip",
-    "expected": "Known: piano, epiano and nylon guitar keep the pop label; marimba turns the same pattern into game/jungle (the D94 jungle voice); a pad+bass split loses the comp rhythm. The label is the pattern plus its acc family, which is already how the planner casts.",
+    "expected": "Known: piano, epiano and nylon guitar keep the pop label; marimba turns the same pattern into game/jungle (the engine's jungle voice); a pad+bass split loses the comp rhythm. The label is the pattern plus its acc family, which is already how the planner casts.",
     "lane": "combo",
     "source_songs": [
       "call_me_maybe",
@@ -1382,7 +1380,7 @@ export const POP_LABS = {
   "pl_combo_band_split_bass_epiano": {
     "id": "pl_combo_band_split_bass_epiano",
     "worth": "skip",
-    "expected": "Known arranging practice: a band bass plays the simplified line (root on 1, 5th on the and-of-2, root on 3) and the chords move to the acc voice; a bass that plays the piano LH literally reads as the wrong player. The engine writes the simplified bass (the D94 tumbao / the funk bounce) and never hands it the LH.",
+    "expected": "Known arranging practice: a band bass plays the simplified line (root on 1, 5th on the and-of-2, root on 3) and the chords move to the acc voice; a bass that plays the piano LH literally reads as the wrong player. The engine writes the simplified bass (the tumbao / the funk bounce) and never hands it the LH.",
     "lane": "combo",
     "source_songs": [
       "love_song_bareilles",
@@ -1449,7 +1447,7 @@ export const POP_LABS = {
   "pl_combo_strings_pad_levels": {
     "id": "pl_combo_strings_pad_levels",
     "worth": "skip",
-    "expected": "Already your findings: a pad at the D77 level in the pack register entering at bar 5 reads as the song opening up; from bar 1 it is a wash; loud and dry (0.45, no room) is the r33 \"robotic\" sad-shop finding; an octave higher collides with the tune.",
+    "expected": "Already established: a pad at the strings-rule level in the pack register entering at bar 5 reads as the song opening up; from bar 1 it is a wash; loud and dry (0.45, no room) is the earlier \"robotic\" sad-shop finding; an octave higher collides with the tune.",
     "lane": "combo",
     "source_songs": [
       "just_give_me_a_reason",
@@ -1458,8 +1456,8 @@ export const POP_LABS = {
       "my_heart_will_go_on",
       "every_breath_you_take"
     ],
-    "finding": "Pads in the multi-tracks (21 of 172 parts): 1.5 onsets/bar, 3-beat notes, median pitch 66 (under the lead at 71, over the acc at 61), covering 43% of bars — they ENTER mid-song (just_give_me_a_reason strings at bar 22 of 97, every_breath_you_take strings at 26 of 115, listen_to_your_heart choir at 16). His strings law: gain <= 0.25, room >= 0.45, notes >= a beat.",
-    "hypothesis": "A pad at the law's level, in the pack's register, entering at bar 5 reads as the song opening up; the same pad from bar 1 reads as a wash; at 0.45 with no room it reads robotic (the r33 sad-shop finding); an octave higher it fights the tune.",
+    "finding": "Pads in the multi-tracks (21 of 172 parts): 1.5 onsets/bar, 3-beat notes, median pitch 66 (under the lead at 71, over the acc at 61), covering 43% of bars — they ENTER mid-song (just_give_me_a_reason strings at bar 22 of 97, every_breath_you_take strings at 26 of 115, listen_to_your_heart choir at 16). The strings rule: gain <= 0.25, room >= 0.45, notes >= a beat.",
+    "hypothesis": "A pad at the law's level, in the pack's register, entering at bar 5 reads as the song opening up; the same pad from bar 1 reads as a wash; at 0.45 with no room it reads robotic (the earlier sad-shop finding); an octave higher it fights the tune.",
     "question": "Does the strings entry at bar 5 (variant 3) sound like a section starting, and does the loud/dry one (variant 4) or the high one (variant 5) ever sound acceptable?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -1499,7 +1497,7 @@ export const POP_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[a2 e2 a3 c3 e3 c3 a3 e2] [f2 c2 f3 a3 c3 a3 f3 c2] [c2 g2 c3 e3 g3 e3 c3 g2] [g2 d2 g3 b3 d3 b3 g3 d2] [a2 e2 a3 c3 e3 c3 a3 e2] [f2 c2 f3 a3 c3 a3 f3 c2] [c2 g2 c3 e3 g3 e3 c3 g2] [g2 d2 g3 b3 d3 b3 g3 d2]>\",\"sound\":\"piano\",\"gain\":0.45},{\"mini\":\"<[e5@2 e5 d5 c5@3 ~] [a4 c5 d5 c5@3 a4@2] [e5@2 g5 e5 d5@2 c5@2] [d5 d5 e5 d5 b4@4] [e5@2 e5 d5 c5@3 ~] [a4 c5 d5 c5@3 a4@2] [e5@2 g5 e5 d5@2 c5@2] [d5 d5 e5 d5 b4@4]>\",\"sound\":\"piano\",\"gain\":0.65},{\"mini\":\"<[[a3,c4,e4] [a3,c4,e4] [a3,c4,e4] [a3,c4,e4] [a3,c4,e4] [a3,c4,e4] [a3,c4,e4] [a3,c4,e4]] [[f3,a4,c4] [f3,a4,c4] [f3,a4,c4] [f3,a4,c4] [f3,a4,c4] [f3,a4,c4] [f3,a4,c4] [f3,a4,c4]] [[c3,e4,g4] [c3,e4,g4] [c3,e4,g4] [c3,e4,g4] [c3,e4,g4] [c3,e4,g4] [c3,e4,g4] [c3,e4,g4]] [[g3,b4,d4] [g3,b4,d4] [g3,b4,d4] [g3,b4,d4] [g3,b4,d4] [g3,b4,d4] [g3,b4,d4] [g3,b4,d4]] [[a3,c4,e4] [a3,c4,e4] [a3,c4,e4] [a3,c4,e4] [a3,c4,e4] [a3,c4,e4] [a3,c4,e4] [a3,c4,e4]] [[f3,a4,c4] [f3,a4,c4] [f3,a4,c4] [f3,a4,c4] [f3,a4,c4] [f3,a4,c4] [f3,a4,c4] [f3,a4,c4]] [[c3,e4,g4] [c3,e4,g4] [c3,e4,g4] [c3,e4,g4] [c3,e4,g4] [c3,e4,g4] [c3,e4,g4] [c3,e4,g4]] [[g3,b4,d4] [g3,b4,d4] [g3,b4,d4] [g3,b4,d4] [g3,b4,d4] [g3,b4,d4] [g3,b4,d4] [g3,b4,d4]]>\",\"sound\":\"gm_string_ensemble_1\",\"gain\":0.45}],\"bpm\":88,\"bars\":8}"
         },
-        "note": "falsification: the robotic strings of the r33 labs"
+        "note": "falsification: the robotic strings of the variation labs"
       },
       {
         "id": "pad_octave_up",
@@ -1508,7 +1506,7 @@ export const POP_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[a2 e2 a3 c3 e3 c3 a3 e2] [f2 c2 f3 a3 c3 a3 f3 c2] [c2 g2 c3 e3 g3 e3 c3 g2] [g2 d2 g3 b3 d3 b3 g3 d2] [a2 e2 a3 c3 e3 c3 a3 e2] [f2 c2 f3 a3 c3 a3 f3 c2] [c2 g2 c3 e3 g3 e3 c3 g2] [g2 d2 g3 b3 d3 b3 g3 d2]>\",\"sound\":\"piano\",\"gain\":0.45},{\"mini\":\"<[e5@2 e5 d5 c5@3 ~] [a4 c5 d5 c5@3 a4@2] [e5@2 g5 e5 d5@2 c5@2] [d5 d5 e5 d5 b4@4] [e5@2 e5 d5 c5@3 ~] [a4 c5 d5 c5@3 a4@2] [e5@2 g5 e5 d5@2 c5@2] [d5 d5 e5 d5 b4@4]>\",\"sound\":\"piano\",\"gain\":0.65},{\"mini\":\"<[a4,c5,e5] [f4,a5,c5] [c4,e5,g5] [g4,b5,d5] [a4,c5,e5] [f4,a5,c5] [c4,e5,g5] [g4,b5,d5]>\",\"sound\":\"gm_string_ensemble_1\",\"gain\":0.22,\"room\":0.5,\"attack\":0.3,\"release\":0.4}],\"bpm\":88,\"bars\":8}"
         },
-        "note": "register clash with the tune (D77 is about register as much as gain)"
+        "note": "register clash with the tune (the strings rule is about register as much as gain)"
       }
     ],
     "batch": 1
@@ -1593,7 +1591,7 @@ export const POP_LABS = {
       "chopin_nocturne_op9_2"
     ],
     "finding": "Pop is PLAIN: median colour share (7/9/sus/6 by half-bar) is 13% pop, 9% ballad, 9% rock vs 33% classical and 23% anime; pop/happy sits at 4.7% and 17 of 64 pop songs carry <=2%. When a pop loop is coloured it is one or two chords, not a texture: 46 of 111 pop loops carry colour, 20 of those on exactly one chord, median coloured share 1/3 of the loop; corpus-wide 199 of 517 loops carry colour and the coloured numerals are ii7 (39), vi7 (30), IV^7 (27), Vsus (21) — a 7th on the SUBDOMINANT or a sus on V, almost never V7 (14, mostly classical). lego_house is literally I V vi IV^7.",
-    "hypothesis": "Mechanism: colour in pop is a single softened chord, not a texture. Plain triads should read \"pop/anthem\"; one IV^7 should read \"pop, warmer\"; vi7+IV^7+Vsus should read \"ballad\"; the full jazz dose with a V7 should break the genre and read classical/lounge. If he prefers the all-coloured version everywhere, his colour-is-the-norm law overrides the pack's plainness.",
+    "hypothesis": "Mechanism: colour in pop is a single softened chord, not a texture. Plain triads should read \"pop/anthem\"; one IV^7 should read \"pop, warmer\"; vi7+IV^7+Vsus should read \"ballad\"; the full jazz dose with a V7 should break the genre and read classical/lounge. If the all-coloured version is preferred everywhere, the colour-is-the-norm rule overrides the pack's plainness.",
     "question": "At which dose does the loop stop sounding like pop: one coloured chord, three, or only when the V becomes V7? Which one would you keep for a happy pop song and which for a sad ballad?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -1650,7 +1648,7 @@ export const POP_LABS = {
   "pl_prog_harmonic_rhythm": {
     "id": "pl_prog_harmonic_rhythm",
     "worth": "skip",
-    "expected": "Known: 2-2-4 reads as forward motion landing on I, 6-2 as an anticipation pulling into the next bar, 2-2-2-2 as busier, 2-6 as a shape nobody writes. The engine already resolves chords per beat (D122 chordBeats), so any of these is expressible; none needs your ear to pick.",
+    "expected": "Known: 2-2-4 reads as forward motion landing on I, 6-2 as an anticipation pulling into the next bar, 2-2-2-2 as busier, 2-6 as a shape nobody writes. The engine already resolves chords per beat (chordBeats), so any of these is expressible; none needs your ear to pick.",
     "lane": "prog",
     "source_songs": [
       "happier",
@@ -1721,7 +1719,7 @@ export const POP_LABS = {
   "pl_prog_walkdown": {
     "id": "pl_prog_walkdown",
     "worth": "skip",
-    "expected": "Known: a stepwise bass walkdown turns the loop into a song where root position reads generic; the chromatic lament reads older and sadder; the line only in the right hand loses the device. The engine has the > look-ahead walk (D101) for exactly this.",
+    "expected": "Known: a stepwise bass walkdown turns the loop into a song where root position reads generic; the chromatic lament reads older and sadder; the line only in the right hand loses the device. The engine has the > look-ahead walk for exactly this.",
     "lane": "prog",
     "source_songs": [
       "piano_man",
@@ -1790,7 +1788,7 @@ export const POP_LABS = {
   "pl_prog_minor_family": {
     "id": "pl_prog_minor_family",
     "worth": "skip",
-    "expected": "Known: the major V is the lane switch — i iv bVI bVII reads pop/rock, i bVII bVI V (Andalusian) reads film/Spanish, bare i iv reads a game/hip-hop bed. The desert and horror lanes already pin the family for this reason (D93/D94).",
+    "expected": "Known: the major V is the lane switch — i iv bVI bVII reads pop/rock, i bVII bVI V (Andalusian) reads film/Spanish, bare i iv reads a game/hip-hop bed. The desert and horror lanes already pin the family for this reason.",
     "lane": "prog",
     "source_songs": [
       "shape_of_you",
@@ -1934,7 +1932,7 @@ export const POP_LABS = {
   "pl_prog_borrowed_ladder": {
     "id": "pl_prog_borrowed_ladder",
     "worth": "skip",
-    "expected": "Known: bVII imports rock/game, bVI+bVII epic/anthem, iv classical/gospel rather than sad pop (the pack never writes it there). The engine already treats borrowed chords by parent mode (D35).",
+    "expected": "Known: bVII imports rock/game, bVI+bVII epic/anthem, iv classical/gospel rather than sad pop (the pack never writes it there). The engine already treats borrowed chords by parent mode.",
     "lane": "prog",
     "source_songs": [
       "paradise_coldplay",
@@ -1946,7 +1944,7 @@ export const POP_LABS = {
       "smb_theme"
     ],
     "finding": "Borrowed chords by lane, counted only inside REPEATED loops (the ≥2-segment table is inflated by the half-bar labeller): major-key bVII 22 songs (ballad 7, game 5, pop 4, rock 3), vii 13, II 9, i 8, bIII 6, bVI 4 — and the minor plagal iv in a MAJOR loop is ZERO of 55 ballads and ZERO of 46 pop songs (3 songs total: under_the_bridge, ut_fallen_down, chopin). bVI-bVII-I is the epic cadence (bVI-I 8 songs; daybreak V I bVII bVI).",
-    "hypothesis": "Mechanism: each borrow imports its parent mode. bVII should read rock/game (mixolydian), bVI+bVII together should read epic/anthem, and iv should NOT read \"sad pop\" — the pack never writes it there — but old/classical/gospel. Falsification: if iv reads as the natural sad-pop move to him, the pack's absence of iv is a transcription artefact rather than a genre rule.",
+    "hypothesis": "Mechanism: each borrow imports its parent mode. bVII should read rock/game (mixolydian), bVI+bVII together should read epic/anthem, and iv should NOT read \"sad pop\" — the pack never writes it there — but old/classical/gospel. Falsification: if iv reads as the natural sad-pop move to the listener, the pack's absence of iv is a transcription artefact rather than a genre rule.",
     "question": "Adding one borrowed chord at a time to I V vi IV: which addition changes the genre, which just adds colour? Does the minor iv sound sad-pop or old-fashioned?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -2007,7 +2005,7 @@ export const POP_LABS = {
   "pl_prog_pedal_point": {
     "id": "pl_prog_pedal_point",
     "worth": "skip",
-    "expected": "Known: a held tonic under IV and V reads static/dreamy, a dominant pedal reads tension, and the pedal releasing on bar 4 is the turnaround (D88). No engine decision hangs on hearing it again.",
+    "expected": "Known: a held tonic under IV and V reads static/dreamy, a dominant pedal reads tension, and the pedal releasing on bar 4 is the turnaround. No engine decision hangs on hearing it again.",
     "lane": "prog",
     "source_songs": [
       "daylight",
@@ -2074,7 +2072,7 @@ export const POP_LABS = {
   "pl_prog_cadence_close": {
     "id": "pl_prog_cadence_close",
     "worth": "skip",
-    "expected": "Known: IV->I reads ballad, V->I (triad) pop-anthem, V7->I older/classical, bVII->I rock/game, V->vi deceptive/film. The cadence grammar already picks by lane; the plain V versus V7 is the r16 bare-7 rule in a different coat.",
+    "expected": "Known: IV->I reads ballad, V->I (triad) pop-anthem, V7->I older/classical, bVII->I rock/game, V->vi deceptive/film. The cadence grammar already picks by lane; the plain V versus V7 is the bare-7 rule in a different coat.",
     "lane": "prog",
     "source_songs": [
       "daybreak",
@@ -2086,7 +2084,7 @@ export const POP_LABS = {
       "fur_elise"
     ],
     "finding": "Primary-loop cadence classes by lane: ballad = plagal IV-I 14 / authentic V-I 6 / deceptive V-vi 5; pop = half-cadence V-x 8 / plagal 6 / bVI-I 4; rock = plagal 7 / V-x 6 / bVII-I 4; classical = authentic 6 (the only lane where V-I leads); game = authentic 4 / bVII-I 3; film = deceptive 3. The pop/ballad world closes on IV or leaves V hanging; the classical world resolves V-I.",
-    "hypothesis": "Mechanism: the last chord before the loop restarts is the genre marker. IV->I should read ballad; V->I (triad) should read pop-anthem; V7->I should read classical/old; bVII->I rock/game; V->vi (deceptive, the vi-start rotation) should read film/Einaudi. Falsification: the V7 close — if a dominant seventh reads as neutral pop to him, the pack's avoidance of V7 (14 loops in 311 songs) is not a taste rule.",
+    "hypothesis": "Mechanism: the last chord before the loop restarts is the genre marker. IV->I should read ballad; V->I (triad) should read pop-anthem; V7->I should read classical/old; bVII->I rock/game; V->vi (deceptive, the vi-start rotation) should read film/Einaudi. Falsification: the V7 close — if a dominant seventh reads as neutral pop to the listener, the pack's avoidance of V7 (14 loops in 311 songs) is not a taste rule.",
     "question": "Same first three chords, five closes: which close is a ballad, which is a pop anthem, and does the V7 sound old? Does the deceptive V-vi midpoint read as film or as a wrong turn?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -2144,7 +2142,7 @@ export const POP_LABS = {
   "pl_prog_sus2_voicing": {
     "id": "pl_prog_sus2_voicing",
     "worth": "skip",
-    "expected": "Known: R-5-9 is the modern pop-piano open colour; sus4 is a suspension that wants to resolve; plain triads read older. The dialect question (a real add9/sus2 quality) is a code decision I will make with a test, not one to hear.",
+    "expected": "Known: R-5-9 is the modern pop-piano open colour; sus4 is a suspension that wants to resolve; plain triads read older. The dialect question (a real add9/sus2 quality) is a code decision settled by a test, not one to hear.",
     "lane": "prog",
     "source_songs": [
       "payphone",
@@ -2154,7 +2152,7 @@ export const POP_LABS = {
       "catch_my_breath"
     ],
     "finding": "The labeller's \"2\" (root-5th-9th, no 3rd) is on 77 songs and is GENUINE where checked: payphone voices E B F# and B F# C# in the LH (IV2, I2 — 73 of 156 half-bars), this_kiss loops IV2 V2 (36 of 100). It is 2.7% of pop half-bars against 1.3% pooled. The labs dialect has no sus2: the analysis FOLDS \"2\" to \"sus\" (R 4 5), so every card that pastes a \"2\" loop as degrees renders a sus4 — a different chord.",
-    "hypothesis": "Mechanism: the open R-5-9 shape is the modern pop-piano colour (no 3rd, no 7th); sus4 is a suspension that wants to resolve and should NOT be heard as the same thing. Plain triads should read older/simpler; add9 with the 3rd should read fuller but less open. Falsification: if the sus4 rendering reads the same as R-5-9 to him, the dialect fold is harmless and no sus2 quality is needed.",
+    "hypothesis": "Mechanism: the open R-5-9 shape is the modern pop-piano colour (no 3rd, no 7th); sus4 is a suspension that wants to resolve and should NOT be heard as the same thing. Plain triads should read older/simpler; add9 with the 3rd should read fuller but less open. Falsification: if the sus4 rendering reads the same as R-5-9 to the listener, the dialect fold is harmless and no sus2 quality is needed.",
     "question": "Is the R-5-9 shape the modern pop sound to you, and does the sus4 version sound like the same idea or like an unresolved suspension? Would you want a real sus2/add9 quality in the dialect?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -2203,7 +2201,7 @@ export const POP_LABS = {
   "pl_prog_inversion_as_change": {
     "id": "pl_prog_inversion_as_change",
     "worth": "skip",
-    "expected": "Known: the ear names a chord by its bass and outer voices — a bass move to the 3rd reads as a new chord, an inner-voice move over a held bass reads as colour on the same chord. The D98 inversion-by-token-order rule already follows this.",
+    "expected": "Known: the ear names a chord by its bass and outer voices — a bass move to the 3rd reads as a new chord, an inner-voice move over a held bass reads as colour on the same chord. The inversion-by-token-order rule already follows this.",
     "lane": "prog",
     "source_songs": [
       "stay_rihanna",
@@ -2278,7 +2276,7 @@ export const POP_LABS = {
       "the_scientist"
     ],
     "finding": "Pop RH top voices repeat an earlier bar's rhythm skeleton in 70% of bars (median, n=64 pop; ballad 62%, rock 66%, hiphop 81%; game 50%, classical 79% but of a 47-skeleton vocabulary). Of the bars that repeat a rhythm within 1/2/4/8 bars (pooled 2,271 pop bars) the pitches are identical 57%, differ in ONE note 11%, are chromatically transposed 6%, keep the contour with pitches re-fit 7%, and are freely re-fit 20%. call_me_maybe's chorus is one 2-bar cell (|4 8 9 11 14|6 8 9 11 14| in 16ths) stated 6 times with only the cell's last two notes changing; the_scientist's hook cell recurs 14 times.",
-    "hypothesis": "A 2-bar cell restated four times over the loop reads as a HOOK; eight bars that never repeat a rhythm read as noodling (the engine's current shape). Among the repeat grades, full pitch re-fit to each chord and the one-note landing change both read as intentional variation; the fully frozen cell reads as a riff (works, shape_of_you), and literal chromatic transposition reads wrong-key (the pack does it 6% of the time and his law says transposition is not variation).",
+    "hypothesis": "A 2-bar cell restated four times over the loop reads as a HOOK; eight bars that never repeat a rhythm read as noodling (the engine's current shape). Among the repeat grades, full pitch re-fit to each chord and the one-note landing change both read as intentional variation; the fully frozen cell reads as a riff (works, shape_of_you), and literal chromatic transposition reads wrong-key (the pack does it 6% of the time and the listening rule says transposition is not variation).",
     "question": "Which repeat grade sounds like a real pop hook — identical pitches over all four chords, only the landing note changing, every note re-fit to the chord, or the cell moved with the chord root? And does the no-repeat variant sound like a melody at all?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -2318,7 +2316,7 @@ export const POP_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[c3 g3 c4 g3 c3 g3 c4 g3] [g2 d3 g3 d3 g2 d3 g3 d3] [a2 e3 a3 e3 a2 e3 a3 e3] [f2 c3 f3 c3 f2 c3 f3 c3]>\",\"sound\":\"piano\",\"gain\":0.45},{\"mini\":\"[md_kick md_hat md_snare md_hat]\",\"sound\":\"md_kick\",\"gain\":0.3},{\"mini\":\"<[e5@3 g5@3 a5@2 g5@4 e5@4] [d5@2 e5@2 d5@2 c5@10] [b4@3 d5@3 e5@2 d5@4 b4@4] [a4@2 b4@2 a4@2 g4@10] [c#5@3 e5@3 f#5@2 e5@4 c#5@4] [b4@2 c#5@2 b4@2 a4@10] [a5@3 c6@3 d6@2 c6@4 a5@4] [g5@2 a5@2 g5@2 f5@10]>\",\"sound\":\"gm_epiano1\",\"gain\":0.7}],\"bpm\":112,\"bars\":8}"
         },
-        "note": "Chromatic transposition writes c# and f# over Am in C major (declared: the out-of-key tones ARE the point). His law: transposition is not variation; the pack does it 6% of the time. Predicted: sounds like the same lick in the wrong key.",
+        "note": "Chromatic transposition writes c# and f# over Am in C major (declared: the out-of-key tones ARE the point). Listening rule: transposition is not variation; the pack does it 6% of the time. Predicted: sounds like the same lick in the wrong key.",
         "chromatic_ok": true
       },
       {
@@ -2394,7 +2392,7 @@ export const POP_LABS = {
   "pl_melody_pent_passing": {
     "id": "pl_melody_pent_passing",
     "worth": "skip",
-    "expected": "Known and already your law: short passing 4/7 bracketed by steps read smoother than pure pentatonic (D123 tissue); the same degrees held on strong beats read as sus/maj7 colour at best and as the chromCore complaint at worst.",
+    "expected": "Known and already a listening rule: short passing 4/7 bracketed by steps read smoother than pure pentatonic (passing-tone tissue); the same degrees held on strong beats read as sus/maj7 colour at best and as the chromCore complaint at worst.",
     "lane": "melody",
     "source_songs": [
       "counting_stars",
@@ -2444,7 +2442,7 @@ export const POP_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[c3 g3 c4 g3 c3 g3 c4 g3] [g2 d3 g3 d3 g2 d3 g3 d3] [a2 e3 a3 e3 a2 e3 a3 e3] [f2 c3 f3 c3 f2 c3 f3 c3]>\",\"sound\":\"piano\",\"gain\":0.45},{\"mini\":\"[md_kick md_hat md_snare md_hat]\",\"sound\":\"md_kick\",\"gain\":0.3},{\"mini\":\"<[e5@2 b4@2 g5@4 f5@2 a5@6] [d5@2 f5@2 b4@2 g5@10] [e5@2 f5@2 c5@4 b4@2 e5@6] [c5@2 b4@2 f5@4 a5@8] [e5@2 b4@2 g5@4 f5@2 a5@6] [d5@2 f5@2 b4@2 g5@10] [e5@2 f5@2 c5@4 b4@2 e5@6] [c5@2 b4@2 f5@4 a5@8]>\",\"sound\":\"gm_flute\",\"gain\":0.65}],\"bpm\":112,\"bars\":8}"
         },
-        "note": "Same degrees, same short durations, but b4 is entered from e5 and left to g5 by leap; f5 is left to a5; over G f5 leaps a tritone to b4. The pack resolves 75% of these by step; here 0%. D102's \"dissonance you can't follow\" in isolation."
+        "note": "Same degrees, same short durations, but b4 is entered from e5 and left to g5 by leap; f5 is left to a5; over G f5 leaps a tritone to b4. The pack resolves 75% of these by step; here 0%. The \"dissonance you can't follow\" complaint in isolation."
       }
     ],
     "batch": 1
@@ -2459,8 +2457,8 @@ export const POP_LABS = {
       "good_time",
       "piano_man"
     ],
-    "finding": "On the 210 on-grid 4/4 songs, 12-13% of all top-voice onsets fall on the last 8th of the bar (slots 14/15) - the pop anticipation. Odd-16th onsets are 8.7% of pop onsets (ballad 14.6%, engine 29.9%) and pooled they are: pickups whose partner follows within a 16th 48%, run members 17%, dotted-8th / 3+3+2 members 28% (pop-specific: call_me_maybe's 8-11-14 chorus cell), tied anticipations 2%, and isolated shorts 4% - i.e. 0.4% of ALL pop onsets. The engine's lead puts 32% of its short notes in the bar's final 16th (D118); the pack puts 2.9% of pop shorts there.",
-    "hypothesis": "A hook note attacked an 8th early and sustained through the barline reads as pop groove; the same note on the downbeat reads squarer but fine; a 16th anticipation tied over reads as a push; the D118 shape - an unrelated 16th stuck in the bar's last slot before the on-beat note - reads as a stumble (it exists in no reference); the dotted 3+3+2 head reads as the pop syncopation that the D123 grid law would wrongly snap.",
+    "finding": "On the 210 on-grid 4/4 songs, 12-13% of all top-voice onsets fall on the last 8th of the bar (slots 14/15) - the pop anticipation. Odd-16th onsets are 8.7% of pop onsets (ballad 14.6%, engine 29.9%) and pooled they are: pickups whose partner follows within a 16th 48%, run members 17%, dotted-8th / 3+3+2 members 28% (pop-specific: call_me_maybe's 8-11-14 chorus cell), tied anticipations 2%, and isolated shorts 4% - i.e. 0.4% of ALL pop onsets. The engine's lead puts 32% of its short notes in the bar's final 16th; the pack puts 2.9% of pop shorts there.",
+    "hypothesis": "A hook note attacked an 8th early and sustained through the barline reads as pop groove; the same note on the downbeat reads squarer but fine; a 16th anticipation tied over reads as a push; the engine's final-slot shape - an unrelated 16th stuck in the bar's last slot before the on-beat note - reads as a stumble (it exists in no reference); the dotted 3+3+2 head reads as the pop syncopation that the grid-snapping rule would wrongly snap.",
     "question": "Which feels like a pop hook: the note pushed an 8th early and held over the barline, on the beat, or pushed a 16th? Does the extra 16th before the downbeat (the engine's current habit) sound like a stumble or like a pickup? Does the 3+3+2 head sound groovy or shifted?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -2495,12 +2493,12 @@ export const POP_LABS = {
       },
       {
         "id": "d118_final_slot",
-        "name": "FALSIFICATION: an extra 16th in the bar's final slot, then the on-beat note (the engine's D118 shape)",
+        "name": "FALSIFICATION: an extra 16th in the bar's final slot, then the on-beat note (the engine's final-slot shape)",
         "render": {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[c3 g3 c4 g3 c3 g3 c4 g3] [g2 d3 g3 d3 g2 d3 g3 d3] [a2 e3 a3 e3 a2 e3 a3 e3] [f2 c3 f3 c3 f2 c3 f3 c3]>\",\"sound\":\"piano\",\"gain\":0.45},{\"mini\":\"[md_kick md_hat md_snare md_hat]\",\"sound\":\"md_kick\",\"gain\":0.3},{\"mini\":\"[e5@4 g5@4 a5@4 g5@3 e5@1 d6@4 a5@4 g5@8 e5@4 a5@4 c6@4 a5@3 e5@1 c6@4 g5@4 a5@8 e5@4 g5@4 a5@4 g5@3 e5@1 d6@4 a5@4 g5@8 e5@4 a5@4 c6@4 a5@3 e5@1 c6@4 g5@4 a5@8]/8\",\"sound\":\"gm_epiano1\",\"gain\":0.7}],\"bpm\":112,\"bars\":8}"
         },
-        "note": "A lone e5 16th hangs off the barline and d6 is struck on the beat - the note is short AND leaps away (10 st), which is the engine's realised D118 shape. 0.4% of pop onsets; 32% of the engine's short notes. Predicted: reads as the \"seemingly really short notes and offbeats\" he complained of."
+        "note": "A lone e5 16th hangs off the barline and d6 is struck on the beat - the note is short AND leaps away (10 st), which is the engine's realised final-slot shape. 0.4% of pop onsets; 32% of the engine's short notes. Predicted: reads as the \"seemingly really short notes and offbeats\" listening complaint."
       },
       {
         "id": "dotted_head",
@@ -2517,7 +2515,7 @@ export const POP_LABS = {
   "pl_melody_step_leap": {
     "id": "pl_melody_step_leap",
     "worth": "skip",
-    "expected": "Known: the pop mix (a third steps, a third repeats, small leaps) is the singable one; the stepwise film line is lyrical but less hooky; the repeated-note rap cell is a rhythm, not a tune; the leap-heavy engine line is the D123 gap already being closed.",
+    "expected": "Known: the pop mix (a third steps, a third repeats, small leaps) is the singable one; the stepwise film line is lyrical but less hooky; the repeated-note rap cell is a rhythm, not a tune; the leap-heavy engine line is the melodic gap already being closed.",
     "lane": "melody",
     "source_songs": [
       "shape_of_you",
@@ -2526,7 +2524,7 @@ export const POP_LABS = {
       "a_whole_new_world",
       "hello"
     ],
-    "finding": "Pop top voices move by step 32% (median, n=64), repeat the pitch 28%, and leap beyond a 5th only 6%; hiphop steps 21% and repeats 36%; film steps 43% with 13% big leaps; the engine's leads step 16% and leap beyond a 5th 19% (r33, in mix). shape_of_you's verse is one pitch (e4) restruck 5 times a bar with a single move at the phrase end; rap_god's hook cell has all-zero intervals.",
+    "finding": "Pop top voices move by step 32% (median, n=64), repeat the pitch 28%, and leap beyond a 5th only 6%; hiphop steps 21% and repeats 36%; film steps 43% with 13% big leaps; the engine's leads step 16% and leap beyond a 5th 19% (measured in mix). shape_of_you's verse is one pitch (e4) restruck 5 times a bar with a single move at the phrase end; rap_god's hook cell has all-zero intervals.",
     "hypothesis": "The pop mix (a third steps, a third repeats, small leaps) reads as singable; the film run-based line reads as lyrical but less hooky; the repeated-note cell reads as a hook only because its rhythm carries it; the engine's leap-heavy shape (16% step, 3 leaps > P5 per bar) reads as unsingable - and that, not dissonance, is what \"the melody generation has been ass\" measures.",
     "question": "Rank the four for \"could be sung\": pop mix, stepwise film line, repeated-note rap cell, leap-heavy engine line. Does the repeated-note cell read as a melody or as a rhythm?",
     "key_tonic": "C",
@@ -2585,7 +2583,7 @@ export const POP_LABS = {
       "someone_like_you"
     ],
     "finding": "Pop phrases (gap >= a beat or a note >= 2 beats ends one) are 1.74 bars median and 56% end on a note held >= 2 beats (ballad 67%, edm 79%, game 100%; hiphop 11%). The second phrase of a pair ends LOWER than the first in 35%, HIGHER in 38%, on the SAME pitch in 29% - direction is not the answer mechanism. Bar 4 of a 4-bar unit ends on the key tonic 26% vs bar 2 23%, and on the sounding chord's root 13% vs 10% - a weak but consistent bar-4 close. counting_stars: Q ends g#5 held 2.5 beats, A ends e5 held 2 beats, twice.",
-    "hypothesis": "The held landing is load-bearing: a 4-bar question ending open (3rd of IV, held) answered by 4 bars ending on the tonic (held) reads as a phrase pair; ending both on the tonic reads as two statements, still fine; an answer that ends higher is as acceptable as one that ends lower (his nocturne verdict: both directions passed); removing the holds and running 8ths through both cadences reads as breathless and unphrased.",
+    "hypothesis": "The held landing is load-bearing: a 4-bar question ending open (3rd of IV, held) answered by 4 bars ending on the tonic (held) reads as a phrase pair; ending both on the tonic reads as two statements, still fine; an answer that ends higher is as acceptable as one that ends lower (the nocturne listening verdict: both directions passed); removing the holds and running 8ths through both cadences reads as breathless and unphrased.",
     "question": "Do the two 4-bar halves read as question and answer? Is the higher-ending answer as convincing as the tonic one? And when the holds are removed, does it stop being a melody or just get busier?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -2641,7 +2639,7 @@ export const POP_LABS = {
       "clocks"
     ],
     "finding": "Under the top voice the RH strikes 2+ notes on 35% of pop onsets (median, n=61 raw; ballad 39%, rock 53%, hiphop 68%; game 21%, film 23%). Thickness is placed: downbeats are thick 46% vs off-beats 28% in pop; phrase-final notes 43%. The interval directly below the top (pooled pop, 11,060 thick onsets): a 3rd 30%, a 4th/5th 30%, an octave 23%, a 6th 13%. how_to_save_a_life's chorus is octave-doubled on every note; you_say's chorus is full 4-note chords under the tune; call_me_maybe's verse is 3rds/6ths on the offbeat comps.",
-    "hypothesis": "The single line reads as a demo; 3rds/6ths on downbeats and landings read as \"the melody is chord too\" (D98) without muddying the tune; 3rds on every note read as a parallel-harmony choir; octaves throughout read as the chorus lift device (louder, wider, not richer); 4ths/5ths throughout read hollow/power-chord-like.",
+    "hypothesis": "The single line reads as a demo; 3rds/6ths on downbeats and landings read as \"the melody is chord too\" without muddying the tune; 3rds on every note read as a parallel-harmony choir; octaves throughout read as the chorus lift device (louder, wider, not richer); 4ths/5ths throughout read hollow/power-chord-like.",
     "question": "Which thickening reads as the pop piano sound: dyads only on downbeats and landings, 3rds throughout, octaves throughout, or 4ths/5ths throughout? Does the single line sound unfinished by comparison?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -2708,7 +2706,7 @@ export const POP_LABS = {
       "safe_and_sound"
     ],
     "finding": "On 117 songs with a register lift between the first active section and the highest later one (median +10 st; pop +8.5, ballad/rock +12), the RH note length ratio is 1.00 and the onset density ratio 0.98 - the chorus does NOT slow down or thin out. What changes: thickness 17% -> 59% of onsets (pop 36% -> 54%), LH density x1.32 (pop x1.39), velocity +6 (pop +0.3), and rhythm repetition FALLS (44% -> 29%). how_to_save_a_life bar 39: the tune returns an octave up doubled in octaves over a busier alberti; you_say bar 39: 4-note chords under the top, LH 2.5 -> 14.5 onsets a bar.",
-    "hypothesis": "The lift is REGISTER + THICKNESS + LH DENSITY at the same note lengths; a chorus that halves the melody's onsets (my expectation before measuring) reads as a slowdown, not a lift. Register alone reads as the same tune moved (his \"adding octaves is inaudible\" law predicts it is barely a lift); thickness + LH alone at the verse register reads as a build without arrival.",
+    "hypothesis": "The lift is REGISTER + THICKNESS + LH DENSITY at the same note lengths; a chorus that halves the melody's onsets (the expectation before measuring) reads as a slowdown, not a lift. Register alone reads as the same tune moved (the \"adding octaves is inaudible\" rule predicts it is barely a lift); thickness + LH alone at the verse register reads as a build without arrival.",
     "question": "Does the chorus land as a lift in the reference? Which single variable carries it - the octave, the dyads, or the busier left hand? Does the longer-notes chorus feel bigger or slower?",
     "key_tonic": "C",
     "key_mode": "major",
@@ -2739,7 +2737,7 @@ export const POP_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[c3 g3 c4 g3 c3 g3 c4 g3] [g2 d3 g3 d3 g2 d3 g3 d3] [a2 e3 a3 e3 a2 e3 a3 e3] [f2 c3 f3 c3 f2 c3 f3 c3] [c3 g3 c4 g3 c3 g3 c4 g3] [g2 d3 g3 d3 g2 d3 g3 d3] [a2 e3 a3 e3 a2 e3 a3 e3] [f2 c3 f3 c3 f2 c3 f3 c3] [c3 g3 c4 g3 c3 g3 c4 g3] [g2 d3 g3 d3 g2 d3 g3 d3] [a2 e3 a3 e3 a2 e3 a3 e3] [f2 c3 f3 c3 f2 c3 f3 c3] [c3 g3 c4 g3 c3 g3 c4 g3] [g2 d3 g3 d3 g2 d3 g3 d3] [a2 e3 a3 e3 a2 e3 a3 e3] [f2 c3 f3 c3 f2 c3 f3 c3]>\",\"sound\":\"piano\",\"gain\":0.45},{\"mini\":\"<[md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~] [md_kick ~ md_snare ~]>\",\"sound\":\"md_kick\",\"gain\":0.3},{\"mini\":\"<[e4@3 g4@3 a4@2 g4@4 e4@4] [e4@2 g4@2 e4@2 d4@10] [e4@3 a4@3 c5@2 a4@4 e4@4] [d4@2 e4@2 d4@2 c4@10] [e4@3 g4@3 a4@2 g4@4 e4@4] [e4@2 g4@2 e4@2 d4@10] [e4@3 a4@3 c5@2 a4@4 e4@4] [d4@2 e4@2 d4@2 c4@10] [e5@3 g5@3 a5@2 g5@4 e5@4] [e5@2 g5@2 e5@2 d5@10] [e5@3 a5@3 c6@2 a5@4 e5@4] [d5@2 e5@2 d5@2 c5@10] [e5@3 g5@3 a5@2 g5@4 e5@4] [e5@2 g5@2 e5@2 d5@10] [e5@3 a5@3 c6@2 a5@4 e5@4] [d5@2 e5@2 d5@2 c5@10]>\",\"sound\":\"gm_epiano1\",\"gain\":0.7}],\"bpm\":112,\"bars\":16}"
         },
-        "note": "Only the register moves (+12). His law says development by adding octaves is inaudible - is MOVING an octave a lift?"
+        "note": "Only the register moves (+12). The listening rule says development by adding octaves is inaudible - is MOVING an octave a lift?"
       },
       {
         "id": "thick_lh_only",
@@ -2756,7 +2754,7 @@ export const POP_LABS = {
   "pl_melody_transfer_loops": {
     "id": "pl_melody_transfer_loops",
     "worth": "skip",
-    "expected": "Known: a cell composed by the same rules over a minor loop reads as the same composer's sad hook; the transplanted major hook is wrong over the minor loop (its 3rds clash), not merely different; the rules-off variant is the engine's pre-r33 shape. Self-validation — nothing for your ear to settle.",
+    "expected": "Known: a cell composed by the same rules over a minor loop reads as the same composer's sad hook; the transplanted major hook is wrong over the minor loop (its 3rds clash), not merely different; the rules-off variant is the engine's earlier shape. Self-validation — nothing for your ear to settle.",
     "lane": "melody",
     "source_songs": [
       "someone_like_you",
@@ -2765,7 +2763,7 @@ export const POP_LABS = {
       "counting_stars",
       "the_scientist"
     ],
-    "finding": "The same hook grammar holds across the pop family with different tempos and modes: ballad/sad (n=29) and pop/excited (n=12) both sit at 36% / 33% stepwise, 40% / 39% NCT, 88% / 92% pentatonic, 63% / 71% rhythm repetition, 1.9 / 1.8-bar phrases. The r33 labs' nocturne grammar transferred to seven hosts (\"sounds human\"). The minor loop Am F C G (i bVI bIII bVII) is the pack's 3rd most common minor loop.",
+    "finding": "The same hook grammar holds across the pop family with different tempos and modes: ballad/sad (n=29) and pop/excited (n=12) both sit at 36% / 33% stepwise, 40% / 39% NCT, 88% / 92% pentatonic, 63% / 71% rhythm repetition, 1.9 / 1.8-bar phrases. The variation labs' nocturne grammar transferred to seven hosts (\"sounds human\"). The minor loop Am F C G (i bVI bIII bVII) is the pack's 3rd most common minor loop.",
     "hypothesis": "A 2-bar cell (dotted head, held landing, minor-pentatonic body, landing re-fit per chord) composed by the SAME rules reads as a sad ballad hook over Am F C G at 76 on flute exactly as the major version reads as a pop hook at 112 on epiano; transplanting the major hook's pitches note-for-note onto the minor bed also survives (C-major and A-minor pentatonic are the same five pitches) but its landings sit on the wrong chord members; switching the rules OFF (no repeat, leaps, no held landing, final-slot 16ths) over the minor bed reads like the engine.",
     "question": "Does the minor hook sound like it came from the same composer as the major one? Is the transplanted major hook merely different or actually wrong over the minor loop? Does the rules-off variant sound like the engine's current songs?",
     "key_tonic": "C",
@@ -2806,7 +2804,7 @@ export const POP_LABS = {
           "kind": "stack_mini",
           "spec": "{\"parts\":[{\"mini\":\"<[a2 e3 a3 c4 e4 c4 a3 e3] [f2 c3 f3 a3 c4 a3 f3 c3] [c3 g3 c4 e4 g3 e4 c4 g3] [g2 d3 g3 b3 d4 b3 g3 d3]>\",\"sound\":\"piano\",\"gain\":0.4,\"room\":0.3},{\"mini\":\"<[a4@2 e5@2 c5@4 a5@4 d5@3 c6@1] [f5@4 a4@2 c6@2 e5@4 g4@4] [e5@2 c5@2 g5@4 e4@4 b5@3 g5@1] [d5@6 b5@2 g4@4 d6@2 a5@2] [c5@4 a5@2 e4@2 c6@4 e5@3 a4@1] [a5@2 f4@2 c6@4 a4@4 f5@3 c5@1] [g5@4 c5@2 e6@2 g4@4 c6@2 e5@2] [b4@2 g5@2 d5@2 b5@2 g4@4 d6@2 b4@2]>\",\"sound\":\"gm_flute\",\"gain\":0.6,\"room\":0.3}],\"bpm\":76,\"bars\":8}"
         },
-        "note": "All in scale, same bed - only the grammar is gone. Measured: 0% stepwise, 67% of moves beyond a 5th, 6 distinct skeletons, no note held 2 beats, four 16ths hanging off barlines - the engine's r33 shape amplified (it measures 16% step / 19% big leaps)."
+        "note": "All in scale, same bed - only the grammar is gone. Measured: 0% stepwise, 67% of moves beyond a 5th, 6 distinct skeletons, no note held 2 beats, four 16ths hanging off barlines - the engine's earlier shape amplified (it measures 16% step / 19% big leaps)."
       }
     ],
     "batch": 1
@@ -2821,8 +2819,8 @@ export const POP_LABS = {
       "clocks",
       "i_knew_you_were_trouble"
     ],
-    "finding": "shape_of_you's hook is three notes at 8ths 0-3-6 (a 3+3+2 tresillo) with IDENTICAL pitches (c#4 e4 c#4) over C#m, F#m and A, re-pitched only over the 4th chord (d#4 c#4 b3) - the frozen-cell mechanism the r33 reels study found where harmony moves fast, now in the pack's most-played pop song. Tresillo slots carry 44% of pop LH onsets and the 3+3+2 class is 28% of pop odd-16th melody onsets. rap_god / ice_ice_baby hooks are all-zero-interval cells repeated 22-48 times.",
-    "hypothesis": "The frozen tresillo cell over three chords with the fourth bar re-pitched reads as a riff-hook (the 9th/6th over the moving chords is the tension that makes it a riff); re-fitting it every bar reads as a chord exercise; the same pitches on straight quarters lose the hook; one pitch on the tresillo reads as a rhythm, not a melody, until the 4th bar moves; the D118 final-slot 16th on the cell reads as a stumble.",
+    "finding": "shape_of_you's hook is three notes at 8ths 0-3-6 (a 3+3+2 tresillo) with IDENTICAL pitches (c#4 e4 c#4) over C#m, F#m and A, re-pitched only over the 4th chord (d#4 c#4 b3) - the frozen-cell mechanism the reels study found where harmony moves fast, now in the pack's most-played pop song. Tresillo slots carry 44% of pop LH onsets and the 3+3+2 class is 28% of pop odd-16th melody onsets. rap_god / ice_ice_baby hooks are all-zero-interval cells repeated 22-48 times.",
+    "hypothesis": "The frozen tresillo cell over three chords with the fourth bar re-pitched reads as a riff-hook (the 9th/6th over the moving chords is the tension that makes it a riff); re-fitting it every bar reads as a chord exercise; the same pitches on straight quarters lose the hook; one pitch on the tresillo reads as a rhythm, not a melody, until the 4th bar moves; the engine's final-slot 16th on the cell reads as a stumble.",
     "question": "Is the frozen cell with its held 6th/4th over the moving chords a hook or a clash? Does re-fitting every bar sound better or more generic? Does the straight-quarter version still feel like a hook? Does the repeated single pitch work as a verse hook?",
     "key_tonic": "C",
     "key_mode": "major",

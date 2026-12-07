@@ -1,8 +1,8 @@
-// The binder (§3.4): rhythm entry × contour entry × harmonic context → a labeled
-// layer's expression. Rules (D13/D14/D26):
+// The binder: rhythm entry × contour entry × harmonic context → a labeled
+// layer's expression. Rules:
 //   - contour degrees land on MAIN onsets; 'bounce' onsets (rhythm.voices) get a
-//     light low root to bounce off (Ethan's audition round 1)
-//   - contour realization is SHAPE-PRESERVING (D26): a contour that doesn't fit
+//     light low root to bounce off
+//   - contour realization is SHAPE-PRESERVING: a contour that doesn't fit
 //     the onset count is resampled (extrema kept) or unfolded as a slow line —
 //     never blindly cycled (cycling smeared arch_classic et al. in audition)
 //   - accented onsets (accent ≥ 0.7) snap to the nearest chord tone of the chord
@@ -85,7 +85,7 @@ export function normalizeRhythm(entry) {
   const count = onsets.length;
   let accents = entry.accents;
   if (!accents || accents.length !== count) {
-    throw new Error(`rhythm entry must carry a real accent profile (${count} onsets, got ${accents ? accents.length : 0} accents) — uniform velocity is a bug (§3.4)`);
+    throw new Error(`rhythm entry must carry a real accent profile (${count} onsets, got ${accents ? accents.length : 0} accents) — uniform velocity is a bug`);
   }
   let voices = entry.voices ?? onsets.map(() => 'main');
   if (voices.length !== count) throw new Error(`voices[] must match onsets (${count} onsets, ${voices.length} voices)`);
@@ -145,7 +145,7 @@ function splitByBar(r) {
 }
 
 // ---------------------------------------------------------------------------
-// Contour realization (D26): fit the SHAPE to the rhythm, don't smear it
+// Contour realization: fit the SHAPE to the rhythm, don't smear it
 // ---------------------------------------------------------------------------
 
 /** degreesParsed × S (main onsets per rhythm statement) -> { mode, k, seq } */
@@ -199,7 +199,7 @@ export function resampleShape(parsed, S) {
  * opts: { octave=4, sound=null, fx='', gainRange, cadence=null, transform=null,
  *         legato=(melodic?true:false), motifName=null, rhythmName=null }
  */
-// r32 — a harmony context carrying a SUB-BAR rhythm (`chordBeats`, see
+// A harmony context carrying a SUB-BAR rhythm (`chordBeats`, see
 // bindFigure) collapsed to one symbol per BAR: the chord sounding at each
 // downbeat. bindFigure resolves per onset and wants the real thing; every
 // other binder here reasons in whole bars — melodic phrase logic, cadence
@@ -231,7 +231,7 @@ function perBarHarmony(harmonyContext, meter) {
 export function bind(rhythmEntry, contourEntry, harmonyContext, meter = '4/4', opts = {}) {
   harmonyContext = perBarHarmony(harmonyContext, meter);
   const warnings = [];
-  const archetype = opts.archetype ?? null; // bass archetypes (interval-grammar §3): anchor|pulse|pedal|alternating
+  const archetype = opts.archetype ?? null; // bass archetypes (interval grammar): anchor|pulse|pedal|alternating
   if (archetype && !['anchor', 'pulse', 'pedal', 'alternating'].includes(archetype)) {
     throw new Error(`unsupported bass archetype "${archetype}" (derived: anchor, pulse, pedal, alternating; walking/riff are fused library entries)`);
   }
@@ -376,7 +376,7 @@ export function bind(rhythmEntry, contourEntry, harmonyContext, meter = '4/4', o
 
 // ---------------------------------------------------------------------------
 // bindComp(): a rhythm entry drives the HARMONY as comping — full voicing stabs
-// on 'main' onsets, a light low root on 'bounce' onsets (Ethan's push-comp ask)
+// on 'main' onsets, a light low root on 'bounce' onsets (push-style comping)
 // ---------------------------------------------------------------------------
 
 /**
@@ -468,7 +468,7 @@ export function bindComp(rhythmEntry, harmonyContext, meter = '4/4', opts = {}) 
 }
 
 // ---------------------------------------------------------------------------
-// bindFigure(): an Undertale-style figuration entry (D30) rendered against a
+// bindFigure(): an Undertale-style figuration entry rendered against a
 // harmony context. The entry's `figure` tokens are CHORD-RELATIVE — 'R' root,
 // '3' the sounding chord's third (major or minor, whichever the chord carries),
 // '5' its fifth (diminished/augmented included), '7'/'9'/'4'/'6' likewise,
@@ -478,9 +478,7 @@ export function bindComp(rhythmEntry, harmonyContext, meter = '4/4', opts = {}) 
 // progression, any quality.
 // ---------------------------------------------------------------------------
 
-// r15 (his scale directive: "instead of purely thinking in chords, also
-// think in scales. the possible different kind of scales combined with the
-// chord"): 's<n>' tokens resolve against the CHORD-SCALE (chordScale of the
+// Scale tokens (think in scales as well as chords): 's<n>' tokens resolve against the CHORD-SCALE (chordScale of the
 // symbol in the key context) — s2/s4/s6/s7 are that scale's 2nd/4th/6th/7th
 // step above the root, so the same figure lands in-scale over every chord.
 const FIGURE_TOKEN = /^(R|[34567]|9|s[2467]|~\d+)(\+*)$/;
@@ -510,8 +508,8 @@ function memberSemis(member, rel, warnings, sym, scaleRel = null) {
     default: return Number(member.slice(1)); // '~n' literal
   }
   if (out == null) {
-    // r16 REVERTED after the verify pass measured what it actually did. The
-    // idea was that a `7` token on a chord carrying no seventh should take the
+    // A previously tried change was REVERTED after measuring what it actually
+    // did. The idea was that a `7` token on a chord carrying no seventh should take the
     // seventh its own third implies (major third -> maj7). Two measurements
     // killed it. (a) It is a fixed rule for a FUNCTION-dependent question: over
     // a V chord in a major key it writes the key's tritone, so it created
@@ -519,8 +517,9 @@ function memberSemis(member, rel, warnings, sym, scaleRel = null) {
     // (b) It is library-level — 30 entries in figurations-undertale.js and
     // figurations-videos.js carry a bare `7`, and all 30 would rebind the next
     // time those pages are built, moving judged ut_*/vl_* material as the side
-    // effect of a "bug fix". That is exactly the D96 trap.
-    // The real fix is key-aware and belongs with the scale tokens: the r16
+    // effect of a "bug fix" (a library-wide change silently altering
+    // approved material).
+    // The real fix is key-aware and belongs with the scale tokens: the
     // quartal foundation form now emits `s4`/`s7`, which resolve against
     // chordScale and are in-key by construction. This fallback stays as it was.
     const FALLBACK = { 3: 4, 4: 5, 5: 7, 6: 9, 7: 10, 9: 2 };
@@ -534,16 +533,16 @@ function memberSemis(member, rel, warnings, sym, scaleRel = null) {
  * Which member token states a chord tone beyond the triad — the note that makes
  * a G7 a G7 rather than a G.
  *
- * WHY (D56). Ethan, after the judge pass: "all the chord types besides block and
+ * WHY. Listening note from the judge pass: "all the chord types besides block and
  * wide pad kinda made some of the chord progressions generic (like if it was a
  * G7 it'd go back to root G or something) ... vibe-wise it loses some of the
  * vibe that the wide pad gave the chord progression."
  *
- * He was hearing a real defect, not a preference. Every corpus figuration on the
+ * That is a real defect, not a preference. Every corpus figuration on the
  * judge page draws from {R, 3, 5} only — `R+ 3+ 5 3+`, `R 3.5 R 3.5`, `R R+`.
  * Rendered through any of them a G7, a G6 and a plain G are the SAME NOTES, so a
  * progression whose character lives in its extensions is flattened to triads.
- * That is D45's rule turned around: a chord label is a claim, and an
+ * A chord label is a claim, and an
  * accompaniment that never sounds the 7th is not supporting it.
  */
 const EXTENSION_TOKEN = [[10, '7'], [11, '7'], [9, '6'], [2, '9'], [1, '9'], [8, '6']];
@@ -551,9 +550,9 @@ const EXTENSION_TOKEN = [[10, '7'], [11, '7'], [9, '6'], [2, '9'], [1, '9'], [8,
 /**
  * The extension must come from the chord's CORE tones — what the label asserts —
  * and never from chordTones(), which returns the wider tone SUPPLY a soloist may
- * draw on. Caught immediately: supply for a plain C includes the 9th, so the
- * first version put a D in every triad, which is precisely the unasked-for
- * colouring D51 found Ethan rejecting (kept progressions are 84% bare triads).
+ * draw on. The supply for a plain C includes the 9th, so drawing from it would
+ * put a D in every triad: unasked-for colouring that listening tests reject
+ * (approved progressions are 84% bare triads).
  * A plain triad must come out a plain triad.
  */
 function extensionMember(core, rootPc) {
@@ -602,7 +601,7 @@ function extensionSlot(toks, rel, core, rootPc) {
  * bindFigure(figEntry, harmonyContext, meter, opts) -> { expr, period, boundMeta, warnings }
  * figEntry: { onsets, accents, figure, bars?, microtiming?, legato?, octave? }
  * opts: { octave=figEntry.octave??3, sound='piano', fx='', gainRange, rhythmName,
- *         loopRoots=false (D76: fold the walking root back within an octave of
+ *         loopRoots=false (fold the walking root back within an octave of
  *         the first bar's root — opt-in, see the root-placement comment below) }
  */
 export function bindFigure(figEntry, harmonyContext, meter = '4/4', opts = {}) {
@@ -613,7 +612,7 @@ export function bindFigure(figEntry, harmonyContext, meter = '4/4', opts = {}) {
   if (!figEntry.onsets || figEntry.onsets.length !== figure.length) {
     throw new Error(`figure[] must match onsets[] (${figEntry.onsets?.length ?? 0} onsets, ${figure.length} tokens)`);
   }
-  // r20/D101: a leading '>' resolves the member against the NEXT chord in the
+  // A leading '>' resolves the member against the NEXT chord in the
   // progression rather than the current one. Additive by construction — the
   // grammar rejected '>' until now, so no existing figure can contain one and
   // nothing in the library rebinds. See the resolution site below for why it
@@ -623,14 +622,14 @@ export function bindFigure(figEntry, harmonyContext, meter = '4/4', opts = {}) {
   }
   const accents = figEntry.accents;
   if (!accents || accents.length !== figure.length) {
-    throw new Error(`figuration entry must carry a real accent profile (${figure.length} onsets, got ${accents ? accents.length : 0}) — uniform velocity is a bug (§3.4)`);
+    throw new Error(`figuration entry must carry a real accent profile (${figure.length} onsets, got ${accents ? accents.length : 0}) — uniform velocity is a bug`);
   }
   const B = Math.max(1, Math.floor(figEntry.bars ?? 1));
   const {
     octave = figEntry.octave ?? 3, sound = 'piano', fx = '',
     gainRange = DEFAULT_GAIN_RANGE, rhythmName = figEntry.name ?? null,
     stateExtensions = false, loopRoots = false,
-    // r22: keep s2/s4/s6/s7 inside the KEY unless the chord itself leaves it.
+    // Keep s2/s4/s6/s7 inside the KEY unless the chord itself leaves it.
     // See the scaleRel comment below for the measurement that forced this.
     scaleTokensInKey = false,
   } = opts;
@@ -671,18 +670,18 @@ export function bindFigure(figEntry, harmonyContext, meter = '4/4', opts = {}) {
 
   const harmony = harmonyContext.harmony;
   const barsPerChord = harmonyContext.barsPerChord ?? 1;
-  // r32 — SUB-BAR HARMONIC RHYTHM. HIS NOTE: "it should be hardcoded more
+  // SUB-BAR HARMONIC RHYTHM. Listening note: "it should be hardcoded more
   // faithfully to the reel in terms of combinations and such".
   //
   // Every chord in this engine lasted a whole number of BARS, because `sym` was
-  // resolved once per cycle. Measured against the eight reels he sent, that is
+  // resolved once per cycle. Measured against eight reference reels, that is
   // wrong for six of them and it is the single biggest fidelity loss in the
   // whole transcription: reel 7 changes chord ON EVERY BEAT (Gb | G o | Abm | Db,
   // four per bar), reel 5 every two beats, reel 3 in DOTTED QUARTERS that
   // deliberately cross the barline, reel 2 in a 3+3+2 tresillo, reel 4 in
   // uneven beat-level spans (1, 1, 1.5, 0.5 ...) totalling fourteen chords over
-  // four bars. All six were flattened to one-chord-per-bar, and two of his
-  // cards are that flattening heard directly — "G to G#m sounds like rising
+  // four bars. All six were flattened to one-chord-per-bar, and two listening
+  // notes are that flattening heard directly — "G to G#m sounds like rising
   // tension not happy festival" is reel 7's passing G-DIMINISHED stretched from
   // a beat into a whole bar and spelled as a major triad.
   //
@@ -729,21 +728,21 @@ export function bindFigure(figEntry, harmonyContext, meter = '4/4', opts = {}) {
   // lands on the candidate nearest the previous cycle's root (tie → higher),
   // so a descending progression walks down the way a left hand does
   // (D3 C3 B2 Bb2), instead of every root snapping into [C, B] above baseC
-  // (D3 C3 B3 Bb3 — audition round 3 heard exactly that jump).
-  // D76: nearest-motion has a failure mode the ear caught — a harmony cycle
+  // (D3 C3 B3 Bb3 — an audible jump in listening tests).
+  // Nearest-motion has an audible failure mode — a harmony cycle
   // whose roots each ascend (G# C# E F#: +5+3+2+2 = +12) makes the walk climb
   // an OCTAVE per pass, forever ("keeps going upwards... when that's the whole
   // loop"). loopRoots folds any root that drifts a full octave from the first
   // bar's root back into register — a pianist's reset — so every harmony pass
-  // after the first is identical. Opt-in (D56 precedent): existing bindings
+  // after the first is identical. Opt-in, like stateExtensions: existing bindings
   // stay byte-identical; the wrap-drift warning below fires either way.
   let prevRoot = baseC + 5;
   let anchorRoot = null;
-  // r32: the chord-dependent resolution, lifted out of the cycle loop so a
+  // The chord-dependent resolution, lifted out of the cycle loop so a
   // sub-bar harmonic rhythm can re-run it MID-BAR. With `chordEdges` null it is
   // called exactly once per cycle, with the same symbol, in the same order, and
   // mutates `prevRoot`/`anchorRoot` in the same sequence — so the root walk
-  // (D76) and every emitted note are unchanged on the legacy path.
+  // and every emitted note are unchanged on the legacy path.
   const resolveChord = (sym, bar, c) => {
     const rootPc = chordRootPc(sym);
     const pcs = sym ? chordTones(sym) : null;
@@ -761,27 +760,28 @@ export function bindFigure(figEntry, harmonyContext, meter = '4/4', opts = {}) {
       while (anchorRoot - rootRef >= 12) rootRef += 12;
     }
     prevRoot = rootRef;
-    // r15 scale tokens: the chord-scale's steps relative to the root, computed
+    // Scale tokens: the chord-scale's steps relative to the root, computed
     // lazily — only bars whose figure carries an 's' token pay for it
     //
-    // r22 — HIS "bad note in G# in the first bar", and the safety claim it broke.
+    // Listening note: "bad note in G# in the first bar", and the safety claim
+    // it broke.
     //
-    // CLAUDE.md states that s2/s4/s6/s7 "are in-key by construction". Measured,
+    // s2/s4/s6/s7 were assumed to be "in-key by construction". Measured,
     // that is TRUE ONLY FOR A DIATONIC CHORD. chordScale('G#','E:major') returns
     // the G# MAJOR scale — {G# A# C C# D# F G} — because the chord is chromatic
     // and gets its own parent scale. Its 6th and 7th degrees are E# and F##,
     // which render as F and G naturals, both foreign to E major. On
     // seaside_bounce that wrote `G#3 F4 G5 G#4 F4 G4 ...` across the whole G#
-    // bar, with G5/F5 on top: exactly the "bad HIGH note in G# chord" he heard,
-    // and he heard it on BOTH A/B variants because it long predates r22.
+    // bar, with G5/F5 on top: exactly the "bad HIGH note in G# chord" reported,
+    // and it was audible on BOTH A/B variants because it long predates this guard.
     //
     // The fix is the engine's OWN rule, already applied to the melody supply a
     // few hundred lines down and never applied here: keep a chord-scale pitch
     // if it is in the KEY, or if the CHORD itself carries it. That preserves
-    // r15/D95's whole point — the harmonic-minor leading tone over a bVI, the
-    // b9 over a V7 — because those are chord tones or in-key, while dropping
-    // the degrees that are neither. It is the D100 companion principle for
-    // figures: leave the key only where the chord already has.
+    // the whole point of scale tokens — the harmonic-minor leading tone over a
+    // bVI, the b9 over a V7 — because those are chord tones or in-key, while
+    // dropping the degrees that are neither. It is the companion-voice in-key
+    // principle applied to figures: leave the key only where the chord already has.
     //
     // GATED (opts.scaleTokensInKey). Ungated it moves judged material.
     const scaleRel = bar.toks.some((t) => /(^|\.)s[2467]/.test(t)) && sym
@@ -810,7 +810,7 @@ export function bindFigure(figEntry, harmonyContext, meter = '4/4', opts = {}) {
         return pcs.map((p) => ((p - (rootPc ?? 0)) % 12 + 12) % 12).sort((a, b) => a - b);
       })()
       : null;
-    // r20/D101 — the LOOK-AHEAD reference, and why it had to exist.
+    // The LOOK-AHEAD reference, and why it had to exist.
     //
     // "there's not any extra notes between chords or countermelody etc in the
     // piano - it's just chord bouncing" (nostalgic_casino). Adding notes in the
@@ -826,7 +826,7 @@ export function bindFigure(figEntry, harmonyContext, meter = '4/4', opts = {}) {
     const aheadNeeded = bar.toks.some((t) => t.includes('>'));
     let aheadRef = null, aheadRel = null, aheadScaleRel = null, aheadSym = null;
     if (aheadNeeded) {
-      // r32: under a sub-bar rhythm "the next chord" is the next SPAN, which is
+      // Under a sub-bar rhythm "the next chord" is the next SPAN, which is
       // usually inside the same bar — that is precisely the change a walk needs
       // to aim at when the chord moves four times a bar.
       aheadSym = chordEdges
@@ -852,7 +852,7 @@ export function bindFigure(figEntry, harmonyContext, meter = '4/4', opts = {}) {
     const bar = bars[c % B];
     // the chord at the bar's DOWNBEAT — the only one the legacy path ever sees
     let st = resolveChord(symAt(c, 0), bar, c);
-    // D56: opt-in, so every existing binding is byte-identical. The judge page
+    // Opt-in, so every existing binding is byte-identical. The judge page
     // turns it on for its figuration tones; nothing else does yet. Not offered
     // under a sub-bar rhythm: it rewrites ONE token chosen against the bar's
     // chord, which is not a well-defined thing to do when the bar has four.
@@ -890,7 +890,7 @@ export function bindFigure(figEntry, harmonyContext, meter = '4/4', opts = {}) {
     noteCycles.push(tokens(bar.steps, values, bar.G, { legato }));
   }
 
-  // D76: warn when the walk would restart the pattern somewhere other than
+  // Warn when the walk would restart the pattern somewhere other than
   // where it began — that loop is either spiralling (net ±12 per pass) or
   // seam-jumping, and the ear hears it ("keeps going upwards").
   {
@@ -903,7 +903,7 @@ export function bindFigure(figEntry, harmonyContext, meter = '4/4', opts = {}) {
         if (d < dBest || (d === dBest && cand > wrapRoot)) wrapRoot = cand;
       }
       if (!loopRoots && wrapRoot !== anchorRoot) {
-        warnings.push(`walking root drifts ${wrapRoot - anchorRoot > 0 ? '+' : ''}${wrapRoot - anchorRoot} semis per period — the loop spirals; consider loopRoots (D76)`);
+        warnings.push(`walking root drifts ${wrapRoot - anchorRoot > 0 ? '+' : ''}${wrapRoot - anchorRoot} semis per period — the loop spirals; consider loopRoots`);
       }
     }
   }
@@ -927,22 +927,22 @@ export function bindFigure(figEntry, harmonyContext, meter = '4/4', opts = {}) {
     gains: accents.map((a) => round2(gainRange[0] + a * (gainRange[1] - gainRange[0]))),
     period,
     notes: boundNotes,
-    // how many chords had an onset re-pointed at their 7th/6th/9th (D56)
+    // how many chords had an onset re-pointed at their 7th/6th/9th (stateExtensions)
     extendedChords: extended,
   };
   return { expr, period, boundMeta, warnings };
 }
 
 // ---------------------------------------------------------------------------
-// bindMelody(): the D35 melody pipeline — given ANY harmony context, generate a
+// bindMelody(): the melody pipeline — given ANY harmony context, generate a
 // melody that works with it. Cell-first (the corpus rule: 73% of Undertale
 // melody bars restate a cell — write ONE strong bar, repitch it through the
 // progression the way ownFigure re-renders the accompaniment), with the guard
 // hierarchy per onset:
-//   anchors (accent ≥ .7)  snap to the chord's SAFE tones (D14, unchanged)
+//   anchors (accent ≥ .7)  snap to the chord's SAFE tones
 //   approach slots         the onset before an anchor may become a neighbor
 //                          that resolves INTO it by half/whole step (the
-//                          Impro-Visor note category D14 lacked)
+//                          Impro-Visor approach-tone category)
 //   everything else        drawn from the CHORD-SCALE (chordScale, theory.js)
 //                          — 7 notes per chord, not 3-4: guarded but not
 //                          chord-locked; avoid notes nudged off
@@ -1010,7 +1010,7 @@ function varyTail(offsets, profile, rnd) {
 }
 
 // ---------------------------------------------------------------------------
-// Articulation (D39). Melody audition round 4: "clean but same-y/lifeless".
+// Articulation. Listening note on the melody audition: "clean but same-y/lifeless".
 // Measured against the corpus's own melody streams, the renderer was the
 // larger half of "lifeless": Toby's melodies are 24% staccato / 25% detached /
 // 51% legato (dur/IOI mean 0.88, stdev 0.33) — ours were 100% legato, stdev 0,
@@ -1020,7 +1020,7 @@ function varyTail(offsets, profile, rnd) {
 //
 // The default rule is deterministic and musical rather than random: long
 // notes ring, short notes pop, light notes lift, and a note before a breath
-// is held full (phrase-final lengthening, D37). An authored spec may override
+// is held full (phrase-final lengthening). An authored spec may override
 // any note with an explicit `artic` value — the composer's articulation is
 // data like anything else.
 // ---------------------------------------------------------------------------
@@ -1057,11 +1057,11 @@ function articRatios(steps, accents, G, breath, profile, explicit, midis = null)
 function clamp01(x) { return Math.max(0.05, Math.min(1, Math.round(x * 1000) / 1000)); }
 
 /** per-chord scale + note SUPPLY, computed once per distinct symbol.
- *  'triadic' tension depth (§6, and the round-1 melody audition): the supply
+ *  'triadic' tension depth (the default after melody listening tests): the supply
  *  is the chord-scale ∩ THE KEY, plus the chord's own core tones — so a
  *  borrowed or chromatic chord contributes the notes it actually forces,
  *  never its whole source mode (full chord-scales sprayed out-of-key color
- *  that Ethan's ear rightly refused). 'full' keeps the whole chord-scale.
+ *  that was rejected in listening tests). 'full' keeps the whole chord-scale.
  *  Anchors sit on what the chord forces: core tones, avoid-notes excluded. */
 function makeScaleOf(keyStr, keyParsed, tensions, chromCore = false) {
   const keyPcs = new Set(keyParsed.intervals.map((x) => (keyParsed.rootPc + x) % 12));
@@ -1070,7 +1070,7 @@ function makeScaleOf(keyStr, keyParsed, tensions, chromCore = false) {
     if (!scales.has(sym)) {
       const scale = chordScale(sym, keyStr);
       const core = chordCoreTones(sym);
-      // D90 (festival: "on Bb7 and Bbm chords the right hand melody sounds
+      // Listening note (festival: "on Bb7 and Bbm chords the right hand melody sounds
       // really funky. not good"): over a FOREIGN-ROOT chord even the triadic
       // supply mixes key tones with the chord's forced tones (Bb7 in E major
       // walks Bb-D-F-Ab plus D#: chromatic adjacencies). Opt-in: when the
@@ -1106,28 +1106,28 @@ function ladderStep(midi, k, scalePcs) {
 }
 
 /**
- * r33 — THE MELODY GRID LAW (opts.gridSnap, opt-in like minNoteLast).
+ * THE MELODY GRID LAW (opts.gridSnap, opt-in like minNoteLast).
  *
- * His card, three songs running: "there are some notes that seem to be shifted
+ * Listening note, three songs running: "there are some notes that seem to be shifted
  * off by like a sixteenth note which sounds off". Measured on the judged reels
  * page: 7.9% of all pitched onsets sit OFF the 8th grid, 64.9% of those at
- * exactly slot 3/16 or 7/16, and on the named cards the MELODY component runs
+ * exactly slot 3/16 or 7/16, and on the flagged songs the MELODY component runs
  * 33-73% off-grid (rise_up lead 43/59) — the cells themselves write odd-16th
  * onsets, including phrase STARTS at 3/16 in every A bar. Swing and microtimed
  * rows were ruled out (0/16 mixes carry either).
  *
- * What the references do (r33 melody study, four populations kept separate):
- * his endorsed melodies sit ON the 8th grid 77-99.7% of the time, and their
+ * What the references do (melody study, four populations kept separate):
+ * approved reference melodies sit ON the 8th grid 77-99.7% of the time, and their
  * odd-16th notes are PICKUPS — a same-pitch or stepwise 16th leading directly
- * into the next onset (the "pre-sounded resolution" device in the files he
+ * into the next onset (the "pre-sounded resolution" device in the reference files
  * annotated "love the melody"), or members of a 16th RUN. An isolated odd-16th
- * onset hanging in space is what his ear flags.
+ * onset hanging in space is what listeners flag.
  *
  * So the law: an odd-16th melody onset survives only as part of a pickup/run
  * pair (next onset within a 16th). Any other odd-16th onset snaps DOWN one
  * 16th onto the 8th grid; if that slot is already struck, the onset is DROPPED
  * and — tokens() being legato — its time folds into the neighbouring note (the
- * melody lengthens rather than thins, the same cure as minNote/D118). Onsets
+ * melody lengthens rather than thins, the same cure as minNote). Onsets
  * off the 16th grid entirely (triplets) pass through untouched: a triplet is a
  * different grid, not a displacement.
  */
@@ -1170,14 +1170,14 @@ export function gridSnapMelodyEntry(entry) {
  *         gainRange, legato=true, rhythmName }
  */
 export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}) {
-  // r33 — opts.subBarChords: the melody consults the chord SOUNDING AT ITS
-  // ONSET when the context carries a sub-bar chordBeats timeline (D122 gave
-  // that to bindFigure only and documented the melody's perBarHarmony collapse
+  // opts.subBarChords: the melody consults the chord SOUNDING AT ITS
+  // ONSET when the context carries a sub-bar chordBeats timeline (bindFigure
+  // had that alone, and the melody's perBarHarmony collapse was documented
   // as an approximation; measured cost on the reels page: 61 of 96 engine-layer
   // out-of-chord notes were members of the bar-DOWNBEAT chord — consonant with
   // a stale chord IS dissonance against a sub-bar progression). Phrase logic,
   // centers and the cadence grammar stay bar-quantised on the downbeat chord
-  // (the r33 verify pass's own trap warning); only per-note pitch snapping and
+  // (re-quantising them would move the phrase structure); only per-note pitch snapping and
   // the approach/repeat passes read the true chord.
   const subBarTl = opts.subBarChords && Array.isArray(harmonyContext?.chordBeats)
     && harmonyContext.chordBeats.length === harmonyContext.harmony?.length
@@ -1199,41 +1199,41 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
     style = 'toby-fox', seed = 1, octave = 5, cadence = null,
     sound = null, fx = '', gainRange = DEFAULT_GAIN_RANGE, legato = true,
     rhythmName = rhythmEntry.name ?? null,
-    // D64 (songs round 1): `hold` fills every note to the next onset (his
-    // "increase the duration fully to fill the space"); `maxRepeat` caps
+    // `hold` fills every note to the next onset (listening note: "increase
+    // the duration fully to fill the space"); `maxRepeat` caps
     // consecutive same-pitch notes ("less repeated notes consecutively" /
     // "too robotic"). Both opt-in — absent, behaviour is unchanged.
     hold = false, maxRepeat = null,
-    // D65 (songs round 2): `mergeRepeats` COMBINES consecutive same-pitch
-    // notes into one longer note instead of re-pitching them — his spec
-    // verbatim: "if there are consecutive notes, just combine them and make
-    // them hold". Runs after maxRepeat (callers usually pass one or the
-    // other); merges within a bar. D67 (round 3): a BAR-LINE repeat cannot
-    // be tied across the cycle boundary, and round 3 heard exactly those
+    // `mergeRepeats` COMBINES consecutive same-pitch
+    // notes into one longer note instead of re-pitching them ("if there are
+    // consecutive notes, just combine them and make
+    // them hold"). Runs after maxRepeat (callers usually pass one or the
+    // other); merges within a bar. A BAR-LINE repeat cannot
+    // be tied across the cycle boundary, and those were audible
     // (kitchen's 2/4 bars are so short the within-bar merge had almost
     // nothing to do) — so a cross-bar repeat MOVES instead: re-pitched one
     // ladder step, anchors staying on the chord's own tones.
     mergeRepeats = false,
-    // D67 (construction: "make the notes with the really short durations
+    // Listening note (construction: "make the notes with the really short durations
     // hold for longer - it sounds robotic"): a floor under the articulation
     // ratios — short notes lengthen, the style's longer notes are untouched.
     articFloor = null,
-    // r17 (his reel note: "notice how melody is chord too not just one note").
+    // Reference-reel note: "notice how melody is chord too not just one note".
     // chordTop thickens the BAR'S LONGEST note into a two-note chord when it
     // reaches chordMinBeats. chordFloor is an absolute register floor — below
-    // G3 a third under the tune is mud, measured on his own references.
+    // G3 a third under the tune is mud, measured on the reference recordings.
     chordTop = false,
     chordMinBeats = 1,
     chordFloor = 55,
-    // r17: a minimum note value. tokens() is legato, so dropping an onset makes
+    // A minimum note value. tokens() is legato, so dropping an onset makes
     // the PREVIOUS note hold through its slot for free — the melody lengthens
-    // rather than merely thinning. His law: "the melody is held not very jittery".
+    // rather than merely thinning ("the melody is held not very jittery").
     minNote = 0,
-    // r28: extend `minNote` to the bar's FINAL onset. See the measurement at the
+    // Extend `minNote` to the bar's FINAL onset. See the measurement at the
     // filter below — the last-note exemption is where 84.6% of the engine's
     // sub-16th notes come from. Off by default so judged callers do not move.
     minNoteLast = false,
-    // r18/D99 (excited_fight, his ask, verbatim: "there should still be an
+    // Listening notes (excited_fight: "there should still be an
     // alternate melody singing along with the main piano melody of another
     // instrument the supports it while being different. this is something that
     // should be abstracted to other songs too"; casino: "there's also not any
@@ -1246,13 +1246,13 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
     // That is "singing along ... while being different" exactly: locked to the
     // tune rhythmically, its own line melodically. The preference rotates by
     // bar between thirds-first and sixths-first so it is not rigid parallel
-    // harmony (he rejects "too harmonious" as fast as he rejects thin), and a
+    // harmony ("too harmonious" is rejected as readily as thin), and a
     // note with no available chord tone under it becomes a REST, which makes
     // the companion sparser than the lead on its own — an independent line
     // rather than a shadow.
     companion = false,
     companionFloor = 48,
-    // r22 (hand-picked MIDI, 26 files, steady sections only): OBLIQUE motion —
+    // Hand-picked MIDI (26 files, steady sections only): OBLIQUE motion —
     // one voice holding while the other moves — is the PLURALITY relation
     // between layer pairs at 27.8%, ahead of parallel 24.7%, contrary 20.9% and
     // similar 19.9%. Our companion picks a fresh tone under EVERY lead note, so
@@ -1265,7 +1265,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
   } = opts;
   let profile = MELODY_PROFILES[style];
   if (!profile) throw new Error(`unknown melody style "${style}" (have: ${Object.keys(MELODY_PROFILES).join(', ')})`);
-  // D91 (casino: the melody "jumping too much"): a caller may tighten the
+  // Listening note (casino: the melody "jumping too much"): a caller may tighten the
   // walk's range wall — the contour reflects sooner, so lines stay close
   // to their center. Opt-in; absent, the profile stands untouched.
   if (opts.rangeSteps) profile = { ...profile, rangeSteps: opts.rangeSteps };
@@ -1279,7 +1279,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
   const harmony = harmonyContext.harmony;
   const barsPerChord = harmonyContext.barsPerChord ?? 1;
 
-  // ---- phrase plan (D37, melody-form.md) — the layer→lead upgrade: bars get
+  // ---- phrase plan (melody-form.md) — the layer→lead upgrade: bars get
   // ROLES (MeloForm's operators: motif · answer[transformation] · cadence
   // [ending]), the plan spans the harmony, and the whole plan restates with
   // varied answer tails — same melody, changed meaningfully over time.
@@ -1296,11 +1296,11 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
     return 'answer';
   };
   const phraseCount = period / phraseBars;
-  // Repeat policy (D44). A restatement does NOT always have to differ: Ethan's
-  // round-7 note — "some beats of music are meant to be loops or even silence",
+  // Repeat policy. A restatement does NOT always have to differ (listening
+  // note: "some beats of music are meant to be loops or even silence"),
   // and forcing a change can be what makes a phrase sound wrong. Three
   // deterministic modes, decided here rather than sampled per bar:
-  //   vary   answer bars re-sample their tails on each restatement (D37)
+  //   vary   answer bars re-sample their tails on each restatement
   //   exact  every restatement is identical — the phrase is a loop, and a loop
   //          that keeps mutating stops being one
   //   rest   later restatements drop their answer bar entirely; the silence is
@@ -1321,7 +1321,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
   const scaleOf = makeScaleOf(harmonyContext.key ?? 'C:major', key, profile.tensions ?? 'triadic', Boolean(opts.chromCore));
 
   // THE cell (one bar of scale-step offsets); bars with a different onset
-  // count get a shape-preserving resample of the same cell (D26 machinery)
+  // count get a shape-preserving resample of the same cell (realizeContour machinery)
   const S0 = bars[0].steps.length;
   if (S0 === 0) throw new Error('melody bind needs at least one onset in the first bar');
   const cell = opts.cell ? opts.cell.slice() : generateCell(S0, profile, rnd);
@@ -1337,9 +1337,9 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
     const src = bars[c % B];
     const role = roleOf(c);
     if (role === 'cadence') {
-      // r14 heard the thin-to-half + long-held-final tail as "really
-      // overused ... in many other songs" (triumphant_citadel); D94 rotated
-      // the cut point, and his r15 ruling went further: "i dont think the
+      // The thin-to-half + long-held-final tail was heard as "really
+      // overused ... in many other songs" (triumphant_citadel); rotating
+      // the cut point was not enough either: "i dont think the
       // melody tail should be rotated, it should just be removed because it
       // just doesnt sound that good." Opt-in (tailOff) the cadence bar keeps
       // its FULL cell — no thinning, no forced held final; only the
@@ -1392,7 +1392,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
     const offsets = offsetsFor(c, bar.steps.length);
     for (let i = 0; i < bar.steps.length; i++) {
       const accented = bar.accents[i] >= ACCENT_THRESHOLD;
-      // r33 (subBarChords): the chord sounding AT THIS ONSET, when a sub-bar
+      // subBarChords: the chord sounding AT THIS ONSET, when a sub-bar
       // timeline exists; the bar's downbeat chord otherwise. The cadence
       // branch below deliberately stays on the downbeat sym.
       let noteSym = sym;
@@ -1414,7 +1414,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
         let target = stablePhrase(c)
           ? new Set([root ?? key.rootPc])
           : new Set([...scale.core].filter((pc) => pc !== root));
-        // D89 (training: the held phrase-final tone in bar 4 "sounded kinda
+        // Listening note (training: the held phrase-final tone in bar 4 "sounded kinda
         // weird" — measured: the b7 of Am7 hanging at the loop seam): the
         // comment above always MEANT 3rd/5th, but core-minus-root includes a
         // seventh chord's 7th. Opt-in (cadenceNo7) so judged material stays
@@ -1431,7 +1431,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
       } else {
         category = nScale.core.has(((midi % 12) + 12) % 12) ? 'chord' : 'scale';
       }
-      // r14 (the mysterious_space conversation — measured +21/+24-semitone
+      // leapFold (mysterious_space — measured +21/+24-semitone
       // zigzags where chromCore spelled sus/dim chords): opt-in octave
       // voice-leading — a jump beyond a 7th folds toward the previous note
       // by octaves (same pitch class, nearest register), bounded to the
@@ -1467,7 +1467,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
     cur.resolvesTo = target;
   }
 
-  // r33 — L1, SKELETON AND TISSUE (opts.tissue), the melody study's top gap.
+  // SKELETON AND TISSUE (opts.tissue), the melody study's top gap.
   // Measured in the MIX against four reference populations: the engine's lead
   // runs 16.3% stepwise motion (references 28-57%), 18.9% large leaps (>P5;
   // reference MEDIANS 1.7-6.5%), ~2% non-chord tones (references 25-52%) with
@@ -1475,18 +1475,19 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
   // strong-beat GRADIENT — five symptoms, one gap: the engine never writes
   // connective tissue between its chord tones. Two deterministic moves:
   //
-  // (a) LEAP BUDGET — one leap wider than a P5 per phrase (r22's "ONE
+  // (a) LEAP BUDGET — one leap wider than a P5 per phrase ("ONE
   //     designated leap"); further wide intervals fold by octaves toward the
   //     previous note (leapFold's own convention, tightened from >9 to >7 for
   //     over-budget cases; cadence landings are load-bearing and exempt).
   // (b) TISSUE — a weak note sitting OUTSIDE the span of its two neighbours,
   //     when they are a step-to-fourth apart, re-pitches onto the supply
   //     ladder strictly BETWEEN them: a passing tone approached and left by
-  //     step (D102: corpus approach 55.5% ~ resolution 56.6% — real practice
+  //     step (corpus: approach 55.5% ~ resolution 56.6% — real practice
   //     brackets both sides, and a tone placed between two neighbours is
   //     bracketed by construction). The supply ladder is key-aware, so no
-  //     foreign pitch can be spelled (the r32 s4/s7 refutation does not reach
-  //     this path — that measured the ACC's chord-scale tokens).
+  //     foreign pitch can be spelled (the out-of-key s4/s7 problem in
+  //     bindFigure does not reach this path — that concerned the
+  //     accompaniment's chord-scale tokens).
   if (opts.tissue) {
     let phraseIx = -1;
     let leapUsed = false;
@@ -1512,7 +1513,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
       const lo = Math.min(prev.midi, next.midi);
       const hi = Math.max(prev.midi, next.midi);
       const span = hi - lo;
-      // span cap 7 (was 5 — r33 verify measured the 2..5 trigger closing only
+      // span cap 7 (was 5 — measurement showed the 2..5 trigger closing only
       // ~2-6 points of a 12-19-point stepwise gap; a fifth still fills with a
       // third + step, so the wider window stays inside one hand's reach)
       if (span < 2 || span > 7) continue;
@@ -1524,7 +1525,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
     }
   }
 
-  // D64: cap consecutive same-pitch repeats. Anchors, cadences and approaches
+  // Cap consecutive same-pitch repeats. Anchors, cadences and approaches
   // keep their pitches (they are load-bearing); a weak note past the cap steps
   // away on the supply ladder, toward the next different pitch when one exists.
   if (maxRepeat != null && maxRepeat >= 1) {
@@ -1552,7 +1553,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
     delete last.resolvesTo;
   }
 
-  // D65: combine consecutive same-pitch notes into one held note. Last of all
+  // Combine consecutive same-pitch notes into one held note. Last of all
   // the pitch passes, so nothing after it can split a run back apart. The
   // survivor inherits the strongest claim of its run (a swallowed cadence
   // landing or anchor keeps its meaning in the meta and the reports).
@@ -1575,10 +1576,10 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
       return merged;
     };
     flat = mergeWithinBars(flat);
-    // D67: cross-bar repeats — the note a hand would keep holding cannot be
+    // Cross-bar repeats — the note a hand would keep holding cannot be
     // tied across the cycle boundary, so it moves: one ladder step toward
     // wherever the line goes next. Anchors land on another of the chord's
-    // own anchor tones (D14 holds); cadence landings and approaches stand.
+    // own anchor tones (the anchor rule holds); cadence landings and approaches stand.
     for (let i = 1; i < flat.length; i++) {
       const p = flat[i - 1], n = flat[i];
       if (p.cycle === n.cycle || p.midi !== n.midi) continue;
@@ -1602,12 +1603,12 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
     flat = mergeWithinBars(flat);
   }
 
-  // r33 verify — THE PICKUP LEAK. gridSnapMelodyEntry exempts an odd-16th
+  // THE PICKUP LEAK. gridSnapMelodyEntry exempts an odd-16th
   // onset whose partner follows within a 16th (a pickup/run pair) — but that
   // test ran on the RAW entry, and the same-pitch merge above can then swallow
   // the partner, leaving exactly the lone odd-16th onset the law exists to
-  // remove. Measured on rl_device_rise_up (his "shifted off by a sixteenth ...
-  // which I want removed once again", the round's escalated card): 34 isolated
+  // remove. Measured on rl_device_rise_up (listening note: "shifted off by a
+  // sixteenth ... which I want removed once again"): 34 isolated
   // odd-16th lead onsets survived the entry-level snap, and the music-box copy
   // was audibly unchanged. The test re-runs HERE, after every merge: an
   // odd-16th note whose next same-bar onset is more than a 16th away snaps
@@ -1636,7 +1637,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
   // emission — per-cycle note AND gain grids (cadence bars differ), with the
   // breath rendered as an explicit rest before the barline
   const boundNotes = [];
-  // r22: the companion's oblique carry-over. Function-scoped, not per-bar:
+  // The companion's oblique carry-over. Function-scoped, not per-bar:
   // a held tone must be able to cross a bar line when the CHORD does, and
   // the `lastCompanionChord === n.chord` gate is what actually ends the hold.
   let lastCompanionSub = null, lastCompanionChord = null, lastLeadMidi = null;
@@ -1646,21 +1647,21 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
   for (let c = 0; c < period; c++) {
     const bar = cycleBars[c];
     let notes = flat.filter((n) => n.cycle === c);
-    // r17 MINIMUM NOTE VALUE (his "the melody is held not very jittery").
+    // MINIMUM NOTE VALUE ("the melody is held not very jittery").
     // tokens() is legato, so dropping an onset makes the PREVIOUS note hold
     // through its slot — the line lengthens rather than merely thinning. The
     // downbeat, the bar's last note and any cadence arrival are never dropped:
     // the downbeat is the phrase's anchor, the last note has nothing to absorb
     // into, and a cadence is re-shaped by its own grammar.
-    // ---- r28 · THE LAST-NOTE EXEMPTION IS WHERE THE ERRATIC NOTES LIVE ----
-    // MEASURED on audition/vanriver.html, the page he had just judged: of the
+    // ---- THE LAST-NOTE EXEMPTION IS WHERE THE ERRATIC NOTES LIVE ----
+    // MEASURED on audition/vanriver.html, a judged audition page: of the
     // 1185 notes at or under a 16th across all 23 songs, 1003 (84.6%) are the
     // bar's LAST onset — and all 1003 of those sit in the bar's final 16th slot.
     // Not most of them; every single one. That is not a distribution, it is this
     // exemption: `i === notes.length - 1` is unconditional, so a 16th hanging off
     // the end of the bar is the one short note `minNote` can never remove.
     //
-    // His notes on that page, five separate cards: "the random short bursts sound
+    // Listening notes on that page, five separate songs: "the random short bursts sound
     // weird and erratic" / "random very quick bursts in the left hand" / "the
     // piano melody is erratic (random really quick notes) at times which I
     // dislike once again" / "some random erratic chords" / "sounds a bit random".
@@ -1686,7 +1687,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
         return L >= minNote;
       });
       const keep = thin(minNoteLast);
-      // ---- r29 · THE `>= 2` GUARD CAN MAKE A BAR DENSER, NOT SPARSER --------
+      // ---- THE `>= 2` GUARD CAN MAKE A BAR DENSER, NOT SPARSER --------
       // The guard exists so a bar is never reduced to a single note. But when
       // `minNoteLast` is on it fires MORE often — dropping the final note is one
       // fewer survivor — and when it fires the whole filter is abandoned, so the
@@ -1697,7 +1698,7 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
       // from `~@3 [F4,Ab3]@12 F4` (3 onsets) to `~@3 F4 C4@3 G4 F4@3 Ab4 G4@3 F4`
       // (8 onsets) when minNoteLast was forwarded — the flag meant to REMOVE a
       // note nearly tripled the layer's density. That is the opposite of the law
-      // it implements, and it is my own r28 change.
+      // it implements.
       //
       // So a bar that cannot afford to lose its last note falls back to thinning
       // the interior and KEEPING it, rather than to no thinning at all.
@@ -1705,10 +1706,10 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
       else if (minNoteLast) {
         const softer = thin(false);
         if (softer.length >= 2) notes = softer;
-        // r33 — the D119 leftover, closed: on a sparse bar whose only offender
+        // On a sparse bar whose only offender
         // is the bar-final short note, refusing to go below two survivors kept
         // the exact note the law exists to remove (measured residue: 2-4
-        // bar-final 16ths per named card on the judged reels page). Dropping
+        // bar-final 16ths per flagged song on the judged reels page). Dropping
         // to ONE note here is a MERGE, not an emptying — tokens() is legato,
         // so the survivor holds to the barline. Guarded to the final-note case
         // (gridSnap-era callers only) so the >=2 rule stands everywhere else.
@@ -1723,18 +1724,18 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
     // with no merge these are exactly the bar's own steps/accents
     const noteSteps = notes.map((n) => n.step);
     const noteAccents = notes.map((n) => bar.accents[n.i]);
-    // a mined melodic rhythm (D40) carries the SOURCE's articulation per onset;
-    // cadence bars keep the D37 held-note rule instead (they are re-shaped)
+    // a mined melodic rhythm carries the SOURCE's articulation per onset;
+    // cadence bars keep the phrase-final held-note rule instead (they are re-shaped)
     const srcArtic = (rhythmEntry.artic && !rhythmEntry.microtiming && rhythmEntry.artic.length === r.onsets.length && bar.role !== 'cadence')
       ? notes.map((n) => rhythmEntry.artic[bar.srcIdx[n.i]]) : null;
     const ratios0 = articRatios(noteSteps, noteAccents, bar.G, bar.breath, profile, srcArtic, notes.map((n) => n.midi));
     const ratios = hold ? ratios0.map(() => 1)
       : articFloor ? ratios0.map((r) => Math.max(articFloor, r))
       : ratios0;
-    // r17 CHORD-TOP MELODY (his reel note, verbatim: "notice how melody is
+    // CHORD-TOP MELODY (reference-reel note: "notice how melody is
     // chord too not just one note, and the melody is held not very jittery").
-    // The reference he sent is a piano right hand playing the tune WITH the
-    // chord under it — measured on his own ChordCamera reel, every right hand
+    // The reference is a piano right hand playing the tune WITH the
+    // chord under it — measured on the ChordCamera reference reel, every right hand
     // in it is exactly four notes. The engine's lead was 100% monophonic:
     // 8137 note-haps at 8137 distinct attack times, across all 43 songs, max
     // one note per attack, ever.
@@ -1767,10 +1768,10 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
         const core = scaleOf(n.chord).core;
         const meloPc = ((n.midi % 12) + 12) % 12;
         const PREF = c % 2 === 0 ? [3, 4, 9, 8] : [9, 8, 3, 4];
-        // r19/D100 (excited_fight, his ear: "the new trumpet or whatever is in
+        // Listening note (excited_fight: "the new trumpet or whatever is in
         // the melody is completely off key" — measured, the companion's
-        // gm_clarinet was the ONLY voice added to that song since he last
-        // judged it). Forcing a CHORD tone under every lead note made the
+        // gm_clarinet was the ONLY voice added to that song since it was
+        // last judged). Forcing a CHORD tone under every lead note made the
         // companion more chromatic than the line it accompanies: measured over
         // the shipped page, 11 of 21 companion songs, worst triumphant_citadel
         // 22.9% -> 50.7% out-of-key, and THREE songs (somber_snow,
@@ -1795,13 +1796,13 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
         // OBLIQUE FIRST: keep the tone already sounding for as long as it still
         // works under the moving lead. Every one of the companion's own laws
         // still gates it — floor, below the lead, not the lead's pitch class,
-        // a chord tone, and D100's in-key rule — so holding can never reach a
+        // a chord tone, and the in-key rule above — so holding can never reach a
         // pitch a fresh pick could not.
         // MEASURED DOSE. The control build already sits at 27.7% oblique —
         // the reference set is 27.8% — because a companion that re-picks still
         // lands on the same tone whenever the lead repeats or the chord holds.
         // Holding unconditionally took it to 45.8%, well past the reference and
-        // into drone territory, which is the shape D100's ear verdict rejected.
+        // into drone territory, the shape the off-key listening note rejected.
         // So the hold applies only where the reference motion actually occurs:
         // under STEPWISE lead motion. A leap gets a fresh tone, which is what
         // keeps the companion tracking the line's shape.
@@ -1903,14 +1904,14 @@ export function bindMelody(rhythmEntry, harmonyContext, meter = '4/4', opts = {}
 }
 
 // ---------------------------------------------------------------------------
-// bindMelodySpec(): TIER 2 (D35 §2.3 / D38) — a trained model (an LLM, or
+// bindMelodySpec(): TIER 2 — a trained model (an LLM, or
 // later a fine-tuned melody model) AUTHORS the melody as an explicit spec —
 // reduction-first, with intention — and this function is the GUARD it must
-// pass through. The spec is key-agnostic (scale degrees, D28 grammar), so an
+// pass through. The spec is key-agnostic (scale-degree grammar), so an
 // authored melody transposes to any key and re-legalizes over any harmony.
-// Guard rules: accented unaltered notes snap to the chord's core tones (D14);
-// explicitly altered degrees ('#5', 'b3') are declared color and exempt
-// (D26); weak notes outside the note supply either resolve into the next
+// Guard rules: accented unaltered notes snap to the chord's core tones;
+// explicitly altered degrees ('#5', 'b3') are declared color and exempt;
+// weak notes outside the note supply either resolve into the next
 // note by ≤2 semitones (approach — left alone) or are snapped in, with a
 // warning naming the note (never silently).
 // ---------------------------------------------------------------------------
@@ -1948,7 +1949,7 @@ export function bindMelodySpec(spec, harmonyContext, meter = '4/4', opts = {}) {
       throw new Error(`spec bar ${bi}: onsets[] and degrees[] must match`);
     }
     if (!b.accents || b.accents.length !== b.onsets.length) {
-      throw new Error(`spec bar ${bi}: a real accent profile is required (§3.4)`);
+      throw new Error(`spec bar ${bi}: a real accent profile is required`);
     }
     const onsets = b.onsets.map(toFrac);
     for (const [n, d] of onsets) if (n < 0 || n / d >= 1) throw new Error(`spec bar ${bi}: onset ${n}/${d} outside [0,1) — spec onsets are bar-local`);
@@ -1956,7 +1957,7 @@ export function bindMelodySpec(spec, harmonyContext, meter = '4/4', opts = {}) {
     const steps = onsets.map(([n, d]) => (n * G) / d);
     for (let i = 1; i < steps.length; i++) if (steps[i] <= steps[i - 1]) throw new Error(`spec bar ${bi}: onsets must be strictly increasing`);
     if (b.artic && b.artic.length !== b.onsets.length) throw new Error(`spec bar ${bi}: artic[] must match onsets[]`);
-    // r35: a null degree is an explicit REST at that onset (the vocal writer's
+    // A null degree is an explicit REST at that onset (the vocal writer's
     // breath — export-vocal must see a gap, and legato emission fills every
     // onset to the next, so a rest has to be a value of its own)
     return { G, steps, accents: b.accents.slice(), degrees: b.degrees.map((d) => (d == null ? null : parseDegree(d))), breath: !!b.breath, artic: b.artic ?? null };
@@ -1966,7 +1967,7 @@ export function bindMelodySpec(spec, harmonyContext, meter = '4/4', opts = {}) {
   const period = lcm(harmonyBars, specBars);
   if (period > MAX_PERIOD) throw new Error(`bound pattern period ${period} cycles exceeds ${MAX_PERIOD}`);
 
-  // pass 1: realize + anchor snapping (altered degrees exempt, D26)
+  // pass 1: realize + anchor snapping (altered degrees exempt)
   const rootMidi = noteToMidi(key.rootName.toUpperCase().replace(/^([A-G])B$/, '$1b') + String(octave));
   const flat = [];
   for (let c = 0; c < period; c++) {
@@ -2065,11 +2066,11 @@ export function bindMelodySpec(spec, harmonyContext, meter = '4/4', opts = {}) {
 }
 
 /**
- * melodyReport(boundMeta): the D35 §2.2 step-6 checks, as MEASUREMENTS the
+ * melodyReport(boundMeta): the melody pipeline's final checks, as MEASUREMENTS the
  * caller/tests judge (violations should be zero by construction):
  *   anchorViolations    accented notes not on a chord tone of their chord
  *   approachViolations  approach notes not resolving into the next note ≤2 semis
- *   intervalHistogram   |semitone| move counts (the §7 profile check's input)
+ *   intervalHistogram   |semitone| move counts (the style-profile check's input)
  *   leapRecovery        fraction of leaps ≥5 semis followed by a reversal
  *   cellRepetition      fraction of cycles whose realized contour signs match
  *                       the most common cycle contour (the "cells, not lines" floor)
@@ -2090,7 +2091,7 @@ export function melodyReport(boundMeta) {
       const next = notes[i + 1];
       if (!next || next.midi !== n.resolvesTo || Math.abs(n.midi - next.midi) > 2 || n.midi === next.midi) approachViolations++;
     } else if (n.category !== 'color' && !keyPcs.has(pc) && !chordCoreTones(n.chord).has(pc)) {
-      offKeyUnforced++; // declared alterations ('color') are the author's call (D26)
+      offKeyUnforced++; // declared alterations ('color') are the author's call
     }
   }
   const intervalHistogram = {};

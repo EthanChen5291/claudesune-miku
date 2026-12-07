@@ -1,44 +1,45 @@
-// Chord progressions transcribed BY EYE from Ethan's video collection (D57).
+// Chord progressions transcribed BY EYE from a collection of reference videos.
 //
 // HAND-WRITTEN, NOT GENERATED. The source is twelve Instagram videos in the
 // repo root (igexport-*.mp4) showing piano-roll / falling-note renderings with
-// on-screen chord labels; frames were read and the label sequences transcribed
-// (session 2026-08-25). There is no MIDI behind these — the pipeline that
-// checks label-vs-notes agreement (D45) cannot run, so every entry carries
+// on-screen chord labels; frames were read and the label sequences
+// transcribed. There is no MIDI behind these — the pipeline that checks
+// label-vs-notes agreement cannot run, so every entry carries
 // `coverage: null` and `provenance: 'video-transcribed'`, and the full label
 // as displayed is kept in `voicedAs` wherever the degrees grammar simplifies it
 // (F7(9,13) lands as :7 — the extensions are the video's claim, preserved for
 // the day the quality vocabulary grows).
 //
-// SECTIONS, PER ETHAN'S BRIEF: "cut the chords up into sections (the chords
-// that went into 8 or 4 measures depending on when that section ended ... not
-// 8 or 4 chords, but the total chords that went into a section)". Each entry is
-// one section; `song` links the sections of one piece so they can be recombined
-// ("note that they can be mixed"). Bar counts are estimated from label timing
+// SECTIONS: the chords are cut up by musical section (the chords that fill 8 or
+// 4 measures, depending on where that section ends; not a fixed 8 or 4 chords,
+// but every chord the section contains). Each entry is one section; `song`
+// links the sections of one piece so they can be recombined (sections are meant
+// to be mixed). Bar counts are estimated from label timing
 // (~1 chord/bar unless noted) since the videos show no barlines.
 //
-// `sourceEndorsed: true` on every entry: Ethan, verbatim — "i am a fan of how
-// all the songs sound. these songs all sound good and i want the engine to be
-// able to create music like theirs." That endorses the SOURCE, not this
-// transcription of it — a verdict on my reading of a video is still the ear's
-// to give (A6.1), so ratified stays false and needsEar stays true.
+// `sourceEndorsed: true` on every entry: the original twelve videos were all
+// endorsed as target sound ("i am a fan of how all the songs sound. these songs
+// all sound good and i want the engine to be able to create music like
+// theirs."). That endorses the SOURCE, not this transcription of it — a verdict
+// on a reading of a video still has to come from a listening test, so ratified
+// stays false and needsEar stays true.
 //
-// D64 — A THIRTEENTH SOURCE, AND A STRONGER EVIDENCE CLASS. Ethan added a
-// screen recording of an Instagram reel (not an igexport-* file) and asked for
-// it to be analyzed. That one was read TWICE and independently: the on-screen
-// labels at 4 fps, and the audio — onset detection plus iterative harmonic
-// subtraction over the FFT, which recovers the sounding pitches per strike.
-// All 15 strikes agreed with their label, so the entry carries
+// A THIRTEENTH SOURCE, AND A STRONGER EVIDENCE CLASS. A later addition is a
+// screen recording of an Instagram reel (not an igexport-* file). That one was
+// read TWICE and independently: the on-screen labels at 4 fps, and the audio —
+// onset detection plus iterative harmonic subtraction over the FFT, which
+// recovers the sounding pitches per strike. All 15 strikes agreed with their
+// label, so the entry carries
 // `provenance: 'video+audio-transcribed'` and `audioConfirmed: true` to keep it
 // distinct from the eye-only reads above. `coverage` stays null regardless: the
-// D45 labeller works on MIDI and still has not run on any of this. That entry
+// chord labeller works on MIDI and still has not run on any of this. That entry
 // also carries `observedVoicing` — the measured register/inversion of each
 // chord, which no eye-read in this pack can supply.
 //
-// GENRE NOTE (Ethan): several of these are jazz/city-pop/neo-soul — "different
-// genre from ours ... will be more intricate to mix around and such and will
-// mix differently." The style tags say which idiom each came from so retrieval
-// can keep idioms apart until blending rules exist.
+// GENRE NOTE: several of these are jazz/city-pop/neo-soul — a different genre
+// from the engine's own, more intricate to mix and likely to mix differently.
+// The style tags say which idiom each came from so retrieval can keep idioms
+// apart until blending rules exist.
 
 export const PROGRESSIONS_VIDEOS = {
 
@@ -244,7 +245,7 @@ export const PROGRESSIONS_VIDEOS = {
     character: null,
     notes: 'The ending: aug dominant into IV, then TWO borrowed maj9s — bVIImaj9 and finally '
       + 'VImaj9, a major chord where the relative minor lives. "Hopeful lift" ending; compare '
-      + 'Ethan\'s t28 note about endings that climb. Held long; no return to I.',
+      + 'the earlier listening note about endings that climb. Held long; no return to I.',
   },
 
   // -------------------------------------------------------------------------
@@ -283,17 +284,17 @@ export const PROGRESSIONS_VIDEOS = {
       + 'grammar can\'t hold mM7, noted here. This planing cell appears TWICE in the etude.',
   },
   /**
-   * The cell Ethan carved out of vid_mod_etude_close by ear (D60): "E7·2 F^7
-   * E7 also works by itself as a separate thing." The first four bars of the
-   * etude's close — the III7 toggling against IV^7 — as its own loop. He
-   * proposed it from the page's rendering but has not heard it stated ALONE,
-   * so it needs the ear like everything else (A6.1).
+   * A cell carved out of vid_mod_etude_close by ear: "E7·2 F^7 E7 also works
+   * by itself as a separate thing." The first four bars of the etude's close —
+   * the III7 toggling against IV^7 — as its own loop. It was proposed from the
+   * page's rendering and has not been heard stated ALONE, so it needs a
+   * listening test like everything else.
    */
   vid_mod_etude_close_cell: {
     family: 'major', pack: 'igvideo', role: 'harmony', style: 'jpop-ballad',
     provenance: 'ear-derived', earProposed: true, ratified: false, needsEar: true,
     song: 'Modulation etude (orange section, C-ish close)',
-    section: 'D (ending) — first 4 bars, as a standalone cell (Ethan, D60)',
+    section: 'D (ending) — first 4 bars, as a standalone cell (ear-derived)',
     sectionBars: 4,
     source: 'igexport-Dbn9IrqTPAI.mp4',
     numerals: 'III7-IV^7-III7',
@@ -317,7 +318,7 @@ export const PROGRESSIONS_VIDEOS = {
     character: null,
     notes: 'III7 toggling plain->altered against the same FMaj9, then a ii–V that lands on... '
       + 'C9sus4, and STAYS there. The etude ends suspended — the sus-as-destination ending. '
-      + 'Directly relevant to D53\'s open cadence question.',
+      + 'Directly relevant to the open cadence question.',
   },
 
   // -------------------------------------------------------------------------
@@ -398,20 +399,19 @@ export const PROGRESSIONS_VIDEOS = {
   },
 
   // ==========================================================================
-  // BATCH 2 (D68, session 2026-08-26): seventeen new igexport reels + five
-  // screen recordings, transcribed by a 22-agent frame-read pass (full
-  // per-video analyses in video-corpus.md). Ethan's brief for this batch:
-  // "analyze the extra stuff they do in the harmony between chords to give
-  // that song personality, as well as ... the harmony pattern itself (e.g the
-  // chord up the octaves pattern)". The between-chord devices went to
-  // figurations-videos.js; the progressions are below. sourceEndorsed: false
-  // on every one — the D57 blanket ("i am a fan of how all the songs sound")
-  // was said about the original twelve and does not reach a later source
-  // (the D64 rule). needsEar throughout.
+  // BATCH 2: seventeen new igexport reels + five screen recordings,
+  // transcribed by a frame-read pass (full per-video analyses in
+  // video-corpus.md). The goal for this batch: capture what each song does in
+  // the harmony BETWEEN chords to give it personality, as well as the harmony
+  // pattern itself (e.g. the chord-up-the-octaves pattern). The between-chord
+  // devices went to figurations-videos.js; the progressions are below.
+  // sourceEndorsed: false on every one — the blanket endorsement ("i am a fan
+  // of how all the songs sound") covered the original twelve and does not
+  // reach a later source. needsEar throughout.
   // ==========================================================================
 
   // -------------------------------------------------------------------------
-  // igexport-DcY-6NdSCFY — "Tyler, the Creator Type Chords" (his named ask).
+  // igexport-DcY-6NdSCFY — "Tyler, the Creator Type Chords" (specifically requested).
   // ~81bpm, F major, one 2-bar loop. LH low root + RH rootless upper structure
   // a 10th+ up. Almost every change lands on an offbeat "and" — the lilt is
   // written into the harmonic rhythm. The famous "two extra notes" (E5+G#5
@@ -435,7 +435,7 @@ export const PROGRESSIONS_VIDEOS = {
   },
 
   // -------------------------------------------------------------------------
-  // igexport-DceNMCmuYZV — the G#m9 octave-climb reel (his named ask).
+  // igexport-DceNMCmuYZV — the G#m9 octave-climb reel (specifically requested).
   // ~80bpm, outdoor stage piano. The whole rootless cluster is RESTRUCK as a
   // block one octave higher per beat (3 positions; 2 for the bII), bass only
   // under position 1, fully detached between strikes. The two-note walk-down
@@ -560,7 +560,7 @@ export const PROGRESSIONS_VIDEOS = {
     sourceKey: 'C:minor', coverage: null, moods: ['driving', 'noble'],
     character: null,
     notes: 'A fast minor circle: iv-bVII-bIII-bVI-iio-V, two chords per bar — the harmonic '
-      + 'rhythm IS the energy. Three-note spread voicings keep it clean at speed: the D51 lesson '
+      + 'rhythm IS the energy. Three-note spread voicings keep it clean at speed: the known lesson '
       + '(sparse voicings survive fast cycles) stated as a whole video.',
   },
   vid_cmfast_tag: {
@@ -754,8 +754,8 @@ export const PROGRESSIONS_VIDEOS = {
   },
 
   // -------------------------------------------------------------------------
-  // ScreenRecording 13-25-13 — @bronikbeats "Impossible" (his named ask: the
-  // black-shirt facecam synth build). C minor, 102bpm, five Serum 2 layers.
+  // ScreenRecording 13-25-13 — @bronikbeats "Impossible" (specifically
+  // requested: the black-shirt facecam synth build). C minor, 102bpm, five Serum 2 layers.
   // The full layering breakdown is in video-corpus.md; the harmony is below.
   // -------------------------------------------------------------------------
   vid_bronik_descent: {
@@ -771,7 +771,7 @@ export const PROGRESSIONS_VIDEOS = {
     notes: 'The reharmonized-pedal trick: the upper three-note cell D-Eb-G NEVER moves; only '
       + 'the bottom note descends C→Bb→Ab→G (i→bVII→bVI→v), re-naming the same cell as '
       + 'add9, maj7-color, lydian #11, then a b13 rub. Read off the FL piano roll (note-name '
-      + 'labels visible). Ethan on the opening figure: "that sounds good".',
+      + 'labels visible). Listening note on the opening figure: "that sounds good".',
   },
 
   // -------------------------------------------------------------------------
@@ -806,7 +806,7 @@ export const PROGRESSIONS_VIDEOS = {
     character: null,
     notes: 'The modulation machine: four dominants climbing by whole then half steps, each '
       + 'b13-flavored, landing a half-step up in A minor. Frequent AND altered — the one thing '
-      + 'the D57 corpus said was not in evidence anywhere. It is now: the exception exists, and '
+      + 'the original video corpus said was not in evidence anywhere. It is now: the exception exists, and '
       + 'its job is MODULATION, not phrase color.',
   },
   vid_pixel_am: {
@@ -851,7 +851,7 @@ export const PROGRESSIONS_VIDEOS = {
       + 'The engine relevance is direct: this IS our water vibe, done as one voice + pedal.',
   },
 
-  // ---- batch 3 (D85, 2026-08-27) — the two card-bearing progressions ------
+  // ---- batch 3 — the two card-bearing progressions -----------------------
   vid_layerstack_cm: {
     family: 'minor', pack: 'igvideo', role: 'harmony', style: 'melodic-loop',
     provenance: 'video-transcribed', ratified: false, needsEar: true, sourceEndorsed: false,
@@ -878,22 +878,22 @@ export const PROGRESSIONS_VIDEOS = {
     voicedAs: ['Abmaj7', 'Gm7', 'Ebmaj7', 'Gm7(add C6)'],
     sourceKey: 'Eb:major', coverage: null, moods: ['warm', 'bouncy', 'playful'],
     character: null,
-    notes: 'Never states V: orbits I via IVmaj7 and iii7 (his never-state-the-tonic '
+    notes: 'Never states V: orbits I via IVmaj7 and iii7 (the never-state-the-tonic '
       + 'cousin — states the tonic but never the dominant). Voicings G4-C6 with a '
       + 'moving TOP voice (C6 held over the second Gm7, then Bb5-G5 tag); closing '
       + 'stabs get a velocity fade ramp. Read off FL note labels, high confidence.',
   },
 
   // ===========================================================================
-  // r19 — the four progressions read off the reels he sent this round, three of
-  // them carrying a comment of his. Full working in research/reel-atlas-r19.md;
-  // every chord below came off a frame, never off the audio. sourceEndorsed stays
-  // FALSE on all four: that flag is the blanket he gave the original twelve
-  // videos ("i am a fan of how all the songs sound"), and a one-word reaction to
-  // a reel is not that blanket. His comments live in each entry's notes instead.
+  // Four progressions read off a later set of reels, three of them carrying a
+  // listening comment. Every chord below came off a frame, never off the
+  // audio. sourceEndorsed stays FALSE on all four: that flag is the blanket
+  // endorsement of the original twelve videos ("i am a fan of how all the
+  // songs sound"), and a one-word reaction to a reel is not that blanket. The
+  // comments live in each entry's notes (and `hisComment`) instead.
   // ===========================================================================
 
-  // "scary^" — his one-word verdict on this reel. The most useful thing in the
+  // "scary^" — the one-word listening verdict on this reel. The most useful thing in the
   // whole batch, because it is THIRDLESS: the sonority is two perfect fifths a
   // semitone apart sounding together, not a dissonance stacked on a triad.
   vid_dantes_scary_fifths: {
@@ -908,7 +908,7 @@ export const PROGRESSIONS_VIDEOS = {
       'F#-C# against G-D (restated)', 'G-D against C#-G# (restated)'],
     sourceKey: 'F#:minor', coverage: null, moods: ['scary', 'unsettling', 'cold'],
     character: null,
-    notes: 'HIS COMMENT: "scary^". Read note-by-note. The degrees line is a '
+    notes: 'LISTENING NOTE: "scary^". Read note-by-note. The degrees line is a '
       + 'simplification and the voicedAs is the truth: BOTH fifths sound at once, so '
       + 'the engine needs a device layer (opts.fifthPincer) rather than a chord '
       + 'symbol. Zero thirds in either chord — that is the whole difference from '
@@ -917,8 +917,8 @@ export const PROGRESSIONS_VIDEOS = {
       + 'C#5) so the stack accumulates instead of striking; notes held ~2 bars.',
   },
 
-  // the second dantes.studio reel — his comment is not on this one, the caption
-  // "Steal this chords progression" is the poster's
+  // the second dantes.studio reel — no listening comment on this one; the
+  // caption "Steal this chords progression" is the poster's
   vid_dantes_m9_plane: {
     family: 'minor', pack: 'igvideo', role: 'harmony', style: 'dark-rnb',
     provenance: 'dm-transcribed', ratified: false, needsEar: true, sourceEndorsed: false,
@@ -937,7 +937,7 @@ export const PROGRESSIONS_VIDEOS = {
       + 'block-quarters. Read off FL note labels, high confidence.',
   },
 
-  // "Walking bass (jazz, unique)" — his comment. Printed on screen by the
+  // "Walking bass (jazz, unique)" — listening comment. Printed on screen by the
   // poster, so the symbols are exact rather than transcribed.
   vid_jazz_circle_b9: {
     family: 'major', pack: 'igvideo', role: 'harmony', style: 'jazz',
@@ -949,15 +949,15 @@ export const PROGRESSIONS_VIDEOS = {
     voicedAs: ['Dmin9', 'G9', 'Cmaj9', 'Fmaj9', 'Bm7b5(addb9)', 'Eaug', 'Amin9', 'A7'],
     sourceKey: 'C:major', coverage: null, moods: ['jazzy', 'unique', 'walking'],
     character: null,
-    notes: 'HIS COMMENT: "Walking bass (jazz, unique)". A descending-fifths circle '
+    notes: 'LISTENING NOTE: "Walking bass (jazz, unique)". A descending-fifths circle '
       + 'with two dark pivots: a half-diminished carrying a FLAT ninth (read twice — '
       + 'the screen says addb9, not add9) and an AUGMENTED III. Neither the b9 on the '
       + 'm7b5 nor the aug is expressible in the degrees dialect, so voicedAs carries '
       + 'them. Ends VI7, a secondary dominant back to the ii.',
   },
 
-  // "desert chord example" — his comment, and the answer to a complaint that has
-  // been open since r14 ("I still don't think the chord progression sounds like a
+  // "desert chord example" — listening comment, and the answer to a long-open
+  // complaint ("I still don't think the chord progression sounds like a
   // desert. look into other game desert chord progressions").
   vid_hijaz_bviim: {
     family: 'modal', pack: 'igvideo', role: 'harmony', style: 'desert',
@@ -969,14 +969,14 @@ export const PROGRESSIONS_VIDEOS = {
     voicedAs: ['C', 'Db', 'C', 'Db', 'C', 'Db', 'Bbm', 'C'],
     sourceKey: 'C:phrygianDominant', coverage: null, moods: ['desert', 'hijaz', 'exotic'],
     character: null,
-    notes: 'HIS COMMENT: "desert chord example". The SCALE was never the gap — the '
+    notes: 'LISTENING NOTE: "desert chord example". The SCALE was never the gap — the '
       + 'visualiser lights C Db E F G Ab Bb, which is Phrygian dominant, exactly what '
-      + 'D93 already pins for the lane. The new relation is the Bbm: every engine '
+      + 'the desert lane already pins. The new relation is the Bbm: every engine '
       + 'desert trope walks I-bII-ivm-bII (hijaz) or stays on the shuttle, and none '
       + 'of them reaches the b7 MINOR. Source ladder is six chords (C Db C Db Bbm C); '
       + 'the alternation is extended by one pair here to reach an 8-bar section, '
       + 'because section lengths must divide by 4. Voicings NOT transcribed — the '
       + 'visualiser lights scale rows as well as chord tones, so only the ladder is '
-      + 'trustworthy. Worth his eye.',
+      + 'trustworthy. Worth a visual check.',
   },
 };

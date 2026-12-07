@@ -1,4 +1,4 @@
-// Progression library (§3.5, D28). ABSTRACT ONLY: each entry is a sequence of
+// Progression library. ABSTRACT ONLY: each entry is a sequence of
 // SEMITONES ABOVE THE TONIC plus a chord quality — no key, no note names, no
 // Roman numerals at bind time. Rendering a progression into a song's key is
 // `renderProgression(entry, key)` in src/binder/harmony.js.
@@ -14,8 +14,8 @@
 // (c) 2019-2026 Ludovic Drolez). Do not hand-edit — re-run the importer.
 //
 // `moods` are the SOURCE's human-authored tags and are real data. `character` is
-// deliberately null on every entry: a character line is written when Ethan's ear
-// ratifies the entry (A6.1), never generated at import — an imported corpus is a
+// deliberately null on every entry: a character line is written when a listening
+// check ratifies the entry, never generated at import — an imported corpus is a
 // CANDIDATE POOL, not a library. All entries are `ratified: false`.
 
 export const PROGRESSIONS = {
@@ -1456,7 +1456,7 @@ export const PROGRESSIONS = {
     provenance: 'transcribed', source: 'ldrolez/free-midi-chords@MIT', ratified: false,
     numerals: 'vi bVIM bVIIM I',
     degrees: '9:m 8b 10b 0',
-    // ear-corrected mood (D60): was Triumphant — "a bit darker than triumphant" (2026-08-26)
+    // ear-corrected mood: was Triumphant — "a bit darker than triumphant" (2026-08-26)
     moods: ['Hopeful', 'Dramatic'],
     character: null,
   },
@@ -1465,7 +1465,7 @@ export const PROGRESSIONS = {
     provenance: 'transcribed', source: 'ldrolez/free-midi-chords@MIT', ratified: false,
     numerals: 'vi IV I IIM',
     degrees: '9:m 5 0 2',
-    // ear-corrected mood (D60): was Peaceful — "more triumphant than peaceful" (2026-08-26)
+    // ear-corrected mood: was Peaceful — "more triumphant than peaceful" (2026-08-26)
     moods: ['Hopeful', 'Triumphant'],
     character: null,
   },
@@ -1533,7 +1533,7 @@ export const PROGRESSIONS = {
 // there. Edit retrieval logic here, then re-run the importer.
 
 // ---------------------------------------------------------------------------
-// Parsing + retrieval (§3.5: retrieval by computed properties, tags secondary)
+// Parsing + retrieval (retrieval by computed properties, tags secondary)
 // ---------------------------------------------------------------------------
 import { VOICINGS } from './voicings.js';
 import { PROGRESSIONS_UNISON } from './progressions-unison.js';
@@ -1544,21 +1544,21 @@ import { VERDICTS } from './verdicts.js';
 
 /** All pools in one registry. `pack` says where an entry came from; the ldrolez
  *  set is Roman-numeral source data, the unison set is extracted from labeled
- *  MIDI (D29), the undertale set is solved from unlabeled full songs (D30). */
+ *  MIDI, the undertale set is solved from unlabeled full songs. */
 export const ALL_PROGRESSIONS = {
   ...PROGRESSIONS, ...PROGRESSIONS_UNISON, ...PROGRESSIONS_UNDERTALE, ...PROGRESSIONS_VGMUSIC,
-  // D57: hand-transcribed by eye from the igexport-* videos — the only pack
+  // Hand-transcribed by eye from the igexport-* videos — the only pack
   // with no MIDI behind it (coverage: null on every entry, see the file header)
   ...PROGRESSIONS_VIDEOS,
 };
 
-// D51: the ear, overlaid. `ratified` was false on all 421 entries because the
-// audition pages' keep/kill verdicts had no path back into the library; A6.1
-// says ratification is earned by ear, and this is where that earning lands.
+// Listening verdicts, overlaid. `ratified` was false on all 421 entries because
+// the audition pages' keep/kill verdicts had no path back into the library;
+// ratification is earned by listening, and this is where that lands.
 // Applied HERE, once, so nothing downstream has to know verdicts exist —
 // `findProgressions({ ratifiedOnly: true })` and exemplarPool() just work.
 // A verdict judges THE MUSIC THAT PLAYED. If the entry has been re-transcribed
-// since, the verdict is about a different piece and is not honoured — D52's
+// since, the verdict is about a different piece and is not honoured — a
 // percussion fix moved both Amalgam entries from B:minor to D:major, so the two
 // kills recorded against them were kills of music that no longer exists. Such
 // entries go back to needing an ear rather than silently keeping a stale label.

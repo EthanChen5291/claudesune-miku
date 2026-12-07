@@ -1,4 +1,4 @@
-// Natural-language prompt parser — "real prompts that users would do" (r21).
+// Natural-language prompt parser — "real prompts that users would do".
 //
 // Extracted from scripts/audition-corpus-suite.mjs so BOTH generators read the
 // same words from the same sentence. The A/B comparison build depends on that:
@@ -69,7 +69,7 @@ const MODIFIERS = [
   [/\b(groov\w*|funky|swagger|bounce)\b/, { groove: true }],
 ];
 
-// r23 BUG FIX. The old test was `t.includes(' ' + w) || t.includes(w + ' ')` —
+// BUG FIX. The old test was `t.includes(' ' + w) || t.includes(w + ' ')` —
 // an OR, so the leading-space form anchored only the START of a word and the
 // trailing-space form only its END. Any word beginning or ending with a keyword
 // matched. Measured symptom: the prompt "warm nostalgic morning music,

@@ -1,8 +1,8 @@
-// Voicing-shape library (§3.5): offset strings compatible with Strudel's
+// Voicing-shape library: offset strings compatible with Strudel's
 // addVoicings format, so a shape drops straight into .dict(). Offsets are
 // semitones from the chord root; each quality maps to one spatial SHAPE idea.
 //
-// Quality keys are the IREAL dialect (D28) — 'sus' not 'sus4', 'o' (dim triad)
+// Quality keys are the IREAL dialect — 'sus' not 'sus4', 'o' (dim triad)
 // and 'o7' (dim seventh), not 'dim'. The same chord symbol reaches BOTH the
 // harmony timeline (.dict('ireal')) and a comp bind's .dict('me_*'), so a shape
 // keyed 'sus4'/'dim' voiced fine while verification saw an empty chord set, and
@@ -11,17 +11,17 @@
 //
 // Qualities covered = what the compiler emits: m7 m9 7 ^7 m 6 sus o o7. The
 // progression library needs 7 more (2 add9 5 69 madd9 m6) — adding them is
-// ear-gated work (D28); lint names the missing quality when a song hits one.
+// ear-gated work; lint names the missing quality when a song hits one.
 //
-// D59 PROBE VOCABULARY: 7sus 9sus 13sus 7b9 7alt. The video corpus (D57) leans
+// PROBE VOCABULARY: 7sus 9sus 13sus 7b9 7alt. The video corpus leans
 // on the 9sus4 as structure (video 9 pivots every modulation off one and ends
 // on one) and on the one-altered-dominant-per-phrase device (Prema's
 // A13sus4 -> A7(b9,b13)); the counted model already knows these qualities from
 // the ldrolez import, so the only gap was here. These shapes exist SO THE
 // CADENCE PROBES CAN PLAY — nothing about them is ratified, and the facets
-// page's cadence tab is where they earn or lose their place (A6.1).
+// page's cadence tab is where they earn or lose their place.
 
-// r16 (sixth-chords, his answer: "add :6 to the dialect" — "b sounds kinda
+// Sixth chords (listening note: "add :6 to the dialect" — "b sounds kinda
 // dissonant which makes it sound more atmospheric and unique and less
 // harmonic. I like it. have to be careful though"). Measured, `6` needed
 // nothing: it was already in all five shapes, in the ireal dictionary, and in
@@ -43,12 +43,12 @@ export const VOICINGS = {
     shapes: {
       '': '-5 0 4', m: '-5 0 3', 7: '-5 0 4 10', '^7': '-5 0 4 11',
       m7: '-5 0 3 10', m9: '-5 0 3 10 14', 6: '-5 0 4 9', m6: '-5 0 3 9', sus: '-5 0 5', o: '-9 0 6', o7: '-9 0 6 9',
-      // the r1 ruling holds here too: the dropped voice is the FIFTH, never the
+      // the drop-2 rule holds here too: the dropped voice is the FIFTH, never the
       // 7th a step under the root; 7alt has no natural fifth so nothing drops
       '7sus': '-5 0 5 10', '9sus': '-5 0 5 10 14', '13sus': '0 2 5 10 21',
       '7b9': '-5 0 4 10 13', '7alt': '0 4 10 13 20',
     },
-    character: 'True drop-2: the FIFTH (second-from-top of the close core) dropped an octave — jazz warmth, solid bass note. Audition r1 caught the old shapes dropping the 7th, which put the leading tone / b7 a step under the root.',
+    character: 'True drop-2: the FIFTH (second-from-top of the close core) dropped an octave — jazz warmth, solid bass note. The first listening pass caught the old shapes dropping the 7th, which put the leading tone / b7 a step under the root.',
   },
   shell_37: {
     range: ['C3', 'C5'],
@@ -60,7 +60,7 @@ export const VOICINGS = {
     },
     character: 'Rootless 3-and-7 shells (+9 on ninths). Lo-fi Rhodes language — the bass owns the root, stay out of its way.',
   },
-  // quartal_9 and power_sus REMOVED — killed by ear in audition r1 (2026-08-19).
+  // quartal_9 and power_sus REMOVED — cut by ear in the first listening pass.
   spread_tenth: {
     range: ['C2', 'C6'],
     shapes: {

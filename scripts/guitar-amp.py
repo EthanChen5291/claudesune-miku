@@ -30,7 +30,7 @@ ap.add_argument('inp'); ap.add_argument('out')
 ap.add_argument('--model', required=True)
 ap.add_argument('--in-gain-db', type=float, default=0.0)
 ap.add_argument('--out-db', type=float, default=-18.0, help='RMS of the output, dBFS; omit normalisation with --no-norm')
-ap.add_argument('--no-gate', action='store_true', help='skip the DI-keyed noise gate (r35)')
+ap.add_argument('--no-gate', action='store_true', help='skip the DI-keyed noise gate')
 ap.add_argument('--gate-open', type=float, default=-55.0)
 ap.add_argument('--gate-close', type=float, default=-65.0)
 ap.add_argument('--no-norm', action='store_true')
@@ -63,10 +63,10 @@ with torch.no_grad():
 if len(y) < len(x): y = np.concatenate([np.zeros(len(x) - len(y), dtype=np.float32), y])
 if model_sr != sr:
     g = gcd(sr, model_sr); y = resample_poly(y, sr // g, model_sr // g).astype(np.float32)
-# r35 (verify catch): the crunch capture with +12 dB in lifts the DI's silent
+# Verify catch: the crunch capture with +12 dB in lifts the DI's silent
 # stretches from under -70 dBFS to about -35 dBFS — a hiss bed between notes,
-# a candidate for his "sounds a bit like white noise" (three cards). A gate
-# keyed on the DI ITSELF (not the amped signal): 10 ms RMS envelope of the
+# a candidate for the "sounds a bit like white noise" listening note (three
+# cards). A gate keyed on the DI ITSELF (not the amped signal): 10 ms RMS envelope of the
 # unamplified input, open above --gate-open dBFS, closed below --gate-close,
 # 10 ms attack / 120 ms release so the note's own decay is kept and only the
 # floor between notes is shut. --no-gate disables it.

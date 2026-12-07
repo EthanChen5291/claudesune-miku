@@ -1,4 +1,4 @@
-// r30 — song applicability labels, his ruling: "label-wise for that song, x song
+// Song applicability labels. Requirement: "label-wise for that song, x song
 // could also be used given other various prompts rather than specific that one.
 // so that instrument preset and pattern and what not works."
 
@@ -8,7 +8,7 @@ import {
   SONG_LABELS, MOOD_CLASS_LANES, MOOD_CLASS_EMOTIONS, NICHE_LANES, songsFor, servesLine,
 } from '../src/lib/song-labels.js';
 
-test('r30: every label carries his note verbatim — no invented verdicts', () => {
+test('every label carries its listening note verbatim — no invented verdicts', () => {
   for (const [name, l] of Object.entries(SONG_LABELS)) {
     assert.ok(l.source && l.source.length > 60, `${name}: a label with no note behind it is an invented verdict`);
     assert.match(l.source, /card:/, `${name}: source must cite which export the note came from`);
@@ -21,13 +21,13 @@ test('r30: every label carries his note verbatim — no invented verdicts', () =
   }
 });
 
-test('r30: the class vocabulary is HIS — dark/calm/somber/epic, no bright', () => {
+test('the class vocabulary is the labelled one — dark/calm/somber/epic, no bright', () => {
   assert.deepEqual(Object.keys(MOOD_CLASS_LANES).sort(), ['calm', 'dark', 'epic', 'somber']);
   assert.deepEqual(Object.keys(MOOD_CLASS_EMOTIONS).sort(), ['calm', 'dark', 'epic', 'somber']);
   // 'bright' has no card behind it; adding it here without one fails this test
 });
 
-test('r30: no label can reach a niche lane', () => {
+test('no label can reach a niche lane', () => {
   for (const [cls, lanes] of Object.entries(MOOD_CLASS_LANES)) {
     for (const l of lanes) assert.ok(!NICHE_LANES.has(l), `${cls} covers the niche lane "${l}"`);
   }
@@ -37,10 +37,10 @@ test('r30: no label can reach a niche lane', () => {
   for (const env of NICHE_LANES) assert.deepEqual(songsFor({ environment: env }), []);
 });
 
-test('r30: selection works, is deterministic, and honours a re-label', () => {
+test('selection works, is deterministic, and honours a re-label', () => {
   const dark = songsFor({ emotion: 'tense', environment: 'lab' });
   assert.ok(dark.some((x) => x.name === 'ls_stepwise_floor_mysterious'),
-    'his "any dark environment" song must serve tense/lab');
+    'the "any dark environment" song must serve tense/lab');
   const a = songsFor({ emotion: 'somber', environment: 'aftermath' }).map((x) => x.name);
   const b = songsFor({ emotion: 'somber', environment: 'aftermath' }).map((x) => x.name);
   assert.deepEqual(a, b);
@@ -52,7 +52,7 @@ test('r30: selection works, is deterministic, and honours a re-label', () => {
   assert.equal(re.home, false);
 });
 
-test('r30: labels are read by name — the card line exists for the veto', () => {
+test('labels are read by name — the card line exists for the veto', () => {
   for (const name of Object.keys(SONG_LABELS)) {
     const line = servesLine(name);
     assert.ok(line && line.startsWith('also serves'), `${name}: no serves line`);

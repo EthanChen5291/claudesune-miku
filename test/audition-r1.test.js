@@ -1,5 +1,5 @@
-// Regression tests for Ethan's audition round 1 (2026-08-19):
-//   - shape-preserving contour realization (D26) — no more cycling smear
+// Regression tests for the first audition's findings (2026-08-19):
+//   - shape-preserving contour realization — no more cycling smear
 //   - degree alterations ('b5') with mode clamp + snap exemption
 //   - multi-bar rhythms (bars: N, onsets in bar units)
 //   - main/bounce voices; bindComp() push-comping
@@ -18,7 +18,7 @@ const P = (a) => a.map(parseDegree);
 const R6 = { onsets: ['0', '1/8', '1/4', '1/2', '5/8', '3/4'], accents: [0.6, 0.5, 0.6, 0.5, 0.6, 0.5], name: 'r6' };
 const R8 = { onsets: ['0', '1/8', '1/4', '3/8', '1/2', '5/8', '3/4', '7/8'], accents: [0.6, 0.5, 0.6, 0.5, 0.6, 0.5, 0.6, 0.5], name: 'r8' };
 
-test('D26 realization: exact / phrase / tiled / unfold / resampled', () => {
+test('contour realization: exact / phrase / tiled / unfold / resampled', () => {
   assert.equal(realizeContour(P([0, 1, 2]), 3).mode, 'exact');
   const ph = realizeContour(P([0, 1, 2, 3, 4, 5]), 3);
   assert.equal(ph.mode, 'phrase');
@@ -29,11 +29,11 @@ test('D26 realization: exact / phrase / tiled / unfold / resampled', () => {
   // a contour at least twice the onsets unfolds as a slow line (neon-undertow's
   // C-section lead: 7 degrees over sparse_pedal's 2 onsets)
   assert.equal(realizeContour(P(CONTOURS.arch_classic.degrees), 2).mode, 'unfold');
-  // near-miss lengths resample instead of smearing (the audition r1 complaint)
+  // near-miss lengths resample instead of smearing (the original smear complaint)
   assert.equal(realizeContour(P(CONTOURS.arch_classic.degrees), 6).mode, 'resampled');
 });
 
-test('D26 resample keeps first/last/extrema — the arch keeps its peak', () => {
+test('contour resample keeps first/last/extrema — the arch keeps its peak', () => {
   const six = resampleShape(P(CONTOURS.arch_classic.degrees), 6).map((o) => o.d);
   assert.equal(six[0], 0);
   assert.equal(six[six.length - 1], 0);
@@ -69,7 +69,7 @@ test('alterations survive transforms and parse round-trips', () => {
   assert.equal(degreeToMidi('b5', 60, key.intervals), base - 1);
 });
 
-test('audition r1 contour fixes: dorian_lift peaks on the raised 6th', () => {
+test('first-audition contour fixes: dorian_lift peaks on the raised 6th', () => {
   const res = bind(R8, CONTOURS.dorian_lift, { harmony: ['Cm7'], barsPerChord: 1, key: 'C:dorian' }, '4/4', { octave: 5 });
   const midis = res.boundMeta.notes.map((n) => n.midi);
   const peak = res.boundMeta.notes[midis.indexOf(Math.max(...midis))];
@@ -123,7 +123,7 @@ test('bindComp output evaluates headlessly and both voices sound', async () => {
   assert.ok(haps.haps.length >= 10, `expected stabs + bounces, got ${haps.haps.length}`);
 });
 
-test('audition r1 voicing verdicts: drop2 bass note fixed, quartal_9/power_sus killed', () => {
+test('first-audition voicing verdicts: drop2 bass note fixed, quartal_9/power_sus killed', () => {
   assert.equal(VOICINGS.quartal_9, undefined);
   assert.equal(VOICINGS.power_sus, undefined);
   for (const [q, off] of Object.entries(VOICINGS.drop2.shapes)) {
@@ -136,7 +136,7 @@ test('audition r1 voicing verdicts: drop2 bass note fixed, quartal_9/power_sus k
   }
 });
 
-test('audition r1 role verdicts: flagged rhythms demoted, retrieval honors role', () => {
+test('first-audition role verdicts: flagged rhythms demoted, retrieval honors role', () => {
   for (const name of ['anticipation_bass', 'push_pull_16s', 'gallop_arp', 'backbeat_ghost']) {
     assert.equal(RHYTHMS[name].role, 'percussion', name);
   }

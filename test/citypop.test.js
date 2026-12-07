@@ -1,9 +1,9 @@
-// r27 — the hand-authored city-pop / K-pop pack.
+// The hand-authored city-pop / K-pop pack.
 //
-// His ask: "let's trying hardcoding a lot of chord progressions, tagging them
+// Requested: "let's trying hardcoding a lot of chord progressions, tagging them
 // with emtadata of when to apply, and then applying them in songs".
-// His constraint, the same round: "note that engine changes as a result of this
-// should not affect the niche genres".
+// Constraint: "note that engine changes as a result of this should not affect
+// the niche genres".
 //
 // These tests pin the constraint first, because it is the one that silently
 // breaks: a new entry that names 'desert' in its tags would leak the idiom into
@@ -17,7 +17,7 @@ import {
 import { ALL_PROGRESSIONS, parseDegrees } from '../src/lib/progressions.js';
 import { exemplarPool } from '../src/lib/harmony-vary.js';
 
-test('r27: the pack cannot reach a niche lane — his ruling, pinned', () => {
+test('the pack cannot reach a niche lane — the constraint, pinned', () => {
   // (a) no entry may TAG a niche lane
   for (const [name, e] of Object.entries(PROGRESSIONS_CITYPOP)) {
     for (const env of e.appliesWhen.environments) {
@@ -37,7 +37,7 @@ test('r27: the pack cannot reach a niche lane — his ruling, pinned', () => {
   for (const l of CASUAL_LANES) assert.ok(!NICHE_LANES.has(l), `${l} is in both sets`);
 });
 
-test('r27: the pack stays OUT of ALL_PROGRESSIONS and out of every retrieval pool', () => {
+test('the pack stays OUT of ALL_PROGRESSIONS and out of every retrieval pool', () => {
   for (const name of Object.keys(PROGRESSIONS_CITYPOP)) {
     assert.equal(ALL_PROGRESSIONS[name], undefined, `${name} leaked into ALL_PROGRESSIONS`);
   }
@@ -48,9 +48,9 @@ test('r27: the pack stays OUT of ALL_PROGRESSIONS and out of every retrieval poo
   }
 });
 
-test('r27: every entry is honest, parses, and carries usable metadata', () => {
+test('every entry is honest, parses, and carries usable metadata', () => {
   const entries = Object.entries(PROGRESSIONS_CITYPOP);
-  assert.ok(entries.length >= 12, `only ${entries.length} progressions — he asked for "a lot"`);
+  assert.ok(entries.length >= 12, `only ${entries.length} progressions — the request was for "a lot"`);
   for (const [name, e] of entries) {
     assert.equal(e.pack, 'citypop', `${name}: pack`);
     assert.equal(e.provenance, 'hand-authored', `${name}: provenance`);
@@ -73,8 +73,8 @@ test('r27: every entry is honest, parses, and carries usable metadata', () => {
   }
 });
 
-test('r27: the idiom is SEVENTHS, not triads — the thing that makes it the idiom', () => {
-  // His standing note (D88): plain triad runs read "generic". Measured on the
+test('the idiom is SEVENTHS, not triads — the thing that makes it the idiom', () => {
+  // Standing listening note: plain triad runs read "generic". Measured on the
   // reels, the triad is essentially absent from this vocabulary. If a future
   // edit strips the qualities off these degrees the pack stops being city-pop.
   let coloured = 0, total = 0;
@@ -89,7 +89,7 @@ test('r27: the idiom is SEVENTHS, not triads — the thing that makes it the idi
     `only ${(100 * coloured / total).toFixed(0)}% of chords carry a quality — the pack has gone triadic`);
 });
 
-test('r27: chordUnits are on the measured grid and the pack is majority-uneven overall', () => {
+test('chordUnits are on the measured grid and the pack is majority-uneven overall', () => {
   const GRID = new Set([0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4]);
   let uneven = 0, total = 0;
   for (const [name, e] of Object.entries(PROGRESSIONS_CITYPOP)) {
@@ -109,7 +109,7 @@ test('r27: chordUnits are on the measured grid and the pack is majority-uneven o
   assert.ok(unevenEntries >= 6, `only ${unevenEntries} entries carry an uneven length shape`);
 });
 
-test('r27: citypopFor actually selects, and is deterministic', () => {
+test('citypopFor actually selects, and is deterministic', () => {
   // a lobby prompt gets the lobby entries
   const lobby = citypopFor({ emotion: 'calm', environment: 'menu', bpm: 85, energy: 'low' });
   assert.ok(lobby.length >= 2, 'no progression for a calm menu at 85bpm');
@@ -132,7 +132,7 @@ test('r27: citypopFor actually selects, and is deterministic', () => {
   assert.deepEqual([...a].sort(), [...new Set(a)].sort(), 'duplicate entries returned');
 });
 
-test('r27: the tag vocabulary is reachable — no entry is dead', () => {
+test('the tag vocabulary is reachable — no entry is dead', () => {
   // An entry whose tags no prompt can satisfy is knowledge nobody will ever hear.
   const seen = new Set();
   for (const [name, e] of Object.entries(PROGRESSIONS_CITYPOP)) {

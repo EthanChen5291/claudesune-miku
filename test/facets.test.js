@@ -1,4 +1,4 @@
-// D53: taste recorded per FACET rather than per card.
+// Taste recorded per FACET rather than per card.
 //
 // The contract these defend is that the ear informs the counted model without
 // replacing it, and that a verdict on one facet never leaks into another. Both
@@ -26,10 +26,10 @@ import { parseDegrees, ALL_PROGRESSIONS } from '../src/lib/progressions.js';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const sums = (m) => [...m.values()].reduce((a, b) => a + b, 0);
 
-test('D53: hand-written seeds survive an import that never mentions them', () => {
-  // The failure this guards: an export from a session where Ethan only worked
-  // the pairs tab carries empty texture and cadence bags. A replace would wipe
-  // everything he had said before, including the notes that started all this.
+test('hand-written seeds survive an import that never mentions them', () => {
+  // The failure this guards: an export from a session that only worked the
+  // pairs tab carries empty texture and cadence bags. A replace would wipe
+  // every earlier verdict, including the hand-written seed notes.
   for (const [key, seed] of Object.entries(FACET_SEEDS.pairs)) {
     assert.ok(FACET_VERDICTS.pairs[key], `seeded pair ${key} did not survive into the generated file`);
     assert.equal(FACET_VERDICTS.pairs[key].verdict, seed.verdict);
@@ -40,9 +40,9 @@ test('D53: hand-written seeds survive an import that never mentions them', () =>
   assert.ok(FACET_KINDS.includes('pair') && FACET_KINDS.includes('wrap'));
 });
 
-test('D53: a liked transition moves the INNER table and not the WRAP table', () => {
+test('a liked transition moves the INNER table and not the WRAP table', () => {
   // THE BUG THIS EXISTS FOR. The minor wrap row out of the tonic holds 57
-  // observations against the inner row's 287, so folding Ethan's two Cm->Bm
+  // observations against the inner row's 287, so folding the two Cm->Bm
   // votes into both tables took P(0->11) as a CADENCE from 0.07% to 19.8% —
   // second-likeliest ending in the family, off a side note about a transition.
   const on = { family: 'minor', home: 0 };
@@ -55,7 +55,7 @@ test('D53: a liked transition moves the INNER table and not the WRAP table', () 
     'a pair verdict leaked into the cadence table');
 });
 
-test('D53: `ear: false` reproduces the pre-D53 model exactly', () => {
+test('`ear: false` reproduces the corpus-only model exactly', () => {
   // Without this the overlay is unfalsifiable: there would be no way to ask what
   // the corpus alone thinks, and no A/B to run on the page.
   for (const family of ['major', 'minor', 'modal']) {
@@ -80,7 +80,7 @@ test('D53: `ear: false` reproduces the pre-D53 model exactly', () => {
   }
 });
 
-test('D53: a dislike damps a move but never vetoes it', () => {
+test('a dislike damps a move but never vetoes it', () => {
   // A veto is a different mechanism with different failure modes — it makes a
   // move unreachable forever on one click. Backoff guarantees a floor; the fold
   // must not be able to punch through it.
@@ -97,7 +97,7 @@ test('D53: a dislike damps a move but never vetoes it', () => {
   assert.equal(out[6], undefined, 'the fold invented a destination out of a dislike');
 });
 
-test('D53: a good vote is worth exactly EAR_COUNT observations', () => {
+test('a good vote is worth exactly EAR_COUNT observations', () => {
   const row = { 0: 100, 5: 50 };
   const out = foldVotes(row, new Map([[7, { good: 1, bad: 0 }]]), DEGREES);
   assert.equal(out[7], EAR_COUNT);
@@ -107,8 +107,8 @@ test('D53: a good vote is worth exactly EAR_COUNT observations', () => {
   assert.equal(foldVotes(row, new Map(), DEGREES), row);
 });
 
-test('D53: a verdict in one family never moves another', () => {
-  // Pair votes on record: minor|0>11, and (D73) major|2>5 — "I especially
+test('a verdict in one family never moves another', () => {
+  // Pair votes on record: minor|0>11, and major|2>5 — "I especially
   // like the F^7 from D". Modal carries only a chord vote, which cannot
   // move root motion. So: modal never moves, and major moves ONLY out of
   // degree 2, the row its own vote sits on (folding renormalizes that row,
@@ -126,10 +126,10 @@ test('D53: a verdict in one family never moves another', () => {
   // and the voted row moves TOWARD the named target, not just somewhere
   const on2 = rootProbs('inner', 2, { family: 'major' });
   const off2 = rootProbs('inner', 2, { family: 'major', ear: false });
-  assert.ok(on2.get(5) > off2.get(5), 'the D73 major|2>5 vote should lift 2->5');
+  assert.ok(on2.get(5) > off2.get(5), 'the major|2>5 vote should lift 2->5');
 });
 
-test('D53: pairVotes and chordVotes read only the bag they are asked for', () => {
+test('pairVotes and chordVotes read only the bag they are asked for', () => {
   // The two bags are keyed the same way but hold different claims, so a lookup
   // must see only its own. `minor|0>11` is an inner transition; `minor|7>0` is a
   // cadence. Asking the wrap table about degree 0 must not surface the pair.
@@ -144,10 +144,10 @@ test('D53: pairVotes and chordVotes read only the bag they are asked for', () =>
   assert.equal(chordVotes(11, 'major').size, 0);
 });
 
-test('D53: a degree the ear vouched for is always reachable by an operator', () => {
+test('a degree the ear vouched for is always reachable by an operator', () => {
   // degreeAttested() is the one hard gate every operator passes through, so a
-  // chord Ethan has approved must never fail it — that would be the model
-  // telling him he did not hear what he heard.
+  // chord approved by ear must never fail it — that would be the model
+  // overruling a listening verdict on a chord that was actually heard.
   //
   // NOTE ON WHAT THIS CURRENTLY PROVES. Every degree is attested in every family
   // in the present corpus (the thinnest, degree 6 in major, still has 6
@@ -169,7 +169,7 @@ test('D53: a degree the ear vouched for is always reachable by an operator', () 
   assert.equal(degreeAttested(11, { family: 'minor', home: 0, ear: false }), true);
 });
 
-test('D53: earStats counts both record shapes and never hides how thin it is', () => {
+test('earStats counts both record shapes and never hides how thin it is', () => {
   const s = earStats();
   assert.ok(s.pairs.good >= 1);
   assert.equal(typeof s.textures.good, 'number', 'the aggregate {good,bad} shape must be countable');
@@ -179,7 +179,7 @@ test('D53: earStats counts both record shapes and never hides how thin it is', (
   for (const t of textureRanking()) assert.ok(t.share > 0 && t.share < 1, 'Laplace floor missing: one vote read as certainty');
 });
 
-test('D53: cadential_sus puts the suspension only where something resolves it', () => {
+test('cadential_sus puts the suspension only where something resolves it', () => {
   // `suspend` treats every slot as equally suspendable, which is how a sus ends
   // up floating mid-loop doing nothing. A suspension is a delayed arrival, so
   // every site must be immediately followed by the triad on the same root.
@@ -205,7 +205,7 @@ test('D53: cadential_sus puts the suspension only where something resolves it', 
   assert.equal(OPS.cadential_sus.sites(parseDegrees('0:m 7'), { family: 'minor', home: 0 }).length, 0);
 });
 
-test('D53: no operator leaves a suspension unresolved, however they compose', () => {
+test('no operator leaves a suspension unresolved, however they compose', () => {
   // cadential_sus put a sus at the wrap resolving into the tonic, and a plain
   // suspend then suspended the tonic: `Csus | Csus` across the seam, both sites
   // individually legal, the pair resolving nothing. The guard has to live in

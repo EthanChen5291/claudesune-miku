@@ -1,27 +1,27 @@
-// r33 verification catalog — candidate rows for Ethan to label, one by one.
+// Verification catalog: candidate rows to be labeled, one by one.
 //
-// HIS ASK, verbatim: "first take everything you like whether it's a combo of
-// instruments or a specific instrument, whether it's just that instrument sound
-// or a set of notes or a rhythm or a combination, and ask me to verify them one
-// by one so i can label what they contribute and which ones sound good together."
+// Purpose: collect every promising sound (an instrument combo or a single
+// instrument, a timbre, a set of notes, a rhythm, or a combination) and verify
+// each one individually, labeling what it contributes and which candidates
+// sound good together.
 //
 // Every row is one candidate mined from the reels / vgmusic / Undertale /
-// Unison / his own labeled files (685floyd Cottonwood + Miraleste) / the
+// Unison / the owner's labeled files (685floyd Cottonwood + Miraleste) / the
 // research back-catalog. NOTHING here is in any retrieval pool: a candidate
-// only becomes engine material when HIS label comes back and it is authored
-// into the proper library by hand (D95 — promotion is manual, per row).
+// only becomes engine material once its label comes back and it is authored
+// into the proper library by hand (promotion is manual, per row).
 //
 // Rows are addressed BY NAME, never iterated or length-indexed in engine code
 // (the techniques.js rule): adding a row can never re-roll a song. The ONLY
 // consumer is scripts/audition-catalog.mjs, which builds audition/catalog.html.
 //
 // Row shape:
-//   id             stable slug (cand_<source>_<slug>) — his labels key on it forever
+//   id             stable slug (cand_<source>_<slug>) — labels key on it forever
 //   type           harmony | rhythm | accomp_pattern | melody_pattern
 //                  | instrument_for_vibe | instrument_combo | device
 //   source         exact provenance (file path / reel + seconds / library row)
-//   why            what I hear in it — shown to him verbatim
-//   his_prior_words  his own words if he has already named the thing ('' if none)
+//   why            the curator's description — shown verbatim on the card
+//   his_prior_words  the listener's earlier words if the thing was already named ('' if none)
 //   vibes          lanes it plausibly serves, e.g. ['happy/menu']
 //   render         { kind, spec } — see audition-catalog.mjs renderCandidate()
 //   key_tonic      (optional) the tonic the RENDER sounds in — reel renders
@@ -35,26 +35,24 @@
 //   key_mode       (optional) 'major' | 'minor' — the mode of the render
 //                  (dorian counts as minor). Drives the page's mode-aware
 //                  pair transposition: a cross-mode partner maps to the
-//                  card's RELATIVE key so its colors land diatonic (his
-//                  batch-1 "wrong key / would work if aligned" notes, D125).
-//   addon_gain     (optional) HIS measured loudness reading for this
+//                  card's RELATIVE key so its colors land diatonic (fixes
+//                  "wrong key / would work if aligned" listening notes).
+//   addon_gain     (optional) measured loudness reading for this
 //                  candidate in the ADD-ON role ("way too loud" -> <1,
 //                  "cant hear" -> >1); the page multiplies it into the
 //                  0.85 partner base. Solo playback is unaffected.
 //   batch          (optional) mining batch, default 1. Later batches strictly
-//                  APPEND to the audition queue so his saved position and the
-//                  card numbering he has already seen never shift mid-labeling.
-//   pairs_with     candidate ids that plausibly stack with it (my guess — he verifies)
-//   confidence     high | medium | low (my ranking, drives queue order)
+//                  APPEND to the audition queue so the saved position and the
+//                  card numbering already seen never shift mid-labeling.
+//   pairs_with     candidate ids that plausibly stack with it (a guess, verified by listening)
+//   confidence     high | medium | low (curator's ranking, drives queue order)
 //
-// This file is REPLACED by the curated r33 mining output; the entries below are
-// build-harness seeds so the generator can be developed and tested before the
-// curated list lands.
+// This file holds the curated mining output.
 
 export const CATALOG_META = {
   round: 'r33',
   ask: 'label what each contributes; mark which sound good together',
-  curatorNotes: "CURATED: 62 of 92 (21 harmony / 14 accomp / 8 rhythm / 6 melody / 7 combo / 6 device; no miner produced instrument_for_vibe rows). Ordering = rank: his_prior_words candidates first (strongest keeps and reels, then his_labeled Cottonwood/manual files, then vgmusic/misc with his words), then high-confidence no-words, then mediums that earn a slot via A/B value or a unique mechanism.\n\nVALIDATION FIXES APPLIED: (1) Dialect — every degrees spec audited token-by-token; no maj7/7b9/m11/^9 present in any kept spec (un_emo_planed_maj7 had already been down-rendered from source maj9 to ^7 by its miner; noted in its source). (2) Tidal-style sharp names (as3/fs4/cs4/ds3/gs4) normalized to a#3/f#4/c#4/d#3/g#4 form in 9 his_labeled specs (shenightfall_harpsi, dungeoncave, airpirate_lattice, airvoyage_pendulum, airvoyage_melody, morning_hexarp, rush_layering) — the project reads pitch strings like \"eb4\"/\"f#3\". (3) Sound fields carrying parentheticals (\"gm_synth_bass_1 (timpani in source)\") reduced to bare sound names, commentary moved to a note key. (4) Two rhythm_onsets specs (shenightfall_drums, desert_groove) flattened from array-of-arrays to the parallel onsets/sounds shape the schema and every other rhythm card use. (5) cand_cw_evening_royalroad pairs_with pointed at nonexistent cand_cw_rush_horn_drift — corrected to cand_cw_rush_layering. (6) All pairs_with referencing dropped ids pruned or re-pointed to kept candidates. (7) Bar-slot sums verified on every note_mini/stack_mini (all bars total correctly); moonsetter_pushcomp's bare 7 token annotated as safe only over 7th-carrying chords (bare-7 trap). No true cross-miner duplicates existed — the closest pairs are component-vs-stack (lp_r5_offbeat_pizz / lp_r1_onoff_pad inside combo_pizz_onoff_bright), kept deliberately at both granularities to identify which layer his words meant.\n\nDROPPED (30, with reasons):\n- cand_dp_afrobeat_offbeat_kit, cand_hb_iremember_mediants, cand_un_famous_pushed_cadence — low confidence; the chordBeats-push device is already demonstrated by kept reel harmonies (rl_r2 tresillo, rl_r3 barline-crossing).\n- cand_vg_ff4_aeolian_rise — bVI-bVII-i is the least-new epic-minor shape; metalwarriors + eggreverie cover the lane with more information.\n- cand_vg_cv4_secret_shimmer, cand_hs_moonsetter_wash — half-bar/whole-bar two-chord oscillation duplicated by kept hs_rda_halfbar_shuttle (higher coverage) and the pushcomp figure renders over any m7 loop.\n- cand_vg_dxstage1_tresillo_dominant — tresillo harmonic rhythm and dominant-first lean both represented by kept reel harmonies.\n- cand_vg_tetrisplus_map_backdoor, cand_vg_starfox2_select_funk, cand_hb_shelter_iii_pivot — happy-menu major harmony oversupplied (rl_r2, rl_r3, proto, evening_royalroad).\n- cand_vg_princesstomato_calm_steps — calm/shop covered by shop_planing + shop_bounce + reflection_duet.\n- cand_vg_luf1doom_pedal_holdmove — hold+move already carried wired by device_layerstack_rise (R3); also its why contained a stray CJK character.\n- cand_un_dark_ii7_hover, cand_un_dark_phrygian_bii, cand_un_dark_epic_descent — dark-minor harmony trimmed to ivm6_noir/metalwarriors/eggreverie; the phrygian bII overlaps the already-judged desert canon.\n- cand_un_famous_ocean_drive — slow night wash duplicated by cw_shenightfall_prog, which carries his words.\n- cand_un_house_four_floor — no dance lane in the current suite; strongest near-miss, revisit if an energetic/dance lane opens.\n- cand_ut_spider_dance_stack — interlock-two-thin-parts device duplicated by combo_r8_attack_hold (his words attached).\n- cand_ut_snowdin_melody — cozy-snow lane covered by snowy_bell_fall; slot given to r15_jp2_flute_call so the jungle lane isn't empty (vibe balance).\n- cand_r22_magikarp_vamp, cand_r22_afo_alien_planing, cand_r22_allstar_rest_loop — afo's semitone planing folded into musha (kept as device); magikarp/allstar are cap casualties, good next-round seeds.\n- cand_lp_r5_guide_tone_bell — no words, and the guide-tone function overlaps negrocity's chromatic walk; rl_r5_ii_v_chain still carries the reel-5 harmony.\n- cand_mir_winter_fingerpick, cand_mir_hope_cliche — the bracketing/walking asks are answered by negrocity + raining_jazz_walk, both of which carry his verbatim complaint.\n- cand_hb_oxygen_minor_v9, cand_hb_marea_planed_maj7 — research-only provenance, no words, each overlapping a kept candidate's device (im9 wash; maj7 planing).\n- cand_r14_arabian_pedal_slide, cand_r14_tropic_descent — desert/descent A/B luxuries; andalusian carries his desert complaint and desert_groove the percussion half.\n- cand_dp_motown_four_snare — rhythm balanced at 8; the missing-snare question is answered across moods by indie/lofi/trip_hop/steam.\n\nVIBE COVERAGE CHECK: happy-menu/task (heavy, mirrors his reels), calm/shop, calm/night, nostalgic/somber, desert (andalusian + desert_groove), jungle (jp2 flute), dark/space (madd9, layerstack, dungeoncave), dark-epic (magus, metalwarriors, eggreverie), battle (rda, taiko, airwolf), haunted (Threed trio), construction/industrial (r4, steam_engine, musha), adventure (airvoyage pair), festival/holiday (r7 pair). Reminder for the audition page: ids are addressed BY NAME forever (project law); render the his_prior_words block verbatim on each card so he can see what he already said.",
+  curatorNotes: "CURATED: 62 of 92 (21 harmony / 14 accomp / 8 rhythm / 6 melody / 7 combo / 6 device; no miner produced instrument_for_vibe rows). Ordering = rank: his_prior_words candidates first (strongest keeps and reels, then his_labeled Cottonwood/manual files, then vgmusic/misc with listener words), then high-confidence no-words, then mediums that earn a slot via A/B value or a unique mechanism.\n\nVALIDATION FIXES APPLIED: (1) Dialect — every degrees spec audited token-by-token; no maj7/7b9/m11/^9 present in any kept spec (un_emo_planed_maj7 had already been down-rendered from source maj9 to ^7 by its miner; noted in its source). (2) Tidal-style sharp names (as3/fs4/cs4/ds3/gs4) normalized to a#3/f#4/c#4/d#3/g#4 form in 9 his_labeled specs (shenightfall_harpsi, dungeoncave, airpirate_lattice, airvoyage_pendulum, airvoyage_melody, morning_hexarp, rush_layering) — the project reads pitch strings like \"eb4\"/\"f#3\". (3) Sound fields carrying parentheticals (\"gm_synth_bass_1 (timpani in source)\") reduced to bare sound names, commentary moved to a note key. (4) Two rhythm_onsets specs (shenightfall_drums, desert_groove) flattened from array-of-arrays to the parallel onsets/sounds shape the schema and every other rhythm card use. (5) cand_cw_evening_royalroad pairs_with pointed at nonexistent cand_cw_rush_horn_drift — corrected to cand_cw_rush_layering. (6) All pairs_with referencing dropped ids pruned or re-pointed to kept candidates. (7) Bar-slot sums verified on every note_mini/stack_mini (all bars total correctly); moonsetter_pushcomp's bare 7 token annotated as safe only over 7th-carrying chords (bare-7 trap). No true cross-miner duplicates existed — the closest pairs are component-vs-stack (lp_r5_offbeat_pizz / lp_r1_onoff_pad inside combo_pizz_onoff_bright), kept deliberately at both granularities to identify which layer the listening notes meant.\n\nDROPPED (30, with reasons):\n- cand_dp_afrobeat_offbeat_kit, cand_hb_iremember_mediants, cand_un_famous_pushed_cadence — low confidence; the chordBeats-push device is already demonstrated by kept reel harmonies (rl_r2 tresillo, rl_r3 barline-crossing).\n- cand_vg_ff4_aeolian_rise — bVI-bVII-i is the least-new epic-minor shape; metalwarriors + eggreverie cover the lane with more information.\n- cand_vg_cv4_secret_shimmer, cand_hs_moonsetter_wash — half-bar/whole-bar two-chord oscillation duplicated by kept hs_rda_halfbar_shuttle (higher coverage) and the pushcomp figure renders over any m7 loop.\n- cand_vg_dxstage1_tresillo_dominant — tresillo harmonic rhythm and dominant-first lean both represented by kept reel harmonies.\n- cand_vg_tetrisplus_map_backdoor, cand_vg_starfox2_select_funk, cand_hb_shelter_iii_pivot — happy-menu major harmony oversupplied (rl_r2, rl_r3, proto, evening_royalroad).\n- cand_vg_princesstomato_calm_steps — calm/shop covered by shop_planing + shop_bounce + reflection_duet.\n- cand_vg_luf1doom_pedal_holdmove — hold+move already carried wired by device_layerstack_rise (R3); also its why contained a stray CJK character.\n- cand_un_dark_ii7_hover, cand_un_dark_phrygian_bii, cand_un_dark_epic_descent — dark-minor harmony trimmed to ivm6_noir/metalwarriors/eggreverie; the phrygian bII overlaps the already-judged desert canon.\n- cand_un_famous_ocean_drive — slow night wash duplicated by cw_shenightfall_prog, which carries listener words.\n- cand_un_house_four_floor — no dance lane in the current suite; strongest near-miss, revisit if an energetic/dance lane opens.\n- cand_ut_spider_dance_stack — interlock-two-thin-parts device duplicated by combo_r8_attack_hold (listener words attached).\n- cand_ut_snowdin_melody — cozy-snow lane covered by snowy_bell_fall; slot given to r15_jp2_flute_call so the jungle lane isn't empty (vibe balance).\n- cand_r22_magikarp_vamp, cand_r22_afo_alien_planing, cand_r22_allstar_rest_loop — afo's semitone planing folded into musha (kept as device); magikarp/allstar are cap casualties, good next-round seeds.\n- cand_lp_r5_guide_tone_bell — no words, and the guide-tone function overlaps negrocity's chromatic walk; rl_r5_ii_v_chain still carries the reel-5 harmony.\n- cand_mir_winter_fingerpick, cand_mir_hope_cliche — the bracketing/walking asks are answered by negrocity + raining_jazz_walk, both of which carry the verbatim listener complaint.\n- cand_hb_oxygen_minor_v9, cand_hb_marea_planed_maj7 — research-only provenance, no words, each overlapping a kept candidate's device (im9 wash; maj7 planing).\n- cand_r14_arabian_pedal_slide, cand_r14_tropic_descent — desert/descent A/B luxuries; andalusian carries the listener's desert complaint and desert_groove the percussion half.\n- cand_dp_motown_four_snare — rhythm balanced at 8; the missing-snare question is answered across moods by indie/lofi/trip_hop/steam.\n\nVIBE COVERAGE CHECK: happy-menu/task (heavy, mirrors the reference reels), calm/shop, calm/night, nostalgic/somber, desert (andalusian + desert_groove), jungle (jp2 flute), dark/space (madd9, layerstack, dungeoncave), dark-epic (magus, metalwarriors, eggreverie), battle (rda, taiko, airwolf), haunted (Threed trio), construction/industrial (r4, steam_engine, musha), adventure (airvoyage pair), festival/holiday (r7 pair). Reminder for the audition page: ids are addressed BY NAME forever (project law); render the his_prior_words block verbatim on each card so the listener can see what was already said.",
 };
 
 export const CATALOG_CANDIDATES = {
@@ -63,8 +61,8 @@ export const CATALOG_CANDIDATES = {
     "key_mode": "minor",
     "key_tonic": "D",
     "type": "device",
-    "source": "rl_device_rise_down on audition/reels.html — opts synthRise + frozenSlot (r22 R2) + coprimeCell (R6) + holdMove (R3) + reregister (R1) + doublePeriod (R5) + finalBarBreak, wired from research/reel-layers-r22.md; parts extracted verbatim from the judged mix",
-    "why": "His strongest keep of the round: the full r22 layering rulebook running at once. The render carries the three most distinctive parts as actually bound: a FROZEN offbeat E pedal on strings that re-colors as Dm9->Em7b5->F^7->Gm7->A7 move under it (R2: freeze the body); a 3-eighth bass cell re-phasing against the 4/4 bar, realigning every 3 bars (R6: variation with zero note edits); and the rising R-5-b3 epiano motor. His only complaint was mix level (the loud synth was the acc, already fixed via accUnderLead).",
+    "source": "rl_device_rise_down on audition/reels.html — opts synthRise + frozenSlot (R2) + coprimeCell (R6) + holdMove (R3) + reregister (R1) + doublePeriod (R5) + finalBarBreak, wired from research/reel-layers-r22.md; parts extracted verbatim from the judged mix",
+    "why": "The strongest keep among the reels: the full layering rulebook running at once. The render carries the three most distinctive parts as actually bound: a FROZEN offbeat E pedal on strings that re-colors as Dm9->Em7b5->F^7->Gm7->A7 move under it (R2: freeze the body); a 3-eighth bass cell re-phasing against the 4/4 bar, realigning every 3 bars (R6: variation with zero note edits); and the rising R-5-b3 epiano motor. The only listening complaint was mix level (the loud synth was the acc, already fixed via accUnderLead).",
     "his_prior_words": "love this vibe, main synth is too loud though,. otherwise love the layering and it fits the vibe (rl_device_rise_down)",
     "vibes": [
       "mysterious/space",
@@ -87,7 +85,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "E",
     "type": "instrument_combo",
     "source": "rl_cross_casual_bright's judged stack: lp_r2_barline_bass (contrabass) + lp_r5_offbeat_pluck (pizzicato) + lp_r1_addnine_stack as acc (warm pad), over rp_r2_e_major — comboScore 92/100, 0% mean onset overlap",
-    "why": "The cross he praised as a vibe/genre: three layers from three different reels with ZERO shared onsets — bass only at barlines (pickup+downbeat), pad only on chord-bar downbeats (then a whole bar off), pizz only on offbeats. A complete texture where no two layers ever strike together. His one complaint was the engine's glockenspiel, not any reel layer.",
+    "why": "The cross praised in listening as a vibe/genre: three layers from three different reels with ZERO shared onsets — bass only at barlines (pickup+downbeat), pad only on chord-bar downbeats (then a whole bar off), pizz only on offbeats. A complete texture where no two layers ever strike together. The one listening complaint was the engine's glockenspiel, not any reel layer.",
     "his_prior_words": "I like this vibe! I like the pizzicato strings and the on and off synth for this vibe/genre. Glock way too loud... (rl_cross_casual_bright)",
     "vibes": [
       "happy/menu",
@@ -111,7 +109,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "E",
     "type": "accomp_pattern",
     "source": "src/lib/layer-patterns.js LAYER_PATTERNS.lp_r5_offbeat_pluck (reel 5, isaac.horner, 171.3-223.6s) — cast on rl_cross_casual_bright and rl_casual_task_r3/r5",
-    "why": "Purely offbeat FROZEN pedal on pizzicato strings: every onset on an 'and' (1/8, 3/8, 5/8), nothing on any downbeat, nothing on beat 4, one pitch that re-colors as the harmony moves. He named the pizzicato twice in one export. The frozen pedal + pure offbeat is the whole layer — trivially portable to any bright vibe.",
+    "why": "Purely offbeat FROZEN pedal on pizzicato strings: every onset on an 'and' (1/8, 3/8, 5/8), nothing on any downbeat, nothing on beat 4, one pitch that re-colors as the harmony moves. The pizzicato was named twice in one listening export. The frozen pedal + pure offbeat is the whole layer — trivially portable to any bright vibe.",
     "his_prior_words": "I like this vibe! I like the pizzicato strings and the on and off synth for this vibe/genre (rl_cross_casual_bright); I like the pizzicato strings (rl_cross_casual_task_active)",
     "vibes": [
       "happy/menu",
@@ -135,7 +133,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "E",
     "type": "accomp_pattern",
     "source": "rl_cross_casual_bright's acc slot: lp_r1_addnine_stack (reel 1, redbowmusic, 0-7.7s) as bound on the judged page — gm_pad_warm chord for a bar, silence for a bar",
-    "why": "Best identification of his 'on and off synth': the warm pad sounding a chord for one full bar then cutting for one — a harmony layer defined by its SILENCE, a breathing gate rather than a sustain. Needs his confirmation that this is the layer he meant (it is the only on/off-shaped synth on that card).",
+    "why": "Best identification of the noted 'on and off synth': the warm pad sounding a chord for one full bar then cutting for one — a harmony layer defined by its SILENCE, a breathing gate rather than a sustain. Needs confirmation that this is the layer the note meant (it is the only on/off-shaped synth on that card).",
     "his_prior_words": "I like the pizzicato strings and the on and off synth for this vibe/genre (rl_cross_casual_bright)",
     "vibes": [
       "happy/menu",
@@ -157,7 +155,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_rl_r2_e_major_happy",
     "type": "harmony",
     "source": "src/lib/layer-patterns.js REEL_PROGRESSIONS.rp_r2_e_major (reel 2, isaac.horner, 33.6-89.4s)",
-    "why": "The 'LEARN HOW THIS SOUNDS HAPPY' reel's measured answer: every chord carries color (m9/^7/6 — never a plain triad), and the only chromatic chord (Go7) lasts ONE beat and always resolves by semitone — chromaticism as motion, never parked. Harmonic rhythm is 3+5 eighths in bar 1 and a 3+3+2 tresillo in bar 2, and the tonic arrives on the and-of-2, never a downbeat. The engine's own 'color is the norm' taste law arriving from his source.",
+    "why": "The 'LEARN HOW THIS SOUNDS HAPPY' reel's measured answer: every chord carries color (m9/^7/6 — never a plain triad), and the only chromatic chord (Go7) lasts ONE beat and always resolves by semitone — chromaticism as motion, never parked. Harmonic rhythm is 3+5 eighths in bar 1 and a 3+3+2 tresillo in bar 2, and the tonic arrives on the and-of-2, never a downbeat. The engine's own 'color is the norm' taste law arriving from the reference source.",
     "his_prior_words": "casual day / menu / happy vibes (LEARN HOW THIS SOUNDS HAPPY) / bright activity",
     "vibes": [
       "happy/menu",
@@ -182,7 +180,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "F",
     "type": "instrument_combo",
     "source": "rl_cross_casual_task's judged stack: lp_r3_bounce_808 (dotted-quarter root chain) + lp_r1_cluster_arp (sawtooth) + a reel-6 rolled-piano acc, over rp_r3_circle_of_fifths — comboScore 97/100, 8% overlap",
-    "why": "The highest-scoring cross on the page and his ear agreed with its core: the tresillo-phased 808 roots (a chain of dotted quarters re-phasing against the beat, R6's coprime-cell device carried by the BASS) under the reel-1 cluster arp. His 'it should be more layers' is an explicit instruction to GROW this stack — the best seed combo in the catalog.",
+    "why": "The highest-scoring cross on the page and listening agreed with its core: the tresillo-phased 808 roots (a chain of dotted quarters re-phasing against the beat, R6's coprime-cell device carried by the BASS) under the reel-1 cluster arp. The listening note 'it should be more layers' is an explicit instruction to GROW this stack — the best seed combo in the catalog.",
     "his_prior_words": "percussion too loud, the arpeggio synth fits the vibe though (the one that starts in the beginning) but its last variation before it repeats sounds off key, and it should be more layers (rl_cross_casual_task)",
     "vibes": [
       "happy/menu",
@@ -207,7 +205,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "A#",
     "type": "accomp_pattern",
     "source": "src/lib/layer-patterns.js LAYER_PATTERNS.lp_r1_cluster_arp on gm_lead_2_sawtooth (reel 1, redbowmusic, 8.8-32.3s) — cast on rl_cross_casual_task, rl_cross_casual_task_active, rl_cross_industrial_mission",
-    "why": "THE arpeggio synth he praised by name. Beats 1, 2, 4 with a deliberate gap on beat 3; the 9 voiced UNDER the b3 so a minor-2nd rub (F/F#) sits inside a consonant stack and two of three voices always ring together. Written for dark_space but his ear ratified it on THREE bright/task crosses — it travels. His one caveat: the re-pitch landing on rp_r3's D7 pass ('its last variation before it repeats sounds off key') — worth an ear-check of the cell over dominant chords.",
+    "why": "THE arpeggio synth praised by name in listening. Beats 1, 2, 4 with a deliberate gap on beat 3; the 9 voiced UNDER the b3 so a minor-2nd rub (F/F#) sits inside a consonant stack and two of three voices always ring together. Written for dark_space but listening ratified it on THREE bright/task crosses — it travels. The one caveat: the re-pitch landing on rp_r3's D7 pass ('its last variation before it repeats sounds off key') — worth an ear-check of the cell over dominant chords.",
     "his_prior_words": "percussion too loud, the arpeggio synth fits the vibe though (the one that starts in the beginning) but its last variation before it repeats sounds off key, and it should be more layers (rl_cross_casual_task)",
     "vibes": [
       "excited/training",
@@ -230,7 +228,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_rl_r3_circle_dotted",
     "type": "harmony",
     "source": "src/lib/layer-patterns.js REEL_PROGRESSIONS.rp_r3_circle_of_fifths (reel 3, isaac.horner, 91.9-135.8s)",
-    "why": "ii9-V6-I^7-vi9-iii7-V/ii circle of fifths at DOTTED-QUARTER harmonic rhythm: changes on 8ths 0,3,6,9,12,14 of a 2-bar cycle, so F^7 ties across the barline. The barline-crossing lilt is the loop's whole character, and it is the primary replicate of his most-repeated vibe label (reels 3, 5, 8 all 'casual task'). He rated this card's ideas directly.",
+    "why": "ii9-V6-I^7-vi9-iii7-V/ii circle of fifths at DOTTED-QUARTER harmonic rhythm: changes on 8ths 0,3,6,9,12,14 of a 2-bar cycle, so F^7 ties across the barline. The barline-crossing lilt is the loop's whole character, and it is the primary replicate of the most-repeated vibe label (reels 3, 5, 8 all 'casual task'). This card's ideas were rated directly.",
     "his_prior_words": "the rhythms and the ideas are good (rl_casual_task_r3) — reel label: Feels like when you're playing Roblox or something and you just get assigned a task in a casual happy game",
     "vibes": [
       "happy/menu",
@@ -254,7 +252,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "F",
     "type": "melody_pattern",
     "source": "src/lib/layer-patterns.js LAYER_PATTERNS.lp_r3_catchy_pluck (reel 3, isaac.horner, 91.9-135.8s) — cast on rl_casual_task_r3",
-    "why": "The layer his 'you just got assigned a task' label lives in: FOUR pitches total, frozen while the circle of fifths turns underneath, so one two-note oscillation reads as a 9th, then a root, then a 5th, then a b3. Every 16th sits immediately before a long note — a grace flick into a held pitch, never jitter. The purest frozen-cell hook in the library.",
+    "why": "The layer the 'you just got assigned a task' label lives in: FOUR pitches total, frozen while the circle of fifths turns underneath, so one two-note oscillation reads as a 9th, then a root, then a 5th, then a b3. Every 16th sits immediately before a long note — a grace flick into a held pitch, never jitter. The purest frozen-cell hook in the library.",
     "his_prior_words": "the rhythms and the ideas are good (rl_casual_task_r3) — reel label: Feels like when you're playing Roblox ... you just get assigned a task in a casual happy game",
     "vibes": [
       "happy/menu",
@@ -275,7 +273,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_rl_r6_pedal_sus",
     "type": "harmony",
     "source": "src/lib/layer-patterns.js REEL_PROGRESSIONS.rp_r6_dm_f_e7 (reel 6, isaac.horner, 225.4-263.2s)",
-    "why": "Two bars of Dm9 pedal, one of F^7, then Esus->E7 resolving at the HALFWAY point of bar 4 — the sus resolution is the vibe mechanism (a V7 makes the loop want to go somewhere: the difference between passive and task-focused). He judged rl_cross_casual_task_active over exactly this harmony and said everything but the piano placement fits.",
+    "why": "Two bars of Dm9 pedal, one of F^7, then Esus->E7 resolving at the HALFWAY point of bar 4 — the sus resolution is the vibe mechanism (a V7 makes the loop want to go somewhere: the difference between passive and task-focused). Listening judged rl_cross_casual_task_active over exactly this harmony and found everything but the piano placement fits.",
     "his_prior_words": "the piano is offbeat. everything else is fine and fits the vibe. (rl_cross_casual_task_active, judged over this progression) — reel label: Sounds like 3. But more mission/task focused like less passive and more like they just got assigned something",
     "vibes": [
       "excited/training",
@@ -299,7 +297,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "A",
     "type": "melody_pattern",
     "source": "src/lib/layer-patterns.js LAYER_PATTERNS.lp_r6_scale_climb_strings (reel 6, isaac.horner, 225.7-262.4s) — cast on rl_casual_task_active_r6",
-    "why": "This row IS his ambient-strings ask, already sitting in the library: an unbroken diatonic string line that SLOWS as it climbs (16ths -> 8ths -> quarters -> a whole note), landing on the dominant and staying — ambiance in 'safe notes' (every pitch a white note) that accumulates over time. Verifying this row answers that note with material he has already heard in context.",
+    "why": "This row IS the ambient-strings request, already sitting in the library: an unbroken diatonic string line that SLOWS as it climbs (16ths -> 8ths -> quarters -> a whole note), landing on the dominant and staying — ambiance in 'safe notes' (every pitch a white note) that accumulates over time. Verifying this row answers that note with material already heard in context.",
     "his_prior_words": "there should be some ambiance added over time (in safe notes) though like ambient strings or something. this should be abstracted to other songs too. (rl_cross_casual_task_active)",
     "vibes": [
       "excited/training",
@@ -321,7 +319,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_rl_r8_dorian_climb",
     "type": "harmony",
     "source": "src/lib/layer-patterns.js REEL_PROGRESSIONS.rp_r8_dorian_chromatic (reel 8, isaac.horner, 306.6-350.2s)",
-    "why": "D dorian with a chromatic bass CLIMB (D -> Eb -> E ... C -> C# -> D) harmonized by passing diminisheds — a chromatic floor under a diatonic top is how the loop moves without changing key, and the dorian inflection keeps a minor tonic reading bright. He judged the faithful card over this exact harmony and liked it. Its ~25% out-of-key rate is the reel's own design, not a defect.",
+    "why": "D dorian with a chromatic bass CLIMB (D -> Eb -> E ... C -> C# -> D) harmonized by passing diminisheds — a chromatic floor under a diatonic top is how the loop moves without changing key, and the dorian inflection keeps a minor tonic reading bright. The faithful card over this exact harmony was judged and liked. Its ~25% out-of-key rate is the reel's own design, not a defect.",
     "his_prior_words": "I like this!. fits the excited vibe (rl_casual_task_r8) — reel label: sounds like 3.",
     "vibes": [
       "excited/training",
@@ -343,7 +341,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "D",
     "type": "device",
     "source": "src/lib/layer-patterns.js LAYER_PATTERNS.lp_r8_syncopated_stabs + lp_r8_interlock_stab (reel 8, isaac.horner, 307.6-333.5s) — both cast on rl_casual_task_r8",
-    "why": "Two SPARSE parts that sum to an almost-continuous 8th pulse neither plays alone: keys attack on 1, 1.5, 2.5, 4 and the stab on the plain beats, each filling exactly the holes the other leaves (with one real rest — beat 2 of bar 2). His 'I like this! fits the excited vibe' was judged over this pair. The general principle — build drive from two thin interlocking parts instead of one busy one — is what deserves his label.",
+    "why": "Two SPARSE parts that sum to an almost-continuous 8th pulse neither plays alone: keys attack on 1, 1.5, 2.5, 4 and the stab on the plain beats, each filling exactly the holes the other leaves (with one real rest — beat 2 of bar 2). The note 'I like this! fits the excited vibe' was judged over this pair. The general principle — build drive from two thin interlocking parts instead of one busy one — is what deserves the label.",
     "his_prior_words": "I like this!. fits the excited vibe (rl_casual_task_r8)",
     "vibes": [
       "excited/training",
@@ -363,7 +361,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_rl_r4_dorian_major_iv",
     "type": "harmony",
     "source": "src/lib/layer-patterns.js REEL_PROGRESSIONS.rp_r4_dorian_major_iv (reel 4, isaac.horner, 137.7-169.1s)",
-    "why": "Seventeen chords over four bars at uneven beat-level spans, with THE finding: the IV is E MAJOR in B minor — a raised 6th (dorian) keeps a minor key from reading sad, the actual mechanism behind his 'sounds happy' question (mode alone does not separate his labels; mode INFLECTION does). Passing dim7s on half-beats supply drive. He confirmed the vibe on the faithful card; his complaints there were support layers, not this harmony.",
+    "why": "Seventeen chords over four bars at uneven beat-level spans, with THE finding: the IV is E MAJOR in B minor — a raised 6th (dorian) keeps a minor key from reading sad, the actual mechanism behind the 'sounds happy' question (mode alone does not separate the labels; mode INFLECTION does). Passing dim7s on half-beats supply drive. The vibe was confirmed on the faithful card; the complaints there were support layers, not this harmony.",
     "his_prior_words": "this does give that excited vibe! (rl_industrial_mission_r4) — reel label: Feels a bit more industrial like construction or a mission or something",
     "vibes": [
       "tense/construction",
@@ -386,7 +384,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "Gb",
     "type": "melody_pattern",
     "source": "src/lib/layer-patterns.js LAYER_PATTERNS.lp_r7_frozen_bell_tune (reel 7, isaac.horner, 265.0-304.8s) — cast on rl_holiday_bright_r7, rl_cross_holiday_bright, rl_cross_dark_space",
-    "why": "The bell he called happy: a FROZEN 3-note tune (3-5-R+, quarters and halves, entering at beat 2.5) held unchanged while chords cycle at one per beat underneath. With harmony that fast a re-pitching melody would have no shape, so it does not — freezing IS the craft. His caveat is a labeling instruction, not a rejection: don't copy-paste it onto every happy song.",
+    "why": "The bell called happy in listening: a FROZEN 3-note tune (3-5-R+, quarters and halves, entering at beat 2.5) held unchanged while chords cycle at one per beat underneath. With harmony that fast a re-pitching melody would have no shape, so it does not — freezing IS the craft. The caveat is a labeling instruction, not a rejection: don't copy-paste it onto every happy song.",
     "his_prior_words": "the bell is happy but shouldn't be applied as a copy to every happy song (rl_cross_holiday_bright)",
     "vibes": [
       "happy/festival",
@@ -406,7 +404,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_rl_r7_beat_rate",
     "type": "harmony",
     "source": "src/lib/layer-patterns.js REEL_PROGRESSIONS.rp_r7_beat_rate_changes (reel 7, isaac.horner, 265-304.8s)",
-    "why": "The fastest harmonic rhythm in the set: I-#i°-ii-V with a chord ON EVERY BEAT and the beat-2 chord alternating (passing #i° on odd bars, vi9 on even) — the four-chords-per-bar turnaround device. The r32 retranscription answered his earlier 'G to G#m rising tension' card (the real chord is a one-beat passing diminished), but that fix has not been re-eared, and his crossed card flagged 'notes right next to each other' in the harmony synth voicing — so the progression needs judging separate from that voicing.",
+    "why": "The fastest harmonic rhythm in the set: I-#i°-ii-V with a chord ON EVERY BEAT and the beat-2 chord alternating (passing #i° on odd bars, vi9 on even) — the four-chords-per-bar turnaround device. A later retranscription answered the earlier 'G to G#m rising tension' card (the real chord is a one-beat passing diminished), but that fix has not been re-eared, and the crossed card flagged 'notes right next to each other' in the harmony synth voicing — so the progression needs judging separate from that voicing.",
     "his_prior_words": "Sounds like happy holiday vibes (reel 7 label); the bell is happy... also the main harmony synth has a bit of dissonance (notes right next to each other) which doesn't fit happy (rl_cross_holiday_bright)",
     "vibes": [
       "happy/festival",
@@ -427,7 +425,7 @@ export const CATALOG_CANDIDATES = {
     "addon_gain": 1.6,
     "type": "rhythm",
     "source": "src/lib/layer-patterns.js LAYER_PATTERNS.lp_r2_string_pluck (reel 2, isaac.horner, 33.6-89.4s)",
-    "why": "Straight staccato 8ths with THE LAST 8TH OF EVERY BAR LEFT EMPTY — seven hits, one hole. The hole is what stops it reading as a machine (a producer arriving at the D102 metronome-test instinct by hand). The simplest transferable rhythm in the whole set: any pluck voice can carry it in any bright lane.",
+    "why": "Straight staccato 8ths with THE LAST 8TH OF EVERY BAR LEFT EMPTY — seven hits, one hole. The hole is what stops it reading as a machine (a producer arriving at the metronome-test instinct by hand). The simplest transferable rhythm in the whole set: any pluck voice can carry it in any bright lane.",
     "his_prior_words": "casual day / menu / happy vibes (LEARN HOW THIS SOUNDS HAPPY) (reel 2 label)",
     "vibes": [
       "happy/menu",
@@ -448,7 +446,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_rl_r5_ii_v_chain",
     "type": "harmony",
     "source": "src/lib/layer-patterns.js REEL_PROGRESSIONS.rp_r5_two_beat_changes (reel 5, isaac.horner, 171.3-223.6s)",
-    "why": "A descending chain of ii-Vs (Bm7-E7 is ii-V of A, Am7-D7 is ii-V of G) looping back deceptively, one chord every 2 beats — a jazz motion device none of the engine's own pools contain. His earlier card already corrected its one defect (the m9 droning the tonic under the bVII is now m7), so the current form is untried by his ear and worth a clean verdict.",
+    "why": "A descending chain of ii-Vs (Bm7-E7 is ii-V of A, Am7-D7 is ii-V of G) looping back deceptively, one chord every 2 beats — a jazz motion device none of the engine's own pools contain. An earlier card already corrected its one defect (the m9 droning the tonic under the bVII is now m7), so the current form is untried by ear and worth a clean verdict.",
     "his_prior_words": "third chord in the progression sounds weird because you added a note which makes it sounds dissonant (his r32-era card that produced the m9 -> m7 fix) — reel label: Sounds like 3. Vibes",
     "vibes": [
       "happy/menu",
@@ -468,7 +466,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_rl_r1_madd9_planed",
     "type": "harmony",
     "source": "src/lib/layer-patterns.js REEL_PROGRESSIONS.rp_r1_iv_i_add9 (reel 1, redbowmusic, 8.8-32.3s)",
-    "why": "Two madd9 chords (R-9-b3-5, NO seventh) of two bars each, chord 2 a literal -5 transposition of chord 1, with the 9 voiced UNDER the b3 so a minor-2nd cluster sits at the top of an otherwise consonant stack — the reel's title device ('the most overpowered chord in all dark music'), the same friction-between-consonances principle as D93's fifth pincer from an independent source. Verified acoustically by FFT. Dark lane only.",
+    "why": "Two madd9 chords (R-9-b3-5, NO seventh) of two bars each, chord 2 a literal -5 transposition of chord 1, with the 9 voiced UNDER the b3 so a minor-2nd cluster sits at the top of an otherwise consonant stack — the reel's title device ('the most overpowered chord in all dark music'), the same friction-between-consonances principle as the dark lanes' fifth pincer from an independent source. Verified acoustically by FFT. Dark lane only.",
     "his_prior_words": "Dark and space ish ... this is good pattern for the genre as a supplement and also for energy vibes for dark vibes (reel 1 label)",
     "vibes": [
       "mysterious/space",
@@ -511,7 +509,7 @@ export const CATALOG_CANDIDATES = {
     "key_mode": "minor",
     "key_tonic": "G",
     "type": "accomp_pattern",
-    "source": "/Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/shenightfall (...).mid — track 1 (rendered steel guitar, he heard harpsichord), bars 0-7, exact pitches",
+    "source": "/Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/shenightfall (...).mid — track 1 (rendered steel guitar, heard as harpsichord), bars 0-7, exact pitches",
     "why": "A statement/answer sub-foundation: bar A strikes the low root, climbs two grace 16ths (2nd, 3rd of the chord scale) and lands HELD on the chord's 7th for the rest of the bar; bar B repeats the climb but answers with a turn (F-G-D...C-D). The grace-climb-onto-the-7th is the whole character — the engine has no figure that lands and holds a 7th.",
     "his_prior_words": "the harpsichord is very good save it too as a sub-foundation",
     "vibes": [
@@ -557,7 +555,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "D",
     "type": "accomp_pattern",
     "source": "/Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/dungeoncave(...).mid — track 1 (fx atmosphere), bars 0-2, exact 48-note cycle, D minor, 60bpm",
-    "why": "A continuous 16th ostinato whose cycle is THREE bars, built from five 4-note cells that rotate out of phase with the barline — it never feels like a loop even though it repeats verbatim. He explicitly asked for it note-exact; this is the exact 48 pitches. Against 4-bar sections it phases, a structural device the engine has never had.",
+    "why": "A continuous 16th ostinato whose cycle is THREE bars, built from five 4-note cells that rotate out of phase with the barline — it never feels like a loop even though it repeats verbatim. It was explicitly requested note-exact; this is the exact 48 pitches. Against 4-bar sections it phases, a structural device the engine has never had.",
     "his_prior_words": "I like the left hand, but its complex so copy the note progression exactly, and the melody",
     "vibes": [
       "mysterious/dungeon",
@@ -577,7 +575,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "G",
     "type": "instrument_combo",
     "source": "/Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/1-05_Air_Pirate_Secret_Base_XG (...).mid — timpani trk 3, marimbas trks 7/9/11, vibraphone trk 17, bars 2-8, G minor, 105bpm",
-    "why": "The 'layering' is a lattice of one-pitch cogs: timpani thumps D2 on beats with an F2 pickup, THREE marimbas each play ONLY offbeat 8ths locked on a single pitch (D5, G4, and G5 stepping to F5 — only one cog ever moves), and a vibraphone holds the full Gm7 a whole bar. Every layer is trivial alone; the ensemble is the music. The buildable version of his repeated 'layering' praise, and the offbeat cogs are the same species as his 'on and off synth'.",
+    "why": "The 'layering' is a lattice of one-pitch cogs: timpani thumps D2 on beats with an F2 pickup, THREE marimbas each play ONLY offbeat 8ths locked on a single pitch (D5, G4, and G5 stepping to F5 — only one cog ever moves), and a vibraphone holds the full Gm7 a whole bar. Every layer is trivial alone; the ensemble is the music. The buildable version of the repeated 'layering' praise, and the offbeat cogs are the same species as the 'on and off synth'.",
     "his_prior_words": "I like the bass, percussion, and the layering",
     "vibes": [
       "sneaky/base",
@@ -621,7 +619,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "Bb",
     "type": "instrument_combo",
     "source": "/Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/Air_Voyage (...).mid — strings trk 3 + bass trk 7, bars 1-8, Bb major, 140bpm",
-    "why": "The 'bass compliments the violin' mechanism, measured: strings pendulum Bb4-F4-Bb3-F4 in staccato straight 8ths (root high, 5th mid, root low — three registers of one triad; only the inner F moves to E on the chord change) while the bass hammers Bb 8ths with octave-doubled accents on beat 1, beat 3 and the and-of-3. Two rhythmically identical parts that read as motion because they trade REGISTER, not rhythm — D102's law as a concrete preset.",
+    "why": "The 'bass compliments the violin' mechanism, measured: strings pendulum Bb4-F4-Bb3-F4 in staccato straight 8ths (root high, 5th mid, root low — three registers of one triad; only the inner F moves to E on the chord change) while the bass hammers Bb 8ths with octave-doubled accents on beat 1, beat 3 and the and-of-3. Two rhythmically identical parts that read as motion because they trade REGISTER, not rhythm — the register-separation law as a concrete preset.",
     "his_prior_words": "love the melody, it feels very adventury, bass compliments the violin",
     "vibes": [
       "adventure/flight",
@@ -642,7 +640,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "Bb",
     "type": "melody_pattern",
     "source": "/Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/Air_Voyage (...).mid — flute track 1, bars 5-8 (antecedent phrase)",
-    "why": "The adventury cell: hold a long note ~1.5 beats, double-tap its lower neighbor in two 16ths, then DROP a 4th and hold; answer bar climbs the triad in quarters (Bb-D-F). The neighbor-mordent-before-the-drop is the signature ornament, and the phrase breathes a full beat before the pickup — held-not-jittery exactly as D98 asks.",
+    "why": "The adventury cell: hold a long note ~1.5 beats, double-tap its lower neighbor in two 16ths, then DROP a 4th and hold; answer bar climbs the triad in quarters (Bb-D-F). The neighbor-mordent-before-the-drop is the signature ornament, and the phrase breathes a full beat before the pickup — held-not-jittery exactly as the held-note rule asks.",
     "his_prior_words": "love the melody, it feels very adventury",
     "vibes": [
       "adventure/flight",
@@ -662,7 +660,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_cw_evening_royalroad",
     "type": "harmony",
     "source": "/Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/eveningnighttown (...).mid — slap bass trk 1 + steel gtr trk 13, bars 0-3, C major, ~120bpm",
-    "why": "IV | V | iii(m7) | vi — the royal-road loop, served with a whole-note bass and a broken-chord guitar that deliberately SKIPS beat 3 (onsets on 16ths 0,2,4,6,10,12,14), so the bar has a hole where the pulse should be. shenmue_rain in his manual-r22 set runs the same family (IV V vi at 65bpm) — two independent files he saved carry this progression: a taste signal, not a coincidence.",
+    "why": "IV | V | iii(m7) | vi — the royal-road loop, served with a whole-note bass and a broken-chord guitar that deliberately SKIPS beat 3 (onsets on 16ths 0,2,4,6,10,12,14), so the bar has a hole where the pulse should be. shenmue_rain in the manual-r22 set runs the same family (IV V vi at 65bpm) — two independent saved files carry this progression: a taste signal, not a coincidence.",
     "his_prior_words": "I love the layering and everything. the bass, the chord progression along with the overlaying of different instruments over it, the melody",
     "vibes": [
       "calm/night",
@@ -731,7 +729,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "C",
     "type": "instrument_combo",
     "source": "/Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/Rush2049OverStats (...).mid — bass trks 0-3 (octave-doubled pair), horn/fx trk 4, C dorian-ish, ~120bpm",
-    "why": "Two-pitch machine: the bass chatters only C2 and D2 in mutating 16th bursts (~9 hits/bar, never the same bar twice, Bb1 walkdown at phrase end), doubled a full octave below for sub weight — motion from TWO pitches, pure rhythm-as-melody. Over it a horn swells ONE safe note (C4, then Bb3) for ~a bar at a time, entering roughly every 2 bars so it drifts in and out. The swell-note-that-comes-and-goes is his 'ambiance added over time (in safe notes)' ask, found in his own collection.",
+    "why": "Two-pitch machine: the bass chatters only C2 and D2 in mutating 16th bursts (~9 hits/bar, never the same bar twice, Bb1 walkdown at phrase end), doubled a full octave below for sub weight — motion from TWO pitches, pure rhythm-as-melody. Over it a horn swells ONE safe note (C4, then Bb3) for ~a bar at a time, entering roughly every 2 bars so it drifts in and out. The swell-note-that-comes-and-goes is the 'ambiance added over time (in safe notes)' request, found in the owner's own collection.",
     "his_prior_words": "love the bass patterns and the layering and how the horn fades in and out, and the percussion",
     "vibes": [
       "energetic/menu",
@@ -773,7 +771,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "Bb",
     "type": "accomp_pattern",
     "source": "audios/vgmusic/nes/airwolf_title.mid (ch1 sawtooth root pump + aggregate acc, figure recurs 14 of 36 bars; extracted bars 8 and 10)",
-    "why": "A root PEDAL hammering a gallop rhythm (16th-16th-rest-16th, every beat) while the upper voice climbs the minor arpeggio f-g#-a#-c# and folds back down — the same cell every bar, re-seated when the chord moves Bbm -> Db. His repeated-intervals energy figure with a rhythm the engine doesn't have: synthRise runs straight 8ths, this gallops. One pattern = motor + harmony at once.",
+    "why": "A root PEDAL hammering a gallop rhythm (16th-16th-rest-16th, every beat) while the upper voice climbs the minor arpeggio f-g#-a#-c# and folds back down — the same cell every bar, re-seated when the chord moves Bbm -> Db. The requested repeated-intervals energy figure with a rhythm the engine doesn't have: synthRise runs straight 8ths, this gallops. One pattern = motor + harmony at once.",
     "his_prior_words": "some given intervals and it repeats those intervals over and over to convey energy",
     "vibes": [
       "energetic/mission",
@@ -816,7 +814,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "D",
     "type": "instrument_combo",
     "source": "audios/vgmusic/gameboy/DQ1_2_-_Unknown_World.mid (pizzicato ch0 + flute ch1, bars 4-5, D minor, 50bpm)",
-    "why": "Pizzicato strings running steady 16ths where the low D pedal returns EVERY beat and the inner dyad walks up f/a -> g/b -> a/c -> f/bb — four chords in one bar over one bass note — while a flute sighs the aeolian descent d-c-bb above. At 50bpm the pizz reads as raindrops, not drive. Chords-over-pedal as pattern, and his praised pizzicato as the voice carrying it.",
+    "why": "Pizzicato strings running steady 16ths where the low D pedal returns EVERY beat and the inner dyad walks up f/a -> g/b -> a/c -> f/bb — four chords in one bar over one bass note — while a flute sighs the aeolian descent d-c-bb above. At 50bpm the pizz reads as raindrops, not drive. Chords-over-pedal as pattern, and the praised pizzicato as the voice carrying it.",
     "his_prior_words": "I like the pizzicato strings and the on and off synth for this vibe/genre",
     "vibes": [
       "somber/vast",
@@ -837,7 +835,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "Bb",
     "type": "instrument_combo",
     "source": "audios/vgmusic/snes/rd-star_stealing_girl.mid (Radical Dreamers 'The Girl Who Stole the Stars'; pan flute ch1 + piano ch0 + strings ch2, bars 12-15, Bb minor, 64bpm)",
-    "why": "Three-layer nocturne: a HIGH pan flute (octave 6) sighing two-note descents with long holds, a piano rocking wide two-hand broken tenths (bass note answered by a single high chord tone, never a block chord), and one held wide string chord per bar as the ambient floor. The flute sits an octave above everything so it never fights; the strings are the 'ambiance in safe notes' he asked to abstract. The strongest calm/nostalgic cast in the whole 400-file library.",
+    "why": "Three-layer nocturne: a HIGH pan flute (octave 6) sighing two-note descents with long holds, a piano rocking wide two-hand broken tenths (bass note answered by a single high chord tone, never a block chord), and one held wide string chord per bar as the ambient floor. The flute sits an octave above everything so it never fights; the strings are the 'ambiance in safe notes' requested as an abstraction. The strongest calm/nostalgic cast in the whole 400-file library.",
     "his_prior_words": "there should be some ambiance added over time (in safe notes) ... like ambient strings ... this should be abstracted to other songs too",
     "vibes": [
       "calm/nostalgic",
@@ -859,7 +857,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "F",
     "type": "accomp_pattern",
     "source": "audios/Undertale MIDI/Undertale - Its Raining Somewhere Else.mid, bars 16-20 (harmony row ut_its_raining_somewhere_else_p1: im-vm7-im-iim7-VII^7-ivm7, F minor, coverage 0.95)",
-    "why": "A working demonstration of exactly the walking piano he asked for: the left hand states the chord as a low block on beat 1, holds, then WALKS single bass notes (c3-g2, then c2-c3-f2-g2) stepwise into the next chord while the melody answers in sparse held phrases. The walk happens between chords, not inside the chord — the shape D101 measured at zero in the engine.",
+    "why": "A working demonstration of exactly the walking piano requested: the left hand states the chord as a low block on beat 1, holds, then WALKS single bass notes (c3-g2, then c2-c3-f2-g2) stepwise into the next chord while the melody answers in sparse held phrases. The walk happens between chords, not inside the chord — the shape the technique audit measured at zero in the engine.",
     "his_prior_words": "the piano doesnt do any walking. there's not any extra notes between chords or countermelody etc in the piano - it's just chord bouncing (his r20 nostalgic_casino note - this loop is the device that answers it)",
     "vibes": [
       "nostalgic/casino",
@@ -925,8 +923,8 @@ export const CATALOG_CANDIDATES = {
   "cand_r14_andalusian_descent": {
     "id": "cand_r14_andalusian_descent",
     "type": "harmony",
-    "source": "research/progressions-desert-jungle-r14.md §2 item 2 (StudyBass/Wikipedia; ZeldaDungeon notes Gerudo is this with the middle chords swapped) — researched r14, never wired (only the Gerudo rotation entered DESERT_TROPES)",
-    "why": "i-bVII-bVI-V7: the flamenco original of the Gerudo lane he already keeps. Same harmonic-minor descent onto a major V7, but stepwise bVII->bVI instead of Gerudo's swap — slightly more Spanish, equally desert. The doc's intended use is the B-letter/bridge partner of the Gerudo trope so desert sections own their harmony instead of looping one trope.",
+    "source": "research/progressions-desert-jungle-r14.md §2 item 2 (StudyBass/Wikipedia; ZeldaDungeon notes Gerudo is this with the middle chords swapped) — researched, never wired (only the Gerudo rotation entered DESERT_TROPES)",
+    "why": "i-bVII-bVI-V7: the flamenco original of the Gerudo lane already kept. Same harmonic-minor descent onto a major V7, but stepwise bVII->bVI instead of Gerudo's swap — slightly more Spanish, equally desert. The doc's intended use is the B-letter/bridge partner of the Gerudo trope so desert sections own their harmony instead of looping one trope.",
     "his_prior_words": "I still don't think the chord progression sounds like a desert. look into other game desert chord progressions.",
     "vibes": [
       "desert",
@@ -988,7 +986,7 @@ export const CATALOG_CANDIDATES = {
     "addon_gain": 0.5,
     "type": "rhythm",
     "source": "research/percussion-catalog.md §4 'Taiko action-trailer figure' (2-bar phrase; low don at 16ths 0,6,8,14 with rim ka between, then 8ths -> 16th fill -> accented unison landing) — researched, never wired",
-    "why": "The classic war-drum build: bar 1 is a dotted-8th gallop with rim answers, bar 2 straightens to 8ths and floods into a 16th fill that LANDS as one accented unison hit. A 2-bar arc, not a loop — exactly the toms+crash 'solid' battle floor his boss note asked for, as a phrase with a destination.",
+    "why": "The classic war-drum build: bar 1 is a dotted-8th gallop with rim answers, bar 2 straightens to 8ths and floods into a 16th fill that LANDS as one accented unison hit. A 2-bar arc, not a loop — exactly the toms+crash 'solid' battle floor the boss note asked for, as a phrase with a destination.",
     "his_prior_words": "the drums don't feel too solid yet, they feel very bare minimum.",
     "vibes": [
       "war/boss",
@@ -1029,7 +1027,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_vg_threed_iv_mixture_vamp",
     "type": "harmony",
     "source": "audios/vgmusic/snes/EB_Threed.mid (EarthBound 'Threed', guitar ch3 + bass ch13 bars 4-19; D major, 100bpm)",
-    "why": "A major tonic that keeps flinching into iv MINOR over its own pedal: D... then Gm/D for two beats... back to D. The b6 (Bb) arrives as one sighing chord and leaves. The haunted-town formula — warm and wrong at once — and it is mixture, not chromaticism, so it sits exactly on his color-is-the-norm / chromaticism-is-rejected line. The horn melody touches Bb over the Gm and resolves it by step.",
+    "why": "A major tonic that keeps flinching into iv MINOR over its own pedal: D... then Gm/D for two beats... back to D. The b6 (Bb) arrives as one sighing chord and leaves. The haunted-town formula — warm and wrong at once — and it is mixture, not chromaticism, so it sits exactly on the color-is-the-norm / chromaticism-is-rejected line. The horn melody touches Bb over the Gm and resolves it by step.",
     "his_prior_words": "",
     "vibes": [
       "haunted/town",
@@ -1183,7 +1181,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_un_dark_ivm6_noir",
     "type": "harmony",
     "source": "row un_dark_minor_prog_02_f in src/lib/progressions-unison.js (unratified; audios/Unison+Free+Dark+MIDI+Chord+Progressions/06 - F Major - D Minor/Minor Prog 02, label-note match clean)",
-    "why": "ivm6 - III^7 - i: the minor-six chord is the classic noir 'sigh' (its added 6th is the key's 2nd degree hanging unresolved), and III^7 approaches the tonic from above instead of a V. Three chords, two bars of tonic to breathe — a tense loop that stays consonant, exactly the D93 dosing shape. m6 is a full dialect quality since r16 and almost nothing in the engine uses it.",
+    "why": "ivm6 - III^7 - i: the minor-six chord is the classic noir 'sigh' (its added 6th is the key's 2nd degree hanging unresolved), and III^7 approaches the tonic from above instead of a V. Three chords, two bars of tonic to breathe — a tense loop that stays consonant, exactly the dark-lane dosing shape. m6 is a full dialect quality and almost nothing in the engine uses it.",
     "his_prior_words": "",
     "vibes": [
       "tense/manor",
@@ -1268,7 +1266,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_r22_eggreverie_loop",
     "type": "harmony",
     "source": "/Users/ethanchen/Documents/GitHub/motif-engine/audios/manual-r22/EggReverie.mid — chordLoops(repaired), G minor, 90bpm",
-    "why": "Finale-grade minor loop: i(m7) | bVI^7 | bVII(sus) | i(m7). The sus on the bVII is the move — it withholds the third exactly where a pop loop would blare it, so the return to i lands huge without any dominant. Epic-without-chromaticism, squarely inside his color-is-the-norm law.",
+    "why": "Finale-grade minor loop: i(m7) | bVI^7 | bVII(sus) | i(m7). The sus on the bVII is the move — it withholds the third exactly where a pop loop would blare it, so the return to i lands huge without any dominant. Epic-without-chromaticism, squarely inside the color-is-the-norm law.",
     "his_prior_words": "",
     "vibes": [
       "epic/finale",
@@ -1288,7 +1286,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_pr_proto_mediant_shuttle",
     "type": "harmony",
     "source": "/Users/ethanchen/Documents/GitHub/motif-engine/audios/piano-refs/get_proto-2.mid — research/misc-refs-r15.md artifact 2 (E major, measured swing 0.585)",
-    "why": "The 6th-chord mediant shuttle: 0 0 8b 8b 0 0 8b 7 (8-bar loop, bar-8 turnaround to V), with the 6th color coming from the FIGURE (R 3 5 6 / cascade), not the symbol — and it only grooves under his measured 0.585 swing, which opts.swing already implements from this exact file. The one r15 artifact that pairs a progression with its figure AND its feel, still unauditioned as a unit.",
+    "why": "The 6th-chord mediant shuttle: 0 0 8b 8b 0 0 8b 7 (8-bar loop, bar-8 turnaround to V), with the 6th color coming from the FIGURE (R 3 5 6 / cascade), not the symbol — and it only grooves under the measured 0.585 swing, which opts.swing already implements from this exact file. The one reference artifact that pairs a progression with its figure AND its feel, still unauditioned as a unit.",
     "his_prior_words": "",
     "vibes": [
       "goofy/chill",
@@ -1310,7 +1308,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "F",
     "type": "harmony",
     "source": "audios/hsmusic/alterniabound__Rex Duodecim Angelus - Malcolm Brown.mid — chordLoops(repaired): 16 half-bar chords Fm|Csus alternating x2 reps, coverage 0.95, 200bpm",
-    "why": "i and Vsus trade every HALF BAR for eight straight bars at 200bpm — the engine of a famous strife theme. Sub-bar harmonic rhythm is the engine's newest capability (chordBeats, D122) with almost no library material behind it, and the sus keeps the dominant thirdless, matching the measured battle law that stakes-harmony is OPEN (power fifths up, thirds down, dissonance down).",
+    "why": "i and Vsus trade every HALF BAR for eight straight bars at 200bpm — the engine of a famous strife theme. Sub-bar harmonic rhythm is the engine's newest capability (chordBeats) with almost no library material behind it, and the sus keeps the dominant thirdless, matching the measured battle law that stakes-harmony is OPEN (power fifths up, thirds down, dissonance down).",
     "his_prior_words": "",
     "vibes": [
       "battle/boss",
@@ -1331,7 +1329,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "D",
     "type": "accomp_pattern",
     "source": "audios/vgmusic/nes/GIJOEAF.mid (aggregate acc bars 8-9 over the D-dorian funk vamp; companion figure 'ninth dyads' recurs 8 of 48 bars)",
-    "why": "A funk comp built from STACKED FOURTHS ([d4,g4], [e4,a4], [a4,e5]) bouncing over an alternating d3/c3 bass, with push-pull stab placement instead of downbeat chords. The engine has never sounded a 4th above its own bass (r16: 99.3% of acc notes were R/b3/3/5) — the missing interval class doing groove work, what makes NES funk sound modern rather than polka.",
+    "why": "A funk comp built from STACKED FOURTHS ([d4,g4], [e4,a4], [a4,e5]) bouncing over an alternating d3/c3 bass, with push-pull stab placement instead of downbeat chords. The engine has never sounded a 4th above its own bass (measured: 99.3% of acc notes were R/b3/3/5) — the missing interval class doing groove work, what makes NES funk sound modern rather than polka.",
     "his_prior_words": "",
     "vibes": [
       "energetic/funk",
@@ -1369,7 +1367,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_un_emo_planed_maj7",
     "type": "harmony",
     "source": "row un_emotional_major_prog_07_gb in src/lib/progressions-unison.js (unratified; source chords are all maj9 — rendered here as ^7 because ^9 is outside the safe dialect)",
-    "why": "I - bIII - bVI - bII, every chord the SAME maj7 quality planed around a chromatic-mediant circle — no functional logic at all, pure dreamlike color-shifting. The identical device to the Undertale Shop loop (parallel planing) transposed into wide-eyed major, so A/B-ing the two isolates whether he likes the DEVICE or the mode. Rare shape: nothing in the engine's pools moves by chromatic mediants.",
+    "why": "I - bIII - bVI - bII, every chord the SAME maj7 quality planed around a chromatic-mediant circle — no functional logic at all, pure dreamlike color-shifting. The identical device to the Undertale Shop loop (parallel planing) transposed into wide-eyed major, so A/B-ing the two isolates whether the DEVICE or the mode is what appeals. Rare shape: nothing in the engine's pools moves by chromatic mediants.",
     "his_prior_words": "",
     "vibes": [
       "dreamy",
@@ -1412,8 +1410,8 @@ export const CATALOG_CANDIDATES = {
     "key_mode": "minor",
     "addon_gain": 0.85,
     "type": "device",
-    "source": "split from cand_vg_magus_frozen_motor per his pair note (rl_r6_pedal_sus) — the celesta motor alone, gain dropped from 0.7 to 0.45 for his 'high part way way too loud'",
-    "why": "The frozen high motor by itself: the same 3-note cell re-attacked over every chord, no choir. He asked to judge it separated from the choir and quieter, as background.",
+    "source": "split from cand_vg_magus_frozen_motor per the pair note (rl_r6_pedal_sus) — the celesta motor alone, gain dropped from 0.7 to 0.45 for the listening note 'high part way way too loud'",
+    "why": "The frozen high motor by itself: the same 3-note cell re-attacked over every chord, no choir. Requested: judge it separated from the choir and quieter, as background.",
     "his_prior_words": "the choir and the frozen motor should be separated, and the glockenspiel too loud (magus pair note, rl_r6)",
     "vibes": ["mysterious/space", "tense/lab"],
     "render": {
@@ -1429,8 +1427,8 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "D",
     "key_mode": "minor",
     "type": "device",
-    "source": "split from cand_vg_magus_frozen_motor per his pair note (rl_r6_pedal_sus) — the choir alone",
-    "why": "The slow two-note choir line by itself. His note: the choir fits where the motor does not — so it needs its own label.",
+    "source": "split from cand_vg_magus_frozen_motor per the pair note (rl_r6_pedal_sus) — the choir alone",
+    "why": "The slow two-note choir line by itself. Listening note: the choir fits where the motor does not — so it needs its own label.",
     "his_prior_words": "choir fits. the choir and the frozen motor should be separated (magus pair notes, rl_r3/rl_r6)",
     "vibes": ["mysterious/space", "somber/aftermath"],
     "render": {
@@ -1446,8 +1444,8 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "D",
     "key_mode": "minor",
     "type": "accomp_pattern",
-    "source": "split from cand_vg_dq_pizz_flute_stack per his pair note (rl_r2) — the pizzicato lattice alone",
-    "why": "The pedal-anchored pizzicato lattice by itself: d4 pedal alternating with the chord's upper tones. He likes it individually where the bundled pair did not fit.",
+    "source": "split from cand_vg_dq_pizz_flute_stack per the pair note (rl_r2) — the pizzicato lattice alone",
+    "why": "The pedal-anchored pizzicato lattice by itself: d4 pedal alternating with the chord's upper tones. It worked individually where the bundled pair did not fit.",
     "his_prior_words": "I like the flute and pizza in these parts individually but just dont fit here (dq pair note, rl_r2)",
     "vibes": ["calm/shop", "nostalgic/rest"],
     "render": {
@@ -1463,8 +1461,8 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "D",
     "key_mode": "minor",
     "type": "melody_pattern",
-    "source": "split from cand_vg_dq_pizz_flute_stack per his pair note (rl_r2) — the flute line alone",
-    "why": "The long-held flute answer phrase by itself. He likes it individually; label where it belongs.",
+    "source": "split from cand_vg_dq_pizz_flute_stack per the pair note (rl_r2) — the flute line alone",
+    "why": "The long-held flute answer phrase by itself. It worked individually; label where it belongs.",
     "his_prior_words": "I like the flute and pizza in these parts individually but just dont fit here (dq pair note, rl_r2)",
     "vibes": ["calm/shop", "somber/snow"],
     "render": {
@@ -1480,8 +1478,8 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "Bb",
     "key_mode": "minor",
     "type": "melody_pattern",
-    "source": "split from cand_vg_rd_panflute_nocturne per his pair note (rl_r3) — the pan flute line alone",
-    "why": "The nocturne's pan flute line by itself — he called it a strong part of a song and asked to evaluate the bundle in its parts.",
+    "source": "split from cand_vg_rd_panflute_nocturne per the pair note (rl_r3) — the pan flute line alone",
+    "why": "The nocturne's pan flute line by itself — listening called it a strong part of a song and asked to evaluate the bundle in its parts.",
     "his_prior_words": "the parts fit a lot actually but I think evaluate this in its parts not a whole (rl_r3); with the pan flute be careful since this is a strong part of a song (rl_r2)",
     "vibes": ["calm/night", "somber/aftermath"],
     "render": {
@@ -1497,8 +1495,8 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "Bb",
     "key_mode": "minor",
     "type": "accomp_pattern",
-    "source": "split from cand_vg_rd_panflute_nocturne per his pair note (rl_r3) — the piano + string bed without the lead",
-    "why": "The nocturne's accompaniment by itself: rolled piano low-register comp under a whisper string pad. The other half of his 'evaluate this in its parts'.",
+    "source": "split from cand_vg_rd_panflute_nocturne per the pair note (rl_r3) — the piano + string bed without the lead",
+    "why": "The nocturne's accompaniment by itself: rolled piano low-register comp under a whisper string pad. The other half of the 'evaluate this in its parts' request.",
     "his_prior_words": "the parts fit a lot actually but I think evaluate this in its parts not a whole (rd nocturne pair note, rl_r3)",
     "vibes": ["calm/night", "somber/aftermath"],
     "render": {
@@ -1856,7 +1854,7 @@ export const CATALOG_CANDIDATES = {
       "batch": 2,
       "type": "harmony",
       "source": "audios/vgmusic-corpus/gameboy/FFl2_Boss_GB.mid (SaGa2/FFL2 boss) — 8-bar loop x2 @2.5 cov 0.88, again @25 (0.88) and @47.5 (0.90). Spot-checked bars 2-10: the C^7 spans are cov 1.00 with C2 bass and C-E-G-B sounding.",
-      "why": "A boss loop built on the NAPOLITAN bII^7 as a place the music LIVES, not a passing chord: C^7 hammers for two full bars (8 of 32 beats) against a Bm7 home, with bVIIm and bVII7 relief and an iv-sus turn. Matches the r23 boss finding (battle harmony is min9/colour-consonant, not dissonant) — the dread is the semitone-above ROOT relationship, every vertical sonority stays lush. Two slots corrected from the voted labels after spot-check, per the D85 measure-first law: the '7:m' vote was really i over its 5th (B/F# — F#m would add an A natural the source never sounds), and one 2-beat slot is a real passing F#o (F#-A-C verified, cov 1.00) between bVIIm and i. Distinct from carded metalwarriors (bVI^7-i-bII DOMINANT 7 industrial): here the bII is major-SEVENTH and is the loop's center of gravity.",
+      "why": "A boss loop built on the NAPOLITAN bII^7 as a place the music LIVES, not a passing chord: C^7 hammers for two full bars (8 of 32 beats) against a Bm7 home, with bVIIm and bVII7 relief and an iv-sus turn. Matches the boss finding (battle harmony is min9/colour-consonant, not dissonant) — the dread is the semitone-above ROOT relationship, every vertical sonority stays lush. Two slots corrected from the voted labels after spot-check, per the measure-first law: the '7:m' vote was really i over its 5th (B/F# — F#m would add an A natural the source never sounds), and one 2-beat slot is a real passing F#o (F#-A-C verified, cov 1.00) between bVIIm and i. Distinct from carded metalwarriors (bVI^7-i-bII DOMINANT 7 industrial): here the bII is major-SEVENTH and is the loop's center of gravity.",
       "his_prior_words": "",
       "vibes": [
           "battle/boss",
@@ -1901,7 +1899,7 @@ export const CATALOG_CANDIDATES = {
       "batch": 2,
       "type": "harmony",
       "source": "audios/vgmusic-corpus/snes/SQ-Credits.mid (Space Quest credits) — 8-bar loop @1 x2 cov 1.00 (+variant @27 cov 0.96). Spot-checked at half-bar resolution: every slot cov 1.00.",
-      "why": "A credits roll whose mechanism is the 6th BLOOMING inside each chord: every harmony gets one plain bar then one bar with the added 6th — E then E6, D then D6, C#m then C#m6 (the A# verified sounding), before a 2-bar V. The scan's RLE had collapsed the same-root pairs to one chord; the spot-check recovered the bloom, which is the whole card. I - bVII - vi - V mixolydian frame, but the within-chord change is a 2-bar-period device no existing card carries (the r17 'changes not just in strict section bar' ask, arriving from a credits screen). Extraction quality is the best in the scan: literally every half-bar at coverage 1.00.",
+      "why": "A credits roll whose mechanism is the 6th BLOOMING inside each chord: every harmony gets one plain bar then one bar with the added 6th — E then E6, D then D6, C#m then C#m6 (the A# verified sounding), before a 2-bar V. The scan's RLE had collapsed the same-root pairs to one chord; the spot-check recovered the bloom, which is the whole card. I - bVII - vi - V mixolydian frame, but the within-chord change is a 2-bar-period device no existing card carries (the 'changes not just in strict section bar' ask, arriving from a credits screen). Extraction quality is the best in the scan: literally every half-bar at coverage 1.00.",
       "his_prior_words": "",
       "vibes": [
           "victory/credits",
@@ -1940,8 +1938,8 @@ export const CATALOG_CANDIDATES = {
       "id": "cand_b2_hm_ocean_dorian_shimmer",
       "batch": 2,
       "type": "harmony",
-      "source": "audios/vgmusic-corpus/genesis/TK_OpenOcean_Ecco.mid (Ecco the Dolphin, Open Ocean — the r15 atlas's clearest water exemplar, conf 0.90) — 4-bar loop @1 x2 cov 0.81, key Am margin 0.245.",
-      "why": "The catalog's first WATER card. The mechanism: an UNEVEN-SPAN tonic shimmer — i holds a bar and a half, then bIII^7 answers on the back half-bar, then i - IVsus - i - bIII^7 at 2-beat rate, so the loop breathes across the barline instead of landing on it (the r32 'a chord does not have to last a bar' law in a calm context). The IVsus is the dorian brightening (source sounds D-E-A, a sus2; rendered sus per the closed set — the F# major-IV read is NOT in the source pcs, so sus is the honest downgrade). New-age m7-and-^7 wash over a slow swell — the atlas water signature.",
+      "source": "audios/vgmusic-corpus/genesis/TK_OpenOcean_Ecco.mid (Ecco the Dolphin, Open Ocean — the atlas's clearest water exemplar, conf 0.90) — 4-bar loop @1 x2 cov 0.81, key Am margin 0.245.",
+      "why": "The catalog's first WATER card. The mechanism: an UNEVEN-SPAN tonic shimmer — i holds a bar and a half, then bIII^7 answers on the back half-bar, then i - IVsus - i - bIII^7 at 2-beat rate, so the loop breathes across the barline instead of landing on it (the 'a chord does not have to last a bar' law in a calm context). The IVsus is the dorian brightening (source sounds D-E-A, a sus2; rendered sus per the closed set — the F# major-IV read is NOT in the source pcs, so sus is the honest downgrade). New-age m7-and-^7 wash over a slow swell — the atlas water signature.",
       "his_prior_words": "",
       "vibes": [
           "water/ocean",
@@ -1985,7 +1983,7 @@ export const CATALOG_CANDIDATES = {
       "batch": 2,
       "type": "harmony",
       "source": "audios/vgmusic-corpus/snes/7thsaga_town2.mid — 4-bar loop @9 x2 cov 0.94. Spot-checked: the C#4-C4-B3 chromatic descent slots are all cov 1.00 (C dim = C-Eb-Gb verified).",
-      "why": "Town-day harmony driven by a CHROMATIC PASSING BASS that resolves: vi - bVI(dim) - Vsus, roots slipping C#-C-B by semitone with the dim resolving in 2 beats — exactly the prized passing-chromatic shape (and nothing like the parked dim chains D88 rejects). Then the II major (V-of-V used as color, not modulation) lifts into IVsus2/IIsus2/Vsus2 bell-tone territory. The loop never states I — a town square that stays mid-conversation. Quality downgrades documented: the three sus2 chords (A2, F#sus2, B2) render as sus. Music-box register in source (bass at octave 3-4).",
+      "why": "Town-day harmony driven by a CHROMATIC PASSING BASS that resolves: vi - bVI(dim) - Vsus, roots slipping C#-C-B by semitone with the dim resolving in 2 beats — exactly the prized passing-chromatic shape (and nothing like the parked dim chains the engine rejects). Then the II major (V-of-V used as color, not modulation) lifts into IVsus2/IIsus2/Vsus2 bell-tone territory. The loop never states I — a town square that stays mid-conversation. Quality downgrades documented: the three sus2 chords (A2, F#sus2, B2) render as sus. Music-box register in source (bass at octave 3-4).",
       "his_prior_words": "",
       "vibes": [
           "town/village-day",
@@ -2120,7 +2118,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "major",
       "type": "device",
       "source": "audios/vgmusic-corpus/snes/DKC_Water-KM.mid — track 8 'Bright Acoustic Piano', bar 20 transcribed verbatim (cells and their order exact; the written velocity ladder 102/89/76/64 realized as 4 stacked parts at falling gain). In source the decay continues through bar 21 down to velocity 13 (8 steps over 2 bars) and the whole lane is additionally duplicated by a '(echo)' track at +0.125 beat (a 32nd).",
-      "why": "A written-out echo with the decay IN THE NOTES: a 4-note 16th cell repeated 8 times with geometrically falling velocity — and the cell ALTERNATES between two forms (g#6-g6-a#6-g6 and g#6-g6-c6-d#6, shared head, different tail), so the sparkle varies while it fades. That is his built-in-variation ask at ornament scale ('instead of 321232123 repeatedly it could be 3213232123232') plus real dynamics data (this file passes triage with performance-grade velocities, rare in the corpus). Over Ab the cells spell R-maj7-9 and R-maj7-3-5 — pure color, no third hammering. Portable as a fade-tail to drop on any held chord.",
+      "why": "A written-out echo with the decay IN THE NOTES: a 4-note 16th cell repeated 8 times with geometrically falling velocity — and the cell ALTERNATES between two forms (g#6-g6-a#6-g6 and g#6-g6-c6-d#6, shared head, different tail), so the sparkle varies while it fades. That is the built-in-variation request at ornament scale ('instead of 321232123 repeatedly it could be 3213232123232') plus real dynamics data (this file passes triage with performance-grade velocities, rare in the corpus). Over Ab the cells spell R-maj7-9 and R-maj7-3-5 — pure color, no third hammering. Portable as a fade-tail to drop on any held chord.",
       "his_prior_words": "",
       "vibes": [
           "calm/night",
@@ -2145,7 +2143,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "major",
       "type": "accomp_pattern",
       "source": "audios/vgmusic-corpus/snes/lb3_flight.mid — track 4 'EP' (GM EPiano1), bars 1-4 transcribed verbatim on the file's own triplet grid (12 slots/bar = swung 8ths; written accents 105/100/90 per cell in source). The identical engine runs 68 active bars (816 notes).",
-      "why": "An arpeggio engine with TWO levels of built-in variation and a re-seat. Cell = top-voice R-maj7-5 falling; on beats 2 and 4 the inner pair SWAPS (c6-b5-g5 -> c6-g5-b5) so even a single bar never repeats verbatim; every second bar the last two beats ESCAPE upward through the 9th (c6-d6-c6, b5-c6-g5) — exactly his 'instead of 321232123 repeatedly it could be 3213232123232'. At the chord change the frozen shape re-seats +3 onto the relative-major shape of Cm7 (d#6-d6-a#5, escape to f6) — shape frozen, seat moving. Swing is in the grid itself (triplet cells), not faked with rests.",
+      "why": "An arpeggio engine with TWO levels of built-in variation and a re-seat. Cell = top-voice R-maj7-5 falling; on beats 2 and 4 the inner pair SWAPS (c6-b5-g5 -> c6-g5-b5) so even a single bar never repeats verbatim; every second bar the last two beats ESCAPE upward through the 9th (c6-d6-c6, b5-c6-g5) — exactly the 'instead of 321232123 repeatedly it could be 3213232123232'. At the chord change the frozen shape re-seats +3 onto the relative-major shape of Cm7 (d#6-d6-a#5, escape to f6) — shape frozen, seat moving. Swing is in the grid itself (triplet cells), not faked with rests.",
       "his_prior_words": "",
       "vibes": [
           "adventure/flight",
@@ -2169,7 +2167,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "minor",
       "type": "accomp_pattern",
       "source": "audios/vgmusic-corpus/snes/SMASInfinitySchool-V1.1.mid — track 6 'Slap Bass 2', bars 8-16 transcribed verbatim (one bar, byte-identical; cover 0.67 of 90 active bars). Rendered on gm_synth_bass_1 (no slap bass in the engine palette).",
-      "why": "A one-pitch funk bass riff whose whole character is rhythm: dotted-8th lean (onsets 0,3,6 = 3-3-2 head), a gap where beat 3 should re-strike, then an octave POP on the 16th before beat 4 that immediately drops back down. Because it uses exactly one pitch class it follows ANY root — in source it walks i -> bVI -> bVII (C, Ab, Bb) with the figure unchanged. Six onsets but four distinct duration values and the octave accent, so it is nothing like a uniform pulse. The pop-before-4 is the same prowl gesture his kept Air Pirate bass has, at a different slot — a second independent attestation of the octave-pop device.",
+      "why": "A one-pitch funk bass riff whose whole character is rhythm: dotted-8th lean (onsets 0,3,6 = 3-3-2 head), a gap where beat 3 should re-strike, then an octave POP on the 16th before beat 4 that immediately drops back down. Because it uses exactly one pitch class it follows ANY root — in source it walks i -> bVI -> bVII (C, Ab, Bb) with the figure unchanged. Six onsets but four distinct duration values and the octave accent, so it is nothing like a uniform pulse. The pop-before-4 is the same prowl gesture the kept Air Pirate bass has, at a different slot — a second independent attestation of the octave-pop device.",
       "his_prior_words": "",
       "vibes": [
           "sneaky/base",
@@ -2194,7 +2192,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "minor",
       "type": "accomp_pattern",
       "source": "audios/hsmusic/homestuck-vol-5__Versus - Unknown.mid — track 2 'Bass' (GM SlapBass1), bars 8-11 transcribed verbatim; the A A' A B cycle covers 64 active bars. Rendered on gm_synth_bass_1.",
-      "why": "The clearest bass answer to his six-times complaint that add-ons 'sound uniform / should vary': a 4-bar cycle of THREE distinct bar shapes sharing one pitch set. Bar A climbs R-b7-b3-9-4-5 on a 3-3-3-3-2-2 grid; bar A' keeps the grid but re-orders the tail to come back DOWN (9-4 swap to 4-2-b7); bar B is a dedicated FILL — leaps to the upper octave and turns through a chromatic lower-neighbor triple (a2-a#2-a2) in 16ths before relaunching. Variation lives inside the pattern, not in a section boundary. Syncopated but never busy (6-8 onsets/bar, multiple shapes — metronome-test clean).",
+      "why": "The clearest bass answer to the six-times complaint that add-ons 'sound uniform / should vary': a 4-bar cycle of THREE distinct bar shapes sharing one pitch set. Bar A climbs R-b7-b3-9-4-5 on a 3-3-3-3-2-2 grid; bar A' keeps the grid but re-orders the tail to come back DOWN (9-4 swap to 4-2-b7); bar B is a dedicated FILL — leaps to the upper octave and turns through a chromatic lower-neighbor triple (a2-a#2-a2) in 16ths before relaunching. Variation lives inside the pattern, not in a section boundary. Syncopated but never busy (6-8 onsets/bar, multiple shapes — metronome-test clean).",
       "his_prior_words": "",
       "vibes": [
           "battle/rival",
@@ -2217,7 +2215,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "major",
       "type": "device",
       "source": "audios/Undertale MIDI/Undertale - Premonition.mid — tracks 1+2 (both piano), bars 0-3 transcribed verbatim: TWO tracks jointly roll one chord in 16th steps (low voice slots 0,2; upper voice slots 3,4). In source every rolled note sustains through the following silent bar (mini clips the holds at the barline — a pad's release covers the difference) and an additional statement at bar 6 planes DOWN to G. Source velocities 41-69 (soft).",
-      "why": "A two-layer rolled-chord swell on strict alternate bars: c#4 -> g#4 -> a4 -> c#5+e5 stack up at 16th spacing into an A^7 cloud rolled from its 3rd, ring a bar, silence, then the whole roll planes UP a step to B^7 (and later down to G^7) — planed ^7 color as one gesture, not a progression. The chord is assembled from monophonic lines (the r22 'no layer plays a chord' finding, in a 2015 indie OST). As an add-on it is a breathing texture: sound-then-silence on a 2-bar period, exactly the 'on and off' shape he liked, at whisper gain by construction. Undertale provenance, but an accompaniment gesture, not the recognizable tune.",
+      "why": "A two-layer rolled-chord swell on strict alternate bars: c#4 -> g#4 -> a4 -> c#5+e5 stack up at 16th spacing into an A^7 cloud rolled from its 3rd, ring a bar, silence, then the whole roll planes UP a step to B^7 (and later down to G^7) — planed ^7 color as one gesture, not a progression. The chord is assembled from monophonic lines (the 'no layer plays a chord' finding, in a 2015 indie OST). As an add-on it is a breathing texture: sound-then-silence on a 2-bar period, exactly the 'on and off' shape that was liked, at whisper gain by construction. Undertale provenance, but an accompaniment gesture, not the recognizable tune.",
       "his_prior_words": "",
       "vibes": [
           "mysterious/calm",
@@ -2264,7 +2262,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "minor",
       "type": "accomp_pattern",
       "source": "audios/hsmusic/stlap__Daydreamer - Pascal van den Bos.mid (composer-authored file) — track 2 (GM FretlessBass, here gm_acoustic_bass) + track 0 (GM CleanGtr, here gm_acoustic_guitar_nylon), bars 8-11 transcribed verbatim; the cycle covers 68 active bars.",
-      "why": "Both of his connective-tissue complaints answered in one 4-bar pair. The bass: three bars of a rocking cell whose d2 is a lower neighbor bracketed by e2 on BOTH sides (a passing tone by construction, D102's both-sides law), bar 3 pivots its last note to a2, and bar 4 is a genuine WALKING fill — eight straight 8ths climbing an octave stepwise (b2-a2-c3-d3-e3-d3-e3-f3), the f3 resolving down by semitone into the next bar's root ('the piano doesnt do any walking... not any extra notes between chords' — this is the walking). The guitar: a 4-note falling flick landing on a HELD b4 (jitter-free, D98 held-first), with a bar-3 tail variant and a bar-4 a4-b4-a4 answer — an A A A' B shape, variation built in. All-white-note dream color over the E pedal (the flick opens on f4 — a phrygian b9 shade, but 26 semitones above the bass and gone in an 8th, while the HELD note is the stable fifth b4), verbatim from the source.",
+      "why": "Both connective-tissue complaints answered in one 4-bar pair. The bass: three bars of a rocking cell whose d2 is a lower neighbor bracketed by e2 on BOTH sides (a passing tone by construction, the both-sides law), bar 3 pivots its last note to a2, and bar 4 is a genuine WALKING fill — eight straight 8ths climbing an octave stepwise (b2-a2-c3-d3-e3-d3-e3-f3), the f3 resolving down by semitone into the next bar's root ('the piano doesnt do any walking... not any extra notes between chords' — this is the walking). The guitar: a 4-note falling flick landing on a HELD b4 (jitter-free, held-first), with a bar-3 tail variant and a bar-4 a4-b4-a4 answer — an A A A' B shape, variation built in. All-white-note dream color over the E pedal (the flick opens on f4 — a phrygian b9 shade, but 26 semitones above the bass and gone in an 8th, while the HELD note is the stable fifth b4), verbatim from the source.",
       "his_prior_words": "",
       "vibes": [
           "calm/night",
@@ -2289,7 +2287,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "major",
       "type": "accomp_pattern",
       "source": "audios/vgmusic-corpus/gameboy/PKMNTCG2_-_RonaldXG.mid — track 11 (XG Polysynth, ch 11; here gm_pad_warm), bars 9-12 transcribed verbatim. In source the slot-14 chord TIES through the whole following bar (18 slots); mini re-strikes it at the barline instead — noted, the push attack itself is preserved.",
-      "why": "A breathing anticipation pad on a 2-bar period, parity 1.00 across its 40 active bars: strike the bar's chord on the downbeat, hold, then at the and-of-4 strike the NEXT bar's chord and hang it through an otherwise silent bar. The 'on and off synth' shape he liked, plus the connective push — the change arrives an 8th early, so the harmony always walks into itself. Built-in growth too: statements thicken from dyads (a#3-d4 -> c4-e4) to triads (adding f4 / g3) as the section develops. Planed major-third dyads IV->V in F; trivially re-seatable on any two-chord motion.",
+      "why": "A breathing anticipation pad on a 2-bar period, parity 1.00 across its 40 active bars: strike the bar's chord on the downbeat, hold, then at the and-of-4 strike the NEXT bar's chord and hang it through an otherwise silent bar. The 'on and off synth' shape that was liked, plus the connective push — the change arrives an 8th early, so the harmony always walks into itself. Built-in growth too: statements thicken from dyads (a#3-d4 -> c4-e4) to triads (adding f4 / g3) as the section develops. Planed major-third dyads IV->V in F; trivially re-seatable on any two-chord motion.",
       "his_prior_words": "",
       "vibes": [
           "happy/menu",
@@ -2311,7 +2309,7 @@ export const CATALOG_CANDIDATES = {
       "batch": 2,
       "type": "harmony",
       "source": "685floyd Cottonwood Omnisphere Bank: /Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/Skies_Deck_Battle(I like the layering of strings, the drums, the harmony, chord progression, melody, love it).mid — main G-minor section, bars 38-45 (also in repo as audios/manual-r22b copy)",
-      "why": "The battle loop from his strongest battle card: i held for 2 bars as m(add9)->m9->m11 (the tonic THICKENS instead of changing), then bIII^7 and two bars of bVI^7 — every color chord a ^7/9 so it reads epic without a single dissonant device — and the dominant is a 7sus that resolves at BEAT 4 of its bar over a held D bass: the tonic chord returns before the bass does (bars 44-45 keep bass D under Gm). Measured at 100% chord-coverage on 6 of 8 bars; bass walks G->A under the bar-4 return (simplified to root position here). Battle is a thin lane in the catalog and this is its first ^7-colored minor loop.",
+      "why": "The battle loop from the strongest battle card: i held for 2 bars as m(add9)->m9->m11 (the tonic THICKENS instead of changing), then bIII^7 and two bars of bVI^7 — every color chord a ^7/9 so it reads epic without a single dissonant device — and the dominant is a 7sus that resolves at BEAT 4 of its bar over a held D bass: the tonic chord returns before the bass does (bars 44-45 keep bass D under Gm). Measured at 100% chord-coverage on 6 of 8 bars; bass walks G->A under the bar-4 return (simplified to root position here). Battle is a thin lane in the catalog and this is its first ^7-colored minor loop.",
       "his_prior_words": "I like the layering of strings, the drums, the harmony, chord progression, melody, love it",
       "vibes": [
           "battle/epic",
@@ -2335,7 +2333,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "minor",
       "type": "device",
       "source": "685floyd Cottonwood Omnisphere Bank: /Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/Sky_battle(...instruments lead up to their section before they come in...).mid — seams at bars 15.75 (trk5 melody) and 23.5 (trk9 tremolo), notes verbatim; E-pedal texture from trks 6/7/8",
-      "why": "His note IS the device and it measures cleanly: the melody enters ONE BEAT before its section with a 4-note scale run (e-f#-g-a on the 16ths of beat 4, landing b on the next downbeat), and a second layer enters HALF A BAR early as a repeated-note 16th tremolo on D — the b7 of the E it is heading to — with a velocity crescendo (69->80->66) through the seam. Both recur every 49-bar loop pass. This render loops the mechanism: bars 1-2 are old texture only (3+3+2 E-pedal bass + straight-8th E pulse), the run-pickup fires at the end of bar 2 into the melody's 2-bar phrase, and the tremolo fires in the back half of bar 4 leading back into the loop start. Answers the r17 'changes not just in strict section bar' ask from his own saved file — the engine enters every layer exactly ON the boundary (139/139 measured in r17).",
+      "why": "The listening note IS the device and it measures cleanly: the melody enters ONE BEAT before its section with a 4-note scale run (e-f#-g-a on the 16ths of beat 4, landing b on the next downbeat), and a second layer enters HALF A BAR early as a repeated-note 16th tremolo on D — the b7 of the E it is heading to — with a velocity crescendo (69->80->66) through the seam. Both recur every 49-bar loop pass. This render loops the mechanism: bars 1-2 are old texture only (3+3+2 E-pedal bass + straight-8th E pulse), the run-pickup fires at the end of bar 2 into the melody's 2-bar phrase, and the tremolo fires in the back half of bar 4 leading back into the loop start. Answers the 'changes not just in strict section bar' ask from the owner's own saved file — the engine enters every layer exactly ON the boundary (139/139 measured).",
       "his_prior_words": "I like the non-obvious chord progression and the layering and chord progression, also note how some instruments lead up to their section before they come in like start playing before their section",
       "vibes": [
           "battle/epic",
@@ -2358,7 +2356,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "minor",
       "type": "device",
       "source": "685floyd Cottonwood Omnisphere Bank: /Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/shenmue_sea (percussion feels like nature:sea:sneaky love it...).mid — bars 8-15 verbatim (bass trks 1+3, mid line trk4, drone trk2); percussion trk7 documented below",
-      "why": "The 'rhythmic pulse of the bass' measured: a three-octave heartbeat — every quarter note, ONE pitch, staccato 8th gates, velocities breathing 88-125 with a longer leaned note at the end of each 2-bar phrase — under a pure phrygian shuttle (Cm 2 bars, Db^7 2 bars: the bass only ever moves a SEMITONE). The mid line plays only weak 16ths (slots 2,4,10,14) and is doing harmony work: it lands the sus4 (f) early in the tonic bar and resolves to b3 (eb) late — the sus lives inside the accompaniment. The ambiance is one Ab held across the whole loop (5th of Db, b6 rub over Cm). HIS percussion (not renderable in this batch's pitched schema, transcribe at promotion): NO kick/snare/hat — claves alone answer on beat 3 (soft and-of-1 v35, LOUD beat 3 v116-124), tambourine cluster on 16ths 4/6/8, maracas on 10/12, the two bars alternating. Water/sea is an empty lane in the catalog.",
+      "why": "The 'rhythmic pulse of the bass' measured: a three-octave heartbeat — every quarter note, ONE pitch, staccato 8th gates, velocities breathing 88-125 with a longer leaned note at the end of each 2-bar phrase — under a pure phrygian shuttle (Cm 2 bars, Db^7 2 bars: the bass only ever moves a SEMITONE). The mid line plays only weak 16ths (slots 2,4,10,14) and is doing harmony work: it lands the sus4 (f) early in the tonic bar and resolves to b3 (eb) late — the sus lives inside the accompaniment. The ambiance is one Ab held across the whole loop (5th of Db, b6 rub over Cm). ITS percussion (not renderable in this batch's pitched schema, transcribe at promotion): NO kick/snare/hat — claves alone answer on beat 3 (soft and-of-1 v35, LOUD beat 3 v116-124), tambourine cluster on 16ths 4/6/8, maracas on 10/12, the two bars alternating. Water/sea is an empty lane in the catalog.",
       "his_prior_words": "percussion feels like nature:sea:sneaky love it, and i like the rhythmic pulse of the bass and everything and ambiance",
       "vibes": [
           "calm/sea",
@@ -2377,7 +2375,7 @@ export const CATALOG_CANDIDATES = {
       "batch": 2,
       "type": "harmony",
       "source": "685floyd Cottonwood Omnisphere Bank: /Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/fangmei_goodbye (love the strings and their chords, and the melody seems heartfelt).mid — string+piano harmony, bars 0-7 (8-bar period; the whole 32-bar file is this period 4x with voicing growth)",
-      "why": "The heartfelt mechanism measured: a stepwise-DESCENDING diatonic loop in Ab major — IV^7, iii7, then a half-bar ii9->V9 into I — whose ANSWER phrase re-routes the cadence: the same IV^7-iii7-ii9 arrives but the ii climbs back to iii7 and lands on vi(madd9) instead of I (bars 4-7). Question resolves home, answer resolves deceptively — that alternation is the 'goodbye'. Every chord carries color (^7/m9/9/madd9, never a plain triad; his color-is-the-norm law from his own sad file), the strings voice it as sustained close blocks at half-bar rate, and the melody is a music-box line an octave-plus above. Sad is a named catalog gap; nothing carded resolves a major-key ii-V deceptively.",
+      "why": "The heartfelt mechanism measured: a stepwise-DESCENDING diatonic loop in Ab major — IV^7, iii7, then a half-bar ii9->V9 into I — whose ANSWER phrase re-routes the cadence: the same IV^7-iii7-ii9 arrives but the ii climbs back to iii7 and lands on vi(madd9) instead of I (bars 4-7). Question resolves home, answer resolves deceptively — that alternation is the 'goodbye'. Every chord carries color (^7/m9/9/madd9, never a plain triad; the color-is-the-norm law from the owner's own sad file), the strings voice it as sustained close blocks at half-bar rate, and the melody is a music-box line an octave-plus above. Sad is a named catalog gap; nothing carded resolves a major-key ii-V deceptively.",
       "his_prior_words": "love the strings and their chords, and the melody seems heartfelt",
       "vibes": [
           "sad/farewell",
@@ -2401,7 +2399,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "major",
       "type": "device",
       "source": "685floyd Cottonwood Omnisphere Bank: /Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/theair (I like the melody and the woodwind arrpegio thing idkw hat it is to represend wind).mid — Track 11 (doubled on Track 12), gusts at bars 8, 11, 14-15, quantized from a loose performance",
-      "why": "His 'woodwind arpeggio thing to represent wind' is a GUST: a fast run (10-15 notes, 16th-and-faster) that sweeps and then LANDS on one tone held for 2+ bars — the up-gust climbs a diatonic zigzag (c-d-e cells stepping up) into a high held G, the down-gust cascades a triad through three octaves (a-f#-d rotating registers, the local D chord as transcribed) into a low held A, and a third variant walks a full scale down two octaves. Wind = motion then stillness; nothing in the engine's melody family writes a sweep-and-hold ornament. The runs in the source are loose/triplet-leaning (performance MIDI); straightened to 16ths here with each landing given its own whole bar. Flying/wind is an empty catalog lane.",
+      "why": "The noted 'woodwind arpeggio thing to represent wind' is a GUST: a fast run (10-15 notes, 16th-and-faster) that sweeps and then LANDS on one tone held for 2+ bars — the up-gust climbs a diatonic zigzag (c-d-e cells stepping up) into a high held G, the down-gust cascades a triad through three octaves (a-f#-d rotating registers, the local D chord as transcribed) into a low held A, and a third variant walks a full scale down two octaves. Wind = motion then stillness; nothing in the engine's melody family writes a sweep-and-hold ornament. The runs in the source are loose/triplet-leaning (performance MIDI); straightened to 16ths here with each landing given its own whole bar. Flying/wind is an empty catalog lane.",
       "his_prior_words": "I like the melody and the woodwind arrpegio thing idkw hat it is to represend wind",
       "vibes": [
           "flying/wind",
@@ -2425,7 +2423,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "major",
       "type": "accomp_pattern",
       "source": "685floyd Cottonwood Omnisphere Bank: /Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/garden theme (I like the horns and how they support the main melody as another melody...).mid — chorus bars 54-55 verbatim: accordion lead + French horn + walking bass + piano offbeat comp",
-      "why": "The horn 'another melody' measured: while the accordion stabs bright 3rd-dyads on top, the horn walks its OWN line of parallel sixths stepping down (b+g#, c#+a, b+g#, a+f#), then plays the key's 4th and 7th together (a+d# — the dominant tritone) and resolves it to an E octave: real two-voice counterpoint with a functional job, exactly the D94 dyad-subharmony shape from his own file. It enters on a 2-bar rotation, only in the bars the lead leaves room. Under it, the 'chord progression shifts': I to IV-over-tonic every half bar (E -> A/E on the piano's offbeat 8ths) while the bass ignores the pedal and WALKS a chromatic climb (e-f-g, f#-g#, e-f#-g#-a-b) every single bar. Town/garden lane fill; also his most-repeated 'more layers with their own melody' ask served from his own source.",
+      "why": "The horn 'another melody' measured: while the accordion stabs bright 3rd-dyads on top, the horn walks its OWN line of parallel sixths stepping down (b+g#, c#+a, b+g#, a+f#), then plays the key's 4th and 7th together (a+d# — the dominant tritone) and resolves it to an E octave: real two-voice counterpoint with a functional job, exactly the dyad-subharmony shape from the owner's own file. It enters on a 2-bar rotation, only in the bars the lead leaves room. Under it, the 'chord progression shifts': I to IV-over-tonic every half bar (E -> A/E on the piano's offbeat 8ths) while the bass ignores the pedal and WALKS a chromatic climb (e-f-g, f#-g#, e-f#-g#-a-b) every single bar. Town/garden lane fill; also the most-repeated 'more layers with their own melody' ask served from the owner's own source.",
       "his_prior_words": "I like the horns and how they support the main melody as another melody, and how the chord progression shifts",
       "vibes": [
           "happy/town",
@@ -2446,7 +2444,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "major",
       "type": "accomp_pattern",
       "source": "685floyd Miraleste (Drum & Melody Kit): /Users/ethanchen/Downloads/685floyd - Miraleste (Drum & Melody Kit)/MIDI melodies/sad anime keys/sadness floating on a gentle breeze.mid — the full 4-bar loop (file is this loop 2x), one FL Keys track split into stacks / top line / walk-outs",
-      "why": "The best of his seven 'sad anime keys' loops: Bb | iii7 | IV^7 in second inversion (Eb^7 keeping Bb in the bass) | ii7 that DARKENS to iim7b5 at the turnaround — the borrowed half-diminished ii is the sadness, a mode-mixture color no carded candidate uses outside dark/battle lanes. The texture is the anime-keys formula worth keeping as a preset: one sustained wide stack per bar, a held high note floating over bar 1 (d5+d6 across the whole bar), answer fragments only in the back halves, and a single walk-out bass note at each bar's beat 4 (c, d, c, then gb+d under the half-dim). Minor folds: bar-2 grace c5 dropped, two half-beat overlaps merged into their slots.",
+      "why": "The best of the seven saved 'sad anime keys' loops: Bb | iii7 | IV^7 in second inversion (Eb^7 keeping Bb in the bass) | ii7 that DARKENS to iim7b5 at the turnaround — the borrowed half-diminished ii is the sadness, a mode-mixture color no carded candidate uses outside dark/battle lanes. The texture is the anime-keys formula worth keeping as a preset: one sustained wide stack per bar, a held high note floating over bar 1 (d5+d6 across the whole bar), answer fragments only in the back halves, and a single walk-out bass note at each bar's beat 4 (c, d, c, then gb+d under the half-dim). Minor folds: bar-2 grace c5 dropped, two half-beat overlaps merged into their slots.",
       "his_prior_words": "",
       "vibes": [
           "sad/rain",
@@ -2488,8 +2486,8 @@ export const CATALOG_CANDIDATES = {
       "id": "cand_b2_pk_allstar_rest_loop",
       "batch": 2,
       "type": "harmony",
-      "source": "audios/manual-r22/AllStarRestArea.mid (his hand-imported r22 set, research/manual-midi-r22.md) — bars 4-11, the full 8-bar loop; flagged 'good next-round seed' by the r33 catalog curator (cap casualty, not a quality drop)",
-      "why": "The rest-area loop, measured: it starts OFF the tonic (IV^9) and withholds I^7 until bar 8, walking there through ii11, a first-inversion I, a V-of-V over its 3rd (A7/C# climbing to D), a Vsus->V half cadence — and then bar 5 answers with v MINOR (Dmadd9): the dominant just heard, immediately softened by mixture, before IV^7-ii11-V9 finally cadences. That borrowed v-minor after a half cadence exists nowhere in the catalog and is the whole 'safe to put the controller down' color. Invited back from batch 1 by the curator's own note; calm/rest sits between his shop and night lanes.",
+      "source": "audios/manual-r22/AllStarRestArea.mid (the hand-imported set, research/manual-midi-r22.md) — bars 4-11, the full 8-bar loop; flagged 'good next-round seed' by the catalog curator (cap casualty, not a quality drop)",
+      "why": "The rest-area loop, measured: it starts OFF the tonic (IV^9) and withholds I^7 until bar 8, walking there through ii11, a first-inversion I, a V-of-V over its 3rd (A7/C# climbing to D), a Vsus->V half cadence — and then bar 5 answers with v MINOR (Dmadd9): the dominant just heard, immediately softened by mixture, before IV^7-ii11-V9 finally cadences. That borrowed v-minor after a half cadence exists nowhere in the catalog and is the whole 'safe to put the controller down' color. Invited back from batch 1 by the curator's own note; calm/rest sits between the shop and night lanes.",
       "his_prior_words": "",
       "vibes": [
           "calm/rest",
@@ -2509,8 +2507,8 @@ export const CATALOG_CANDIDATES = {
       "id": "cand_b3_pz_offbeat_third_up",
       "batch": 3,
       "type": "accomp_pattern",
-      "source": "AUTHORED variation hypothesis of lp_r5_offbeat_pluck — his exact suggestion applied: the third offbeat lifts one scale step (5 5 s6); s-tokens resolve against each chord scale so it can never leave the key",
-      "why": "The offbeat pedal with his up-a-note-on-the-third variation. Baseline hypothesis of the pizz lab: does one moving note cure the uniformity while keeping the offbeat identity?",
+      "source": "AUTHORED variation hypothesis of lp_r5_offbeat_pluck — the listener's exact suggestion applied: the third offbeat lifts one scale step (5 5 s6); s-tokens resolve against each chord scale so it can never leave the key",
+      "why": "The offbeat pedal with the suggested up-a-note-on-the-third variation. Baseline hypothesis of the pizz lab: does one moving note cure the uniformity while keeping the offbeat identity?",
       "his_prior_words": "maybe could also play some notes like up a note on the third note occasionally for variation (lp_r5 pair note); pizz should be explored as an option and should be analyzed for what variations work - create variations of pizz, with each variation as a hypothesis for creation... be creative but true to the chord progression",
       "vibes": [
           "happy/menu",
@@ -2529,7 +2527,7 @@ export const CATALOG_CANDIDATES = {
       "batch": 3,
       "type": "accomp_pattern",
       "source": "AUTHORED variation hypothesis of lp_r5_offbeat_pluck — offbeats climb the chord (R 3 5) instead of holding one pitch",
-      "why": "Rising-through-the-chord offbeats: every bar climbs its own chord, so the line re-pitches with the harmony by construction. Hypothesis: motion via chord tones reads as buildup (his word on the pizz family) without dissonance risk.",
+      "why": "Rising-through-the-chord offbeats: every bar climbs its own chord, so the line re-pitches with the harmony by construction. Hypothesis: motion via chord tones reads as buildup (the listening word on the pizz family) without dissonance risk.",
       "his_prior_words": "pizz should be explored as an option and should be analyzed for what variations work - create variations of pizz, with each variation as a hypothesis for creation... be creative but true to the chord progression; conveys a bit of buildup (lp_r5 on shenightfall)",
       "vibes": [
           "happy/menu",
@@ -2567,7 +2565,7 @@ export const CATALOG_CANDIDATES = {
       "batch": 3,
       "type": "accomp_pattern",
       "source": "AUTHORED variation hypothesis of lp_r5_offbeat_pluck — the third offbeat dips to the scale 4th under the 5th (lower neighbor)",
-      "why": "The mirror of the third-up card: down a step instead of up. A/B against cand_b3_pz_offbeat_third_up to learn which direction his ear prefers for pizz motion.",
+      "why": "The mirror of the third-up card: down a step instead of up. A/B against cand_b3_pz_offbeat_third_up to learn which direction listening prefers for pizz motion.",
       "his_prior_words": "pizz should be explored as an option and should be analyzed for what variations work - create variations of pizz, with each variation as a hypothesis for creation... be creative but true to the chord progression",
       "vibes": [
           "calm/shop",
@@ -2623,8 +2621,8 @@ export const CATALOG_CANDIDATES = {
       "id": "cand_b3_pv_sleigh_clock",
       "batch": 3,
       "type": "rhythm",
-      "source": "AUTHORED — the 7thsaga triangle-clock idea voice-swapped to sleigh bells (his triangle-reminds-me-of-snow reading), half-note clock + soft shaker answer",
-      "why": "His reading made the connection: soft ringing metal = snow. This is the clock pattern on the snow timbre — sleigh bells keeping halves, a soft shaker answering the and-of-2.",
+      "source": "AUTHORED — the 7thsaga triangle-clock idea voice-swapped to sleigh bells (the triangle-reminds-me-of-snow reading), half-note clock + soft shaker answer",
+      "why": "The listening note made the connection: soft ringing metal = snow. This is the clock pattern on the snow timbre — sleigh bells keeping halves, a soft shaker answering the and-of-2.",
       "his_prior_words": "the soft triangle (as an instrument) kinda reminds me of snow. not this particular rhythm but just the instrument (7thsaga pair note); same for alternate drum melodies like using triangle or shake or etc",
       "vibes": [
           "somber/snow",
@@ -2643,7 +2641,7 @@ export const CATALOG_CANDIDATES = {
       "batch": 3,
       "type": "rhythm",
       "source": "AUTHORED — agogo bell call answered by woodblock, second bar extends the answer (built-in variation)",
-      "why": "A two-voice percussion MELODY: bell states a 3-hit call, woodblock answers; the repeat lengthens the answer so no two bars are identical. His alternate-drum-melodies ask made literal.",
+      "why": "A two-voice percussion MELODY: bell states a 3-hit call, woodblock answers; the repeat lengthens the answer so no two bars are identical. The alternate-drum-melodies request made literal.",
       "his_prior_words": "same for alternate drum melodies like using triangle or shake or etc",
       "vibes": [
           "forest/jungle",
@@ -2700,7 +2698,7 @@ export const CATALOG_CANDIDATES = {
       "batch": 3,
       "type": "rhythm",
       "source": "AUTHORED — the velocity-staircase idea as a SOUND staircase: soft shaker sparse in bar 1, hard shaker filling bar 2",
-      "why": "Density and loudness climb across the 2-bar period then reset — a breathing texture rather than a wall. His continuous-layers-sit-back law built into the pattern itself.",
+      "why": "Density and loudness climb across the 2-bar period then reset — a breathing texture rather than a wall. The continuous-layers-sit-back law built into the pattern itself.",
       "his_prior_words": "drums can be layered and mixed too; some layers should be softer and heard in the background if it’s like continuous",
       "vibes": [
           "happy/festival",
@@ -2719,7 +2717,7 @@ export const CATALOG_CANDIDATES = {
       "batch": 3,
       "type": "rhythm",
       "source": "AUTHORED — woodblock quarter clock with a claves answer on the and-of-3",
-      "why": "The town-clock idea on wood: dry ticking quarters, one syncopated claves answer per bar. Minimal, layerable under nearly anything per his drums-can-layer note.",
+      "why": "The town-clock idea on wood: dry ticking quarters, one syncopated claves answer per bar. Minimal, layerable under nearly anything per the drums-can-layer note.",
       "his_prior_words": "drums can be layered and mixed too",
       "vibes": [
           "town/village-day",
@@ -2974,7 +2972,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "minor",
       "type": "device",
       "source": "/Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/RedRum-JimmyQTEChase (I like the rhythm and the melody in the strings or whatever it was - conveys tension and the chord progression).mid, tracks 1/5/6 (strings + octave copy + held line) and 3 (bass), bars 0-15. Ostinato rendered at the track-5 octave-copy register (the base track sits a2-g3, below the pizzicato range floor); source notes are 32nd stabs, rendered as staccato 16ths; the held top line moves one pitch per TWO bars in source, compressed to one per bar so 4 bars carry the full G-A-Bb-A arc; the A0/A1 bass pedal (struck once per 2 bars) is seated at a2 and re-struck per bar (mini cannot tie across barlines).",
-      "why": "His tension device measured: a 2-bar staccato string ostinato of three-16th cells with a rest every 4th slot (A-E-D falling / D-G-A rising), whose B bar FILLS the tail gaps into an unbroken run — the rhythm and the melody are the same object, which is exactly what his note says. Over it, one held string line planes G (b7) -> A (root) -> Bb (b9!) -> A: the chord progression he heard is ONE chord re-colored, with the Bb-vs-A-pedal semitone as the tension peak. Source arrangement grows by octave copies (bar 6 +12, bar 12 a unison double) — R1 reregister from a file he labeled himself.",
+      "why": "The noted tension device measured: a 2-bar staccato string ostinato of three-16th cells with a rest every 4th slot (A-E-D falling / D-G-A rising), whose B bar FILLS the tail gaps into an unbroken run — the rhythm and the melody are the same object, which is exactly what the note says. Over it, one held string line planes G (b7) -> A (root) -> Bb (b9!) -> A: the chord progression heard is ONE chord re-colored, with the Bb-vs-A-pedal semitone as the tension peak. Source arrangement grows by octave copies (bar 6 +12, bar 12 a unison double) — R1 reregister from a file labeled by the owner.",
       "his_prior_words": "I like the rhythm and the melody in the strings or whatever it was - conveys tension and the chord progression (RedRum-JimmyQTEChase)",
       "vibes": [
           "tense/chase",
@@ -2997,7 +2995,7 @@ export const CATALOG_CANDIDATES = {
       "key_mode": "minor",
       "type": "melody_pattern",
       "source": "/Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/enemy_chaos(I like the melody - conveys enemy, and the drums).mid, track 2 \"Lead 8 (bass + lead)\", bars 0-3 (the 4-bar loop; bars 4-7 repeat it verbatim, the whole file is built on it). Two dyads that ring 4 slots across a barline in source are clipped to 2; the pad track doubles this line in unison and the pick bass doubles it 2 octaves down.",
-      "why": "The \"conveys enemy\" mechanism measured: a parallel power-dyad line — the three-8th B/E pump is a bare FOURTH, the walk that follows is in 5ths — descending CHROMATICALLY E -> D# -> D -> C# -> C with every post-pump attack on an offbeat (and-of-2, and-of-3, and-of-4 — an anticipation chain), landing on A/E and pushing to F or G colors (the two 4ths) at each phrase end. Menace = chromatic creep + power intervals + never striking with the pulse it just established. His note names this melody AND the drums; the kit (an all-v127 four-16th kick quad opening every bar, snare displaced and-of-4 vs on-4) is a further seed, documented in the mining report.",
+      "why": "The \"conveys enemy\" mechanism measured: a parallel power-dyad line — the three-8th B/E pump is a bare FOURTH, the walk that follows is in 5ths — descending CHROMATICALLY E -> D# -> D -> C# -> C with every post-pump attack on an offbeat (and-of-2, and-of-3, and-of-4 — an anticipation chain), landing on A/E and pushing to F or G colors (the two 4ths) at each phrase end. Menace = chromatic creep + power intervals + never striking with the pulse it just established. The note names this melody AND the drums; the kit (an all-v127 four-16th kick quad opening every bar, snare displaced and-of-4 vs on-4) is a further seed, documented in the mining report.",
       "his_prior_words": "I like the melody - conveys enemy, and the drums (enemy_chaos)",
       "vibes": [
           "battle/boss",
@@ -3018,7 +3016,7 @@ export const CATALOG_CANDIDATES = {
       "batch": 3,
       "type": "rhythm",
       "source": "/Users/ethanchen/Downloads/685floyd - Cottonwood Omnisphere Bank/snowy(I like chords, extra stuff, and percussive snow elements).mid, ch9 (Orchestra Kit), bars 0-1 (the 2-bar unit repeats through all 119 drummed bars). GM 83 (jingle bell) -> vc_sleigh; GM 81 (open triangle) -> vc_zill, the set's nearest ring. The sleigh's written velocity ladder (55-50-45-40-35-30) is approximated by handing the last three strokes to vc_shaker_soft — the shake dying into a hush; the triangle's rise (60-80-100) flattens, its dotted-8th climb carries the answer by placement.",
-      "why": "His \"percussive snow elements\" located exactly: bar 1's back half is a sleigh-bell shake FADING over six straight 16ths (a written decay, the snow settling), and bar 2 answers with an open-triangle CLIMB on dotted 8ths (beat 3, 3.75, 4.5) rising to full — decay answered by crescendo, straight 16ths answered by dotted spacing, every bar's front half silent. The file's other snow layers (Seashore noise wash, guitar fret-noise ticks) have no closed-set voice and are named here so promotion knows what it is missing.",
+      "why": "The noted \"percussive snow elements\" located exactly: bar 1's back half is a sleigh-bell shake FADING over six straight 16ths (a written decay, the snow settling), and bar 2 answers with an open-triangle CLIMB on dotted 8ths (beat 3, 3.75, 4.5) rising to full — decay answered by crescendo, straight 16ths answered by dotted spacing, every bar's front half silent. The file's other snow layers (Seashore noise wash, guitar fret-noise ticks) have no closed-set voice and are named here so promotion knows what it is missing.",
       "his_prior_words": "I like chords, extra stuff, and percussive snow elements (snowy)",
       "vibes": [
           "snow/ice",
@@ -3047,7 +3045,7 @@ export const CATALOG_CANDIDATES = {
     "key_mode": "minor",
     "type": "device",
     "source": "vgmusic.com/music/console/nintendo/switch/SM-MiniBoss.mid — \"Mini Boss - Danger On the Dance Floor\" (E minor, 115bpm, 50 bars; downloaded for analysis, not committed), bar 0 into bar 1",
-    "why": "The intro measure he pointed at: the WHOLE band (brass in 4-note major chords, piano+strings doubling the top line two octaves down, drums on stick ticks) planes chromatically down E-Eb-D-C#-D-C#-C-B in straight 8ths with a dotted push on beat 3, the bass walking in at the and-of-2 — then bar 2 locks the groove and a unison E stab stamps beat 1 (the source fires an orchestra hit here and at the halfway return, bar 25, only). One bar of unison descent = the whole \"danger\" setup; every instrument states it, nothing harmonizes it.",
+    "why": "The intro measure pointed out in listening: the WHOLE band (brass in 4-note major chords, piano+strings doubling the top line two octaves down, drums on stick ticks) planes chromatically down E-Eb-D-C#-D-C#-C-B in straight 8ths with a dotted push on beat 3, the bass walking in at the and-of-2 — then bar 2 locks the groove and a unison E stab stamps beat 1 (the source fires an orchestra hit here and at the halfway return, bar 25, only). One bar of unison descent = the whole \"danger\" setup; every instrument states it, nothing harmonizes it.",
     "scope": "boss/battle intros — a unison chromatic slide onto the tonic reads as threat; too theatrical for calm lanes",
     "question": "Should intros like this become a device the engine can pick for boss/battle songs (one unison bar, all instruments, then the groove locks)?",
     "render": {
@@ -3068,7 +3066,7 @@ export const CATALOG_CANDIDATES = {
     "key_mode": "minor",
     "type": "accomp_pattern",
     "source": "vgmusic.com/music/console/nintendo/switch/SM-MiniBoss.mid — \"Mini Boss - Danger On the Dance Floor\" (E minor, 115bpm, 50 bars; downloaded for analysis, not committed), bars 1-16 (x32 over the song)",
-    "why": "The left hand he called valid to take: a one-bar E blues-scale walk in straight 8ths — R b3 2 4 5 b5 4 b3 (e g f# a b bb a g) — and in the source it is played in EXACT UNISON by piano LH, electric bass and synth bass at once (three instruments, one line, one octave). Lifted one octave here (source sits at octave 1, under our floor). The b5 passing tone is what makes it danger rather than noodle.",
+    "why": "The left hand called valid to take: a one-bar E blues-scale walk in straight 8ths — R b3 2 4 5 b5 4 b3 (e g f# a b bb a g) — and in the source it is played in EXACT UNISON by piano LH, electric bass and synth bass at once (three instruments, one line, one octave). Lifted one octave here (source sits at octave 1, under our floor). The b5 passing tone is what makes it danger rather than noodle.",
     "render": {
       "kind": "stack_mini",
       "spec": "{\"parts\":[{\"mini\":\"e2 ~ g2 ~ f#2 ~ a2 ~ b2 ~ bb2 ~ a2 ~ g2 ~\",\"sound\":\"piano\",\"gain\":0.55},{\"mini\":\"e2 ~ g2 ~ f#2 ~ a2 ~ b2 ~ bb2 ~ a2 ~ g2 ~\",\"sound\":\"gm_synth_bass_1\",\"gain\":0.5}],\"bpm\":115,\"bars\":1}"
@@ -3087,7 +3085,7 @@ export const CATALOG_CANDIDATES = {
     "key_mode": "minor",
     "type": "device",
     "source": "vgmusic.com/music/console/nintendo/switch/SM-MiniBoss.mid — \"Mini Boss - Danger On the Dance Floor\" (E minor, 115bpm, 50 bars; downloaded for analysis, not committed), bars 17-24 (LH forms: walk x32, gallop x6+x4, climb x2)",
-    "why": "The left-hand VARIATION he named, measured: after 16 bars of the blues walk, the whole LH unison moves to the DOMINANT and becomes a B octave gallop (b2-b3 pairs in a pushed rhythm) for 8 bars — alternate bars end c4 vs bb2 — then a half-bar chromatic climb (b c d eb) walks it back into the E riff. The variation is a register+rhythm change on a pedal, not a re-harmonization: same drive, new floor. Card = 4 walk bars, 3 gallop bars, the climb bar.",
+    "why": "The left-hand VARIATION named in the notes, measured: after 16 bars of the blues walk, the whole LH unison moves to the DOMINANT and becomes a B octave gallop (b2-b3 pairs in a pushed rhythm) for 8 bars — alternate bars end c4 vs bb2 — then a half-bar chromatic climb (b c d eb) walks it back into the E riff. The variation is a register+rhythm change on a pedal, not a re-harmonization: same drive, new floor. Card = 4 walk bars, 3 gallop bars, the climb bar.",
     "question": "Is this the kind of \"safe variation\" you mean for strong figures — hold the identity 16 bars, then one section on the V with a new rhythm shape, then walk back?",
     "render": {
       "kind": "stack_mini",
@@ -3107,7 +3105,7 @@ export const CATALOG_CANDIDATES = {
     "key_mode": "minor",
     "type": "melody_pattern",
     "source": "vgmusic.com/music/console/nintendo/switch/SM-MiniBoss.mid — \"Mini Boss - Danger On the Dance Floor\" (E minor, 115bpm, 50 bars; downloaded for analysis, not committed), bars 5-8 (brass returns at 19-24, 29-32, 43-48)",
-    "why": "His \"multiple notes in the trumpet\", measured: the brass NEVER plays one note — 90 of 90 attacks are chords. Post-intro it stabs 3-note root-5th-octave voicings on the offbeats (beat 2, a dotted beat 3, the and-of-3), each stab answered a semitone DOWN (E to Eb, D to C#) — chromatic lower-neighbor planing between the riff onsets, then a G-to-C# held resolution in bar 4. It lives only in the gaps the lead leaves.",
+    "why": "The noted \"multiple notes in the trumpet\", measured: the brass NEVER plays one note — 90 of 90 attacks are chords. Post-intro it stabs 3-note root-5th-octave voicings on the offbeats (beat 2, a dotted beat 3, the and-of-3), each stab answered a semitone DOWN (E to Eb, D to C#) — chromatic lower-neighbor planing between the riff onsets, then a G-to-C# held resolution in bar 4. It lives only in the gaps the lead leaves.",
     "question": "The stabs answer only in the rests between phrases — worth a standing rule (brass chords live in lead gaps), or should some songs let them overlap the lead?",
     "render": {
       "kind": "stack_mini",
@@ -3127,7 +3125,7 @@ export const CATALOG_CANDIDATES = {
     "key_mode": "minor",
     "type": "device",
     "source": "vgmusic.com/music/console/nintendo/switch/SM-MiniBoss.mid — \"Mini Boss - Danger On the Dance Floor\" (E minor, 115bpm, 50 bars; downloaded for analysis, not committed), bars 1-12 (riff bar 1, strings bar 5, leads bar 9)",
-    "why": "The growth pattern he named, measured: the song adds octaves WITHOUT adding pitch classes. Bar 1: the riff in unison at one octave. Bar 5: strings re-enter the SAME riff as exact +1/+2 octave copies (100% of string attack instants are internal octaves). Bar 9: the melody enters already doubled two octaves up (sawtooth copies the lead on 85% of its notes at +24). Every growth step is an exact octave copy or a previously empty register — that is why it thickens without dissonance. Card compresses the ladder to 4+4+4 bars.",
+    "why": "The growth pattern named in the notes, measured: the song adds octaves WITHOUT adding pitch classes. Bar 1: the riff in unison at one octave. Bar 5: strings re-enter the SAME riff as exact +1/+2 octave copies (100% of string attack instants are internal octaves). Bar 9: the melody enters already doubled two octaves up (sawtooth copies the lead on 85% of its notes at +24). Every growth step is an exact octave copy or a previously empty register — that is why it thickens without dissonance. Card compresses the ladder to 4+4+4 bars.",
     "question": "The +24 double enters WITH the melody (born doubled). Do you want doubling as a later growth step too (melody alone first, +24 copy joins next section)?",
     "render": {
       "kind": "stack_mini",
@@ -3147,7 +3145,7 @@ export const CATALOG_CANDIDATES = {
     "key_mode": "minor",
     "type": "device",
     "source": "vgmusic.com/music/console/nintendo/switch/SM-MiniBoss.mid — \"Mini Boss - Danger On the Dance Floor\" (E minor, 115bpm, 50 bars; downloaded for analysis, not committed), bars 13-15 + 37-39 (FX-rain synth; square-accent passage)",
-    "why": "The fast descending synth he heard, transcribed exactly: an Eb-AUGMENTED triad (b-g-eb — over E minor that is the 5th, the b3 and the raised 7th, a built-in rub) falling five octaves in 48th-notes at beat 3, once per bar for three bars running, then gone. Source timbre is the FX-rain synth; harp carries the gesture here. It appears only during the high-accent passage, twice per song.",
+    "why": "The fast descending synth heard in the reference, transcribed exactly: an Eb-AUGMENTED triad (b-g-eb — over E minor that is the 5th, the b3 and the raised 7th, a built-in rub) falling five octaves in 48th-notes at beat 3, once per bar for three bars running, then gone. Source timbre is the FX-rain synth; harp carries the gesture here. It appears only during the high-accent passage, twice per song.",
     "question": "One cascade per bar for exactly 3 bars, then absent — is the disappearing repetition the appeal, or would once per section seam be enough?",
     "render": {
       "kind": "stack_mini",
@@ -3179,7 +3177,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b4_q_sadshop_strings",
     "type": "device",
     "source": "vs_sad_shop on audition/songs.html (judged, byte-frozen) — the gm_string_ensemble_1 layer (counterline + descant), bars 4-7 transcribed verbatim from the mix; HQ tier renders this voice with VSCO-2-CE string-section samples through sfizz",
-    "why": "The strings he praised, isolated and portable: even bars HOLD a whole-bar low third with an octave top (g3+bb3+g4, whisper gain ~0.2); odd bars CLIMB beats 2-3-4 in quarter-note dyads, each climb landing on an OCTAVE (g#3+c#4 -> bb3+f4 -> g#3+g#4, alternating with the Db-side climb to c#4+c#5). Hold-then-climb, always under the lead. The flow he heard is the alternation: a bar of stillness, a bar of walk.",
+    "why": "The strings praised in listening, isolated and portable: even bars HOLD a whole-bar low third with an octave top (g3+bb3+g4, whisper gain ~0.2); odd bars CLIMB beats 2-3-4 in quarter-note dyads, each climb landing on an OCTAVE (g#3+c#4 -> bb3+f4 -> g#3+g#4, alternating with the Db-side climb to c#4+c#5). Hold-then-climb, always under the lead. The flow heard is the alternation: a bar of stillness, a bar of walk.",
     "his_prior_words": "with vs_sad_shop, the strings are really good like the vst is really good. are we still using that? / i really liked ... especially the strings in sad shop and how they flowed ... i want us to replicate those layers but across a higher range of layers so the songs are more diverse across genres",
     "vibes": [
       "somber/aftermath",
@@ -3231,7 +3229,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b4_tp_pickup_run",
     "type": "accomp_pattern",
     "source": "rhythm-template cluster: 130 vgmusic-full files — anchor the downbeat, REST the middle, 3-note run at and-of-3 / 4 / and-of-4 walking INTO the next bar’s chord (ascending 44%, descending 14%)",
-    "why": "TEMPLATE — D101’s walk-into-the-change as a whole rhythm class: hold the bar’s root, silence through the middle, then three pickup notes that only exist to reach the NEXT chord. Chord-tone rate is 0.72 BECAUSE the run serves the destination, not the current chord — the corpus’s connective tissue in its most common costume. Realized over I-vi-IV-V, each run landing on the next root or its leading tone.",
+    "why": "TEMPLATE — the walk-into-the-change as a whole rhythm class: hold the bar’s root, silence through the middle, then three pickup notes that only exist to reach the NEXT chord. Chord-tone rate is 0.72 BECAUSE the run serves the destination, not the current chord — the corpus’s connective tissue in its most common costume. Realized over I-vi-IV-V, each run landing on the next root or its leading tone.",
     "his_prior_words": "",
     "vibes": [
       "nostalgic/rest",
@@ -3305,13 +3303,13 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b4_tp_offbeat_stabs",
     "type": "accomp_pattern",
     "source": "rhythm-template cluster: 132 vgmusic-full files / 3,531 bars — every 8th offbeat, never a downbeat; dance 2.8x over-represented; frozen-triad fill dominates (47%); chord-tone 0.87",
-    "why": "TEMPLATE — offbeat 8th stabs, the figure the engine has exactly ONE ratified example of (the r29 pool-of-one: fnd_offbeat_chords on 30 of 39 songs). The corpus’s dominant fill FREEZES one triad and lets the bass move under it, re-coloring the same three notes each bar. Realized: a frozen Am stab over an A-F-C-E bass descent.",
+    "why": "TEMPLATE — offbeat 8th stabs, the figure the engine has exactly ONE ratified example of (the pool-of-one: fnd_offbeat_chords on 30 of 39 songs). The corpus’s dominant fill FREEZES one triad and lets the bass move under it, re-coloring the same three notes each bar. Realized: a frozen Am stab over an A-F-C-E bass descent.",
     "his_prior_words": "",
     "vibes": [
       "happy/menu",
       "excited/training"
     ],
-    "scope": "bright/dance/casual only — the r19 law stands: offbeat comping reads less serious, so dread/serious lanes exclude it",
+    "scope": "bright/dance/casual only — the existing law stands: offbeat comping reads less serious, so dread/serious lanes exclude it",
     "question": "This is a RHYTHM TEMPLATE: the rhythm+policy is the object, the pitches are one realization. If you label it good, the engine fills it per-song (so no two songs share pitches) — is that the right kind of variety for this figure?",
     "template": {
       "rhythm": [
@@ -3432,7 +3430,7 @@ export const CATALOG_CANDIDATES = {
       "excited/journey"
     ],
     "scope": "snow/ice only - the four_floor+tamb pairing is snow-enriched (1.6x and 2.2x other types)",
-    "question": "I rendered the GM tambourine as vc_riq (honest transcription). Want vc_sleigh there instead for winter flavor - or both?",
+    "question": "The GM tambourine is rendered as vc_riq (honest transcription). Want vc_sleigh there instead for winter flavor - or both?",
     "render": {
       "kind": "rhythm_onsets",
       "spec": "{\"onsets\":[\"0\",\"0\",\"0\",\"1/16\",\"3/16\",\"1/4\",\"1/4\",\"1/4\",\"5/16\",\"7/16\",\"1/2\",\"1/2\",\"9/16\",\"11/16\",\"3/4\",\"3/4\",\"3/4\",\"13/16\",\"15/16\",\"1\",\"1\",\"17/16\",\"19/16\",\"5/4\",\"5/4\",\"5/4\",\"21/16\",\"23/16\",\"3/2\",\"3/2\",\"25/16\",\"27/16\",\"7/4\",\"7/4\",\"7/4\",\"29/16\"],\"sounds\":[\"md_kick\",\"md_hat\",\"md_ohat\",\"vc_riq\",\"md_hat\",\"md_kick\",\"md_hat\",\"vc_agogo\",\"vc_riq\",\"md_hat\",\"md_kick\",\"md_hat\",\"vc_riq\",\"md_hat\",\"md_kick\",\"md_hat\",\"vc_agogo\",\"vc_riq\",\"md_hat\",\"md_kick\",\"md_hat\",\"vc_riq\",\"md_hat\",\"md_kick\",\"md_hat\",\"vc_agogo\",\"vc_riq\",\"md_hat\",\"md_kick\",\"md_hat\",\"vc_riq\",\"md_hat\",\"md_kick\",\"md_hat\",\"vc_agogo\",\"vc_riq\"],\"bpm\":140,\"bars\":2}"
@@ -3572,7 +3570,7 @@ export const CATALOG_CANDIDATES = {
       "battle/festival"
     ],
     "scope": "experiment - asks WHERE two percussion decks may stack, not a single-type claim",
-    "question": "Bars 3-4 vs bars 1-2: do you want the second percussion deck as a formula (an energy/environment gate), and if yes - should the hand deck sit clearly under the kit gain-wise, like D77 support layers, or be an equal partner?",
+    "question": "Bars 3-4 vs bars 1-2: do you want the second percussion deck as a formula (an energy/environment gate), and if yes - should the hand deck sit clearly under the kit gain-wise, like the under-the-lead support layers, or be an equal partner?",
     "render": {
       "kind": "rhythm_onsets",
       "spec": "{\"onsets\":[\"0\",\"0\",\"1/8\",\"1/4\",\"1/4\",\"1/4\",\"3/8\",\"1/2\",\"1/2\",\"5/8\",\"3/4\",\"3/4\",\"3/4\",\"7/8\",\"1\",\"1\",\"9/8\",\"5/4\",\"5/4\",\"5/4\",\"11/8\",\"3/2\",\"3/2\",\"13/8\",\"7/4\",\"7/4\",\"7/4\",\"15/8\",\"2\",\"2\",\"17/8\",\"17/8\",\"35/16\",\"9/4\",\"9/4\",\"9/4\",\"9/4\",\"19/8\",\"19/8\",\"19/8\",\"39/16\",\"5/2\",\"5/2\",\"21/8\",\"21/8\",\"43/16\",\"11/4\",\"11/4\",\"11/4\",\"11/4\",\"23/8\",\"23/8\",\"23/8\",\"47/16\",\"3\",\"3\",\"25/8\",\"25/8\",\"51/16\",\"13/4\",\"13/4\",\"13/4\",\"13/4\",\"27/8\",\"27/8\",\"27/8\",\"55/16\",\"7/2\",\"7/2\",\"29/8\",\"29/8\",\"59/16\",\"15/4\",\"15/4\",\"15/4\",\"15/4\",\"31/8\",\"31/8\",\"31/8\",\"63/16\"],\"sounds\":[\"md_kick\",\"md_hat\",\"md_hat\",\"md_kick\",\"md_snare\",\"md_hat\",\"md_hat\",\"md_kick\",\"md_hat\",\"md_hat\",\"md_kick\",\"md_snare\",\"md_hat\",\"md_hat\",\"md_kick\",\"md_hat\",\"md_hat\",\"md_kick\",\"md_snare\",\"md_hat\",\"md_hat\",\"md_kick\",\"md_hat\",\"md_hat\",\"md_kick\",\"md_snare\",\"md_hat\",\"md_hat\",\"md_kick\",\"md_hat\",\"md_hat\",\"vc_bongo_hi\",\"vc_bongo_hi\",\"md_kick\",\"md_snare\",\"md_hat\",\"vc_bongo_hi\",\"md_hat\",\"vc_bongo_lo\",\"vc_riq\",\"vc_riq\",\"md_kick\",\"md_hat\",\"md_hat\",\"vc_bongo_hi\",\"vc_bongo_hi\",\"md_kick\",\"md_snare\",\"md_hat\",\"vc_bongo_hi\",\"md_hat\",\"vc_bongo_lo\",\"vc_riq\",\"vc_riq\",\"md_kick\",\"md_hat\",\"md_hat\",\"vc_bongo_hi\",\"vc_bongo_hi\",\"md_kick\",\"md_snare\",\"md_hat\",\"vc_bongo_hi\",\"md_hat\",\"vc_bongo_lo\",\"vc_riq\",\"vc_riq\",\"md_kick\",\"md_hat\",\"md_hat\",\"vc_bongo_hi\",\"vc_bongo_hi\",\"md_kick\",\"md_snare\",\"md_hat\",\"vc_bongo_hi\",\"md_hat\",\"vc_bongo_lo\",\"vc_riq\",\"vc_riq\"],\"bpm\":130,\"bars\":4}"
@@ -3610,8 +3608,8 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b4_pc_stack_iqa_under_kit",
     "batch": 4,
     "type": "rhythm",
-    "source": "CROSS-SOURCE EXPERIMENT - hand deck: the engine's own D93 ayyub row (src/lib/rhythms.js, exact onsets/sounds/order); kit deck: the kick 1+3 / snare 2+4 half of genesis/SprkstrDesert.mid bar 8. 122bpm (inside ayyub's stated 100-130 range).",
-    "why": "The engine's desert floor is hand-drum-only by D93, and the corpus says that matches LOW-energy desert - but desert is ALSO the type where kit+hand stacking peaks (48.1% of desert kit files). This card asks the boundary question directly: bars 1-2 the ayyub darbuka gallop alone (the current engine floor, verbatim); bars 3-4 the same gallop with kick under its dums and snare on 2+4. If bars 3-4 work, high-energy desert gets drums by ADDING a deck to the judged floor (the D120 law: serve the finished object, add layers) rather than by replacing the iqa'.",
+    "source": "CROSS-SOURCE EXPERIMENT - hand deck: the engine's own desert-lane ayyub row (src/lib/rhythms.js, exact onsets/sounds/order); kit deck: the kick 1+3 / snare 2+4 half of genesis/SprkstrDesert.mid bar 8. 122bpm (inside ayyub's stated 100-130 range).",
+    "why": "The engine's desert floor is hand-drum-only by its lane texture pin, and the corpus says that matches LOW-energy desert - but desert is ALSO the type where kit+hand stacking peaks (48.1% of desert kit files). This card asks the boundary question directly: bars 1-2 the ayyub darbuka gallop alone (the current engine floor, verbatim); bars 3-4 the same gallop with kick under its dums and snare on 2+4. If bars 3-4 work, high-energy desert gets drums by ADDING a deck to the judged floor (the law: serve the finished object, add layers) rather than by replacing the iqa'.",
     "his_prior_words": "drums can be layered and mixed too",
     "vibes": [
       "desert",
@@ -3659,7 +3657,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b4_ly_tf2_octave_pump",
     "type": "device",
     "source": "audios/vgmusic-full/genesis/tf2_exceed.mid (Thunder Force II - Stage 3 'Exceed'), bars 8-16, 179bpm, D minor. BASS1 + LEAD4 transcribed verbatim; bass lifted one octave (source a1/a2); pad's one-16th-late entries normalized to the downbeat",
-    "why": "The extreme density inversion: the bass is a ONE-PITCH octave pump (a-A-a-A on straight 8ths, 64 identical notes over 8 bars, frozen) and the ONLY moving layer is a whole-note saw glide (d5 e5 f5, then a 4-bar answering phrase) - 16 onsets a bar against 1. The pump sits on A, the DOMINANT of D minor, so the glide's d-e-f walks tension over an unresolved pedal. This is the exact shape the r21 metronome test rejects as a texture (8 identical onsets, 1 shape) - but the corpus uses it as a BASS at scale (octave-alt is 9% of all straight-8th accompaniment bars, 560-file cluster) and it drives every shooter stage this way.",
+    "why": "The extreme density inversion: the bass is a ONE-PITCH octave pump (a-A-a-A on straight 8ths, 64 identical notes over 8 bars, frozen) and the ONLY moving layer is a whole-note saw glide (d5 e5 f5, then a 4-bar answering phrase) - 16 onsets a bar against 1. The pump sits on A, the DOMINANT of D minor, so the glide's d-e-f walks tension over an unresolved pedal. This is the exact shape the metronome test rejects as a texture (8 identical onsets, 1 shape) - but the corpus uses it as a BASS at scale (octave-alt is 9% of all straight-8th accompaniment bars, 560-file cluster) and it drives every shooter stage this way.",
     "his_prior_words": "some given intervals and it repeats those intervals over and over to convey energy (r30, the synthRise ask)",
     "vibes": [
       "battle/space",
@@ -3710,7 +3708,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b4_gr_ctr_boss_staircase",
     "type": "device",
     "source": "audios/vgmusic-full/ps1/ctr_bossrace.mid (Crash Team Racing — Boss Race), bars 0-23 compressed 8->4 per stage; whole card +12 (source bass riff lives on b1/g1/e1, below the octave floor), so the bass doubles the theme at -12 here where the source runs -24",
-    "why": "The staircase his boss exemplar describes, measured: 8 bars solo bass riff on a B pedal -> offbeat root-triad stabs join (bar 8) -> the THEME enters at bar 16 and two things happen at once: the stabs DROP OUT entirely and the bass abandons its own riff to play the theme in octave unison -> bar 20 a chromatic inner climb (e-g-g#-b / a-c-c#-e) takes over while the theme rests. Voice count goes 1 -> 3 -> 2 -> 2: the build makes WAY at the biggest moment instead of piling up. Every stage stays on E-minor pitch classes except the climb's g#/c# — the one chromatic device, saved for last.",
+    "why": "The staircase the boss exemplar describes, measured: 8 bars solo bass riff on a B pedal -> offbeat root-triad stabs join (bar 8) -> the THEME enters at bar 16 and two things happen at once: the stabs DROP OUT entirely and the bass abandons its own riff to play the theme in octave unison -> bar 20 a chromatic inner climb (e-g-g#-b / a-c-c#-e) takes over while the theme rests. Voice count goes 1 -> 3 -> 2 -> 2: the build makes WAY at the biggest moment instead of piling up. Every stage stays on E-minor pitch classes except the climb's g#/c# — the one chromatic device, saved for last.",
     "his_prior_words": "",
     "vibes": [
       "boss/battle",
@@ -3864,7 +3862,7 @@ export const CATALOG_CANDIDATES = {
       "groovy/dungeon"
     ],
     "scope": "haunted-groove songs (spooky but danceable) - NOT the serious-dread lanes; census: offbeat-8th comp is 2.8x over-represented in dance files, and this reel of it is a haunted DANCE stage",
-    "question": "Your r19 law says offbeat chords read less serious - here a haunted castle stage is built ON them (minor key, half-bar choir bloom). Does minor + the bloom flip offbeat stabs from playful to spooky-groovy, or does this confirm they can never carry real dread?",
+    "question": "The existing law says offbeat chords read less serious - here a haunted castle stage is built ON them (minor key, half-bar choir bloom). Does minor + the bloom flip offbeat stabs from playful to spooky-groovy, or does this confirm they can never carry real dread?",
     "render": {
       "kind": "stack_mini",
       "spec": "{\"parts\":[{\"mini\":\"[~ [a3,c4,e4] ~ [a3,c4,e4] ~ [a3,c4,e4] ~ [a3,c4,e4]]\",\"sound\":\"gm_harpsichord\",\"gain\":0.42},{\"mini\":\"[~ [a4,c5,e5,a5]]\",\"sound\":\"gm_choir_aahs\",\"gain\":0.3}],\"bpm\":120,\"bars\":2}"
@@ -3889,7 +3887,7 @@ export const CATALOG_CANDIDATES = {
       "tense/boss",
       "haunted/fortress"
     ],
-    "scope": "dark castle/menace lanes - the semitone seesaw is a horror-budget harmonic device (one per song per D93)",
+    "scope": "dark castle/menace lanes - the semitone seesaw is a horror-budget harmonic device (one per song, per the lane dosing rule)",
     "render": {
       "kind": "stack_mini",
       "spec": "{\"parts\":[{\"mini\":\"[eb2@3 eb2@3 eb2@2 ~@6 bb1@2]\",\"sound\":\"gm_synth_bass_1\",\"gain\":0.55},{\"mini\":\"<[~ [eb5,f#5,bb5]] [~ [d5,f5,a5]]>\",\"sound\":\"gm_pad_metallic\",\"gain\":0.26}],\"bpm\":120,\"bars\":2}"
@@ -3932,7 +3930,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b4_ly_xtheory_bell_to_water",
     "type": "device",
     "source": "CROSS-THEORY EXPERIMENT: the one-pitch piano bell of ps1/(ValensFtrs1).mid (Threads of Fate - Valens Fortress, a tense castle, g4 clock at slots 2,8,12 / 2,6,12) transposed to f#4 and dropped into the DKC Aquatic Ambience water texture (snes/DKC_Water-Arr-KM.mid murmur bass + halo pads). Two games, two genres, zero composed-together history",
-    "why": "The census claim under test: a FROZEN one-pitch layer appeared in every song type I measured (castle, water, menu, victory, mine), always with the same contract - sit in an empty register octave, stay consonant with every chord, share zero onsets with the pads and separate from the murmur by register+timbre (measured: 0.00 shared slots vs pads, 0.50 vs the murmur - D102's law that register and timbre separate a layer where rhythm does not is part of what this card tests). This bell keeps its exact castle rhythm (a 2-bar clock whose middle hit shifts one 8th between bars) but takes the water texture's pitch contract (f#4 = 5th of B, consonant with all four chords) and its empty middle octave. If it reads as water-sparkle rather than an intruder, the genre of a frozen layer lives in the COMBINATION, not the layer - which would let every hardcoded one-pitch pattern serve any lane whose harmony keeps it consonant.",
+    "why": "The census claim under test: a FROZEN one-pitch layer appeared in every song type measured (castle, water, menu, victory, mine), always with the same contract - sit in an empty register octave, stay consonant with every chord, share zero onsets with the pads and separate from the murmur by register+timbre (measured: 0.00 shared slots vs pads, 0.50 vs the murmur - the law that register and timbre separate a layer where rhythm does not is part of what this card tests). This bell keeps its exact castle rhythm (a 2-bar clock whose middle hit shifts one 8th between bars) but takes the water texture's pitch contract (f#4 = 5th of B, consonant with all four chords) and its empty middle octave. If it reads as water-sparkle rather than an intruder, the genre of a frozen layer lives in the COMBINATION, not the layer - which would let every hardcoded one-pitch pattern serve any lane whose harmony keeps it consonant.",
     "his_prior_words": "whether two layers from two different songs work to prove a theory... mixing different genre layers, anything - up to you",
     "vibes": [
       "calm/water",
@@ -3956,7 +3954,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b4_vr_dejavu_aaab_melody",
     "type": "melody_pattern",
     "source": "audios/vgmusic-full/nes/dejavu8.mid (Deja Vu NES, Ending Theme) t1, bars 0-7 — 4-bar phrase transcribed verbatim; bars 4-7 repeat it byte-identically",
-    "why": "The cleanest A A A' B melody-variation curve in a 928-file sweep: statements 1-2 identical (d4-g4-f#4-g4), statement 3 lifts exactly ONE pitch (d4->e4, 25% of the bar's notes), statement 4 keeps the front half and rewrites only the back half into a cadence (2 extra onsets). Then the whole 4-bar phrase repeats EXACTLY. Same-slot corpus stats behind it: 85.1% of variant bars keep the rhythm identical and vary pitch only (n=22,588 variant bars), and variants sit in statements 3-4 of a 4-group 55% of the time — this card is that norm in 8 bars. His law verbatim: vary the strong melody 'safely... the appeal of that original sample' — here the appeal survives because only one note moves until the cadence.",
+    "why": "The cleanest A A A' B melody-variation curve in a 928-file sweep: statements 1-2 identical (d4-g4-f#4-g4), statement 3 lifts exactly ONE pitch (d4->e4, 25% of the bar's notes), statement 4 keeps the front half and rewrites only the back half into a cadence (2 extra onsets). Then the whole 4-bar phrase repeats EXACTLY. Same-slot corpus stats behind it: 85.1% of variant bars keep the rhythm identical and vary pitch only (n=22,588 variant bars), and variants sit in statements 3-4 of a 4-group 55% of the time — this card is that norm in 8 bars. The law verbatim: vary the strong melody 'safely... the appeal of that original sample' — here the appeal survives because only one note moves until the cadence.",
     "his_prior_words": "some strong melodies should be varied. over the course of the song (safely) as well as by the song",
     "vibes": [
       "nostalgic/rest",
@@ -3980,7 +3978,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b4_vr_ttyd_bass_aaab",
     "type": "accomp_pattern",
     "source": "audios/vgmusic-full/gamecube/PM_Ttyd_Final_Battle.mid (Battle with Shadow Queen) t8 synth bass, bars 16-19 — the 4-bar group loops verbatim through bar 31",
-    "why": "A left-hand A A A B group whose entire variation budget is 1-2 notes: three bars end with a chromatic push UP (c-c-c-Db, the Db on beat 4 in bars 1/3 but on the and-of-3 in bar 2 — even the 'identical' bars alternate the push's timing), and the 4th bar answers DOWN to the leading tone (b-b) instead. D97's 'block 4 is a turnaround' measured in a shipped boss track. Corpus context: bass-role same-slot variants are 42% transposition and only 7% rhythm-side — a repeated left hand varies by PITCH, almost never by rhythm, and this is the minimal version of that.",
+    "why": "A left-hand A A A B group whose entire variation budget is 1-2 notes: three bars end with a chromatic push UP (c-c-c-Db, the Db on beat 4 in bars 1/3 but on the and-of-3 in bar 2 — even the 'identical' bars alternate the push's timing), and the 4th bar answers DOWN to the leading tone (b-b) instead. The 'block 4 is a turnaround' rule, measured in a shipped boss track. Corpus context: bass-role same-slot variants are 42% transposition and only 7% rhythm-side — a repeated left hand varies by PITCH, almost never by rhythm, and this is the minimal version of that.",
     "his_prior_words": "and then the variation of the piano left hand (his boss-song exemplar)",
     "vibes": [
       "tense/battle",
@@ -4004,7 +4002,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b4_vr_termina_addvoice",
     "type": "accomp_pattern",
     "source": "audios/vgmusic-full/n64/Majora-Termina.mid (Termina Field) t1 pizzicato, bars 1-8 transcribed verbatim (chords change on beat 3, hence the half-bar offsets)",
-    "why": "Variation by ADDING A VOICE, not changing the figure: 3.5 bars of a three-note cluster (root+9+b3 — the 9 UNDER the b3, same species as the madd9 card he liked) struck on every offbeat 8th, then a 4th voice (the 5th, d4) joins mid-phrase and the now-four-voice cluster starts following the harmony. The rhythm never moves once in 8 bars. This is r17's 'a top voice is ADDED on every second pass' finally measured in a famous field theme — and it is the acc-role norm's counterweight: acc parts are the most rhythm-varying role in the corpus (20% fill/thin) yet this one varies density instead.",
+    "why": "Variation by ADDING A VOICE, not changing the figure: 3.5 bars of a three-note cluster (root+9+b3 — the 9 UNDER the b3, same species as the liked madd9 card) struck on every offbeat 8th, then a 4th voice (the 5th, d4) joins mid-phrase and the now-four-voice cluster starts following the harmony. The rhythm never moves once in 8 bars. This is the 'a top voice is ADDED on every second pass' finally measured in a famous field theme — and it is the acc-role norm's counterweight: acc parts are the most rhythm-varying role in the corpus (20% fill/thin) yet this one varies density instead.",
     "his_prior_words": "",
     "vibes": [
       "happy/field",
@@ -4052,7 +4050,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b4_vr_absq_call_answer",
     "type": "melody_pattern",
     "source": "audios/vgmusic-full/genesis/a-bsq.mid (Battle Squadron, Main) t2 Lead 2 (call) + t1 Lead 1 (answer), bars 33-36 — triplet grid, transcribed verbatim",
-    "why": "His trumpet exemplar as a mechanism: the tune is MONO when it moves (a swung triplet call winding c5-db5-c5...bb4-ab4) and turns into parallel minor-3rD DYADS only when it answers in stabs ([ab4,c5]->[g4,bb4]->[f4,ab4] — pure Fm chord-tone pairs). Measured across 126 selectively-thickened corpus leads: dyads are 68% of all thickening, 3rds beat 6ths everywhere, and brass leads are mono 47 of 55 files — 'multiple notes in the trumpet' lives in exactly this call/answer split, not in thickening the whole line. The source is one brass section split across two sequencer tracks.",
+    "why": "The trumpet exemplar as a mechanism: the tune is MONO when it moves (a swung triplet call winding c5-db5-c5...bb4-ab4) and turns into parallel minor-3rD DYADS only when it answers in stabs ([ab4,c5]->[g4,bb4]->[f4,ab4] — pure Fm chord-tone pairs). Measured across 126 selectively-thickened corpus leads: dyads are 68% of all thickening, 3rds beat 6ths everywhere, and brass leads are mono 47 of 55 files — 'multiple notes in the trumpet' lives in exactly this call/answer split, not in thickening the whole line. The source is one brass section split across two sequencer tracks.",
     "his_prior_words": "the patterns in the melody in the trumpets and how there's multiple notes in the trumpet (his boss-song exemplar)",
     "vibes": [
       "excited/battle",
@@ -4173,8 +4171,8 @@ export const CATALOG_CANDIDATES = {
   "cand_b5_tp_gijoe_rhythm": {
     "id": "cand_b5_tp_gijoe_rhythm",
     "type": "accomp_pattern",
-    "source": "the RHYTHM of cand_vg_gijoe_quartal_comp (G.I. Joe comp, D minor), re-filled with plain key-aligned chord tones — his ask made a card",
-    "why": "TEMPLATE — the gijoe groove with the clash removed: the exact stab rhythm he loves (chord(2) note rest chord(2) push chord(2) note rest note chord rest chord rest), but every stab is the bar's own triad and every single note a scale step, so it can ride ANY progression that matches the pattern. Realized here over Am -> F/G; the original quartal voicings are what clashed on other keys.",
+    "source": "the RHYTHM of cand_vg_gijoe_quartal_comp (G.I. Joe comp, D minor), re-filled with plain key-aligned chord tones — the request made a card",
+    "why": "TEMPLATE — the gijoe groove with the clash removed: the exact stab rhythm that was loved (chord(2) note rest chord(2) push chord(2) note rest note chord rest chord rest), but every stab is the bar's own triad and every single note a scale step, so it can ride ANY progression that matches the pattern. Realized here over Am -> F/G; the original quartal voicings are what clashed on other keys.",
     "his_prior_words": "I love the rhythm of this so take the rhythm and stuff too to apply for different chord progressions that follow the same pattern. feels playful and/or groovy. (lp_r5 pair note) / the rhythm and groove works as a layer but the notes clash. maybe aligned key or different notes (rl_r2 pair note)",
     "vibes": [
       "happy/menu",
@@ -4194,7 +4192,7 @@ export const CATALOG_CANDIDATES = {
         "7/8"
       ],
       "fill_policy": "stabs = the bar's triad; single notes = scale steps; no quartal color",
-      "prevalence": "derived from his loved gijoe comp"
+      "prevalence": "derived from the loved gijoe comp"
     },
     "render": {
       "kind": "stack_mini",
@@ -4211,7 +4209,7 @@ export const CATALOG_CANDIDATES = {
   "cand_b5_sp_daydreamer_bass": {
     "id": "cand_b5_sp_daydreamer_bass",
     "type": "accomp_pattern",
-    "source": "split of cand_b2_ly_daydreamer_walk_pair (his ask: \"should be separated into bass and guitar\") — the acoustic-bass walk alone",
+    "source": "split of cand_b2_ly_daydreamer_walk_pair (listening request: \"should be separated into bass and guitar\") — the acoustic-bass walk alone",
     "why": "The daydreamer bass by itself: an E-pedal walk (e-d-e-g cells) that opens into a real climbing line in bar 4 (b-a-c-d-e-d-e-f). Split out so it can be varied and cast independently of the guitar.",
     "his_prior_words": "this should be separated into bass and guitar and should be varied so its not copied (andalusian pair note)",
     "vibes": [
@@ -4233,8 +4231,8 @@ export const CATALOG_CANDIDATES = {
   "cand_b5_sp_daydreamer_guitar": {
     "id": "cand_b5_sp_daydreamer_guitar",
     "type": "melody_pattern",
-    "source": "split of cand_b2_ly_daydreamer_walk_pair — the nylon-guitar line alone, with his fix: the off-sounding first note (f4, a b9 against E minor) moved to the ROOT (e4) in all three statements",
-    "why": "The daydreamer guitar phrase by itself, first note corrected f4 -> e4 per his note — the held b4 answers and the bar-4 a-b-a turn are untouched. Split out so bass and guitar can vary independently instead of always arriving as one copied pair.",
+    "source": "split of cand_b2_ly_daydreamer_walk_pair — the nylon-guitar line alone, with the requested fix: the off-sounding first note (f4, a b9 against E minor) moved to the ROOT (e4) in all three statements",
+    "why": "The daydreamer guitar phrase by itself, first note corrected f4 -> e4 per the listening note — the held b4 answers and the bar-4 a-b-a turn are untouched. Split out so bass and guitar can vary independently instead of always arriving as one copied pair.",
     "his_prior_words": "the first note in the guitar (and all repeats of that note) sounds kinda off. maybe change that to the root or something (lp_r5 pair note); should be separated into bass and guitar and should be varied so its not copied",
     "vibes": [
       "happy/menu",
@@ -4255,8 +4253,8 @@ export const CATALOG_CANDIDATES = {
   "cand_b5_sp_garden_horn_only": {
     "id": "cand_b5_sp_garden_horn_only",
     "type": "melody_pattern",
-    "source": "split of cand_b2_pk_garden_horn_answer — the french-horn answer line alone (his ask: \"the layers should be separated\"; on andalusian: \"the horn fits but not the piano\")",
-    "why": "The horn answer by itself: the rising b-e / g#-a dyad walk landing on the held [e3,e4] octave — the part he called a marching/determination vibe, without the accordion, bass and comp piano that came welded to it.",
+    "source": "split of cand_b2_pk_garden_horn_answer — the french-horn answer line alone (listening request: \"the layers should be separated\"; on andalusian: \"the horn fits but not the piano\")",
+    "why": "The horn answer by itself: the rising b-e / g#-a dyad walk landing on the held [e3,e4] octave — the part called a marching/determination vibe, without the accordion, bass and comp piano that came welded to it.",
     "his_prior_words": "I think the horn fits but not the piano since piano contrasts with the already existing piano (andalusian); fits - the horn adds like a marching/determination vibe (skybattle note, same voice); should be less loud though and the layers should be separated (lp_r5)",
     "vibes": [
       "happy/festival",
@@ -4321,8 +4319,8 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "C",
     "key_mode": "minor",
     "source": "split 1 of cand_b4_gr_bkmansion_trill_build's left hand (\"can be separated into the 4 different sections because the left hand is trying a bunch of different things... study and vary and build variations of\")",
-    "why": "LH texture 1: the semitone TRILL (g-f# 16ths) — bar 2 escapes up chromatically (g#-a-a#-b) into the next section. The spook is D118's law in miniature: the semitone lives INSIDE the repeated cell.",
-    "scope": "spooky non-ambient (his words: \"very good spooky non-ambient music\") — use serum-like synths, not chip voices, to leave the pixel-VGM feel",
+    "why": "LH texture 1: the semitone TRILL (g-f# 16ths) — bar 2 escapes up chromatically (g#-a-a#-b) into the next section. The spook's mechanism in miniature: the semitone lives INSIDE the repeated cell.",
+    "scope": "spooky non-ambient (listening note: \"very good spooky non-ambient music\") — use serum-like synths, not chip voices, to leave the pixel-VGM feel",
     "render": {
       "kind": "note_mini",
       "spec": "{\"mini\":\"<[g5 f#5 g5 f#5 g5 f#5 g5 f#5 g5 f#5 g5 f#5 g5 f#5 g5 f#5] [g5 f#5 g5 f#5 g5 f#5 g5 f#5 g5 f#5 g5 f#5 g#5 a5 a#5 b5]>\",\"sound\":\"gm_epiano1\",\"bpm\":130,\"bars\":2}"
@@ -4467,7 +4465,7 @@ export const CATALOG_CANDIDATES = {
       "tense/dungeon",
       "dark/cave"
     ],
-    "question": "The tension here is pure TRANSPOSITION: same cell, planed up a step, then chopped to 1-bar fragments rising by semitone into the dominant. The engine currently varies sections by rewriting intervals/rhythm (D97 composite) but never by planing a whole phrase. Is this scheme a better fit for dungeon/tense lanes than interval rewrites — and is the empty breath bar before the return a feature (suspense) or a hole?",
+    "question": "The tension here is pure TRANSPOSITION: same cell, planed up a step, then chopped to 1-bar fragments rising by semitone into the dominant. The engine currently varies sections by rewriting intervals/rhythm (the four-bar composite) but never by planing a whole phrase. Is this scheme a better fit for dungeon/tense lanes than interval rewrites — and is the empty breath bar before the return a feature (suspense) or a hole?",
     "render": {
       "kind": "stack_mini",
       "spec": "{\"parts\":[{\"mini\":\"<[b4@2 c#5@2 d5@2 a5@3 ~@7] [b4@2 c#5@2 d5@2 g#5@3 ~@7] [b4@2 c#5@2 d5@2 g5@3 ~@7] [b4@2 c#5@2 d5@2 g#5@3 ~@7] [c#5@2 d#5@2 e5@2 b5@3 ~@7] [c#5@2 d#5@2 e5@2 a#5@3 ~@7] [c#5@2 d#5@2 e5@2 a5@3 ~@7] [c#5@2 d#5@2 e5@2 a#5@3 ~@7] [e5@2 f#5@2 g5@2 d6@3 ~@7] [f5@2 g5@2 g#5@2 d#6@3 ~@7] [f#5@2 g#5@2 a5@2 e6@3 ~@7] [~@16]>\",\"sound\":\"gm_lead_2_sawtooth\",\"gain\":0.38},{\"mini\":\"<[b2 ~ b2 ~@7 b3@3 ~ b2 ~] [b2 ~ b2 ~@7 b3@3 ~ b2 ~] [b2 ~ b2 ~@7 b3@3 ~ b2 ~] [b2 ~ b2 ~@7 b3@3 ~ b2 ~] [c#3 ~ c#3 ~@7 c#4@3 ~ c#3 ~] [c#3 ~ c#3 ~@7 c#4@3 ~ c#3 ~] [c#3 ~ c#3 ~@7 c#4@3 ~ c#3 ~] [c#3 ~ c#3 ~@7 c#4@3 ~ c#3 ~] [e3 ~ e3 ~@7 e4@3 ~ e3 ~] [f3 ~ f3 ~@7 f4@3 ~ f3 ~] [f#3 ~ f#3 ~@7 f#4@3 ~ f#3 ~] [f#3 ~ f#3 ~@11 f#3 ~]>\",\"sound\":\"gm_synth_bass_1\",\"gain\":0.55}],\"bpm\":90,\"bars\":12}"
@@ -4485,7 +4483,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b6_dv_wily_descent_arrival",
     "type": "device",
     "source": "audios/vgmusic-full/nes/Wily1st1.mid (Mega Man — Wily Stage 1, NES) bars 1,3,5,7 + 9-12, all voices verbatim, -12 semitones; the intro states each descent step twice (identical bars) — the card keeps one bar per step, arrival section untouched",
-    "why": "The mirror of the Tail Cave climb: a frozen 3-note cell (skip-skip-step arch) re-seated DOWN the andalusian ladder f#m - E - D - C# with a parallel line a 3rd below and a pulsing pedal descending with it; then the ARRIVAL — the cell does not stop, it becomes the accompaniment while pulse 1 switches role to long held notes (a5@16) on top. The intro cell re-roles into support instead of being replaced (his synthRise 'repeated intervals' device, but used as an intro that RESOLVES into the theme; 'sequence' transform measured at 11.2% of returns).",
+    "why": "The mirror of the Tail Cave climb: a frozen 3-note cell (skip-skip-step arch) re-seated DOWN the andalusian ladder f#m - E - D - C# with a parallel line a 3rd below and a pulsing pedal descending with it; then the ARRIVAL — the cell does not stop, it becomes the accompaniment while pulse 1 switches role to long held notes (a5@16) on top. The intro cell re-roles into support instead of being replaced (the synthRise 'repeated intervals' device, but used as an intro that RESOLVES into the theme; 'sequence' transform measured at 11.2% of returns).",
     "his_prior_words": "some given intervals and it repeats those intervals over and over to convey energy (r30, synthRise ask)",
     "vibes": [
       "tense/fight",
@@ -4533,7 +4531,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b6_dv_goron_selective_drop",
     "type": "device",
     "source": "audios/vgmusic-full/n64/goron.mid (Ocarina of Time — Goron City) bars 31-34 + 38-39 + 42-43 verbatim (the drop runs 9 bars in source; card keeps its entry, its middle with the log-drum chatter entry, and the melody return; GM cuica 78/79 -> vc_log_lo/vc_log_hi)",
-    "why": "How a real drop works, against the engine's own defect (r32: breakdown cut the WHOLE base mix with a 0/1 mask, 12 of 16 songs): Goron City strips ONLY the melody and the answer dyads; the marimba vamp, the offbeat d6 ping and the conga pulse all keep running (drop_rebuild = 16.1% of 950 energy arcs, and the drop window keeps 3 of 5 layers), then NEW percussion — cuica chatter — enters DURING the drop so the ear has something fresh to follow before the melody returns. The drop is a texture rotation, not silence.",
+    "why": "How a real drop works, against the engine's own defect (measured: breakdown cut the WHOLE base mix with a 0/1 mask, 12 of 16 songs): Goron City strips ONLY the melody and the answer dyads; the marimba vamp, the offbeat d6 ping and the conga pulse all keep running (drop_rebuild = 16.1% of 950 energy arcs, and the drop window keeps 3 of 5 layers), then NEW percussion — cuica chatter — enters DURING the drop so the ear has something fresh to follow before the melody returns. The drop is a texture rotation, not silence.",
     "his_prior_words": "there doesn't have to be a beat drop in every song ffs; the piano disappears ... abrupt (r32, six cards)",
     "vibes": [
       "happy/festival",
@@ -4541,7 +4539,7 @@ export const CATALOG_CANDIDATES = {
       "excited/training"
     ],
     "scope": "the selective-strip rule (keep the groove floor + inject one new element mid-drop), not the Goron vamp itself",
-    "question": "Your r32 cards said the engine's breakdowns are abrupt and overused. This is the reference version: melody out, floor STAYS, and a new percussion voice enters halfway through the drop. If breakdowns keep the vamp+pulse and add one fresh element like this, do they earn their place back — or do you want drops rarer regardless of how they're built?",
+    "question": "Earlier cards said the engine's breakdowns are abrupt and overused. This is the reference version: melody out, floor STAYS, and a new percussion voice enters halfway through the drop. If breakdowns keep the vamp+pulse and add one fresh element like this, do they earn their place back — or do you want drops rarer regardless of how they're built?",
     "render": {
       "kind": "stack_mini",
       "spec": "{\"parts\":[{\"mini\":\"<[b4@6 bb4@10] [b4@6 bb4@10] [~@16] [~@16] [~@16] [~@16] [b4@6 bb4@10] [b4@6 bb4@10]>\",\"sound\":\"gm_ocarina\",\"gain\":0.45},{\"mini\":\"<[~@12 d6@2 d6@2] [~@12 d6@2 d6@2] [~@12 d6@2 d6@2] [~@12 d6@2 d6@2] [~@12 d6@2 d6@2] [~@12 d6@2 d6@2] [~@12 d6@2 d6@2] [~@12 d6@2 d6@2]>\",\"sound\":\"gm_celesta\",\"gain\":0.3},{\"mini\":\"<[e4@2 g3@2 ~@2 g3@2 c4@2 g3@2 ~@2 g3@2] [e4@2 g3@2 ~@2 g3@2 c4@2 ~@2 bb3@2 c4@2] [e4@2 c4@2 ~@2 g3@2 bb3@2 c4@2 ~@4] [e4@2 g3@2 ~@2 g3@2 c4@2 g3@2 ~@2 g3 g3] [e4@2 c4 g3@3 g3@2 bb3@2 c4@2 ~@4] [e4@2 c4 g3@3 c4@2 bb3@2 c4@2 ~@3 bb3] [e4@2 c4 g3@3 g3@2 bb3@2 c4@2 ~@4] [e4@2 c4 g3@3 c4@2 bb3@2 c4@2 ~@3 bb3]>\",\"sound\":\"gm_marimba\",\"gain\":0.5},{\"mini\":\"<[~@4 vc_conga_mute ~@5 vc_conga_mute ~@5] [~@4 vc_conga_mute ~@5 vc_conga_mute ~@5] [~@4 vc_conga_mute ~@5 vc_conga_mute ~@5] [~@4 vc_conga_mute ~@5 vc_conga_mute ~@5] [~@4 vc_conga_mute ~@5 vc_conga_mute ~@5] [~@4 vc_conga_mute ~@5 vc_conga_mute ~@5] [~@4 vc_conga_mute ~@5 vc_conga_mute ~@5] [~@4 vc_conga_mute ~@5 vc_conga_mute ~@5]>\",\"sound\":\"vc_conga_mute\",\"gain\":0.55,\"kind\":\"s\"},{\"mini\":\"<[~@16] [~@16] [~@16] [~@16] [vc_log_hi ~ vc_log_lo ~@3 vc_log_lo ~ vc_log_hi ~ vc_log_hi ~@5] [~@2 vc_log_lo ~ vc_log_hi ~ vc_log_lo ~ vc_log_hi ~ vc_log_hi ~@5] [~@2 vc_log_hi ~ vc_log_lo ~ vc_log_lo ~ vc_log_lo ~ vc_log_hi ~@5] [vc_log_hi ~ vc_log_lo ~@3 vc_log_lo ~ vc_log_lo ~ vc_log_hi ~@5]>\",\"sound\":\"vc_log_hi\",\"gain\":0.45,\"kind\":\"s\"}],\"bpm\":114,\"bars\":8}"
@@ -4583,7 +4581,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b6_dv_alien3_echo_holdmove",
     "type": "device",
     "source": "audios/vgmusic-full/master/Alien3-Level4.mid (Alien 3, Master System — Matt Furniss) bars 3-8 verbatim; bass -12 (source FM voices share one register); second voice is the SAME ostinato delayed one 16th, exactly as sequenced",
-    "why": "Development with zero new material, 6 bars: a 16th ostinato holds two pitches (a#-b, a semitone rub) and MOVES only its third pitch per bar d-e-d-d#-d-e (the r22 holdMove rule arriving from an independent source); the entire second voice is the same ostinato ONE 16TH BEHIND (a written echo — Bucky O'Hare's credits does the same at one 8th, two independent sightings); the bass enters only at bar 3 stating the pump. Tension comes from the held semitone + the moving top note, not from any vertical stab.",
+    "why": "Development with zero new material, 6 bars: a 16th ostinato holds two pitches (a#-b, a semitone rub) and MOVES only its third pitch per bar d-e-d-d#-d-e (the holdMove rule arriving from an independent source); the entire second voice is the same ostinato ONE 16TH BEHIND (a written echo — Bucky O'Hare's credits does the same at one 8th, two independent sightings); the bass enters only at bar 3 stating the pump. Tension comes from the held semitone + the moving top note, not from any vertical stab.",
     "his_prior_words": "repetition is not the spook; the semitone inside the repeated cell is (D93 boiler-mushi law, engine-side)",
     "vibes": [
       "tense/lab",
@@ -4607,7 +4605,7 @@ export const CATALOG_CANDIDATES = {
     "id": "cand_b6_dv_mariogolf_push_arrival",
     "type": "device",
     "source": "audios/vgmusic-full/n64/mg64Trainingv2_0.mid (Mario Golf 64 — Training) bars 17-24 verbatim; melody -12 (source doubles it in two channels an octave apart; the card keeps the octave dyads of one channel)",
-    "why": "The pre-chorus riser scheme: four bars of a 3+3+2+3+3+2 chord pulse (his tresillo, doubled) planing chromatically upward Dm - Eb - Gb/F - Ebm/Db while the bass octave-bounces each root, then the ARRIVAL: harmony settles onto a C pedal with an Em/F planing vamp (a C^7-family wash), the pulse relaxes, and the melody enters for the first time — octave-doubled, long notes. Energy rises by harmony+rhythm, then the arrival trades tension for the tune (arch/staircase family, 14.2% of arcs combined; 'pitchburst' push = 6.1% of change seams).",
+    "why": "The pre-chorus riser scheme: four bars of a 3+3+2+3+3+2 chord pulse (the favored tresillo, doubled) planing chromatically upward Dm - Eb - Gb/F - Ebm/Db while the bass octave-bounces each root, then the ARRIVAL: harmony settles onto a C pedal with an Em/F planing vamp (a C^7-family wash), the pulse relaxes, and the melody enters for the first time — octave-doubled, long notes. Energy rises by harmony+rhythm, then the arrival trades tension for the tune (arch/staircase family, 14.2% of arcs combined; 'pitchburst' push = 6.1% of change seams).",
     "his_prior_words": "notice how melody is chord too not just one note, and the melody is held not very jittery (r17/D98)",
     "vibes": [
       "calm/menu",
@@ -4662,7 +4660,7 @@ export const CATALOG_CANDIDATES = {
       "calm/shop"
     ],
     "scope": "activity/tutorial — name-opposed control (recipe says activity, source name says dungeon)",
-    "question": "Hypothesis test with the name working AGAINST me: this bar follows the same Q&A-with-holes recipe as your 'here's whats going on / tutorial / activity' beats (roles swapped: stable snare, moving kick), but it comes from a dungeon theme. If the recipe is what drives the category, this should still read 'activity'. Does it — or does the kick run into beat 3 tip it somewhere else (tension/creep)?",
+    "question": "Hypothesis test with the name working AGAINST the hypothesis: this bar follows the same Q&A-with-holes recipe as your 'here's whats going on / tutorial / activity' beats (roles swapped: stable snare, moving kick), but it comes from a dungeon theme. If the recipe is what drives the category, this should still read 'activity'. Does it — or does the kick run into beat 3 tip it somewhere else (tension/creep)?",
     "render": {
       "kind": "rhythm_onsets",
       "spec": "{\"bpm\":100,\"bars\":1,\"onsets\":[\"0\",\"7/16\",\"9/16\",\"5/8\",\"1/4\",\"3/4\"],\"sounds\":[\"md_kick\",\"md_kick\",\"md_kick\",\"md_kick\",\"md_snare\",\"md_snare\"]}"
@@ -4742,7 +4740,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "A",
     "key_mode": "major",
     "source": "/Users/ethanchen/Documents/GitHub/motif-engine/audios/vgmusic-full/master/Passing_Breeze.mid (Out Run — 'Passing Breeze', the cruising BGM), bars 30-33 measured note-by-note; the loop labeler reads the same A^7/D alternation across bars 26-41. 120bpm.",
-    "why": "A becalmed two-chord shuttle from music written for literally driving past scenery: I^7 one bar, IV6 seven beats, then I^7 returns EARLY — anticipated on beat 4 of bar 3 (chordBeats 4/7/5, a sub-bar change per the r32 law). Measured voicings: the comp never plays the roots — it planes minor-triad upper structures (C#m over A = A^7's 3-5-7; F#m over D = D6/9) — and the bass closes the loop with a chromatic g#->a pickup. No V, no leading-tone cadence, so it can circle forever.",
+    "why": "A becalmed two-chord shuttle from music written for literally driving past scenery: I^7 one bar, IV6 seven beats, then I^7 returns EARLY — anticipated on beat 4 of bar 3 (chordBeats 4/7/5, a sub-bar change per the sub-bar law). Measured voicings: the comp never plays the roots — it planes minor-triad upper structures (C#m over A = A^7's 3-5-7; F#m over D = D6/9) — and the bass closes the loop with a chromatic g#->a pickup. No V, no leading-tone cadence, so it can circle forever.",
     "his_prior_words": "",
     "vibes": [
       "calm/night",
@@ -4821,7 +4819,7 @@ export const CATALOG_CANDIDATES = {
     "key_tonic": "A",
     "key_mode": "minor",
     "source": "/Users/ethanchen/Documents/GitHub/motif-engine/audios/vgmusic-full/nes/Dw4wagonwheelmarch.mid (Dragon Quest IV — 'Wagon Wheel March'), bars 8-10 measured note-by-note: the two NES voices walk it in parallel 10ths (f2-a3, g2-b3, a2-c4) in flat-v127 quarters. 121bpm.",
-    "why": "The other half of the determination question: a real MARCHING PROGRESSION with no stamp machine. Chords change at QUARTER level (the r32 chordBeats law — a chord does not have to last a bar): bVI-bVII-i-bVII stepwise walk in bar 1, then bVI leaning onto a half-bar V in bar 2 — the wagon-wheel 'turn'. In the source there are no block chords at all: the whole harmony is two voices in parallel 10ths pulsing quarters, which is why it marches instead of sits.",
+    "why": "The other half of the determination question: a real MARCHING PROGRESSION with no stamp machine. Chords change at QUARTER level (the chordBeats law — a chord does not have to last a bar): bVI-bVII-i-bVII stepwise walk in bar 1, then bVI leaning onto a half-bar V in bar 2 — the wagon-wheel 'turn'. In the source there are no block chords at all: the whole harmony is two voices in parallel 10ths pulsing quarters, which is why it marches instead of sits.",
     "his_prior_words": "",
     "vibes": [
       "adventure",
@@ -4845,7 +4843,7 @@ export const CATALOG_CANDIDATES = {
     "type": "melody_pattern",
     "key_tonic": "D",
     "key_mode": "major",
-    "source": "/Users/ethanchen/Documents/GitHub/motif-engine/audios/vgmusic-full/saturn/SW-FileMenu-Fairytheme.mid (Shining Wisdom — the file-select 'Fairy theme'), ch0 celesta bars 20-23 (shifted -12 from source octave 6 for browser register) + ch3 bass, 124bpm. Figuration only — a rotating broken triad is a pattern, not a tune (D30).",
+    "source": "/Users/ethanchen/Documents/GitHub/motif-engine/audios/vgmusic-full/saturn/SW-FileMenu-Fairytheme.mid (Shining Wisdom — the file-select 'Fairy theme'), ch0 celesta bars 20-23 (shifted -12 from source octave 6 for browser register) + ch3 bass, 124bpm. Figuration only — a rotating broken triad is a pattern, not a tune (figurations may not be note sequences).",
     "why": "Your 'fairy-tale' label on the DQ pizz measured as: a plucked/bell lattice that increments and de-increments over gently oscillating harmony. Here is the same species from a file literally titled 'Fairy theme', with a different rotation mechanism: falling broken-triad 8ths on celesta where each bar starts the SAME triad one rotation later (top voice drifts g-c-f#-b), planed down a whole step every two bars (C triad -> B minor triad); under it the bass rises in bare FIFTHS (d-a-e, then e-b-f#, a quintal R-5-9 stack — no third anywhere) and drifts OFF the beat on alternate bars. No leading tone, nothing resolves; the two sonorities just alternate a whole step apart.",
     "his_prior_words": "",
     "vibes": [

@@ -1,14 +1,14 @@
-// The arranger (D43): decide WHICH instruments join a song, WHAT each one
+// The arranger: decide WHICH instruments join a song, WHAT each one
 // plays, and record enough about every choice that a later edit pass can talk
 // about it — "make the counter quieter", "swap the pad", "drop the backup".
 //
-// Ethan's brief: keep the piano as it is and layer on top; prefer a different
+// Design brief: keep the piano as it is and layer on top; prefer a different
 // octave from the piano but treat that as a preference, not a law (instruments
 // can share a register and still stand apart when their touch differs); choose
 // zero, one, or several instruments based on what we know of the song; choose
 // each one's PART; and make every decision deterministic.
 //
-// Decision procedure (the D32 house rule: hard rules -> ranked cost -> seeded
+// Decision procedure (the house rule: hard rules -> ranked cost -> seeded
 // choice; variation only at declared triggers, never per-note dice):
 //
 //   1. SITUATION      what the song already is: role, mode, tempo, how busy the
@@ -52,7 +52,7 @@ import { chordRootPc } from '../harness/chords.js';
 // `wants` says what the PART needs from an instrument, independent of tempo:
 // a sustained pad needs an instrument that can actually sustain, however fast
 // the song is, and a figure needs one that speaks quickly.
-// `entry` is the order a part joins the arrangement over time (D47). Toby Fox's
+// `entry` is the order a part joins the arrangement over time. Toby Fox's
 // own paradigm, from the Undertale deconstruction: the ostinato is introduced
 // first, then the midground, then the melody. Bed before motion before doubling.
 export const PARTS = {
@@ -85,15 +85,15 @@ export const PARTS = {
 // Which parts each dramatic role wants, best first. Truncated by headroom.
 //
 // Each role offers SEVERAL slates and the song picks one by a stable hash of its
-// own name (D46). One fixed slate per role gave 43 cutscenes the same two parts
+// own name. One fixed slate per role gave 43 cutscenes the same two parts
 // and made harmony_support 54% of every layer in the corpus — over half the
-// arrangement was a sustained drone, which is the opposite of what Ethan heard
-// and liked in Gaster's Theme: two busy voices countering each other. Varying
+// arrangement was a sustained drone, which is the opposite of what worked
+// well in Gaster's Theme: two busy voices countering each other. Varying
 // the slate is the same move as varying a rhythm — chosen from the song's
 // context, never sampled — so the corpus stops sounding like one arrangement.
-// A slate is a ROSTER, not a simultaneity (D47). Before the form existed every
+// A slate is a ROSTER, not a simultaneity. Before the form existed every
 // cast layer played from bar one to the end, so the roster had to be small or
-// the song was mud — mean 1.47 layers per song, which is why Ethan could hear
+// the song was mud — mean 1.47 layers per song, which is why listening notes could hear
 // "only the music box and the piano". Now that sections decide who is playing
 // when, a song can carry four voices and still only sound two or three at once,
 // and the extra ones become the arrangement's events rather than its texture.
@@ -193,7 +193,7 @@ const ROLE_MOODS = {
 // lane; the piano accompaniment's octave is occupied before any layer is cast.
 //
 // A lane is a plan for the arrangement; an instrument's `range` is a fact about
-// the instrument (D46). Where they disagree the instrument wins — a music box
+// the instrument. Where they disagree the instrument wins — a music box
 // on the 'high' lane is a needle, a cello there is nothing at all — so the lane
 // proposes and the range clamps. Occupancy is then tracked by the OCTAVE THAT
 // RESULTS, never by the lane's name: two layers in nominally different lanes
@@ -241,7 +241,7 @@ export function planArrangement(s) {
   // The mass budget tightens as the piano fills the bar, so what survives is
   // sustain and doubling rather than new independent lines.
   const massAtOnce = Math.max(0.7, Math.min(1.8, 0.7 + Math.max(0, headroom) / 8));
-  // ...but the SLATE is a roster, not a simultaneity (D47). The form decides who
+  // ...but the SLATE is a roster, not a simultaneity. The form decides who
   // plays in which section, so a song may carry more voices than it ever sounds
   // at once; `massAtOnce` is the ceiling any one section must respect, and this
   // looser number is what the roster may hold. Before the form existed these
@@ -308,29 +308,28 @@ export function planArrangement(s) {
       return tempoFit(inst);
     };
 
-    // r37/D142 · THE OFF-KEY WOODWIND, THIRD PATH. D140 took the solo wind off
+    // THE OFF-KEY WOODWIND, THIRD PATH. An earlier fix took the solo wind off
     // the chorus double and the companion by DECLARED FAMILY, and left the
     // ARRANGER's cast alone — so gm_clarinet came straight back as
-    // `harmony_support` on 11 of the 27 vocalab cards, entering at bar 0 (his
-    // "in the beginning that woodwind thing just sounds completely off tune",
-    // four cards, plus "off key woodwinds do not sound good"). Measured: it
-    // realises midi 81–83 while the sung line's median is 64–69, and on the
-    // very cards he calls off tune its notes are 0% out of key — which is
-    // D140's mechanism exactly, a sustained solo wind holding a pitch an
-    // octave above a pitch-CONVERTED voice, exposing the voice's drift.
+    // `harmony_support` on 11 of the 27 vocalab cards, entering at bar 0
+    // (listening notes: "in the beginning that woodwind thing just sounds
+    // completely off tune", four cards, plus "off key woodwinds do not sound
+    // good"). Measured: it realises midi 81–83 while the sung line's median is
+    // 64–69, and on the very cards flagged as off tune its notes are 0% out of
+    // key — the same mechanism as before, a sustained solo wind holding a pitch
+    // an octave above a pitch-CONVERTED voice, exposing the voice's drift.
     //
     // The cause is in the scoring, not the pool: a `wants: 'sustain'` part
     // scores `sustain: 'long'` at 1.0 and every flute/clarinet/oboe in the
     // palette declares exactly that, so the sustain roles are structurally a
     // woodwind's to win. Under a sung lead the SUSTAINING roles take no WIND —
-    // by the declared family, never a name list (D100: a list of forbidden
-    // names has now failed five times).
+    // by the declared family, never a name list (lists of forbidden names
+    // have repeatedly failed).
     //
-    // BRASS IS IN TOO, AND HIS EAR SETTLED IT THE SAME DAY. The first r37 build
-    // scoped this to `wind` only, because excluding brass re-rolled
-    // vo_opening's cast and cost it a marching kit — a real cost, and the wrong
-    // trade. His band-page export names the horn on FOUR of twelve cards, in
-    // the same words each time: "again, the French horns just dont fit …
+    // BRASS IS EXCLUDED TOO. Scoping this to `wind` only avoided re-rolling
+    // vo_opening's cast (which cost it a marching kit), but that is the wrong
+    // trade. Listening notes name the horn on FOUR of twelve band-page cards,
+    // in the same words each time: "again, the French horns just dont fit …
     // trumpets/horns way too loud, dont fit, there's dissonance" (rival), "why
     // are you always adding these horns everywhere … horn doesn't fit and is
     // too loud" (victory), "this loud trumpet synth doesn't really fit 'calm'"
@@ -339,12 +338,12 @@ export function planArrangement(s) {
     // a song, median note length 1.30-2.93 SECONDS. That last number is why
     // "too loud" reads true at a gain ratio of only 0.38-0.40x the lead — a
     // sustained brass pad puts out energy for two seconds where a struck voice
-    // puts out a transient, so D77's ratio law under-reads a HELD part. The
+    // puts out a transient, so the gain-ratio law under-reads a HELD part. The
     // marching-kit ripple is handled where it belongs, by pinning that song's
-    // percussion, not by leaving a voice his ear has rejected four times.
+    // percussion, not by keeping a voice that failed listening tests four times.
     const sungNoWind = s.noSoloWind && spec.wants === 'sustain';
     const candidates = Object.entries(palette)
-      // envOnly (genre-expansion round): an instrument may declare the ONLY
+      // envOnly: an instrument may declare the ONLY
       // environments it casts in. New voices (sitar, choir, ghost pad …)
       // carry it so their addition cannot re-roll any existing song's cast —
       // the library-growth law applied to the palette itself.
@@ -355,7 +354,7 @@ export function planArrangement(s) {
         const moodHit = inst.moods.filter((m) => moods.includes(m)).length;
         const cutFit = inst.cuts >= needCut ? 1 : 1 - (needCut - inst.cuts) * 2;
         const weightFit = inst.weight <= massBudget ? 1 : 0.5;
-        // D63: an ENVIRONMENT's timbre affinity (vibes.js instBias) — one
+        // an ENVIRONMENT's timbre affinity (vibes.js instBias) — one
         // additive term, optional; a situation without it behaves as before
         const envFit = s.instBias
           ? (s.instBias.boost?.includes(name) ? 1.0 : 0) - (s.instBias.avoid?.includes(name) ? 1.5 : 0)
@@ -381,7 +380,7 @@ export function planArrangement(s) {
     // Lane: the first preference whose CLAMPED octave is still free. Otherwise
     // share an octave, but only when the touch contrasts — a slow swell under a
     // struck piano reads as depth, a second struck voice in the same octave
-    // reads as mud. Ethan's rule: a different octave is the preference, not a
+    // reads as mud. Rule: a different octave is the preference, not a
     // law, because instruments can stand apart on touch alone.
     // A takeover silences the piano melody, so the lead octave is its to claim;
     // otherwise the layer is pushed down into a register the piano has just
@@ -479,14 +478,14 @@ export function planArrangement(s) {
 }
 
 // ---------------------------------------------------------------------------
-// FORM (D47) — who is playing WHEN.
+// FORM — who is playing WHEN.
 //
 // Everything above decides the cast. This decides the arrangement over time,
 // and it exists because a constant texture stops being heard. From the music-
 // psychology literature: repetition buys processing fluency, but it also buys
 // habituation — "the more one particular layer doesn't change, the more your
 // ears adjust to hear beyond it" — and the entrance of an instrument is the
-// event that resets attention. Ethan heard exactly that failure: "currently I
+// event that resets attention. Listening tests showed exactly that failure: "currently I
 // can only hear the music box and the piano", in an arrangement where every
 // voice had been sounding continuously since bar one.
 //
@@ -525,7 +524,7 @@ const ARCHETYPES = {
     lead: 'takeover', take: ['bed', 'motion'], energy: 4,
     why: 'the tune changes voice at a phrase boundary: the piano hands it over rather than dropping it',
   },
-  // D59, from the video corpus (D57): call & response is TURN-TAKING BETWEEN
+  // From the video corpus: call & response is TURN-TAKING BETWEEN
   // INSTRUMENTS, never two leads at once — video 10's accordion asks two bars
   // and the whistle answers two, and the two never sound together. So this is
   // a form-level scheduling rule: within the section, the piano owns the lead
@@ -679,7 +678,7 @@ export function planForm(plan, opts = {}) {
         leadVoice = t.instrument; leadId = t.id;
         if (!active.includes(t.id)) { active.push(t.id); mass += t.mass; }
       } else if (arch.lead === 'dialogue' && leaders.length) {
-        // D59 call & response: the piano and the answering voice TAKE TURNS
+        // call & response: the piano and the answering voice TAKE TURNS
         // owning the lead lane within the section — two-bar call, two-bar
         // answer (video 10's own phrase length). The masks implement the
         // alternation; the answer voice derives the lead line, so the answer
@@ -732,13 +731,13 @@ export function planForm(plan, opts = {}) {
     const usesLeader = leaders.length && secs.some((x) => x.leadLayerId);
     return { shape: s, secs, score: distinct * 2 - repeats + (usesLeader ? 3 : 0) };
   }).sort((a, b) => b.score - a.score);
-  // D59 addendum (Ethan): call & response must not be "always the case" —
+  // Call & response must not be "always the case" —
   // "sometimes it's just normal layering or other things". Measured before this
   // guard: every leader-capable town and overworld song picked the dialogue
   // shape, because a dialogue's alternating lead is one extra distinct state
   // and so it strictly outscored its rivals — the hash tie-break never got a
   // say. Whether a song converses AT ALL is a character trait, not a scoring
-  // inevitability, so it is decided like every other variety choice (D46): when
+  // inevitability, so it is decided like every other variety choice: when
   // dialogue and non-dialogue shapes are both within one state's worth of the
   // best score, the song's own hash decides which kind it is — about a third
   // converse — and the best shape of that kind wins.
@@ -841,7 +840,7 @@ export function planForm(plan, opts = {}) {
   return { sectionBars, totalBars: bar, sections, notes };
 }
 
-// Masks are built PER BAR, not per section, because a dialogue section (D59)
+// Masks are built PER BAR, not per section, because a dialogue section
 // splits its bars between two voices: the piano owns the lead lane for
 // `phraseBars` bars, the answering voice owns the next `phraseBars`, and the
 // two alternate to the section's end. For every other section a bar inherits
@@ -894,10 +893,10 @@ export function maskFor(id, form) { return maskString(maskBarsFor(id, form)); }
 export function pianoLeadMask(form) { return maskString(pianoLeadBars(form)); }
 
 // ---------------------------------------------------------------------------
-// LETTER FORM (D59) — which MELODY is playing when.
+// LETTER FORM — which MELODY is playing when.
 //
-// D47 answers "who is playing"; this answers "what tune are they playing".
-// Ethan's brief: "combine harmony and melody generation, then test how it
+// FORM answers "who is playing"; this answers "what tune are they playing".
+// Design brief: "combine harmony and melody generation, then test how it
 // changes throughout the song with both harmony changing and melody changing
 // (where melodic changes follow musical structures like ABAB or ABCD or ABCA
 // etc)". A letter names a melody: every section with the same letter states
@@ -905,8 +904,8 @@ export function pianoLeadMask(form) { return maskString(pianoLeadBars(form)); }
 // recognizably), and a new letter is a genuinely different line (different
 // seed, different rhythm cell).
 //
-// The letter form also decides WHERE the harmony varies. Ethan's variation
-// ruling: "songs naturally have variation in the harmony... a sweet treat
+// The letter form also decides WHERE the harmony varies. Variation
+// requirement: "songs naturally have variation in the harmony... a sweet treat
 // without changing the song itself. these have their place in the song and
 // shouldn't be randomly thrown in." The place chosen here is the LAST REPRISE
 // — the final return of an already-heard letter — because a variation is only
@@ -918,7 +917,7 @@ export function pianoLeadMask(form) { return maskString(pianoLeadBars(form)); }
 // ---------------------------------------------------------------------------
 
 // Candidate letter schemes by how many tune-carrying sections the form has.
-// Ethan named ABAB / ABCD / ABCA; the rest are the standard song-form set.
+// ABAB / ABCD / ABCA were requested; the rest are the standard song-form set.
 export const LETTER_SCHEMES = {
   1: ['A'],
   2: ['AB', 'AA'],
@@ -992,7 +991,7 @@ export function renderLetterLead(form, mf, exprFor, { perStatement = false, phra
   const perLetter = {};
   const parts = [];
   for (const letter of mf.letters) {
-    // r24 — bars grouped by STATEMENT, so a returning letter can be bound
+    // Bars grouped by STATEMENT, so a returning letter can be bound
     // differently from its first pass. `exprFor` is called once per statement
     // and identical results are merged back into a single mask, which is what
     // keeps a caller that ignores the statement byte-identical to the old path.
@@ -1018,12 +1017,12 @@ export function renderLetterLead(form, mf, exprFor, { perStatement = false, phra
     }
     let live = byStmt.filter((g) => g.bars.some(Boolean));
     if (!live.length) continue;
-    // r24 — and this is where the repetition actually lives. A STATEMENT is a
+    // And this is where the repetition actually lives. A STATEMENT is a
     // section, and a section is routinely two or four phrases long, so an 8-bar
     // melody cell loops inside one 16-bar section however the statements are
     // seeded. (Measured: keying the seed on the statement number alone moved the
     // repetition metric by exactly zero.) Splitting a statement at phrase length
-    // is the melody's version of D102's rule for the accompaniment — "a section
+    // is the melody's version of the accompaniment's rule — "a section
     // of 8+ bars splits in half so every piece stays on the 4-bar grid".
     if (perStatement && phraseBars >= 2) {
       const cut = [];
@@ -1068,7 +1067,7 @@ function gainFor(part, inst) {
   }[part] ?? 0.4;
   // loud instruments that cut are pulled back so the piano stays the subject
   const trim = inst.cuts > 0.8 ? 0.85 : 1;
-  // ...and then the per-voice level correction (D46). GM soundfonts differ by
+  // ...and then the per-voice level correction. GM soundfonts differ by
   // a factor of two in absolute loudness and `cuts` does not describe that: a
   // flute has a bright penetrating tone AND a quiet sample, which is how 34
   // flute layers went unheard. Capped so nothing can shout over the piano.
@@ -1088,13 +1087,13 @@ function gainFor(part, inst) {
 export function renderArrangement(plan, ctx) {
   const warnings = [];
   const out = [];
-  // D65 (songs round 2): the lead's MANNER — hold / merged repeats / repeat
-  // caps (D64) — must reach every melodic layer the arranger binds, not just
-  // the caller's own rebinds; round 2 heard the gap ("trumpet still should
+  // The lead's MANNER — hold / merged repeats / repeat
+  // caps — must reach every melodic layer the arranger binds, not just
+  // the caller's own rebinds; listening tests caught the gap ("trumpet still should
   // much more hold"). Opt-in via ctx.leadOpts so existing pages are
   // byte-identical. A sustaining instrument holds regardless of what the
   // piano lead does: winds and bowed lines fill to the next note.
-  // D66 (round 3): the MERGE is scoped to THE MELODY — "it should only be
+  // The MERGE is scoped to THE MELODY — "it should only be
   // for the melody - i have no problem with non-melody parts doing that".
   // Only layers that carry the tune itself (derives 'lead': backup and
   // takeover) merge; alternate melodies and counter lines may repeat.
@@ -1107,27 +1106,27 @@ export function renderArrangement(plan, ctx) {
       hold: sustainy || !!ctx.leadOpts.hold,
       mergeRepeats: carriesTune && (sustainy || !!ctx.leadOpts.mergeRepeats),
       ...(ctx.leadOpts.maxRepeat != null && !sustainy ? { maxRepeat: ctx.leadOpts.maxRepeat } : {}),
-      // D89/D90: the melody-grammar corrections ride the same channel —
+      // the melody-grammar corrections ride the same channel —
       // opt-in, so every existing page stays byte-identical
       ...(ctx.leadOpts.cadenceNo7 ? { cadenceNo7: true } : {}),
       ...(ctx.leadOpts.chromCore ? { chromCore: true } : {}),
       ...(ctx.leadOpts.tailOff ? { tailOff: true } : {}),
       ...(ctx.leadOpts.leapFold ? { leapFold: true } : {}),
-      // r17: the chord-top melody and the minimum note value ride the same
+      // the chord-top melody and the minimum note value ride the same
       // opt-in channel. Every bind path must carry them or the byte-compare
-      // moves songs nobody asked to move — the D89 verify pass caught exactly
+      // moves songs that should not move — a verify pass caught exactly
       // this class of miss on the lead-derived rebind.
       ...(ctx.leadOpts.chordTop ? { chordTop: true } : {}),
       ...(ctx.leadOpts.minNote ? { minNote: ctx.leadOpts.minNote } : {}),
-      // r29: `minNoteLast` was added to bindMelody in r28 and threaded through
-      // every bind in the generator — but NOT through here, so the arranger's
-      // lead-derived layers kept the final-16th note the lead itself had just
-      // dropped. Measured on ls_vi_v_three_tense, the song his note names: the
-      // `alternate_melody` sounds a lone 16th in the last slot of all 32 bars
-      // while the lead does not. His words: "sometimes sounds like a 16th note
-      // off beat - align those". Two layers, one cell, different tails.
+      // `minNoteLast` must be threaded through here as well as through every
+      // bind in the generator; otherwise the arranger's lead-derived layers
+      // keep the final-16th note the lead itself has just dropped. Measured on
+      // ls_vi_v_three_tense: the `alternate_melody` sounded a lone 16th in the
+      // last slot of all 32 bars while the lead did not. Listening note:
+      // "sometimes sounds like a 16th note off beat - align those". Two layers,
+      // one cell, different tails.
       ...(ctx.leadOpts.minNoteLast ? { minNoteLast: true } : {}),
-      // r33: the grid law rides the same channel, for the same r29 reason —
+      // the grid law rides the same channel, for the same reason —
       // a lead-derived layer that keeps the odd-16th onset the lead just
       // snapped plays the very displacement the fix removed.
       ...(ctx.leadOpts.gridSnap ? { gridSnap: true } : {}),
@@ -1138,10 +1137,10 @@ export function renderArrangement(plan, ctx) {
   for (const layer of plan.layers) {
     const common = {
       style: ctx.style ?? 'toby-fox', octave: layer.octave,
-      // r33 (composeGain): a flat .gain() APPENDED to bindMelody's authored
+      // composeGain: a flat .gain() APPENDED to bindMelody's authored
       // accent envelope REPLACES it — later .gain wins — so every arranged
       // melody-family layer realized uniform velocity. .mul(gain()) composes.
-      // Threaded via leadOpts like minNoteLast so judged callers do not move.
+      // Threaded via leadOpts like minNoteLast so approved callers do not move.
       sound: layer.instrument, fx: ctx.leadOpts?.composeGain ? `.mul(gain(${layer.gain}))` : `.gain(${layer.gain})`,
     };
     let expr = null, rhythmSource = null;
@@ -1168,11 +1167,10 @@ export function renderArrangement(plan, ctx) {
         // not a full triad: a sus2 or sus4 chord has no third, and a pad that
         // supplies one anyway would contradict the harmony the piano is
         // playing. The open fifth is the frame; the piano keeps the colour —
-        // the frame/colour split the two-hand analysis (D41) turned up.
+        // the frame/colour split the two-hand analysis turned up.
         if (ctx.padVoicing) {
-          // D65/D66 (Ethan's strings rule, rounds 2-3): a soft harmony pad
-          // is "chord variations supporting" — and round 3 sharpened what a
-          // variation IS: "slightly different from just the chord
+          // Strings rule: a soft harmony pad is "chord variations
+          // supporting", where a variation IS: "slightly different from just the chord
           // progression … a different inversion or variation or less
           // notes". So the pad is a ROOTLESS, VOICE-LED REDUCTION: each
           // chord's upper CORE tones only (3rd+5th; guide tones for a 7th;
@@ -1181,7 +1179,7 @@ export function renderArrangement(plan, ctx) {
           // root+fifth frame an octave below. Fewer notes than the
           // statement, different notes from the accompaniment, and the
           // inversion rotates as the harmony walks. Opt-in, so
-          // already-judged pages keep the pad they were judged with.
+          // already-approved pages keep the pad they were approved with.
           const harmony = ctx.harmonyContext.harmony;
           const bpc = ctx.harmonyContext.barsPerChord ?? 1;
           const period = harmony.length * bpc;
@@ -1205,13 +1203,13 @@ export function renderArrangement(plan, ctx) {
           }
           const nm = (m) => midiToNoteName(m, { flats });
           const padBars = [];
-          // D72: a pad carries either a PLANNED melody ('full'), the D70
+          // a pad carries either a PLANNED melody ('full'), the
           // per-bar mover ('subtle'/true), or nothing. The layer's own flag
           // outranks the ctx flag so one song can hand its top pad the tune
           // and keep its other pads subtle.
           const padMode = layer.padMelody ?? ctx.padMelody;
           if (padMode === 'full' || padMode === 'free') {
-            // D72 ("allow the strings … a bit more expression - it still
+            // ("allow the strings … a bit more expression - it still
             // feels a bit confined to the chord progression … it doesn't
             // sound like there's a full coherent melody yet"): the top
             // voice is planned as a PHRASE, not moved bar-by-bar. One
@@ -1223,14 +1221,14 @@ export function renderArrangement(plan, ctx) {
             // hears a repeating rhythmic identity carrying evolving
             // pitches. The final bar's connector walks toward the first
             // goal (the cadence home), and no note ever restates its
-            // neighbour — his re-strike rule, bar boundaries included.
+            // neighbour — the re-strike rule, bar boundaries included.
             const seedN = (s) => fnv(`${plan.name ?? 'song'}|${layer.id}|padmel2|${s}`);
             const symAt = (c) => harmony[Math.floor(c / bpc) % harmony.length];
             const lidAt = (c) => {
               const m = barMidis[c];
               return m.length > 1 ? m[m.length - 2] : m[m.length - 1] - 12;
             };
-            // D73 ("for the more energetic songs, like tense fight, the
+            // ("for the more energetic songs, like tense fight, the
             // melody should be a bit more free, with variations and such"):
             // 'free' keeps the planned phrase — contour, goals, cadence —
             // but frees the rhythm: shapes are chosen bar by bar (weighted
@@ -1318,7 +1316,7 @@ export function renderArrangement(plan, ctx) {
           for (let c = 0; c < period; c++) {
             const midis = barMidis[c];
             if (!padMode) { padBars.push(`[${midis.map(nm).join(',')}]`); continue; }
-            // D70 ("the strings shouldn't just be copying the piano … their
+            // ("the strings shouldn't just be copying the piano … their
             // own slow hold melody … different notes at different durations
             // that compliment the piano, subtly … instead of same duration
             // chord every time"): the pad's TOP voice becomes its own slow
@@ -1327,7 +1325,7 @@ export function renderArrangement(plan, ctx) {
             // the dotted-half, the half, or in a short two-step walk. The
             // moving note leans toward the NEXT bar's top voice, so the line
             // resolves into each change instead of wandering. All variation
-            // stays INSIDE the bar, so the pattern period is untouched (D63).
+            // stays INSIDE the bar, so the pattern period is untouched.
             const inner = midis.slice(0, -1);
             const top = midis[midis.length - 1];
             const nextTop = barMidis[(c + 1) % period][barMidis[(c + 1) % period].length - 1];
@@ -1350,7 +1348,7 @@ export function renderArrangement(plan, ctx) {
             if (shape === 3 || shape === 4) topSeq = `${nm(top)}@3 ${nm(pick(1, cand))}`;
             else if (shape === 5 || shape === 6) topSeq = `${nm(top)} ${nm(pick(1, cand))}`;
             else if (shape === 7) {
-              // the walk's tail must never restate its own middle (his
+              // the walk's tail must never restate its own middle (the
               // repeated-note rule) — with one candidate it RETURNS to the
               // bar's top instead: a neighbour figure
               const t2 = pick(1, cand);

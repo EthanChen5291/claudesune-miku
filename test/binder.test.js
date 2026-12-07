@@ -1,4 +1,4 @@
-// Binder + libraries + assertions tests, including ACCEPTANCE (c):
+// Binder + libraries + assertions tests, including acceptance check (c):
 // a chorus violating its must constraints is flagged with measured values.
 
 import test from 'node:test';
@@ -21,7 +21,7 @@ const HARMONY = { harmony: ['Fm9', 'Bbm9', 'Db^7', 'C7'], barsPerChord: 1, key: 
 const R = { onsets: ['0', '3/16', '3/8', '5/8', '3/4', '15/16'], accents: [1.0, 0.5, 0.8, 0.6, 0.9, 0.4] };
 const C = { degrees: [0, 2, 4, 3, 1, 0] };
 
-test('bind: §2 ground truth reproduced through the full binder', async () => {
+test('bind: reference ground truth reproduced through the full binder', async () => {
   const { expr, boundMeta } = bind(R, C, { harmony: null, key: 'C:minor' }, '4/4', { octave: 4 });
   const ev = await evaluateSong(`lead: ${expr}`);
   const haps = hapsByLabel(ev, 0, 1).get('lead').haps;
@@ -111,10 +111,10 @@ test('interlock: complement scores; declared library pairs really interlock', ()
   assert.equal(res[0].ok, false); // identical rhythms collide
 });
 
-test('libraries: counts and abstract-only invariants (§3.5, §5)', () => {
+test('libraries: counts and abstract-only invariants', () => {
   assert.ok(Object.keys(RHYTHMS).length >= 12, `rhythms: ${Object.keys(RHYTHMS).length}`);
   assert.ok(Object.keys(CONTOURS).length >= 10, `contours: ${Object.keys(CONTOURS).length}`);
-  assert.ok(Object.keys(VOICINGS).length >= 5, `voicings: ${Object.keys(VOICINGS).length}`); // quartal_9 + power_sus killed in audition r1
+  assert.ok(Object.keys(VOICINGS).length >= 5, `voicings: ${Object.keys(VOICINGS).length}`); // quartal_9 + power_sus cut in the first listening pass
   assert.ok(INTERLOCKS.length >= 4, `interlocks: ${INTERLOCKS.length}`);
   assert.ok(Object.keys(TRANSITIONS).length >= 6, `transitions: ${Object.keys(TRANSITIONS).length}`);
   for (const [name, r] of Object.entries(RHYTHMS)) {
@@ -122,17 +122,17 @@ test('libraries: counts and abstract-only invariants (§3.5, §5)', () => {
     assert.ok(r.onsets || r.euclid, name);
     const count = r.onsets ? r.onsets.length : euclidOnsets(...r.euclid).length;
     assert.equal(r.accents.length, count, `${name}: accents must cover every onset`);
-    // r24: the rule is "a MULTI-onset pattern must not ship a flat profile" — a
-    // one-event pattern has nothing to vary, and the two that arrived this round
+    // The rule is "a MULTI-onset pattern must not ship a flat profile" — a
+    // one-event pattern has nothing to vary, and two of the band patterns
     // (band_roll_swell, band_gong) are single deliberate events: one snare roll
     // per eight bars, one gong per sixteen. Adding a second hit purely to satisfy
     // an accent count would put a sound in the music that the music does not want.
-    if (count > 1) assert.ok(new Set(r.accents).size > 1, `${name}: uniform accent profile is a bug (§3.4)`);
+    if (count > 1) assert.ok(new Set(r.accents).size > 1, `${name}: uniform accent profile is a bug`);
     assert.ok(r.character?.length > 20, `${name}: document the taste it encodes`);
     for (const o of r.onsets ?? []) assert.equal(typeof o, 'string', `${name}: onsets are exact fractions, not floats`);
   }
   for (const [name, c] of Object.entries(CONTOURS)) {
-    // integers or explicit alterations ('b5') — audition r1 added fall_sigh's b6
+    // integers or explicit alterations ('b5') — the first listening pass added fall_sigh's b6
     assert.ok(c.degrees.every((d) => Number.isInteger(d) || /^[b#]-?\d+$/.test(String(d))), name);
     assert.ok(c.shape && c.character, name);
   }
@@ -197,7 +197,7 @@ test('compile+bind end-to-end: bound layer, transitions, assertions all green', 
   assert.ok(fill.every((h) => h.whole.begin.valueOf() >= 3 && h.whole.begin.valueOf() < 4));
 });
 
-test('ACCEPTANCE (c): chorus violating its must constraints is flagged with measured values', async () => {
+test('acceptance (c): chorus violating its must constraints is flagged with measured values', async () => {
   const spec = {
     title: 'weak-chorus', form: 'A B', meter: '4/4', bpm: 120, key: 'C:minor', seed: 1,
     sections: {

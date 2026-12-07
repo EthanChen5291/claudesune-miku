@@ -1,11 +1,11 @@
-// Rhythm library (§3.5). ABSTRACT ONLY: onsets as cycle fractions (strings keep
+// Rhythm library. ABSTRACT ONLY: onsets as cycle fractions (strings keep
 // them exact) or euclid [k,n,rot]; accents are REAL profiles (uniform velocity is
 // a bug); swing/microtiming are data the binder applies. Never mini-notation —
 // these must survive any meter. `character` documents the taste each entry encodes.
 // Retrieval is by computed properties (density/syncopation/downbeat anchoring),
 // not genre tags — tags are secondary hints.
 //
-// Audition r1 (Ethan, 2026-08-19): the library's PURPOSE is rhythms for NOTES to
+// From listening tests: the library's PURPOSE is rhythms for NOTES to
 // fill in — pure drum patterns are the special case, not the default. Entries that
 // only work as percussion carry role 'percussion'; note-oriented entries carry
 // melodic/bass/chords roles and are auditioned WITH notes. Multi-bar entries set
@@ -27,16 +27,16 @@ export const RHYTHMS = {
     meter_class: '4/4', tags: ['hat', 'bass', 'house'],
     character: 'Pure offbeat pulse — the exhale between four-floor kicks. Accent tilts to the 3& lift.',
   },
-  // ---- r22: THE BACKBEAT, on real samples -------------------------------
-  // His verdict, verbatim: "for the drums there isn't even a dum being hit
+  // ---- THE BACKBEAT, on real samples -------------------------------
+  // Listening note: "for the drums there isn't even a dum being hit
   // it's just hihat - there should be actual drums like an actual drum beat".
-  // Measured on the song he wrote it about: 256 hi-hats and 80 kicks over 16
+  // Measured on the song in question: 256 hi-hats and 80 kicks over 16
   // bars and ZERO snares. Not a taste problem — the default selector takes one
   // 'low' pattern and one 'high' and caps at two, and every snare in this file
   // is band 'mid', so a backbeat was structurally unreachable.
   //
-  // These carry their own sounds from his Miraleste kit rather than Strudel's
-  // built-in `sd`, which is the other half of his note ("the drums arent very
+  // These carry their own sounds from the Miraleste kit rather than Strudel's
+  // built-in `sd`, which addresses the other half of the note ("the drums arent very
   // full and dont sound realistic"). Clap LAYERS with the snare on the
   // backbeat rather than replacing it — that stacking is most of what reads as
   // a full kit.
@@ -56,7 +56,7 @@ export const RHYTHMS = {
     meter_class: '4/4', tags: ['snare', 'backbeat', 'action'],
     character: 'The same doubled backbeat with a hit on 3 and a 16th pickup into the bar line — for high-energy songs where the 2-and-4 alone reads thin.',
   },
-  // his industrial ask: "if it's industrial it should have more percussion like
+  // Requested for industrial: "if it's industrial it should have more percussion like
   // metal rod hits or stick hits or such"
   industrial_metal: {
     role: 'percussion', band: 'mid', style: 'industrial', provenance: 'hand-written', ratified: false,
@@ -67,19 +67,19 @@ export const RHYTHMS = {
     character: 'Metal-rod and stick hits on an off-grid pattern over the kit — machinery, not a drummer.',
   },
   // ==========================================================================
-  // r32 — HIS CONSTRUCTION CARD, twice in one export:
+  // Listening notes on construction songs, twice in one export:
   //   "I feel like the stick hit you're using for construction should be a
   //    notable part of the percussion and be part of a groovy beat rather than
   //    just hitting 3 times once per beat every measure"
   //   "also the same 3 stick is just used every construction or what?"
   //
-  // Both are the same defect and it is the D119 shape AGAIN: `industrial_metal`
+  // Both are the same defect (a one-member pool, so nothing can vary): `industrial_metal`
   // was the ONLY row in the whole library carrying a stick or a metal rod, and
   // the generator names it literally — `if (env === 'construction') picks =
   // [...picks, 'industrial_metal']`. One member, so there was nothing for a
   // hash to rotate over and every construction song got the identical part.
   //
-  // These two are its groove-forward siblings. The design brief is his sentence:
+  // These two are its groove-forward siblings. The design brief follows the note:
   // the stick has to be STRUCTURAL (it lands where a backbeat or an accent
   // lands, so the ear files it as part of the beat) rather than three decorative
   // offbeats, and the pattern has to have a shape a listener can follow.
@@ -94,7 +94,7 @@ export const RHYTHMS = {
     accents: [1.0, 0.4, 0.95, 0.35, 1.0, 0.42, 0.95, 0.5, 0.6],
     meter_class: '4/4', tags: ['perc', 'industrial', 'metal', 'backbeat'],
     character: 'The stick IS the backbeat — 2 and 4 — with metal rods ghosting off it and a 16th '
-      + 'pickup into the next bar. His "should be a notable part of the percussion" rather than an ornament.',
+      + 'pickup into the next bar. The requested "should be a notable part of the percussion" rather than an ornament.',
   },
   industrial_rivet_tresillo: {
     role: 'percussion', band: 'mid', style: 'industrial', provenance: 'hand-written', ratified: false,
@@ -171,21 +171,21 @@ export const RHYTHMS = {
     onsets: ['0', '7/16', '1/2', '15/16'],
     accents: [0.95, 0.6, 0.85, 0.7],
     meter_class: '4/4', tags: ['perc', 'kick', 'funk', 'house'],
-    character: 'Pre-empts beats 2 and 1 by a 16th — the push-pull against a straight kick. Audition r1: too sparse-with-holes to carry a note line; demoted to percussion.',
+    character: 'Pre-empts beats 2 and 1 by a 16th — the push-pull against a straight kick. In listening tests: too sparse-with-holes to carry a note line; demoted to percussion.',
   },
   push_pull_16s: {
     role: 'percussion', band: 'mid', style: 'universal', provenance: 'hand-written', ratified: false, audit: 'audition-r1: percussion only',
     onsets: ['0', '3/16', '3/8', '5/8', '3/4', '15/16'],
     accents: [1.0, 0.5, 0.8, 0.6, 0.9, 0.4],
     meter_class: '4/4', tags: ['perc', 'verified'],
-    character: 'The §2 handoff rhythm: strong anchors on 1 and 4 with syncopated pushes between — verified ground truth. Audition r1: reads as percussion, not a note-carrier.',
+    character: 'The handoff rhythm: strong anchors on 1 and 4 with syncopated pushes between — verified ground truth. In listening tests: reads as percussion, not a note-carrier.',
   },
   gallop_arp: {
     role: 'percussion', band: 'mid', style: 'trance', provenance: 'hand-written', ratified: false, audit: 'audition-r1: percussion only',
     onsets: ['0','1/8','3/16','1/4','3/8','7/16','1/2','5/8','11/16','3/4','7/8','15/16'],
     accents: [1.0, 0.45, 0.6, 0.85, 0.45, 0.6, 0.9, 0.45, 0.6, 0.85, 0.5, 0.65],
     meter_class: '4/4', tags: ['perc', 'arp', 'trance'],
-    character: 'Trance gallop (dum-da-da ×4). Accents on the long note. Audition r1: works as percussion, not as a note-filler; demoted.',
+    character: 'Trance gallop (dum-da-da ×4). Accents on the long note. In listening tests: works as percussion, not as a note-filler; demoted.',
   },
   sparse_pedal: {
     role: 'bass', band: 'low', style: 'universal', provenance: 'hand-written', ratified: false,
@@ -259,12 +259,12 @@ export const RHYTHMS = {
     meter_class: '4/4', tags: ['perc', 'desert', 'processional'],
     character: 'Masmoudi reduced to one bar: two dums then a lone tak — vast, processional. The somber-desert floor; silence is a note.',
   },
-  // r16 (desert-perc, his answer: "add it as a 3rd pattern"). NSMB's deep drum
+  // Desert percussion (requested: "add it as a 3rd pattern"). NSMB's deep drum
   // never lands on beat 1 — measured, it sits on the &-of-1 and the e-of-2
   // every bar, with no kick, no snare and no hat. The engine's iqa' patterns
   // (ayyub/maqsum/masmoudi) all put a dum on the downbeat, so this is a floor
   // the lane could not previously make. Added ALONGSIDE them, never replacing:
-  // his note on the same page was "don't make it replace everything".
+  // the accompanying note was "don't make it replace everything".
   nsmb_doum: {
     role: 'percussion', band: 'low', style: 'desert', provenance: 'ethan-requested', ratified: false,
     onsets: ['1/8', '5/16', '1/2', '3/4', '7/8'],
@@ -289,7 +289,7 @@ export const RHYTHMS = {
     meter_class: '4/4', tags: ['perc', 'jungle', 'timekeeper'],
     character: 'Bongo martillo: constant 8th tick on the high drum, the low hembra answering on beat 4. Insect-tick jungle time.',
   },
-  // r16 (jungle-floor, his answer: "depends on the song's energy! use a for
+  // Jungle floor (requested: "depends on the song's energy! use a for
   // relaxing jungle themes but otherwise make a beat similar to b. important
   // that you don't reuse b every time though. because that makes it uniform").
   // Two carpets, not one, so the energetic floor is a CHOICE rather than a
@@ -347,8 +347,8 @@ export const RHYTHMS = {
     meter_class: '4/4', tags: ['perc', 'desert', 'jingle'],
     character: 'Riq (tambourine) jingles on the offbeat 8ths — the bright band over a darbuka floor.',
   },
-  // ==== r24 BAND / ORCHESTRAL PERCUSSION ================================
-  // HIS ASK, verbatim: "also I feel like our drum vst isnt that good. like it
+  // ==== BAND / ORCHESTRAL PERCUSSION ================================
+  // Requested: "also I feel like our drum vst isnt that good. like it
   // doesnt sound like deep reel drums. bear in mind though that some songs may
   // not have drum set, they'll have like band drums like snare or bass and
   // timphany etc. and of course there are the various other ones."
@@ -357,18 +357,18 @@ export const RHYTHMS = {
   // patterns declared NO samples and fell back to Strudel's stock bd/sd/hh —
   // and those 15 were every kick and hat the battle songs use (four_floor,
   // dembow, sixteenth_drive, two_step_kick). One boss kit was playing a
-  // synthetic stock kick, his real Miraleste snare, a synthetic stock hat and
+  // synthetic stock kick, a real Miraleste snare, a synthetic stock hat and
   // real orchestral toms: four sonic worlds, with the cheapest sounds carrying
   // the body. That is what "shallow" was.
   //
-  // AND THE BAND PERCUSSION HE IS DESCRIBING WAS ALREADY SAMPLED AND NEVER
+  // AND THE BAND PERCUSSION DESCRIBED THERE WAS ALREADY SAMPLED AND NEVER
   // PLAYED. vc_timpani, vc_snare_mil (field snare), vc_snare_roll, vc_gong,
   // vc_wardrum_cresc, vc_anvil, vc_windchimes, vc_sleigh — zero patterns
   // referenced any of them before this block.
   //
   // These are a KIT, not accents: band 'low'/'mid'/'high' so a song can seat a
   // full band floor in place of a drum set. They are only reachable through the
-  // orchestral selector in audition-songs.mjs, which keys on the CAST's declared
+  // orchestral selector in scripts/audition/build-song.mjs, which keys on the CAST's declared
   // instrument families — never on a lane or a song name.
   band_march_snare: {
     role: 'percussion', band: 'mid', style: 'orchestral', provenance: 'ethan-requested', ratified: false,
@@ -394,7 +394,7 @@ export const RHYTHMS = {
     sounds: ['vc_timpani', 'vc_timpani', 'vc_timpani', 'vc_timpani', 'vc_timpani'],
     accents: [1.0, 0.55, 0.85, 0.6, 0.75],
     meter_class: '4/4', tags: ['perc', 'band', 'timpani'],
-    character: 'Timpani on the structural downbeats of a 4-bar phrase plus a two-note pickup into the next. His "snare or bass and timphany" — the part that makes a cue read orchestral rather than kit.',
+    character: 'Timpani on the structural downbeats of a 4-bar phrase plus a two-note pickup into the next. The requested "snare or bass and timphany" — the part that makes a cue read orchestral rather than kit.',
   },
   band_roll_swell: {
     role: 'percussion', band: 'mid', style: 'orchestral', provenance: 'ethan-requested', ratified: false,
@@ -415,11 +415,11 @@ export const RHYTHMS = {
     character: 'One gong per sixteen bars. The rarest event in the library, deliberately.',
   },
 
-  // ---- r23 BATTLE KIT (measured, research/boss-r23.md) ----------------
-  // His ask: "for the boss fights learn what makes them actually feel
+  // ---- BATTLE KIT (measured, research/boss-r23.md) ----------------
+  // Requested: "for the boss fights learn what makes them actually feel
   // energetic with stakes on the line and epic ... and rhythm".
-  // Measured over 13 battle files against 43 non-battle files from HIS OWN
-  // hand-picked set (so the contrast is a battle property, not a taste
+  // Measured over 13 battle files against 43 non-battle files from the SAME
+  // hand-picked reference set (so the contrast is a battle property, not a taste
   // property): TOMS are the battle drum voice at 1.887 hits/bar against 0.313
   // (6.0x), present in 5 of 12 battle files vs 11 of 39 others, and the crash
   // covers 19.8% of bars against 13.8%. Hats go the OTHER way — battle hats are
@@ -429,10 +429,10 @@ export const RHYTHMS = {
   //
   // Deliberately band 'accent' — a band no selector picks — so these can only
   // ever arrive as an explicit extra voice. Adding another 'low' or 'mid' would
-  // re-roll `byBand()` for every song in the suite (D95's pool law), and the
-  // drum selector has now broken three times on exactly that assumption.
-  // BOTH RATES WERE MEASURED WRONG ON THE FIRST WRITE AND ARE CORRECTED HERE.
-  // The first battle_toms put 8 onsets in a 2-bar cell and its own comment
+  // re-roll `byBand()` for every song in the suite (growing a pool re-rolls
+  // every song that draws from it), and the drum selector has broken on exactly
+  // that assumption before.
+  // Rate arithmetic: an earlier battle_toms put 8 onsets in a 2-bar cell and its own comment
   // claimed "= 2.0/bar"; 8 over 2 bars is 4.0/bar, and the probe measured
   // exactly 4.00 — 2.1x the 1.887 it was built to hit. battle_crash put 2
   // onsets in a 4-bar cell and claimed 25%; 2 in 4 is 50%, and the probe
@@ -453,26 +453,26 @@ export const RHYTHMS = {
     sounds: ['vc_cym_cresc'],
     accents: [0.85],
     meter_class: '4/4', tags: ['perc', 'battle', 'cymbal'],
-    // r24 — HIS EAR, on two separate cards: "the suspended cymbal is overused"
-    // (su_tense_boss) and "the cymbal is overused" (su_triumphant_boss). The
-    // r23 build measured 25.0% of bars carrying a crash against the 19.8% read
-    // off his own battle references, so I had already OVERSHOT my own target and
-    // he heard it. Halved to a 16-bar cell: 2 bars in 16 = 12.5%. Deliberately
-    // UNDER the reference rather than at it — a crash is an event, and the one
-    // measurement I have of his tolerance is that 25% was too many.
+    // Listening notes on two songs: "the suspended cymbal is overused"
+    // (su_tense_boss) and "the cymbal is overused" (su_triumphant_boss). An
+    // earlier build measured 25.0% of bars carrying a crash against the 19.8% read
+    // off the battle references, so it OVERSHOT the target audibly.
+    // Halved to a 16-bar cell: 2 bars in 16 = 12.5%. Deliberately
+    // UNDER the reference rather than at it — a crash is an event, and the only
+    // measured tolerance is that 25% was too many.
     //
-    // r24 ADVERSARIAL CATCH — the 16-bar cell SILENTLY DELETED THE CYMBAL from the
-    // song he liked most. Measured in the mix: su_scary_fight, 28 bars ("I like
+    // CAUGHT IN REVIEW — the 16-bar cell SILENTLY DELETED THE CYMBAL from the
+    // best-received fight song. Measured in the mix: su_scary_fight, 28 bars ("I like
     // this one the most of the fight songs"), got ZERO cymbal hits, because a
     // 16-bar cell's two onsets both fall outside what a 28-bar drum mask carries;
     // su_tense_fight got 6.3% and the 64-bar songs 9.4%, none of them the 12.5%
     // the comment claimed. A cell longer than a section cannot be relied on to
     // sound at all. One onset in EIGHT bars states the same 12.5% and always
-    // includes bar 0, so the shortest song still gets its accent. This is D95 in
-    // its plainest form — a library edit re-rolls judged material — and it reached
-    // a judged song through no gate at all, because rhythms.js is DATA.
+    // includes bar 0, so the shortest song still gets its accent. A library edit
+    // re-rolls already-judged material, and here it reached a judged song through
+    // no gate at all, because rhythms.js is DATA.
     //
-    // r25 — HIS INSTRUCTION, and it is about PLACEMENT, not rate: "make the
+    // A later note is about PLACEMENT, not rate: "make the
     // suspended cymbal lead up to the drop/section end not on section beginning"
     // (su_tense_boss). A suspended cymbal crescendo IS a lead-in — it belongs on
     // the last beat before the seam, not on the downbeat after it. The onset moves
@@ -492,7 +492,7 @@ export const RHYTHMS = {
     character: 'Lub-dub on a low tom, then silence for the rest of the bar — the stalking-heartbeat floor for horror ambience.',
   },
 
-  // ---- note-oriented + multi-bar entries (audition r1 direction) ----
+  // ---- note-oriented + multi-bar entries (from listening tests) ----
   even_8ths: {
     role: 'melodic', band: 'mid', style: 'universal', provenance: 'hand-written', ratified: false,
     onsets: ['0', '1/8', '1/4', '3/8', '1/2', '5/8', '3/4', '7/8'],
@@ -507,7 +507,7 @@ export const RHYTHMS = {
     accents: [1.0, 0.9, 0.5, 0.92, 0.5, 0.55, 0.85, 0.88, 0.95, 0.8],
     voices: ['main', 'main', 'bounce', 'main', 'bounce', 'bounce', 'main', 'main', 'main', 'main'],
     meter_class: '4/4', tags: ['comp', 'chords', 'pop', 'piano'],
-    character: 'Ethan\'s 2-bar push comp: bar 1 states 1-2-3 on the beat with light low bounces on 2&, 3&, 4; bar 2 anticipates on the &s of 1 and 2, then lands 3-4. The classic anticipation/"rhythmic push" comping family.',
+    character: 'A requested 2-bar push comp: bar 1 states 1-2-3 on the beat with light low bounces on 2&, 3&, 4; bar 2 anticipates on the &s of 1 and 2, then lands 3-4. The classic anticipation/"rhythmic push" comping family.',
   },
   charleston_2bar: {
     role: 'chords', band: 'mid', style: 'jazz', provenance: 'hand-written', ratified: false,
@@ -537,7 +537,7 @@ export const RHYTHMS = {
 };
 
 // ---------------------------------------------------------------------------
-// Computed indexing (retrieval by musical function, §3.5)
+// Computed indexing (retrieval by musical function)
 // ---------------------------------------------------------------------------
 import { normalizeRhythm } from '../binder/bind.js';
 
@@ -561,7 +561,7 @@ export function rhythmProperties(entry) {
 
 /** Retrieve by musical function: filters over computed properties + meter fit.
  *  `role` filters by what the rhythm is FOR (melodic/bass/chords/percussion) —
- *  audition r1: never hand a percussion-only rhythm to a note line. */
+ *  never hand a percussion-only rhythm to a note line. */
 export function findRhythms({ meter = '4/4', role = null, minDensity = 0, maxDensity = Infinity, syncopation = null, downbeatAnchored = null, tag = null } = {}) {
   const out = [];
   for (const [name, entry] of Object.entries(RHYTHMS)) {

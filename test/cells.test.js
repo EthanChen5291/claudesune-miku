@@ -1,11 +1,11 @@
-// r42 — THE PATTERN LAB (src/lib/serious-layers.js's r42 rows + the CELLS=1
-// page). His ask: more variations of the rising, repeating cello cell —
+// THE PATTERN LAB (the lab rows in src/lib/serious-layers.js + the CELLS=1
+// page). It holds variations of the rising, repeating cello cell —
 // "falling instead of rising, 3 notes instead of 4 where the fourth note is the
-// root again, different intervals, different patterns" — plus attack on titan's
-// BASS patterns and the others, each heard INDIVIDUALLY.
+// root again, different intervals, different patterns" — plus titan's BASS
+// patterns and the others, each heard INDIVIDUALLY.
 //
 // What these pin is what would silently make the page stop being evidence:
-// a card that moves more than one variable (D139's fake A/B), a variant that
+// a card that moves more than one variable (a fake A/B), a variant that
 // collapses onto another, an intro that is not actually the layer alone, and a
 // figure override that falls back to the stack's default instead of throwing.
 import test from 'node:test';
@@ -16,7 +16,7 @@ import { evaluateSong, hapsByLabel } from '../src/harness/evaluate.js';
 
 const load = (p) => { const h = readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'); const i = h.indexOf('const DATA = '); return { html: h, data: JSON.parse(h.slice(i + 13, h.indexOf(';\n', i))) }; };
 
-test('r42 cell variants differ from the control in PITCH ONLY — same onsets, same accents', () => {
+test('cell variants differ from the control in PITCH ONLY — same onsets, same accents', () => {
   const c = SERIOUS_FIGURES.sr_pedal_cell;
   const variants = Object.keys(SERIOUS_FIGURES).filter((k) => /^sr_cell_/.test(k) && !/^sr_cell_neighbor/.test(k));
   assert.ok(variants.length >= 6, `${variants.length} cell variants`);
@@ -36,7 +36,7 @@ test('r42 cell variants differ from the control in PITCH ONLY — same onsets, s
   }
 });
 
-test('r42 the bass rows are bass-role, low, and each one is a distinct bar', () => {
+test('the bass rows are bass-role, low, and each one is a distinct bar', () => {
   const bass = Object.keys(SERIOUS_FIGURES).filter((k) => SERIOUS_FIGURES[k].role === 'bass');
   assert.ok(bass.length >= 9, `${bass.length} bass figures`);
   const seen = new Map();
@@ -49,7 +49,7 @@ test('r42 the bass rows are bass-role, low, and each one is a distinct bar', () 
   }
 });
 
-test('r42 seriousSpec: a figure override resolves BY NAME, brings its own register, and throws on a typo', () => {
+test('seriousSpec: a figure override resolves BY NAME, brings its own register, and throws on a typo', () => {
   const base = seriousSpec({ stack: 'sr_stack_lab_cell' });
   assert.equal(base.stack.entries.find((e) => e.id === 'ost').fig, 'sr_pedal_cell');
   const swapped = seriousSpec({ stack: 'sr_stack_lab_cell', figures: { ost: 'sr_cell_fall' } });
@@ -60,7 +60,7 @@ test('r42 seriousSpec: a figure override resolves BY NAME, brings its own regist
   for (const e of swapped.stack.entries) if (e.id !== 'ost') {
     assert.equal(e.fig, base.stack.entries.find((x) => x.id === e.id).fig, `${e.id} moved`);
   }
-  // the override's own measured octave wins (D118: an octave parameter is not a register)
+  // the override's own measured octave wins (an octave parameter is not a register)
   const pump = seriousSpec({ stack: 'sr_stack_lab_bass', figures: { bass: 'sr_bass_fifth_pump' } });
   assert.equal(pump.stack.entries.find((e) => e.id === 'bass').octave, SERIOUS_FIGURES.sr_bass_fifth_pump.octave);
   // a typo must throw, not fall back to the stack's default
@@ -68,7 +68,7 @@ test('r42 seriousSpec: a figure override resolves BY NAME, brings its own regist
   assert.throws(() => seriousSpec({ stack: 'sr_stack_lab_cell', figures: { nope: 'sr_cell_fall' } }), /not a figure slot/);
 });
 
-test('r42 the lab stacks put the tested slot FIRST and add one layer per section', () => {
+test('the lab stacks put the tested slot FIRST and add one layer per section', () => {
   for (const name of ['sr_stack_lab_cell', 'sr_stack_lab_bass', 'sr_stack_lab_riff']) {
     const st = SERIOUS_STACKS[name];
     assert.equal(st.entries[0].at, -1, `${name}: the tested layer must enter in the intro, alone`);
@@ -79,7 +79,7 @@ test('r42 the lab stacks put the tested slot FIRST and add one layer per section
   assert.equal(SERIOUS_STACKS.sr_stack_lab_cell.entries[0].id, 'ost');
   assert.equal(SERIOUS_STACKS.sr_stack_lab_bass.entries[0].id, 'bass');
   assert.equal(SERIOUS_STACKS.sr_stack_lab_riff.entries[0].id, 'ost');
-  // r42 verify catch: the riff figures sit an octave-plus above the cell ones,
+  // The riff figures sit an octave-plus above the cell ones,
   // so the riff bed needs a MOVING bass under it or three of its four cards
   // carry a fraction of the low end every other card on the page has
   const rb = SERIOUS_STACKS.sr_stack_lab_riff.entries.find((e) => e.id === 'bass');
@@ -87,7 +87,7 @@ test('r42 the lab stacks put the tested slot FIRST and add one layer per section
     'the riff bed\'s bass must move, not hold');
 });
 
-test('r42 the pattern lab page: one bed, one variable, no two cards the same mix', () => {
+test('the pattern lab page: one bed, one variable, no two cards the same mix', () => {
   const { html, data } = load('audition/cells.html');
   assert.ok(html.includes("page: 'r42-cells'"));
   assert.ok(data.songs.length >= 20, `${data.songs.length} cards`);
@@ -102,7 +102,7 @@ test('r42 the pattern lab page: one bed, one variable, no two cards the same mix
     // the tested layer has its own solo button
     assert.ok(s.solos[s.labGroup === 'bass' ? '_sr_bass' : '_sr_ost'], `${s.name}: no solo for the tested layer`);
   }
-  // built under ONE name (D120): the key and every retrieval hash come from it
+  // built under ONE name: the key and every retrieval hash come from it
   assert.equal(keys.size, 1, `the cards span keys ${[...keys].join(', ')}`);
   assert.equal(bpms.size, 1, `the cards span tempos ${[...bpms].join(', ')}`);
   // every figure is used by exactly one card, and every card names a distinct one
@@ -110,7 +110,7 @@ test('r42 the pattern lab page: one bed, one variable, no two cards the same mix
   assert.equal(new Set(figs).size, figs.length, 'two cards test the same figure');
 });
 
-test('r42 the intro really is the tested layer alone — no kit, no other pitched voice', async () => {
+test('the intro really is the tested layer alone — no kit, no other pitched voice', async () => {
   const { data } = load('audition/cells.html');
   for (const name of ['cl_cell_orig', 'cl_bass_oct8']) {
     const s = data.songs.find((x) => x.name === name);
@@ -118,12 +118,12 @@ test('r42 the intro really is the tested layer alone — no kit, no other pitche
     const haps = hapsByLabel(ev, 0, s.totalBars).get('p').haps;
     const intro = haps.filter((h) => Number(h.whole?.begin ?? h.part.begin) < 8);
     // the only other thing allowed in the intro is the one-shot that leads INTO
-    // the first section (the r41 seam impact), which is a lead-in, not a layer
+    // the first section (the seam impact), which is a lead-in, not a layer
     const counts = new Map();
     for (const h of intro) counts.set(h.value.s, (counts.get(h.value.s) ?? 0) + 1);
     const layers = [...counts.entries()].filter(([, n]) => n > 2);
     assert.equal(layers.length, 1, `${name}: the intro carries ${layers.map(([k, n]) => `${k} x${n}`).join(', ')}`);
-    // r43 SECOND PASS — the struck VSCO banks. HIS NOTE: "is it just HQ? ...
+    // The struck VSCO banks. Listening note: "is it just HQ? ...
     // however with HQ off it sounds bad. it's still the same amount of wet".
     // HQ ON was strings-sections.sfz at ampeg_release=0.7 under a sixteenth-note
     // cell; HQ OFF was the GM soundfont. Both tiers now play the same spiccato

@@ -1,6 +1,6 @@
-// Section metrics (§3.3), computed per label per cycle range.
-// Definitions documented in DECISIONS.md D8. The beat grid is DERIVED from the
-// meter (1 cycle = 1 bar, grid = 1/numerator), never hardcoded 4/4 (D7).
+// Section metrics, computed per label per cycle range.
+// The beat grid is DERIVED from the meter (1 cycle = 1 bar,
+// grid = 1/numerator), never hardcoded 4/4.
 
 import { pitchOf, gainOf } from './signature.js';
 
@@ -69,7 +69,7 @@ export function labelMetrics(haps, { from = 0, to = 16, meter = '4/4', ranges = 
   const gMean = gains.length ? gains.reduce((a, x) => a + x, 0) / gains.length : 0;
   const gVar = gains.length ? gains.reduce((a, x) => a + (x - gMean) ** 2, 0) / gains.length : 0;
 
-  // onset variety: does the rhythm evolve cycle to cycle? (D8)
+  // onset variety: does the rhythm evolve cycle to cycle?
   const byCycle = new Map();
   for (const h of hs) {
     const c = Math.floor(h.whole.begin.valueOf() + 1e-9);
@@ -91,7 +91,7 @@ export function labelMetrics(haps, { from = 0, to = 16, meter = '4/4', ranges = 
   return {
     onsets: hs.length,
     density: round(hs.length / cycles),
-    gwDensity: round(gains.reduce((a, x) => a + x, 0) / cycles), // gain-weighted density (loudness proxy, A1.3)
+    gwDensity: round(gains.reduce((a, x) => a + x, 0) / cycles), // gain-weighted density (loudness proxy)
     registerSpan: midis.length ? Math.max(...midis) - Math.min(...midis) : 0,
     registerCenter: midis.length ? round(midis.reduce((a, x) => a + x, 0) / midis.length) : null,
     registerMax: midis.length ? Math.max(...midis) : null,

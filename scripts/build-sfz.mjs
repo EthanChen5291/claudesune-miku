@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generate .sfz mappings for the VSCO-2-CE / VCSL sample trees (D80).
+// Generate .sfz mappings for the VSCO-2-CE / VCSL sample trees.
 //
 // The VSCO-2-CE GitHub repo ships raw samples with pitch/velocity/round-robin
 // encoded in FILENAMES (VlnEns_susVib_G4_v1.wav, KSHarp_A2_mf.wav,
@@ -24,7 +24,7 @@ const OUT_DIR = join(SFZ_DIR, 'gen');
 const NOTE_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const DYN_ORDER = ['ppp', 'pp', 'p', 'mp', 'mf', 'f', 'ff', 'fff'];
 
-// D83: velocity picks the LAYER; it must not also be the fader. At the old
+// Velocity picks the LAYER; it must not also be the fader. At the old
 // amp_veltrack=100 sfizz applied the full squared velocity curve ON TOP of a
 // velocity that already carried the engine's mix balance (render-hq maps gain
 // -> velocity), so a support voice at gain 0.26 -> vel 33 landed 27 dB under
@@ -49,11 +49,11 @@ function parseSample(name) {
     const dm = /_(p{1,3}|m[pf]|f{1,3})(?:_|\.)/.exec(name);
     if (dm) layer = DYN_ORDER.indexOf(dm[1]) + 1;
   }
-  // r43: case-INSENSITIVE. VSCO's cello short articulations name the round
+  // Case-INSENSITIVE. VSCO's cello short articulations name the round
   // robin `_RR1`, every other folder `_rr1`; matching only lowercase collapsed
   // four distinct bow strokes onto seq_position 1..4 in directory order rather
-  // than by their own numbering. No patch built before r43 contains an uppercase
-  // RR, so this cannot move one.
+  // than by their own numbering. No earlier patch contains an uppercase RR, so
+  // this cannot move one.
   const rm = /_rr(\d+)/i.exec(name) ?? /_v\d+_(\d+)\./.exec(name);
   const rr = rm ? Number(rm[1]) : 1;
   return { midi, layer: layer ?? 1, rr };
@@ -71,7 +71,7 @@ function collect(dir, filter = null) {
   return out;
 }
 
-// r35 — THE SWELL IS IN THE SAMPLE (his vg_nostalgic_shop card: "it's not
+// THE SWELL IS IN THE SAMPLE (vg_nostalgic_shop listening note: "it's not
 // really sustaining, it sounds like every new note it starts really soft and
 // then becomes really loud over time rather than more flowy ... just a vst
 // control thing"; vg_romantic_water: "violin much too loud"). Measured on the
@@ -88,10 +88,10 @@ function collect(dir, filter = null) {
 // deterministic for a given library.
 // samples (one zone) -> sfz <region> lines. Key ranges are midpoints between
 // sampled pitches, clamped to [zoneLo, zoneHi] when given.
-// r43: `topSpread` is how far ABOVE its highest keycentre a patch may stretch its
+// `topSpread` is how far ABOVE its highest keycentre a patch may stretch its
 // top sample. Default 6 (unchanged, so every patch built before this stays
 // byte-identical). A patch raises it only where the alternative is worse: notes
-// past the top FOLD DOWN AN OCTAVE (D83), and a wrong octave on a top line is
+// past the top FOLD DOWN AN OCTAVE, and a wrong octave on a top line is
 // more audible than a stretched sample. Measured, the two cases that need it are
 // 32 cello onsets at midi 72 (patch top 71) and 64 violin onsets at 81-84 (top
 // 80) — 0.05% and 0.1% of their layers, and nothing above a violin section can
@@ -138,7 +138,7 @@ function regions(samples, libRoot, { zoneLo = 0, zoneHi = 127, transpose = 0, sk
 const INSTRUMENTS = [
   {
     out: 'strings-sections.sfz', lib: 'VSCO-2-CE', release: 0.7, skipSwell: true,
-    // r35 MEASURED: the violin zone had been EMPTY since D80. VSCO's violin
+    // MEASURED: the violin zone had been EMPTY from the start. VSCO's violin
     // section tops out at D5 (74) — the same top as its viola section — so
     // with the viola listed first, autoSplit left the violins nothing to claim
     // (33 regions = 27 cello + 6 viola, 0 violin; the 67-74 band and every
@@ -152,9 +152,9 @@ const INSTRUMENTS = [
       { dir: 'Strings/Viola Section/susvib', autoSplit: true },
     ],
   },
-  // r43 — THE SHORT ARTICULATIONS. HIS NOTE: "i still feel like it's held for so
-  // long ... it like fills up everything and is reallt wet", then "is it just HQ?
-  // like it wasn't like this before. however with HQ off it sounds bad."
+  // THE SHORT ARTICULATIONS. Listening notes: "i still feel like it's held for
+  // so long ... it like fills up everything and is reallt wet", then "is it just
+  // HQ? like it wasn't like this before. however with HQ off it sounds bad."
   //
   // Both halves are true and neither is reverb. MEASURED: `strings-sections.sfz`
   // carries ampeg_release=0.7 and the pattern labs write SIXTEENTHS — 0.107 s at
@@ -174,7 +174,7 @@ const INSTRUMENTS = [
   // bow. (It is currently saved only by the `len - minLeftSec` clamp, which is a
   // coincidence, not an intent; `noSwell` in the pack def states the same thing
   // on the browser side.)
-  // r43 SECOND PASS, corrected by the verify pass — ONE PATCH PER INSTRUMENT.
+  // SECOND PASS, corrected by the verify pass — ONE PATCH PER INSTRUMENT.
   //
   // The first cut of these gave cello, violin and viola a SHARED patch split by
   // pitch, exactly like strings-sections.sfz. Measured over the combination
@@ -182,7 +182,7 @@ const INSTRUMENTS = [
   // of its onsets (55,888 against 3,952) — the layer sold as "the octave-up
   // double" was the same section again — and left every VSCO viola sample
   // unused, because violin and viola both top at D5 so autoSplit hands the
-  // viola nothing. D138's missing-violin defect, reproduced by the fix for it.
+  // viola nothing — the earlier missing-violin defect, reproduced by the fix for it.
   //
   // A pitch-split patch is right for an ENSEMBLE name (gm_string_ensemble_1,
   // which is what strings-sections.sfz is for, and which is judged and stays).
@@ -202,7 +202,7 @@ const INSTRUMENTS = [
   { out: 'viola-spiccato.sfz', lib: 'VSCO-2-CE', release: 0.12, zones: [{ dir: 'Strings/Viola Section/spic' }] },
   { out: 'viola-pizz.sfz', lib: 'VSCO-2-CE', release: 0.25, zones: [{ dir: 'Strings/Viola Section/pizz' }] },
   // The contrabass keycentres stop at B2 (47), so the patch topped out at 53 and
-  // render-hq FOLDED everything above it down an octave (D83) — measured, 100
+  // render-hq FOLDED everything above it down an octave — measured, 100
   // notes on 4 cells cards and 1,280 in the combination lab, and on
   // cl_bass_offbeat the fold collapsed the figure's opening fifth to a unison.
   // The cello section takes the band above the basses, which is what a real low
@@ -216,9 +216,10 @@ const INSTRUMENTS = [
   { out: 'flute.sfz', lib: 'VSCO-2-CE', release: 0.35, zones: [{ dir: 'Woodwinds/Flute/susvib' }] },
   { out: 'harp.sfz', lib: 'VSCO-2-CE', release: 1.2, zones: [{ dir: 'Strings/Harp' }] },
   { out: 'trumpet.sfz', lib: 'VSCO-2-CE', release: 0.3, zones: [{ dir: 'Brass/Trumpet/sus', filter: /^Sum_/ }] },
-  // r35: the French horn leaves the fluidsynth GM fallback — its harmony_support
+  // The French horn leaves the fluidsynth GM fallback — its harmony_support
   // whole notes were the "strings ... starts really soft" on vg_nostalgic_shop
-  // (he names timbres approximately; the song has no violin line at that gain).
+  // (listening notes name timbres approximately; the song has no violin line at
+  // that gain).
   // VSCO's horn sustains reach half their peak in 0.04-0.15 s, no swell to skip.
   { out: 'horn.sfz', lib: 'VSCO-2-CE', release: 0.4, zones: [{ dir: 'Brass/F Horn/sus' }] },
   { out: 'bassoon.sfz', lib: 'VSCO-2-CE', release: 0.3, zones: [{ dir: 'Woodwinds/Bassoon/sus' }] },
@@ -230,7 +231,7 @@ const INSTRUMENTS = [
   // VCSL tree names folders like "Struck Idiophones/Vibraphone/..."
   { out: 'vibraphone.sfz', lib: 'VCSL', release: 2.0, probe: /vibraphone/i },
   { out: 'celesta.sfz', lib: 'VCSL', release: 1.0, probe: /celesta/i },
-  // genre-expansion round: jungle marimba (the NSMB-desert/DKC ostinato voice)
+  // genre expansion: jungle marimba (the NSMB-desert/DKC ostinato voice)
   { out: 'marimba.sfz', lib: 'VSCO-2-CE', release: 1.0, zones: [{ dir: 'Percussion/Marimba' }] },
 ];
 
@@ -276,7 +277,7 @@ for (const inst of INSTRUMENTS) {
   ];
   let prevTop = -1;
   let total = 0;
-  // r41/D146 — AUTOSPLIT SET EACH ZONE'S FLOOR AND NEVER CAPPED THE ONE BELOW
+  // AUTOSPLIT SET EACH ZONE'S FLOOR AND NEVER CAPPED THE ONE BELOW
   // IT, SO ADJACENT SECTIONS BOTH SOUNDED. `zoneLo = prevTop + 1` bounds the
   // UPPER zone; the lower zone kept `zoneHi = 127` and its top region still
   // spread `n + 6` above its last sample. In strings-sections.sfz the cello's
@@ -285,12 +286,12 @@ for (const inst of INSTRUMENTS) {
   // matching region. Every note from 66 to 71 was a violin section AND a cello
   // section stretched up into violin register, played together.
   //
-  // That is five of his eleven serious cards: "this violin/cello (the vst that
+  // That is five of the eleven serious-lane listening notes: "this violin/cello (the vst that
   // plays the melody) vst absolutely sucks and shouldn't be used because it
   // doesn't sound serious at all" (x2), "a bit too loud and should be more
   // 'fluid'", "main melody violin/cello too loud". Measured share of that
   // layer's notes inside the doubled band: hunt 66%, expanse 58%, gate 39%,
-  // resolve 25%, duel 18%. And it explains why he rated ashes' melody voice
+  // resolve 25%, duel 18%. And it explains why ashes' melody voice was rated
   // "better than the other ones" — gm_viola has no HQ entry at all and falls
   // through to fluidsynth, so it never touches this patch.
   //

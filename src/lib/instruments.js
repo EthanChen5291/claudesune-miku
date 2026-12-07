@@ -1,4 +1,4 @@
-// Instrument palette (D43) — the General MIDI voices the arranger may add ON
+// Instrument palette — the General MIDI voices the arranger may add ON
 // TOP of the piano. The piano is never replaced: it carries the accompaniment
 // (its own figuration) and, unless a layer explicitly takes the lead, the
 // melody too. Everything here is additive.
@@ -19,9 +19,9 @@
 //   parts      the arrangement parts it suits (arrange.js PART semantics)
 //   moods      atlas vibe words it belongs with
 //
-// `range` (D46). A lane names a register in the arrangement — low/mid/lead/high
+// `range`. A lane names a register in the arrangement — low/mid/lead/high
 // — but an instrument has a tessitura of its own, and the two are not the same
-// claim. Ethan's round-9 ear pass: "the musicbox should not be that high for
+// claim. Listening note: "the musicbox should not be that high for
 // melody — some songs it's too high, it sounds like a high pitch ring." It was
 // landing on the 'high' lane, octave 6, in all 24 songs that cast it; a GM music
 // box up there is a needle. The lane still proposes the octave, the instrument's
@@ -29,9 +29,9 @@
 // rather than by the lane's name — otherwise two layers in nominally different
 // lanes clamp onto the same octave and collide silently.
 //
-// `level` (D46). GM soundfonts are wildly uneven in absolute loudness, and
+// `level`. GM soundfonts are wildly uneven in absolute loudness, and
 // `cuts` does not capture it: a flute has a bright, penetrating tone (cuts 0.75)
-// and is still barely audible next to a piano sample. Ethan: "didn't really hear
+// and is still barely audible next to a piano sample. Listening note: "didn't really hear
 // the flute" — it was in fact cast 34 times. This is the per-voice correction,
 // measured by ear against the piano at the same gain: >1 means the soundfont is
 // quiet and needs the level, <1 means it is loud and needs pulling back.
@@ -133,13 +133,13 @@ export const INSTRUMENTS = {
     moods: ['warm', 'intimate', 'folk'],
     character: 'a nylon-string guitar: soft plucked warmth, intimate at low volume.',
   },
-  // ---- r34 ELECTRIC GUITAR (his "do we have access to high quality electric
+  // ---- ELECTRIC GUITAR (requested: "do we have access to high quality electric
   // guitar? i want to try that as a layer with miku (learning from japanese
   // songs)"). Browser tier: the GM soundfont programs 27/28/29. HQ tier
   // (hq-instruments.js): Unreal Instruments "Standard Guitar" (a Japanese
   // free SFZ DI library, keyswitched articulations) through a Neural Amp
   // Modeler capture. `envOnly: []` — the planner never casts these; they are
-  // written ONLY by the r34 guitar layer (opts.guitar), so palette growth
+  // written ONLY by the guitar layer (opts.guitar), so palette growth
   // cannot re-roll a judged song (the library-growth law).
   gm_electric_guitar_clean: {
     gm: 'gm_electric_guitar_clean', family: 'guitar', attack: 'quick', sustain: 'medium',
@@ -277,7 +277,7 @@ export const INSTRUMENTS = {
     moods: ['warm', 'sad', 'grave', 'intimate'],
     character: 'a viola: the darker middle voice — it fills the space between a cello and a violin and rarely draws attention to itself.',
   },
-  // r43 — THE BROWSER TIER'S STRINGS, on the renderer's own samples. HIS ASK on
+  // THE BROWSER TIER'S STRINGS, on the renderer's own samples. Requested on
   // the combination lab: "can you allow HQ on for all of them because otherwise
   // the strings dont sound good". That page cannot carry HQ renders (51
   // togglable layers), so these three names play the VSCO section sustains in
@@ -286,8 +286,8 @@ export const INSTRUMENTS = {
   //
   // `envOnly: []` — the planner can never cast them. They exist so a page that
   // asks for them by name gets them; naming them gm_cello / gm_viola instead
-  // would re-timbre every judged song on every page that loads the pack, which
-  // is D91 arriving through the sample tier.
+  // would re-timbre every judged song on every page that loads the pack — a
+  // silent change to approved material, arriving through the sample tier.
   vsco_cello: {
     gm: 'gm_cello', family: 'string', attack: 'slow', sustain: 'long', envOnly: [],
     cuts: 0.55, weight: 0.5, range: [2, 4], level: 1.2, lanes: ['low', 'mid'], parts: [],
@@ -312,14 +312,14 @@ export const INSTRUMENTS = {
     moods: ['dark', 'grave', 'ominous'],
     character: 'the VSCO solo contrabass, in the browser — the sampled twin of gm_contrabass.',
   },
-  // r43 SECOND PASS — the SHORT articulations, same `envOnly: []` / `parts: []`
+  // The SHORT articulations, same `envOnly: []` / `parts: []`
   // containment as the sustains above. `attack: 'short'` and `sustain: 'short'`
   // are the honest declarations and they are what a pattern lab's ostinato slot
   // wants: MEASURED as dB below each note's own peak half a second later, the
   // sustain banks barely decay (cello -4.8, viola -4.7, violin -8.5, bass -2.7)
   // while the struck ones fall away (-26.1 / -40.0 / -50.5 / -16.9). A
   // sixteenth-note cell built on a sustain accumulates instead of layering —
-  // his "it like fills up everything".
+  // listening note: "it like fills up everything".
   vsco_cello_spic: {
     gm: 'gm_cello', family: 'string', attack: 'short', sustain: 'short', envOnly: [],
     cuts: 0.55, weight: 0.5, range: [2, 4], level: 1.2, lanes: ['low', 'mid'], parts: [],
@@ -484,8 +484,8 @@ export const INSTRUMENTS = {
   // Every entry below carries `envOnly`: it can ONLY be cast in the listed
   // environments, so adding it cannot re-roll any existing song's casting
   // (the library-growth law applied to the palette). envOnly sets must never
-  // name a pre-expansion environment except desert, whose one song is under
-  // an open note this round.
+  // name a pre-expansion environment except desert, whose one song had an
+  // open listening note when the expansion landed.
   gm_sitar: {
     gm: 'gm_sitar', family: 'pluck', attack: 'quick', sustain: 'medium',
     cuts: 0.8, weight: 0.4, range: [3, 5], level: 1.1, lanes: ['lead', 'mid'],

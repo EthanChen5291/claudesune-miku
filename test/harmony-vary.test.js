@@ -1,4 +1,4 @@
-// D50: exemplar-based variation. The contract these tests defend is that a
+// Exemplar-based variation. The contract these tests defend is that a
 // variation INHERITS the quality of the progression it came from — so most of
 // them are comparisons against the exemplar, not absolute checks.
 import { test } from 'node:test';
@@ -31,13 +31,13 @@ function* everyVariation({ intensities = [0.15, 0.4, 0.75], budgets = [1, 2, 3] 
   }
 }
 
-test('D50: the exemplar pool declares its basis, and admits it is a stand-in', () => {
+test('the exemplar pool declares its basis, and admits it is a stand-in', () => {
   const pool = exemplarPool();
   assert.ok(pool.entries.length >= 20, `only ${pool.entries.length} exemplars`);
   assert.ok(pool.basis, 'the pool does not say what makes these exemplars');
   // Three states, and the pool must never be silent about which one it is in —
-  // a stand-in for Ethan's ear passing itself off as his ear is the failure mode
-  // worth catching.
+  // a stand-in passing itself off as listening-test judgement is the failure
+  // mode worth catching.
   const ratified = Object.values(ALL_PROGRESSIONS).filter((e) => e.ratified).length;
   if (ratified === 0) {
     assert.ok(pool.caveat && /ratified/.test(pool.caveat), 'no ratified entries, but the pool claims no caveat');
@@ -50,12 +50,12 @@ test('D50: the exemplar pool declares its basis, and admits it is a stand-in', (
     assert.equal(pool.caveat, null);
     assert.ok(pool.entries.every(([, e]) => e.ratified));
   }
-  // the evidence-gated entries are not exemplars of anything (D49)
+  // the evidence-gated entries are not exemplars of anything
   assert.ok(!pool.entries.some(([n]) => /rocket_man|bitter_sweet/.test(n)));
   assert.ok(exemplarPool({ family: 'minor' }).entries.every(([, e]) => e.family === 'minor'));
 });
 
-test('D50: a variation is never less idiomatic than the exemplar it came from', () => {
+test('a variation is never less idiomatic than the exemplar it came from', () => {
   // This IS the design: the bar is set by the exemplar, not by a constant.
   let n = 0;
   for (const [, e, v] of everyVariation()) {
@@ -67,7 +67,7 @@ test('D50: a variation is never less idiomatic than the exemplar it came from', 
     assert.ok(after.cadence >= before.cadence - 0.7 - 1e-9,
       `${v.degrees} cadence ${after.cadence.toFixed(2)} vs exemplar ${before.cadence.toFixed(2)}`);
     // an operator may declare extra quality slack when its own placement rule
-    // is the real guard (alter_dominant, D59) — the test honours what the gate
+    // is the real guard (alter_dominant) — the test honours what the gate
     // honours
     const opSlack = Math.max(0, ...v.lineage.ops.map((o) => OPS[o.op]?.gateSlack?.quality ?? 0));
     assert.ok(after.worstQual >= before.worstQual - 1.0 - opSlack - 1e-9,
@@ -77,7 +77,7 @@ test('D50: a variation is never less idiomatic than the exemplar it came from', 
   assert.ok(n > 300, `only ${n} variations exercised`);
 });
 
-test('D50: variations render, stay playable, and are honest about provenance', () => {
+test('variations render, stay playable, and are honest about provenance', () => {
   for (const [, e, v] of everyVariation({ intensities: [0.4], budgets: [2] })) {
     const key = e.family === 'minor' ? 'C:minor' : 'C:major';
     const symbols = renderProgression(v, key);
@@ -91,13 +91,13 @@ test('D50: variations render, stay playable, and are honest about provenance', (
   }
 });
 
-test('D50: an operator never introduces a chord identical to its neighbour', () => {
+test('an operator never introduces a chord identical to its neighbour', () => {
   // A substitution whose result is its own neighbour has substituted nothing,
   // and the counted model cannot see it (the corpus does repeat chords).
   //
-  // D53 carves out the ONE case where a repeated root is the point: a
+  // cadential_sus carves out the ONE case where a repeated root is the point: a
   // suspension resolving into its own triad. `Csus C` is not a failed
-  // substitution, it is the cadence Ethan asked for, so a duplicate whose first
+  // substitution, it is the requested cadence, so a duplicate whose first
   // half is a sus does not count against the operator.
   for (const [, e, v] of everyVariation()) {
     const had = adjacentDupes(parse(e.degrees));
@@ -122,7 +122,7 @@ test('D50: an operator never introduces a chord identical to its neighbour', () 
   }
 });
 
-test('D53: cadential_sus only ever puts the sus where something resolves it', () => {
+test('cadential_sus only ever puts the sus where something resolves it', () => {
   // The complaint that produced this operator was that `suspend` treats every
   // slot as equally suspendable. If cadential_sus could do the same it would be
   // a rename, not a fix — so every site it offers must be immediately followed
@@ -146,7 +146,7 @@ test('D53: cadential_sus only ever puts the sus where something resolves it', ()
   assert.ok(sites > 20, `expected the operator to fire across the pool, got ${sites} sites`);
 });
 
-test('D50: a variation never undoes itself', () => {
+test('a variation never undoes itself', () => {
   for (const [name, , v] of everyVariation({ intensities: [0.4], budgets: [3] })) {
     if (v.lineage.ops.length < 2) continue;
     // replay the chain: no cycle may appear twice
@@ -157,10 +157,10 @@ test('D50: a variation never undoes itself', () => {
   }
 });
 
-test('D50: no operator INTRODUCES a third-flip (D49) that the exemplar lacked', () => {
+test('no operator INTRODUCES a third-flip that the exemplar lacked', () => {
   // Not "the result contains no flip": an exemplar may legitimately carry one.
   // Lil Tecca's Ransom is `0:m 8 7:m 7` — degree 7 as both v and V, which is the
-  // raised-leading-tone device, one of the 43 named flips D49 measured. The
+  // raised-leading-tone device, one of the 43 named flips measured in the corpus. The
   // contract is that a SUBSTITUTION may not add one.
   // ROTATION-INVARIANT: a flip is a degree carrying more than one third, not a
   // token disagreeing with whichever token happened to come first. The old
@@ -183,7 +183,7 @@ test('D50: no operator INTRODUCES a third-flip (D49) that the exemplar lacked', 
   }
 });
 
-test('D50: every operator preserves what it declares', () => {
+test('every operator preserves what it declares', () => {
   const ctx = { family: 'minor', style: null, home: 0 };
   // a cycle rich enough to give every operator a site
   const cycle = parseDegrees('0:m 5:m 7:7 3');
@@ -236,7 +236,7 @@ test('D50: every operator preserves what it declares', () => {
   }
 });
 
-test('D50: intensity reaches for different operators', () => {
+test('intensity reaches for different operators', () => {
   const used = (intensity) => {
     const seen = new Map();
     for (const [name] of POOL) {
@@ -259,7 +259,7 @@ test('D50: intensity reaches for different operators', () => {
     `bold ${loudShare(bold).toFixed(2)} vs gentle ${loudShare(gentle).toFixed(2)} — intensity does nothing`);
 });
 
-test('D50: no single operator swallows the output (the flat-pool bug)', () => {
+test('no single operator swallows the output (the flat-pool bug)', () => {
   // Ranking (operator, site) pairs in one pool makes an operator's chance
   // proportional to how many sites it happens to have; `suspend` took 90% of
   // every variation. The pick is two-stage now, and this is the regression.
@@ -273,7 +273,7 @@ test('D50: no single operator swallows the output (the flat-pool bug)', () => {
   assert.ok(seen.size >= 6, `only ${seen.size} of ${OP_NAMES.length + 1} operators ever fired: ${[...seen.keys()].join(', ')}`);
 });
 
-test('D50: variation is deterministic and the request is carried', () => {
+test('variation is deterministic and the request is carried', () => {
   const [name] = POOL[0];
   const a = varyProgression(name, { budget: 3, intensity: 0.6, seed: 'fixed' });
   const b = varyProgression(name, { budget: 3, intensity: 0.6, seed: 'fixed' });
@@ -284,7 +284,7 @@ test('D50: variation is deterministic and the request is carried', () => {
   assert.equal(a.request.seed, 'fixed');
 });
 
-test('D50: `allow` restricts the operator set', () => {
+test('`allow` restricts the operator set', () => {
   for (const [name] of POOL) {
     for (const seed of ['a', 'b']) {
       const v = varyProgression(name, { budget: 3, allow: ['recolour', 'suspend'], seed });
@@ -293,7 +293,7 @@ test('D50: `allow` restricts the operator set', () => {
   }
 });
 
-test('D50: variationsOf returns distinct variations that actually changed', () => {
+test('variationsOf returns distinct variations that actually changed', () => {
   for (const [name] of POOL.slice(0, 8)) {
     const vs = variationsOf(name, { count: 3, intensity: 0.5, seed: 'v' });
     assert.ok(vs.length >= 2, `${name} yielded only ${vs.length} variations`);
@@ -305,7 +305,7 @@ test('D50: variationsOf returns distinct variations that actually changed', () =
   }
 });
 
-test('D50: the lineage says where it came from and what each edit guaranteed', () => {
+test('the lineage says where it came from and what each edit guaranteed', () => {
   const [name, e] = POOL[2];
   const v = varyProgression(name, { budget: 2, intensity: 0.7, seed: 'L' });
   assert.equal(v.lineage.exemplar, name);
@@ -317,12 +317,12 @@ test('D50: the lineage says where it came from and what each edit guaranteed', (
   assert.ok(explainVariation(v).length > 1);
 });
 
-test('D50: bad requests fail loudly', () => {
+test('bad requests fail loudly', () => {
   assert.throws(() => varyProgression('no_such_progression'), /unknown exemplar/);
   assert.throws(() => varyProgression(POOL[0][0], { budget: 0 }), /budget must be/);
 });
 
-test('D50: a variation of a playable exemplar stays playable', () => {
+test('a variation of a playable exemplar stays playable', () => {
   for (const [name, e] of POOL) {
     if (!playableWith(e, 'shell_37')) continue;
     for (const seed of ['a', 'b', 'c']) {
@@ -337,9 +337,9 @@ test('D50: a variation of a playable exemplar stays playable', () => {
   }
 });
 
-// --- D51: the ear, once it exists ------------------------------------------
+// --- verdicts: the ear, once it exists -------------------------------------
 
-test('D51: verdicts reach the library and ratify entries', async () => {
+test('verdicts reach the library and ratify entries', async () => {
   const { VERDICTS, KEPT, KILLED } = await import('../src/lib/verdicts.js');
   assert.ok(KEPT.length > 0, 'no kept entries — the verdict import never ran');
   assert.equal(KEPT.length + KILLED.length, Object.keys(VERDICTS).length);
@@ -358,7 +358,7 @@ test('D51: verdicts reach the library and ratify entries', async () => {
   }
 });
 
-test('D52: a verdict is void once the entry is re-transcribed', async () => {
+test('a verdict is void once the entry is re-transcribed', async () => {
   // The percussion fix moved both Amalgam entries from B:minor to D:major.
   // The kills recorded against them judged music that no longer exists, so they
   // must NOT be honoured — a stale label is worse than no label.
@@ -378,11 +378,11 @@ test('D52: a verdict is void once the entry is re-transcribed', async () => {
   for (const v of Object.values(VERDICTS)) assert.ok(typeof v.judged === 'string');
 });
 
-test('D51: the ear outranks the coverage proxy', async () => {
+test('the ear outranks the coverage proxy', async () => {
   const { COVERAGE_FLOOR } = await import('../src/lib/taste.js');
   const { KEPT, KILLED } = await import('../src/lib/verdicts.js');
   const pool = new Set(exemplarPool().entries.map(([n]) => n));
-  // Two entries Ethan kept sit below the coverage floor. Excluding them would be
+  // Two kept entries sit below the coverage floor. Excluding them would be
   // the proxy overruling the evidence it exists to approximate.
   const lowButKept = KEPT.filter((n) => (ALL_PROGRESSIONS[n].coverage ?? 1) < COVERAGE_FLOOR);
   assert.ok(lowButKept.length > 0, 'no low-coverage keeps left to defend this rule');
@@ -395,7 +395,7 @@ test('D51: the ear outranks the coverage proxy', async () => {
   for (const [n] of unjudgedLow) assert.ok(!pool.has(n), `${n} is unjudged and low-coverage but got in`);
 });
 
-test('D51: the exemplar pool reports honestly how thin the ear pool is', async () => {
+test('the exemplar pool reports honestly how thin the ear pool is', async () => {
   const { KEPT } = await import('../src/lib/verdicts.js');
   const pool = exemplarPool();
   if (KEPT.length < 20) {
@@ -406,7 +406,7 @@ test('D51: the exemplar pool reports honestly how thin the ear pool is', async (
   }
 });
 
-test('D51: the taste profile is derived from the verdicts, not asserted', async () => {
+test('the taste profile is derived from the verdicts, not asserted', async () => {
   const { tasteProfile, explainTaste } = await import('../src/lib/taste.js');
   const { VERDICTS } = await import('../src/lib/verdicts.js');
   const t = tasteProfile();
@@ -425,11 +425,11 @@ test('D51: the taste profile is derived from the verdicts, not asserted', async 
 });
 
 // ---------------------------------------------------------------------------
-// D59: alter_dominant — the video corpus's marked event as an operator WITH A
+// alter_dominant — the video corpus's marked event as an operator WITH A
 // PLACEMENT RULE (one per phrase, at the turn, must resolve), not a colour knob.
 // ---------------------------------------------------------------------------
 
-test('D59: alter_dominant offers exactly the turn, and only when nothing is altered yet', () => {
+test('alter_dominant offers exactly the turn, and only when nothing is altered yet', () => {
   const ctx = { family: 'minor', home: 0 };
   // one resolving dominant at the wrap -> exactly one site, at it
   const one = OPS.alter_dominant.sites(parseDegrees('0:m 8 5:m 7:7'), ctx);
@@ -444,13 +444,13 @@ test('D59: alter_dominant offers exactly the turn, and only when nothing is alte
   assert.equal(OPS.alter_dominant.sites(parseDegrees('0:m 8 7:7b9'), ctx).length, 0);
   // a dominant that resolves nowhere -> no sites (tension unresolved is just wrong notes)
   assert.equal(OPS.alter_dominant.sites(parseDegrees('0:m 7:7 2:m'), ctx).length, 0);
-  // the semitone slide resolution counts (bV7 -> IV, D57 video 2/8/11)
+  // the semitone slide resolution counts (bV7 -> IV, videos 2/8/11)
   const slide = OPS.alter_dominant.sites(parseDegrees('0:m 8 6:7 5:m'), ctx);
   assert.equal(slide.length, 1);
   assert.equal(slide[0].slot, 2);
 });
 
-test('D59: alter_dominant survives the verification gate via its declared slack', () => {
+test('alter_dominant survives the verification gate via its declared slack', () => {
   // The quality gate scores against corpus frequency and an altered dominant is
   // rare BY DESIGN — without gateSlack the operator was dead on arrival
   // (measured: V7 -> V7alt in minor drops worstQual ~1.7 nats vs slack 1.0).
@@ -465,8 +465,8 @@ test('D59: alter_dominant survives the verification gate via its declared slack'
   assert.equal(OPS.alter_dominant.sites(parseDegrees(v.degrees), { family: 'minor', home: 0 }).length, 0);
 });
 
-test('D59: the probe qualities have shapes in every voicing dictionary', async () => {
-  // 7sus/9sus/13sus/7b9/7alt exist so the D59 cadence probes can PLAY (the
+test('the probe qualities have shapes in every voicing dictionary', async () => {
+  // 7sus/9sus/13sus/7b9/7alt exist so the alter_dominant cadence probes can PLAY (the
   // model already counted them; only the dictionaries could not shape them).
   const { VOICINGS } = await import('../src/lib/voicings.js');
   for (const [name, dict] of Object.entries(VOICINGS)) {

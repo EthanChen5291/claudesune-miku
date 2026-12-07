@@ -1,4 +1,4 @@
-// D38: tier 2 — authored melody specs rendered through the bindMelodySpec
+// Tier 2 — authored melody specs rendered through the bindMelodySpec
 // guard. The spec is the trained model's output format; the guard is what
 // makes model freehand safe (anchors snap, colors declared, off-supply notes
 // resolve or get snapped loudly).
@@ -27,7 +27,7 @@ function ctxFor(m) {
   return { e, ctx: { harmony: barChords(symbols, e.barsPerChord, e.loopBars), barsPerChord: 1, key: e.sourceKey } };
 }
 
-test('D38: every authored spec renders clean through the guard — no warnings, no violations', async () => {
+test('every authored spec renders clean through the guard — no warnings, no violations', async () => {
   for (const [name, m] of Object.entries(MELODIES_TIER2)) {
     const { e, ctx } = ctxFor(m);
     const { expr, period, boundMeta, warnings } = bindMelodySpec(m, ctx, e.meter, { sound: 'piano' });
@@ -42,7 +42,7 @@ test('D38: every authored spec renders clean through the guard — no warnings, 
   }
 });
 
-test('D38: specs carry the A6.1 discipline — model output is a candidate, not a ratified entry', () => {
+test('specs carry the candidate discipline — model output is a candidate, not a ratified entry', () => {
   for (const [name, m] of Object.entries(MELODIES_TIER2)) {
     assert.equal(m.ratified, false, name);
     assert.equal(m.needsEar, true, name);
@@ -52,7 +52,7 @@ test('D38: specs carry the A6.1 discipline — model output is a candidate, not 
   }
 });
 
-test('D38: the guard snaps an illegal accented note and says so', () => {
+test('the guard snaps an illegal accented note and says so', () => {
   const spec = {
     name: 'bad_anchor', octave: 4,
     bars: [{ onsets: ['0', '1/2'], degrees: [1, 0], accents: [0.9, 0.9] }], // D over C: not a core tone
@@ -64,7 +64,7 @@ test('D38: the guard snaps an illegal accented note and says so', () => {
   assert.ok(chordCoreTones('C').has(pc));
 });
 
-test('D38: a declared alteration is color and survives the guard untouched', () => {
+test('a declared alteration is color and survives the guard untouched', () => {
   const spec = {
     name: 'color', octave: 4,
     bars: [{ onsets: ['0', '1/2'], degrees: ['#3', 0], accents: [0.9, 0.9] }], // B natural in F major
@@ -76,7 +76,7 @@ test('D38: a declared alteration is color and survives the guard untouched', () 
   assert.equal(melodyReport(boundMeta).offKeyUnforced, 0); // color is the author's call
 });
 
-test('D38: a weak note that resolves into its neighbor is an approach, not an error', () => {
+test('a weak note that resolves into its neighbor is an approach, not an error', () => {
   // over the chromatic Db in C major the supply is {C, Db, F, Ab}; a weak D
   // falling to an accented Db (snapped from D) resolves by half-step —
   // approach tone, no warning for it
@@ -90,7 +90,7 @@ test('D38: a weak note that resolves into its neighbor is an approach, not an er
   assert.equal(warnings.filter((w) => /onset 1:/.test(w)).length, 0, 'a resolving neighbor must pass silently');
 });
 
-test('D38: the spec is key-agnostic — same spec, any harmony, re-legalized', () => {
+test('the spec is key-agnostic — same spec, any harmony, re-legalized', () => {
   const m = MELODIES_TIER2.ut_megalovania_p1;
   const a = bindMelodySpec(m, { harmony: ['Dm', 'C', 'Bm', 'Bb^7'], barsPerChord: 1, key: 'D:minor' }, '4/4');
   const b = bindMelodySpec(m, { harmony: ['Em', 'D', 'C#m', 'B^7'], barsPerChord: 1, key: 'E:minor' }, '4/4');
@@ -98,13 +98,13 @@ test('D38: the spec is key-agnostic — same spec, any harmony, re-legalized', (
   assert.equal(melodyReport(b.boundMeta).anchorViolations, 0);
 });
 
-test('D38: deterministic — no sampling anywhere in the tier-2 path', () => {
+test('deterministic — no sampling anywhere in the tier-2 path', () => {
   const m = MELODIES_TIER2.ut_waterfall_p2;
   const { e, ctx } = ctxFor(m);
   assert.equal(bindMelodySpec(m, ctx, e.meter).expr, bindMelodySpec(m, ctx, e.meter).expr);
 });
 
-test('D39: articulation is real and varied — a melody that holds every note cannot phrase', () => {
+test('articulation is real and varied — a melody that holds every note cannot phrase', () => {
   const ratios = [];
   for (const m of Object.values(MELODIES_TIER2)) {
     const { e, ctx } = ctxFor(m);
@@ -124,7 +124,7 @@ test('D39: articulation is real and varied — a melody that holds every note ca
   assert.ok(frac((r) => r >= 0.95) > 0.25, 'some notes must be genuinely held');
 });
 
-test('D39: an authored spec can override articulation per note', () => {
+test('an authored spec can override articulation per note', () => {
   const spec = {
     name: 'artic', octave: 4,
     bars: [{ onsets: ['0', '1/2'], degrees: [0, 4], accents: [0.9, 0.9], artic: [0.25, 1] }],

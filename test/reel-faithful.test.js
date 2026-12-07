@@ -1,6 +1,6 @@
-// r32 — "it should be hardcoded more faithfully to the reel"
+// Reel-faithful builds: "it should be hardcoded more faithfully to the reel"
 //
-// His whole note, on the r31 reels page:
+// Listening note on the reels page:
 //   "i feel like the combination wasn't that good. it should be hardcoded more
 //    faithfully to the reel in terms of combinations and such (or maybe other
 //    added instruments are just affecting it idk)"
@@ -43,20 +43,20 @@ const rootsPerBar = (r) => {
   return [...m.values()].map((s) => s.size);
 };
 
-test('r32: chordBeats gives a figure a SUB-BAR harmonic rhythm', () => {
+test('chordBeats gives a figure a SUB-BAR harmonic rhythm', () => {
   const harmony = ['Gb', 'Go', 'Abm', 'Db'];
   const flat = bindFigure(FIG, { harmony, barsPerChord: 1, key: 'Gb:major' }, '4/4', bindOpts);
   const sub = bindFigure(FIG, { harmony, chordBeats: [1, 1, 1, 1], key: 'Gb:major' }, '4/4', bindOpts);
   // the legacy path: one chord per bar, so one root sounds in each of four bars
   assert.deepEqual(rootsPerBar(flat), [1, 1, 1, 1]);
-  // r32: all four chords inside ONE bar — this is reel 7 as it was actually played
+  // all four chords inside ONE bar — this is reel 7 as it was actually played
   assert.deepEqual(rootsPerBar(sub), [4]);
 });
 
-test('r32: the legacy path is untouched — no chordBeats, identical output', () => {
+test('the legacy path is untouched — no chordBeats, identical output', () => {
   // The refactor lifted the chord resolution out of the cycle loop so it could
   // run per onset. If that changed the ORDER in which prevRoot/anchorRoot are
-  // mutated, the D76 root walk would move and every judged binding with it.
+  // mutated, the root walk would move and every judged binding with it.
   const ctx = { harmony: ['Dm9', 'Fmaj7', 'Esus', 'E7'], barsPerChord: 1, key: 'A:minor' };
   const a = bindFigure(FIG, ctx, '4/4', { ...bindOpts, loopRoots: true });
   assert.equal(a.expr, bindFigure(FIG, ctx, '4/4', { ...bindOpts, loopRoots: true }).expr);
@@ -65,7 +65,7 @@ test('r32: the legacy path is untouched — no chordBeats, identical output', ()
   assert.equal(rootsPerBar(slow).length, 8, 'barsPerChord 2 over 4 chords must be 8 bars');
 });
 
-test('r32: a sub-bar context COLLAPSES for the melody binders', () => {
+test('a sub-bar context COLLAPSES for the melody binders', () => {
   // bindFigure resolves per onset; every other binder reasons in whole bars —
   // phrase logic, cadence landing, masks and section alignment are all
   // bar-quantised. Handing bindMelody reel 4's SEVENTEEN symbols with no
@@ -83,7 +83,7 @@ test('r32: a sub-bar context COLLAPSES for the melody binders', () => {
   assert.ok(bars <= 8, `melody period ${bars}: it is reading 17 symbols as 17 bars`);
 });
 
-test('r32: every reel progression is internally consistent and every symbol RESOLVES', () => {
+test('every reel progression is internally consistent and every symbol RESOLVES', () => {
   const seen = new Set();
   for (const [name, p] of Object.entries(REEL_PROGRESSIONS)) {
     const n = parseDegrees(p.degrees).length;
@@ -92,9 +92,9 @@ test('r32: every reel progression is internally consistent and every symbol RESO
     assert.ok(p.chordBeats.every((b) => b > 0), `${name}: a chord with no duration`);
     const total = p.chordBeats.reduce((a, b) => a + b, 0);
     assert.equal(total % 4, 0, `${name}: ${total} beats is not a whole number of 4/4 bars`);
-    // THE SILENT-FALLBACK TRAP (CLAUDE.md): `Emaj7` does not throw, it renders
-    // R-3-5 and the major 7th disappears. r31's rows carried Emaj7, Fmaj7 and
-    // Cmaj7 and all three were plain triads on the card that claimed a maj7.
+    // THE SILENT-FALLBACK TRAP: `Emaj7` does not throw, it renders R-3-5 and
+    // the major 7th disappears. Earlier rows carried Emaj7, Fmaj7 and Cmaj7 and
+    // all three were plain triads on the card that claimed a maj7.
     for (const sym of p.symbols) {
       let tones = [];
       try { tones = [...chordCoreTones(sym)]; } catch { tones = []; }
@@ -107,9 +107,9 @@ test('r32: every reel progression is internally consistent and every symbol RESO
   assert.equal(seen.size, 8, 'one progression per reel');
 });
 
-test('r32: the reels that change chord sub-bar actually do', () => {
-  // The measurement that justifies the whole mechanism. r31 served every one of
-  // these as four chords of one bar each.
+test('the reels that change chord sub-bar actually do', () => {
+  // The measurement that justifies the whole mechanism. The earlier build served
+  // every one of these as four chords of one bar each.
   const WANT = { 2: 1.5, 3: 2.5, 4: 2.5, 5: 2, 7: 4, 8: 2.5 };
   for (const [, p] of Object.entries(REEL_PROGRESSIONS)) {
     const want = WANT[p.reel];
@@ -124,12 +124,12 @@ test('r32: the reels that change chord sub-bar actually do', () => {
   }
 });
 
-test('r32: THE ODD-METER DRUM ROW — his "literally just off beat"', () => {
+test('THE ODD-METER DRUM ROW — "literally just off beat"', () => {
   // `seven_hats_223` is a 7/8 pattern (onsets at sevenths of the bar) and it was
   // selected for 4/4 songs, so its hats lined up with nothing. Its own row says
   // meter_class 7/8; the foundation pool has filtered on meter_class forever and
-  // the drum pool never did. D92 makes the engine 4/4-only, so an odd-meter drum
-  // row can never be right.
+  // the drum pool never did. The engine is 4/4-only, so an odd-meter drum row
+  // can never be right.
   const odd = Object.entries(RHYTHMS).filter(([, r]) => r.meter_class && r.meter_class !== '4/4');
   assert.ok(odd.length >= 4, 'the odd-meter rows are gone — this test no longer proves anything');
   assert.match(SRC, /const patsMeter = patsRaw\.filter\(\(p\) => \{/,
@@ -152,19 +152,19 @@ test('r32: THE ODD-METER DRUM ROW — his "literally just off beat"', () => {
   }
 });
 
-test('r32: the industrial stick pool is no longer a pool of ONE', () => {
-  // His card: "also the same 3 stick is just used every construction or what?"
-  // — the D119 shape, a third time. `industrial_metal` was the library's only
-  // stick row and the generator named it literally.
+test('the industrial stick pool is no longer a pool of ONE', () => {
+  // Listening note: "also the same 3 stick is just used every construction or what?"
+  // — a pool of one. `industrial_metal` was the library's only stick row and
+  // the generator named it literally.
   const stick = Object.entries(RHYTHMS)
     .filter(([, r]) => (r.sounds ?? []).some((s) => /stick|metal/.test(String(s))));
   assert.ok(stick.length >= 3, `only ${stick.length} stick rows — the pool is still tiny`);
-  // r33: his FIFTH stick complaint, and the r32 rotation was measured a hash
-  // no-op on the exact card he judged (fnv % 3 = 0 = industrial_metal again).
-  // The old row leaves the default rotation on fresh songs; the pool must
-  // still rotate over >= 2 designed siblings.
+  // The first rotation was measured a hash no-op on the exact card that was
+  // judged (fnv % 3 = 0 = industrial_metal again). The old row leaves the
+  // default rotation on fresh songs; the pool must still rotate over >= 2
+  // designed siblings.
   assert.match(SRC, /const INDUSTRIAL = r33\(\)\s*\n\s*\? \['industrial_stick_backbeat', 'industrial_rivet_tresillo'\]\s*\n\s*: \['industrial_metal', 'industrial_stick_backbeat', 'industrial_rivet_tresillo'\]/,
-    'the industrial rotation list is gone or lost its r33 form');
+    'the industrial rotation list is gone or lost its r33()-gated form');
   assert.match(SRC, /INDUSTRIAL\[fnv\(`\$\{name\}\|industrial`\) % INDUSTRIAL\.length\]/,
     'the industrial pick is no longer hash-rotated');
   // and each one must be a legal 4/4 pattern with real accents
@@ -172,12 +172,12 @@ test('r32: the industrial stick pool is no longer a pool of ONE', () => {
     assert.equal(r.meter_class, '4/4', `${n}: not 4/4`);
     assert.equal(r.accents.length, r.onsets.length, `${n}: accent profile length`);
     assert.equal(r.sounds.length, r.onsets.length, `${n}: sounds length`);
-    assert.ok(new Set(r.accents).size > 1, `${n}: uniform velocity is a bug (§3.4)`);
+    assert.ok(new Set(r.accents).size > 1, `${n}: uniform velocity is a bug`);
   }
 });
 
-test('r32: opts.reelFaithful stands the engine cast down, and the gates hold', () => {
-  // ONE flag, not twelve — D101's "six flags, seven next round".
+test('opts.reelFaithful stands the engine cast down, and the gates hold', () => {
+  // ONE flag, not twelve — a flag per layer would keep growing.
   assert.match(SRC, /if \(opts\.reelFaithful\) \{/, 'the reelFaithful normalisation is gone');
   for (const off of ['sparkle: false', 'descant: false', 'counterline: false', 'marcato: false',
     'companion: false', 'funkBass: false', 'breakdown: false', 'textureOff: true',
@@ -185,20 +185,20 @@ test('r32: opts.reelFaithful stands the engine cast down, and the gates hold', (
     'subBass: false', 'accUnderLead: true']) {
     assert.ok(SRC.includes(off), `reelFaithful no longer sets ${off}`);
   }
-  // …and every r32 rule goes through the niche gate, not a bare ruleFresh
+  // …and every r32()-gated rule goes through the niche gate, not a bare ruleFresh
   assert.match(SRC, /const r32 = \(round = 32\) => ruleFresh\(round\) && !nicheLane;/,
-    'the r32 gate must combine freshness AND his niche-lane exclusion');
+    'the r32() gate must combine freshness AND the niche-lane exclusion');
   assert.doesNotMatch(SRC, /ruleFresh\(32\)/,
-    'an r32 rule uses a bare ruleFresh(32) and would fire on desert/jungle/horror');
+    'a rule uses a bare ruleFresh(32) and would fire on desert/jungle/horror');
   for (const rule of [
     /const subBarOn = r32\(\) && Array\.isArray\(opts\.chordBeats\)/,
     /const bdRoll = !r32\(\) \|\| \(fnv\(`\$\{name\}\|breakdown`\) % 3 === 0\)/,
     /bdGainStr = r32\(\) \? maskString\(bdGain\) : null;/,
     /if \(drums && r32\(\)\) \{/,
-  ]) assert.match(SRC, rule, `an r32 rule stopped going through the niche gate: ${rule}`);
+  ]) assert.match(SRC, rule, `an r32()-gated rule stopped going through the niche gate: ${rule}`);
 });
 
-test('r32: the breakdown FADES and is a minority — six cards, one device', () => {
+test('the breakdown FADES and is a minority — six cards, one device', () => {
   //   "when the piano disappears it sounds abrupt because it such a core part"
   //   "the e piano randomly disappearing is abrupt just like the previous songs"
   //   "there doesn't have to be a beat drop in every song ffs"
@@ -216,14 +216,14 @@ test('r32: the breakdown FADES and is a minority — six cards, one device', () 
     `${withBd.length}/${data.songs.length} songs carry a breakdown — still "every song"`);
 });
 
-test('r32: the drum kit is capped RELATIVE to the lead, never by a number', () => {
+test('the drum kit is capped RELATIVE to the lead, never by a number', () => {
   // "also the drums a bit too loud" / "stick hit also too loud". PRESENCE_GAIN
-  // is absolute and never consults the tune — the same defect r29/D119 found in
+  // is absolute and never consults the tune — the same defect found earlier in
   // the texture band and in gainFor.
-  // r33: the cap is still relative — now to the lead's REALIZED mean (its
-  // accent envelope's mean x nominal), with the section curve's own maximum
-  // divided out, because both defeated the r32 form (metal at 0.93x the lead
-  // with the trim FIRING). The pinned shape is the strengthened one.
+  // The cap is relative to the lead's REALIZED mean (its accent envelope's
+  // mean x nominal), with the section curve's own maximum divided out, because
+  // both defeated a cap against the nominal gain (metal at 0.93x the lead with
+  // the trim FIRING). The pinned shape is the strengthened one.
   assert.match(SRC, /const cap = Math\.round\(\(0\.72 \* leadRealized\) \/ \(r33\(\) \? secMax : 1\) \* 1000\) \/ 1000;/,
     'the drum cap is no longer relative to the lead');
   const html = readFileSync(new URL('../audition/reels.html', import.meta.url), 'utf8');
@@ -242,12 +242,13 @@ test('r32: the drum kit is capped RELATIVE to the lead, never by a number', () =
   assert.ok(checked >= 4, `only ${checked} drum songs checked`);
 });
 
-test('r32: a faithful card plays the REEL\'S instruments, not synth substitutes', () => {
-  // r31 set `fullSynth: true` on every card, and the adapter reads
-  // `lp.synthSound` when it is on — so the accordion became a square lead, the
-  // pizzicato strings a sawtooth and BOTH tubular-bell rows a music box. That
-  // last substitution is most of his "the vibraphone is a bit overused in
-  // general": gm_music_box was on 15 of 16 songs and no reel row names it.
+test('a faithful card plays the REEL\'S instruments, not synth substitutes', () => {
+  // The first reels build set `fullSynth: true` on every card, and the adapter
+  // reads `lp.synthSound` when it is on — so the accordion became a square lead,
+  // the pizzicato strings a sawtooth and BOTH tubular-bell rows a music box. That
+  // last substitution explains most of the listening note "the vibraphone is a
+  // bit overused in general": gm_music_box was on 15 of 16 songs and no reel row
+  // names it.
   const html = readFileSync(new URL('../audition/reels.html', import.meta.url), 'utf8');
   const i = html.indexOf('const DATA = ');
   const data = JSON.parse(html.slice(i + 13, html.indexOf(';\n', i)));
@@ -268,8 +269,8 @@ test('r32: a faithful card plays the REEL\'S instruments, not synth substitutes'
   }
 });
 
-test('r32: opts.keyScale — a modal reel is not built in the parallel major', () => {
-  // His card on the reel-8 song: "the melody in the glockenspiel doesn't sound
+test('opts.keyScale — a modal reel is not built in the parallel major', () => {
+  // Listening note on the reel-8 song: "the melody in the glockenspiel doesn't sound
   // on key". Reel 8 is D DORIAN and `family: 'modal'` fell through to 'major',
   // so the song was built in D major: F# and C# against Dm9, Em7 and C^7.
   assert.match(SRC, /const key = `\$\{v\.keyHint\}:\$\{opts\.keyScale \?\? desertScale/,
@@ -283,7 +284,7 @@ test('r32: opts.keyScale — a modal reel is not built in the parallel major', (
   assert.equal(r8.key, 'D:dorian', `reel 8 built in ${r8.key}`);
 });
 
-test('r32: no two cards on the reels page claim the same prompt', () => {
+test('no two cards on the reels page claim the same prompt', () => {
   // "why so many duplicate names? surely you have more scenarios." — 5 of 16
   // songs were happy/menu and 3 were mysterious/space.
   const html = readFileSync(new URL('../audition/reels.html', import.meta.url), 'utf8');
@@ -297,8 +298,8 @@ test('r32: no two cards on the reels page claim the same prompt', () => {
   }
 });
 
-test('r32: FOUND, NOT FIXED — a single-letter form silences its own cast layers', () => {
-  // Measured this round while chasing something else: 24 songs across four pages
+test('FOUND, NOT FIXED — a single-letter form silences its own cast layers', () => {
+  // Measured while chasing something else: 24 songs across four pages
   // carry a layer that is in the cast list, in the solos AND in the mix string,
   // and is masked off for EVERY bar — `.mask("<0@24>")`. It never sounds.
   //
@@ -314,8 +315,8 @@ test('r32: FOUND, NOT FIXED — a single-letter form silences its own cast layer
   // NOT FIXED HERE, deliberately. The audible-no-op fix (drop the part) would
   // rewrite the mix string on 24 songs including keeps for no change in sound,
   // and the INTERESTING fix — give these layers coverage on a one-letter form —
-  // changes the music on all 24 and belongs to its own round. It is also the
-  // more valuable one: his most-repeated ask is "more layers with their own
+  // changes the music on all 24 and belongs in its own change. It is also the
+  // more valuable one: the most-repeated request is "more layers with their own
   // melody", and here the engine cast exactly that and then silenced it.
   //
   // This test pins the count so the defect cannot grow while it waits.
@@ -339,13 +340,13 @@ test('r32: FOUND, NOT FIXED — a single-letter form silences its own cast layer
   }
 });
 
-test('r32: EIGHT foundation classes are pools of ONE — the answer to his "why?"', () => {
+test('EIGHT foundation classes are pools of ONE — why a lane keeps the same figure', () => {
   // "boogie again for tense construction — it doesn't fit. why?"
   // Because `construction` declares figClasses ['pulse', 'riff'] and `riff` has
   // exactly one ratified member: fnd_boogie_shuffle IS the riff class. That is
-  // D119's pool-of-one at LIBRARY scale, and riff is not alone — this pins the
-  // count so the situation is visible rather than rediscovered a fourth time.
-  // r43 — DERIVE THIS IN A CHILD PROCESS UNDER THE VERDICTS LOCK.
+  // a pool of one at LIBRARY scale, and riff is not alone — this pins the
+  // count so the situation is visible rather than rediscovered.
+  // DERIVE THIS IN A CHILD PROCESS UNDER THE VERDICTS LOCK.
   //
   // `ratified` is not static data: figurations-foundation.js applies
   // FIGURE_VERDICTS at import time, and `fnd_boogie_shuffle` — the entire riff
@@ -354,8 +355,8 @@ test('r32: EIGHT foundation classes are pools of ONE — the answer to his "why?
   // it, and node --test runs files in parallel, so this file's top-level import
   // can land while the fixture is live and see riff unratified. Measured: this
   // assertion failed intermittently in full-suite runs (twice in six) and passed
-  // 5 of 5 alone. The lock already exists for exactly this (test/_verdicts-lock.mjs,
-  // r42) — the writers hold it and this reader did not, and a top-level import
+  // 5 of 5 alone. The lock already exists for exactly this (test/_verdicts-lock.mjs)
+  // — the writers hold it and this reader did not, and a top-level import
   // cannot be protected after the fact, so the read moves into a child process
   // that starts while the lock is held.
   acquireVerdictsLock();
@@ -373,7 +374,7 @@ test('r32: EIGHT foundation classes are pools of ONE — the answer to his "why?
   const singletons = Object.entries(byClass).filter(([, v]) => v.length === 1).map(([c]) => c).sort();
   assert.deepEqual(singletons,
     ['block', 'comp', 'fingerpick', 'guajeo', 'offbeat', 'riff', 'sustain', 'walk'],
-    'the singleton foundation classes changed — if one grew, say so in DECISIONS.md; '
+    'the singleton foundation classes changed — if one grew, update this list; '
     + 'if one SHRANK, a hash rotation somewhere just became a no-op');
   assert.deepEqual(byClass.riff, ['fnd_boogie_shuffle'],
     'riff is no longer a pool of one — re-check every tense lane that declares it');
@@ -384,8 +385,8 @@ test('r32: EIGHT foundation classes are pools of ONE — the answer to his "why?
   assert.deepEqual(swung, ['fnd_boogie_shuffle']);
 });
 
-test('r32: the reel adapter must not shadow the song key with the row name', () => {
-  // Latent since r31 and only surfaced when a frozen row first used a scale
+test('the reel adapter must not shadow the song key with the row name', () => {
+  // Latent from the start and only surfaced when a frozen row first used a scale
   // token: `const key = typeof want === 'string' ? want : want.name` shadowed
   // the song's key string, so the frozen-layer harmony context was built as
   // `{ harmony: [...], barsPerChord: 1, key }` with the ROW NAME as its key.

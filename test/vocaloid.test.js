@@ -1,7 +1,7 @@
-// r35 — the Vocaloid read-out's engine side: the vocal writer
+// The Vocaloid read-out's engine side: the vocal writer
 // (src/lib/vocal-line.js), the spec binder's rests, and the two pages built
 // from it (audition/vocaloid.html — description prompts; audition/vocalab.html
-// — one-variable A/B cards). research/vocaloid-r35.md holds the numbers.
+// — one-variable A/B cards).
 
 import { auditionSource } from './helpers/audition-source.mjs';
 import test from 'node:test';
@@ -15,7 +15,7 @@ const ctones = (sym) => new Set([...chordCoreTones(sym)].map((x) => ((x % 12) + 
 const MINOR = [0, 2, 3, 5, 7, 8, 10];
 const params = (over = {}) => ({ seed: 'test-song', keyIntervals: MINOR, rootMidi: 64, bpm: 168, harmony: ['Em', 'C', 'G', 'D'], chordTonesOf: ctones, ...over });
 
-test('r35 vocal writer: the syllable law — notes per bar fall as the tempo rises, ~3.9 syllables/s', () => {
+test('vocal writer: the syllable law — notes per bar fall as the tempo rises, ~3.9 syllables/s', () => {
   const at = (bpm) => vocalDensity(bpm).notesPerBar;
   assert.ok(at(120) > at(168) && at(168) > at(200), `${at(120)} > ${at(168)} > ${at(200)}`);
   // (the per-bar count is clamped to 8 — under ~117 bpm the rate falls below
@@ -27,7 +27,7 @@ test('r35 vocal writer: the syllable law — notes per bar fall as the tempo ris
   assert.ok(vocalDensity(120).sixteenths > vocalDensity(180).sixteenths, '16ths belong to the slower band');
 });
 
-test('r35 vocal writer: deterministic per seed, a 4-bar spec with real rests, degrees only (no chromatic tokens)', () => {
+test('vocal writer: deterministic per seed, a 4-bar spec with real rests, degrees only (no chromatic tokens)', () => {
   const a = composeVocalLine(params());
   const b = composeVocalLine(params());
   assert.deepEqual(a, b, 'same seed, same line');
@@ -44,13 +44,13 @@ test('r35 vocal writer: deterministic per seed, a 4-bar spec with real rests, de
   assert.ok(notes >= 16 && notes <= 44, `${notes} notes over 4 bars at 168`);
 });
 
-test('r35 vocal writer: the walk is steps and repeats, the chorus lifts, the hook returns', () => {
+test('vocal writer: the walk is steps and repeats, the chorus lifts, the hook returns', () => {
   const v = composeVocalLine(params({ role: 'verse' }));
   const ch = composeVocalLine(params({ role: 'chorus' }));
   assert.ok(v.meta.steps + v.meta.repeats >= 45, `steps+repeats ${v.meta.steps + v.meta.repeats}% (corpus 73%)`);
   assert.equal(ch.meta.lift, 5);
   assert.ok(ch.meta.targetMidi > v.meta.targetMidi, 'the chorus sits above the verse');
-  // statement 1 restates; the answer re-rolls from statement 2 (r24: restate, then depart)
+  // statement 1 restates; the answer re-rolls from statement 2 (restate, then depart)
   const s0 = composeVocalLine(params({ stmt: 0 })), s1 = composeVocalLine(params({ stmt: 1 })), s2 = composeVocalLine(params({ stmt: 2 }));
   assert.deepEqual(s0.spec, s1.spec, 'the second statement is the first');
   assert.deepEqual(s0.spec.bars.slice(0, 2), s2.spec.bars.slice(0, 2), 'the hook (bars 0-1) returns at pitch');
@@ -59,7 +59,7 @@ test('r35 vocal writer: the walk is steps and repeats, the chorus lifts, the hoo
   assert.deepEqual(frozen.spec, s0.spec, "hookVary 'none' never re-rolls");
 });
 
-test('r35 spec binder: a null degree is an explicit rest and the line stays in key', () => {
+test('spec binder: a null degree is an explicit rest and the line stays in key', () => {
   const { spec } = composeVocalLine(params());
   const bound = bindMelodySpec(spec, { harmony: ['Em', 'C', 'G', 'D'], barsPerChord: 1, key: 'E:minor' }, '4/4', { octave: 4, sound: 'piano' });
   assert.ok(/~/.test(bound.expr), 'the expression carries rests');
@@ -69,11 +69,11 @@ test('r35 spec binder: a null degree is an explicit rest and the line stays in k
   for (const pc of pcs) assert.ok(scale.has(pc), `pitch class ${pc} is outside E minor`);
 });
 
-test('r35: the writer never touches a song that did not ask for it (D95 / judged pages)', () => {
+test('the writer never touches a song that did not ask for it (analysis corpus stays out / judged pages)', () => {
   // the generator gates the writer on `opts.vocalWriter && ruleFresh(35)`;
   // nothing in the engine imports the analysis corpus or its scripts
   const gen = auditionSource();
-  assert.ok(/const vocalWriterOn = !!opts\.vocalWriter && ruleFresh\(35\)/.test(gen), 'the writer is opt-in and r35-gated');
+  assert.ok(/const vocalWriterOn = !!opts\.vocalWriter && ruleFresh\(35\)/.test(gen), 'the writer is opt-in and ruleFresh(35)-gated');
   for (const dir of ['src/lib', 'src/binder', 'src/harness']) {
     for (const f of readdirSync(new URL(`../${dir}`, import.meta.url))) {
       if (!/\.(js|mjs)$/.test(f)) continue;
@@ -83,7 +83,7 @@ test('r35: the writer never touches a song that did not ask for it (D95 / judged
   }
 });
 
-test('r35: the Vocaloid suite and the vocal lab pages are built from description prompts and one-variable cards', () => {
+test('the Vocaloid suite and the vocal lab pages are built from description prompts and one-variable cards', () => {
   const load = (p) => { const h = readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'); const i = h.indexOf('const DATA = '); return { html: h, data: JSON.parse(h.slice(i + 13, h.indexOf(';\n', i))) }; };
   const vo = load('audition/vocaloid.html');
   assert.ok(vo.html.includes("page: 'r35-vocaloid'"));
@@ -92,7 +92,7 @@ test('r35: the Vocaloid suite and the vocal lab pages are built from description
     assert.ok(/^vo_/.test(s.name), s.name);
     assert.ok(s.description && s.description.length > 40, `${s.name}: a description prompt, not two words`);
     assert.ok(s.solos && s.solos._lead_mix, `${s.name}: the sung line exists`);
-    assert.ok((s.cast ?? []).some((c) => /^vocal writer \(r35\)/.test(c)), `${s.name}: the writer fired`);
+    assert.ok((s.cast ?? []).some((c) => /^vocal writer:/.test(c)), `${s.name}: the writer fired`);
   }
   const vl = load('audition/vocalab.html');
   assert.ok(vl.html.includes("page: 'r35-vocalab'"));
@@ -100,7 +100,7 @@ test('r35: the Vocaloid suite and the vocal lab pages are built from description
   for (const s of vl.data.songs) { assert.ok(/^vl_/.test(s.name)); cards.set(s.labCard, (cards.get(s.labCard) ?? 0) + 1); }
   assert.ok(cards.size >= 8, `${cards.size} cards`);
   for (const [c, n] of cards) assert.ok(n >= 2, `card ${c} has ${n} variant`);
-  // a card's variants share the key (built under ONE name — D120)
+  // a card's variants share the key (built under ONE name, so only the tested variable differs)
   const byCard = {};
   for (const s of vl.data.songs) (byCard[s.labCard] ??= new Set()).add(s.key);
   for (const [c, keys] of Object.entries(byCard)) assert.equal(keys.size, 1, `card ${c} spans keys ${[...keys].join(',')}`);
@@ -111,19 +111,19 @@ test('r35: the Vocaloid suite and the vocal lab pages are built from description
   }
 });
 
-// ---- r36 — his first export on the Vocaloid page (D140) ---------------------
+// ---- listening feedback from the Vocaloid page ------------------------------
 import { assignLyrics, copyLyricsFrom } from '../src/lib/lyrics-ja.js';
 
-test('r36 melisma law: every sung note takes its own mora at melismaUnder 0; the r34 rule still exists', () => {
-  // a 16th pair at 128 bpm (0.117 s) — the exact shape of his four "Indian fluctuation" cards
+test('melisma law: every sung note takes its own mora at melismaUnder 0; the melisma threshold still exists', () => {
+  // a 16th pair at 128 bpm (0.117 s) — the exact shape of the four "Indian fluctuation" cards
   const mk = () => ({ name: 'vo_test', notes: Array.from({ length: 16 }, (_, i) => ({ start: i * 0.117, dur: 0.117, midi: 64 + (i % 3), phrase: Math.floor(i / 8) })) });
   const a = mk(); assignLyrics(a, { seed: 'x', melismaUnder: 0 });
   assert.equal(a.notes.filter((n) => n.melisma).length, 0, 'no vowel continues onto a new pitch');
   const b = mk(); assignLyrics(b, { seed: 'x', melismaUnder: 0.14 });
-  assert.ok(b.notes.filter((n) => n.melisma).length > 0, 'the r34 rule is still reachable');
+  assert.ok(b.notes.filter((n) => n.melisma).length > 0, 'the melismaUnder threshold rule is still reachable');
 });
 
-test('r36 the harmony voice sings the lead\'s words at shared onsets (copyLyricsFrom)', () => {
+test('the harmony voice sings the lead\'s words at shared onsets (copyLyricsFrom)', () => {
   const lead = { name: 'lead', notes: Array.from({ length: 8 }, (_, i) => ({ start: i * 0.25, dur: 0.25, midi: 64 + i, phrase: 0 })) };
   assignLyrics(lead, { seed: 'lead', melismaUnder: 0 });
   // the harmony strikes with the lead on even onsets and rests on the odd ones, plus one onset the lead never strikes
@@ -137,7 +137,7 @@ test('r36 the harmony voice sings the lead\'s words at shared onsets (copyLyrics
   assert.equal(harm.lyrics.length, 1);
 });
 
-test('r36 the Vocaloid page: the chorus double sits on a keyboard on every fresh song; his three keeps are pinned', () => {
+test('the Vocaloid page: the chorus double sits on a keyboard on every fresh song; the three approved songs are pinned', () => {
   const h = readFileSync(new URL('../audition/vocaloid.html', import.meta.url), 'utf8');
   const i = h.indexOf('const DATA = '); const data = JSON.parse(h.slice(i + 13, h.indexOf(';\n', i)));
   const gen = auditionSource();

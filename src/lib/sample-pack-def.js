@@ -7,9 +7,8 @@
 //     ORIGINAL wavs at hap times, full quality)
 //
 // kind drives generator usage:
-//   oneshot  play once, never looped (Ethan: "some are just sound effects that
-//            you shouldnt loop and should only play once (like the relatively
-//            short ones) like the transition risers and the crow")
+//   oneshot  play once, never looped — short sound effects such as the
+//            transition risers and the crow should not loop
 //   loop     ambience bed — the generator re-triggers it every ~duration bars;
 //            each trigger plays the file once through (both tiers)
 //   beat     bpm-locked rhythm loop (4 bars at the named bpm)
@@ -25,30 +24,29 @@ const SM = (f) => `vendor/sfz/VCSL/Membranophones/Struck Membranophones/${f}`;
 const SI = (f) => `vendor/sfz/VCSL/Idiophones/Struck Idiophones/${f}`;
 const VP = (f) => `vendor/sfz/VSCO-2-CE/VSCO 1 Percussion/${f}`;
 const VS = (f) => `vendor/sfz/VSCO-2-CE/${f}`;
-// r38: the CC0 kit. The md_* rows were the Miraleste pack (commercial,
+// The CC0 kit. The md_* rows were the Miraleste pack (commercial,
 // un-redistributable); under the open-source decision they are re-sourced onto
 // VCSL, which is CC0. VD/VI reach the same two trees SM/SI already use.
 const VD = (f) => `vendor/sfz/VCSL/Membranophones/Struck Membranophones/${f}`;
 const VI = (f) => `vendor/sfz/VCSL/Idiophones/Struck Idiophones/${f}`;
 
 export const SAMPLE_PACK = {
-  // ---- Ethan's horror pack (2026-08-27), sorted per his note ---------------
-  // audibleS (r18/D99, his ask, verbatim "also the riser should be started a bit
-  // later because there's a bit of silence after the sound effect (document
-  // this)"): a riser is aligned by its END, and durS is the FILE length, not the
-  // length of the sound. Measured on horror-riser.wav: 4.560s long, but the last
+  // ---- horror pack (2026-08-27), sorted by kind ----------------------------
+  // audibleS (listening note: "the riser should be started a bit later because
+  // there's a bit of silence after the sound effect"): a riser is aligned by its
+  // END, and durS is the FILE length, not the length of the sound. Measured on horror-riser.wav: 4.560s long, but the last
   // frame above 1% of peak is at 4.220s — 0.34s of trailing quiet that the
   // alignment was faithfully reserving space for, opening a hole between the
   // swell and the impact it is supposed to run into. Anything aligned to its own
   // tail should use audibleS where a file declares one.
   hx_riser: { kind: 'oneshot', durS: 4.6, audibleS: 4.22, srcs: [HX('horror-riser.wav')], note: 'transition riser — play once into a section boundary' },
   hx_crow: { kind: 'oneshot', durS: 7.4, srcs: [HX('horror-crow_40bpm_C_minor.wav')], note: 'crow caw + tail — play once, sparse' },
-  // r16 (scary-voices, his answer: ["guitars"] / "just use the guitars" — the
-  // witch cackle and the ghost-choir shimmer from the same pack were declined).
-  // Decoded from his S.C.A.R.Y. AMK package: four clipped distorted-guitar
-  // stabs, round-robined. These are RIPPED SNES audio, so they live under his
-  // r16 licensing ruling — "local-only, never committed": the source wavs are
-  // gitignored by audios/**/*.wav and audition/sample-pack.js is untracked.
+  // Scary voices: only the guitars were kept — the witch cackle and the
+  // ghost-choir shimmer from the same pack were declined.
+  // Decoded from the S.C.A.R.Y. AMK package: four clipped distorted-guitar
+  // stabs, round-robined. These are RIPPED SNES audio, so they are local-only
+  // and never committed: the source wavs are gitignored by audios/**/*.wav and
+  // audition/sample-pack.js is untracked.
   hx_gtr_stab: { kind: 'hit', durS: 0.5, srcs: [HX('hx_gtr_stab_1.wav'), HX('hx_gtr_stab_2.wav'), HX('hx_gtr_stab_3.wav'), HX('hx_gtr_stab_4.wav')], note: 'clipped distorted-guitar stab, 4-way round robin — the S.C.A.R.Y. crunch, for horror seams' },
   hx_stab_strings: { kind: 'oneshot', durS: 4.0, srcs: [HX('horror-strings.wav')], note: 'string cluster stab — accent/sting, play once' },
   hx_growl: { kind: 'oneshot', durS: 10.9, srcs: [HX('scary-evil-growl_C#_major.wav')], note: 'evil growl swell, builds then dies — play once' },
@@ -117,9 +115,9 @@ export const SAMPLE_PACK = {
   // kind 'pitched': every src filename carries its note (chorus-male-c3.wav);
   // the pack builder emits a note-keyed strudel map so .note() repitches
   // from the nearest sample.
-  // ---- VSCO strings for the BROWSER tier (r43) ---------------------------
-  // HIS ASK on the combination lab: "can you allow HQ on for all of them
-  // because otherwise the strings dont sound good". That page cannot have HQ
+  // ---- VSCO strings for the BROWSER tier -----------------------------------
+  // The combination lab needs the strings to sound good without HQ, and that
+  // page cannot have HQ
   // renders — 51 togglable layers is more combinations than can be pre-rendered
   // — so the browser tier gets the renderer's OWN samples instead.
   //
@@ -129,10 +127,10 @@ export const SAMPLE_PACK = {
   //
   // PAGE-SCOPED NAMES ON PURPOSE. These are `vsco_*`, not `gm_cello` — naming
   // them after the GM voices would re-timbre every judged song on every page
-  // that loads this pack, which is D91 arriving through the sample tier (the
-  // same mistake r39 caught in the vocal renderer's defaults).
-  // r43, HIS THIRD NOTE: "i still feel like it's held for so long. like even
-  // when i just play one cell, it like fills up everything and is really wet".
+  // that loads this pack — changing the sound of already-reviewed songs through
+  // the sample tier (the same mistake once made in the vocal renderer's defaults).
+  // Listening note: "i still feel like it's held for so long. like even when i
+  // just play one cell, it like fills up everything and is really wet".
   // The first pass shipped 3-SECOND sustains and relied on the player's
   // note-length control to cut them — which cannot be verified from here, and
   // the symptom said it was not happening. So the SAMPLE is short now: 1.0 s
@@ -148,10 +146,9 @@ export const SAMPLE_PACK = {
   vsco_bass: { kind: 'vsco', dir: 'vendor/sfz/VSCO-2-CE/Strings/Solo Contrabass/SusVib', durS: 1.6, fadeS: 0.25,
     note: 'VSCO solo contrabass, SusVib, loud layer, de-swelled — the low end of the combination lab, which is sixteen of its layers' },
 
-  // r43 SECOND PASS — THE SHORT ARTICULATIONS, and the reason the first pass
-  // could not work. HIS NOTE: "is it just HQ? like it wasn't like this before.
-  // however with HQ off it sounds bad. it's still the same amount of wet and i
-  // cant layer them properly cus its too reverby."
+  // SECOND PASS — THE SHORT ARTICULATIONS, and the reason the first pass
+  // could not work. Listening note: "with HQ off it sounds bad. it's still the
+  // same amount of wet and i cant layer them properly cus its too reverby."
   //
   // MEASURED on the bytes the browser actually plays (decoded back out of
   // audition/sample-pack.js), as median dB below each note's OWN peak 0.5 s
@@ -161,7 +158,7 @@ export const SAMPLE_PACK = {
   //     spiccato  cello -26.1  viola -40.0  violin -50.5   bass -16.9
   //
   // The sustains do not decay; the cello is LOUDER at +0.5 s than at +0.25 s,
-  // because it is still swelling. That is the sound he describes: a
+  // because it is still swelling. That is the reported symptom: a
   // sixteenth-note cell whose notes do not decay does not layer, it accumulates.
   // Shortening a SWELL (the first pass) does not make it decay — VSCO's susvib
   // peaks 5.25 s into the source file and holds, so any de-swelled slice of it
@@ -170,11 +167,11 @@ export const SAMPLE_PACK = {
   // convincing, spiccato is still quieter than its sustain twin at +0.5 s on
   // every one (0.2 to 35 dB, median ~14).
   //
-  // NOTE FOR WHOEVER READS THIS NEXT: the first version of this table was
+  // NOTE: the first version of this table was
   // measured on SILENT FILES. `enc()` computed its fade on the source timeline
   // while `-ss` seeked the output, so 20 of 88 notes — including all eleven of
   // vsco_violin — encoded to digital silence, and silence has no decay to find.
-  // The conclusion survived re-measurement; the numbers did not. D85: a
+  // The conclusion survived re-measurement; the numbers did not. A
   // suspiciously bad number ("this bank NEVER decays") is a bug until proven.
   //
   // `noSwell` because the de-swell seeks the first window at 80% of peak, which
@@ -204,32 +201,31 @@ export const SAMPLE_PACK = {
   choir_male: { kind: 'pitched', dir: 'vendor/sfz/SSO-Chorus/Samples', match: /^chorus-male-/, note: 'SSO male chorus aahs, G2-F#4, looped sustains' },
   choir_female: { kind: 'pitched', dir: 'vendor/sfz/SSO-Chorus/Samples', match: /^chorus-female-/, note: 'SSO female chorus aahs, G4-C6, looped sustains' },
 
-  // ---- r22: his Miraleste drum kit (imported 2026-08-29) -------------------
-  // His verdict on the drums, across four cards: "there isn't even a dum being
-  // hit it's just hihat - there should be actual drums like an actual drum
+  // ---- md_* drum kit (imported 2026-08-29) ----------------------------------
+  // Listening feedback on the drums, across four cards: "there isn't even a dum
+  // being hit it's just hihat - there should be actual drums like an actual drum
   // beat", "drums aren't really there", "this isn't 'heavy tribal percussion'
   // this is bare minimum", and on industrial "it should have more percussion
   // like metal rod hits or stick hits".
   //
-  // He attributed part of it to sample quality — "our drum vst isnt very good
-  // compared to like addictive drums (the drums arent very full and dont sound
-  // realistic)" — and handed over this kit. He is half right and the half that
-  // is not sample quality is worse: the DEFAULT drum path had no snare in it at
-  // all (see the band selector in audition-songs.mjs). These give the backbeat
+  // Part of it was sample quality ("the drums arent very full and dont sound
+  // realistic"), which this kit addresses. The rest was worse: the DEFAULT drum
+  // path had no snare in it at all (see the band selector in
+  // audition-songs.mjs). These give the backbeat
   // something real to hit; the selector fix is what lets it be hit.
   //
-  // WAS A COMMERCIAL PACK (Miraleste, local-only under his r16 ruling). As of
-  // r38 these rows are CC0 VCSL — see the note on the rows themselves.
+  // WAS A COMMERCIAL PACK (Miraleste, local-only). These rows are now CC0
+  // VCSL — see the note below.
   //
   // Source files are 44.1k stereo float. Round-robin variants per drum so a
   // repeated hit is not a literal repeat — the machine-gun artefact is a large
   // part of what reads as "not realistic".
-  // r38 — RE-SOURCED TO CC0, AND TRIMMED. Two things had to happen together.
+  // RE-SOURCED TO CC0, AND TRIMMED. Two things had to happen together.
   //
   // (a) Provenance. These were Miraleste (685floyd), a PURCHASED pack that
   //     cannot be redistributed, so under the open-source decision they could
   //     not stay — and a public repo whose DEFAULT kit points at a pack the
-  //     cloner does not own is broken for everyone but Ethan. VCSL is CC0.
+  //     cloner does not own is broken for everyone else. VCSL is CC0.
   //
   // (b) `trimS`, and it is not cosmetic. VCSL is CONCERT percussion recorded
   //     in a hall with the full decay tail, so the raw files are ~10x the
@@ -241,19 +237,19 @@ export const SAMPLE_PACK = {
   //     kicks, where Miraleste sits at 0.6x — under one, i.e. each hit decays
   //     before the next. That is the difference between a groove and a wash.
   //     `trimS` is therefore set to the Miraleste durS it replaces: those
-  //     lengths are the envelope his ear already approved, not a guess. Both
+  //     lengths are an envelope already approved in listening, not a guess. Both
   //     tiers apply it (render-hq cachedPcm, build-sample-pack) with a short
   //     fade so a hard cut cannot click.
   //
   // VARIANT COUNTS ARE PRESERVED EXACTLY (3/4/3/4/2/3/2). Round-robin is
   // `fnv1a(sound|time) % variants.length`, so keeping the count keeps the
-  // index every hit already lands on — this is a voice-only change in the
-  // D-doctrine sense: same times, same variant choice, different source file.
+  // index every hit already lands on — this is a voice-only change: same
+  // times, same variant choice, different source file.
   md_kick: { kind: 'hit', durS: 0.53, trimS: 0.53, srcs: [VD('Bass Drum 1/BDrumNew_hit_v3_rr1_Sum.wav'), VD('Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav'), VD('Bass Drum 1/BDrumNew_hit_v7_rr1_Sum.wav')], note: 'kick (VCSL Bass Drum 1, CC0), 3-way round robin, trimmed to 0.53s' },
   md_snare: { kind: 'hit', durS: 0.41, trimS: 0.41, srcs: [VD('Snare Drum, Modern 1/Snare2_HitNS_v4_rr1_Mid.wav'), VD('Snare Drum, Modern 1/Snare2_HitNS_v5_rr1_Mid.wav'), VD('Snare Drum, Modern 1/Snare2_HitNS_v6_rr1_Mid.wav'), VD('Snare Drum, Modern 1/Snare2_HitSN_v5_rr1_Mid.wav')], note: 'snare (VCSL Snare Drum Modern 1, CC0), 4-way round robin — THE backbeat voice the default path never had' },
   md_clap: { kind: 'hit', durS: 0.18, trimS: 0.18, srcs: [VI('Claps/Clap_rr1.wav'), VI('Claps/Clap_rr3.wav'), VI('Claps/Clap_rr5.wav')], note: 'clap (VCSL Claps, CC0), 3-way round robin — layers WITH the snare on 2 and 4, not instead of it' },
   md_hat: { kind: 'hit', durS: 0.14, trimS: 0.14, srcs: [VI('Hi-Hat Cymbal/HiHat_Close_rr1_Mid.wav'), VI('Hi-Hat Cymbal/HiHat_Close_rr2_Mid.wav'), VI('Hi-Hat Cymbal/HiHat_HitC_v2_rr1_Mid.wav'), VI('Hi-Hat Cymbal/HiHat_HitC_v2_rr2_Mid.wav')], note: 'closed hat (VCSL Hi-Hat Cymbal, CC0), 4-way round robin, trimmed to 0.14s' },
   md_ohat: { kind: 'hit', durS: 1.27, trimS: 1.27, srcs: [VI('Hi-Hat Cymbal/HiHat_HitO_rr1_Mid.wav'), VI('Hi-Hat Cymbal/HiHat_HitO_rr2_Mid.wav')], note: 'open hat (VCSL, CC0) — the & lift before a downbeat' },
-  md_metal: { kind: 'hit', durS: 0.36, trimS: 0.36, srcs: [VI('Anvil/Anvil_Hit1_v2_rr1_Mid.wav'), VI('Anvil/Anvil_Hit2_v2_rr1_Mid.wav'), VI('Anvil/Anvil_Hit3_v2_rr1_Mid.wav')], note: 'metal/gear hits (VCSL Anvil, CC0) — his industrial ask, "metal rod hits"' },
-  md_stick: { kind: 'hit', durS: 0.22, trimS: 0.22, srcs: [VI('Slapstick/slapstick_rr1.wav'), VI('Slapstick/slapstick_rr2.wav')], note: 'stick/rim smack (VCSL Slapstick, CC0) — his industrial ask, "stick hits"' },
+  md_metal: { kind: 'hit', durS: 0.36, trimS: 0.36, srcs: [VI('Anvil/Anvil_Hit1_v2_rr1_Mid.wav'), VI('Anvil/Anvil_Hit2_v2_rr1_Mid.wav'), VI('Anvil/Anvil_Hit3_v2_rr1_Mid.wav')], note: 'metal/gear hits (VCSL Anvil, CC0) — industrial request, "metal rod hits"' },
+  md_stick: { kind: 'hit', durS: 0.22, trimS: 0.22, srcs: [VI('Slapstick/slapstick_rr1.wav'), VI('Slapstick/slapstick_rr2.wav')], note: 'stick/rim smack (VCSL Slapstick, CC0) — industrial request, "stick hits"' },
 };

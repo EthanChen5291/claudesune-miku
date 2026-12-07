@@ -1,14 +1,15 @@
-// The r15 ear-test question set — Ethan's standing ask, verbatim: "if you
-// have any uncertainties dont stay quiet, address them all with me or give me
-// a ui interface to address them and answer and give an ear".
+// The ear-test question set: a UI for resolving open analysis questions by
+// listening, per the request "if you have any uncertainties dont stay quiet,
+// address them all with me or give me a ui interface to address them and answer
+// and give an ear".
 //
-// Every card is a question the r15 analysis could NOT answer without his ear.
+// Every card is a question the reference analysis could NOT answer without a human ear.
 // Sources: research/{jungle-language-r15,midi-desert-analysis,brr-samples-r15,
 // misc-refs-r15,corpus-atlas-r15}.md — each card names the report section its
 // evidence comes from, so an answer can be traced back to a measurement.
 //
 // `demos` ids join to src/lib/triage-demos-r15.json (engine-generated and
-// adversarially verified — what he hears is what the engine would ship).
+// adversarially verified — what the listener hears is what the engine would ship).
 // `clip` ids join to the reference-audio pack (audition/triage-clips.js).
 // A card with neither is a pure judgement call — answer buttons + notes only.
 //
@@ -18,7 +19,7 @@
 export const TRIAGE_SECTIONS = [
   { id: 'desert', title: 'Desert', blurb: 'NSMB Desert Theme (your .brr package) + GG Oasis Battle, measured note-by-note' },
   { id: 'jungle', title: 'Jungle', blurb: 'your five references: Battle Cats (your example), JP2 SNES, Sburban Jungle, Contra, Terraria' },
-  { id: 'grammar', title: 'Grammar & melody', blurb: 'engine-wide dials — including the tail removal you asked for this round' },
+  { id: 'grammar', title: 'Grammar & melody', blurb: 'engine-wide dials — including the tail removal you asked for' },
   { id: 'samples', title: 'Samples', blurb: 'the 24 BRR voices decoded out of your AMK packages' },
   { id: 'corpus', title: 'Corpus', blurb: '1,790 MIDIs classified + the 9,725-entry SMW Central catalog' },
 ];
@@ -31,7 +32,7 @@ export const TRIAGE_CARDS = [
     title: 'The Egyptian song you meant to link',
     question: 'You wrote "egyptian-themed is very good for desert. like this song" — the link never came through. Which song?',
     why: [
-      'Everything else in the desert lane this round came from the NSMB package you added; this one reference is missing entirely.',
+      'Everything else in the desert lane so far came from the NSMB package you added; this one reference is missing entirely.',
       'Egyptian vs. the current Hijaz/Phrygian-dominant reading may pull the lane in a different direction (double harmonic, or the thirdless drone the NSMB floor actually uses).',
     ],
     options: null,
@@ -450,8 +451,8 @@ export const TRIAGE_CARDS = [
     title: 'Is desert Hijaz-only?',
     question: 'Seven high-value tracks carry Andalusian/Spanish colour (i–bVII–bVI–V) or American-western gallop, with no raised third. Do those count as desert?',
     why: [
-      'D93 defines desert as Phrygian dominant and rules all-minor Phrygian "dark, not desert" — these sit exactly in that gap.',
-      'This is the single largest coherent block of near-miss desert material in the corpus; the ruling roughly doubles or halves the desert pool.',
+      'The desert lane is defined as Phrygian dominant, with all-minor Phrygian ruled "dark, not desert" — these sit exactly in that gap.',
+      'This is the single largest coherent block of near-miss desert material in the corpus; the answer roughly doubles or halves the desert pool.',
     ],
     options: [
       { v: 'hijaz', label: 'Hijaz only' },
@@ -466,7 +467,7 @@ export const TRIAGE_CARDS = [
     question: 'Beetlejuice, Kid Dracula, Zombies Ate My Neighbors, Addams Family, dark-circus — campy horror. Does the lane law shut all of it out?',
     why: [
       'Twelve loop-bearing rows hinge on this, several high-value; horror_manor only has 43 rows to begin with.',
-      'The D94 lane law says serious lanes refuse playful defaults — but "What\'s This" (which I analyzed this round) is exactly goofy-and-spooky at once and works.',
+      'The lane law says serious lanes refuse playful defaults — but "What\'s This" (analyzed in the same pass) is exactly goofy-and-spooky at once and works.',
     ],
     options: [
       { v: 'no', label: 'keep horror serious' },
@@ -480,7 +481,7 @@ export const TRIAGE_CARDS = [
     title: 'Bright tropical jungle',
     question: 'Nine of the 57 jungle rows are cheerful major island grooves — musically the opposite of a Stickerbush wash. In or out?',
     why: [
-      'D94 defines jungle as dark modal vamps with marimba and tumbao bass.',
+      'The lane law defines jungle as dark modal vamps with marimba and tumbao bass.',
       'It connects to the mode question above: if the lane admits mixolydian, island-major is the next step along the same road.',
     ],
     options: [
@@ -509,7 +510,7 @@ export const TRIAGE_CARDS = [
     title: 'Diminished chains — ever?',
     question: 'Eleven rows are built on dim7 chaining, including the whole Sandopolis "pyramid interior" cluster that reads as desert. Your law rejects chromaticism. Is dim ever admissible?',
     why: [
-      'D88 is explicit: diatonic colour is the norm, dim chains are the chromaticism your ear rejects — and conflating the two burned us before.',
+      'The harmony rule is explicit: diatonic colour is the norm, dim chains are the chromaticism your ear rejects — and conflating the two burned us before.',
       'But six high-value desert-folder rows are entirely dim vamps, so a blanket no costs the desert pool real material.',
     ],
     options: [
@@ -524,7 +525,7 @@ export const TRIAGE_CARDS = [
     title: 'Salvage odd-meter sources for harmony only?',
     question: '194 tracks are disqualified only by meter (5/4, 7/8, cut time, and so on). May I re-bar them to 4/4 and mine just their chords, or is the whole file out?',
     why: [
-      'D92 rules 4/4 only for what the engine WRITES; this asks whether it also governs what the engine READS.',
+      'The 4/4-only rule covers what the engine WRITES; this asks whether it also governs what the engine READS.',
       'Several are excellent sources otherwise — one has perfect loop coverage and a strong key read; some are 4/4 in everything but notation.',
     ],
     options: [

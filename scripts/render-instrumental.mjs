@@ -1,14 +1,13 @@
 #!/usr/bin/env node
-// r37 — THE INSTRUMENTAL TWIN of a sung song (his ruling: "two mixes per song").
+// THE INSTRUMENTAL TWIN of a sung song: two mixes per song.
 //
 //   node scripts/render-instrumental.mjs --page audition/band.html [song ...]
 //
 // WHY. A song built with `opts.vocalLead` ducks its melody instrument to a 0.45
 // GUIDE, because the VOICE carries the tune. Mute the vocal and you do not get
 // an instrumental — you get a karaoke backing track with a hole where the
-// melody goes. He had assumed the opposite ("all sung because i can just turn
-// vocals off to hear instrumental"), and eleven of his twelve band-page cards
-// were written against that hole: "the piano melody too sounds off and too
+// melody goes. Muting the vocal was assumed to give an instrumental, and eleven
+// of the twelve band-page listening notes were written against that hole: "the piano melody too sounds off and too
 // quiet", "the synth is way too loud and drowns out everything else", "volume
 // levels aren't balanced".
 //

@@ -1,8 +1,8 @@
 // catalog-pins.js — the ONE implementation of the catalog page's live pair
 // math (key seating, add-on gain, tempo fit), shared by the page builder and
 // the importer so a pair's judged {d, g, t} can be frozen EXACTLY as the
-// client computed it when Ethan listened (r33/D129; the D127 addendum's
-// "replica that drifts" lesson made this module).
+// client computed it at listening time (a hand-copied replica of the client
+// math drifted, which is why this module exists).
 //
 // Candidate rows here are the PAGE DATA shape: { tpc, mode, pcs, cpm, cont,
 // again } (builder rows and audition/catalog.html DATA.candidates both fit).
@@ -10,7 +10,7 @@
 export const nearestD = (x) => { let d = x % 12; if (d > 6) d -= 12; if (d < -6) d += 12; return d; };
 
 // client keyDelta replica (kept in lockstep with audition-catalog.mjs's
-// inline client source — mode-aware relative-key seating, D125)
+// inline client source — mode-aware relative-key seating)
 export function pairKeyDelta(cur, part) {
   if (cur.tpc == null || part.tpc == null) return 0;
   const cm = cur.mode;
@@ -36,7 +36,7 @@ export function pairKeyDelta(cur, part) {
 }
 
 // the add-on gain the client realizes for an UNPINNED partner: 0.85 base,
-// except an unread (again===1) CONTINUOUS partner sits at 0.7 (his dynamics
+// except an unread (again===1) CONTINUOUS partner sits at 0.7 (the dynamics
 // law — continuous layers ride softer in the background)
 export function pairLiveGain(p) {
   const again = p.again ?? 1;

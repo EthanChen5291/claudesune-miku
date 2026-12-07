@@ -1,4 +1,4 @@
-// D35: the melody pipeline — chordScale() (per-chord scale assignment) and
+// The melody pipeline — chordScale() (per-chord scale assignment) and
 // bindMelody() (cell-first generation through the guard hierarchy: anchors
 // snap, approach tones resolve, weak beats draw from the chord-scale).
 
@@ -11,7 +11,7 @@ import { chordTones } from '../src/harness/chords.js';
 import { MELODY_PROFILES } from '../src/lib/melody-profiles.js';
 import { evaluateSong, hapsByLabel } from '../src/harness/evaluate.js';
 
-test('D35: diatonic chords get their classical mode from the key parent', () => {
+test('diatonic chords get their classical mode from the key parent', () => {
   assert.equal(chordScale('Dm', 'C:major').mode, 'dorian');
   assert.equal(chordScale('G7', 'C:major').mode, 'mixolydian');
   assert.equal(chordScale('F', 'C:major').mode, 'lydian');
@@ -20,7 +20,7 @@ test('D35: diatonic chords get their classical mode from the key parent', () => 
   assert.equal(chordScale('Bb^7', 'D:minor').mode, 'lydian');
 });
 
-test('D35: borrowed chords get their source mode via the parallel parents', () => {
+test('borrowed chords get their source mode via the parallel parents', () => {
   const bb = chordScale('Bb', 'C:major'); // bVII from the parallel minor
   assert.equal(bb.parent, 'parallelMinor');
   assert.equal(bb.mode, 'mixolydian');
@@ -29,13 +29,13 @@ test('D35: borrowed chords get their source mode via the parallel parents', () =
   assert.equal(v7.mode, 'phrygianDominant');
 });
 
-test('D35: a chord no parent explains falls back to its quality default', () => {
+test('a chord no parent explains falls back to its quality default', () => {
   const a7 = chordScale('A7', 'C:major'); // secondary dominant
   assert.equal(a7.parent, 'quality');
   assert.equal(a7.mode, 'mixolydian');
 });
 
-test('D35: avoid notes derive from the b9 rule (and sus suspends its 3rd)', () => {
+test('avoid notes derive from the b9 rule (and sus suspends its 3rd)', () => {
   // F over C ionian: the classic avoid (m2 above the 3rd)
   assert.ok(chordScale('C', 'C:major').avoid.has(5));
   // natural 11 over the dominant
@@ -49,7 +49,7 @@ test('D35: avoid notes derive from the b9 rule (and sus suspends its 3rd)', () =
 const RHYTHM = { name: 'test_cell', onsets: ['0', '1/4', '7/16', '11/16', '3/4', '15/16'], accents: [1, 0.6, 0.65, 0.6, 0.9, 0.6] };
 const CTX = { harmony: ['Dm', 'C', 'Bm', 'Bb^7'], barsPerChord: 1, key: 'D:minor' };
 
-test('D35: bindMelody is deterministic given (seed, style)', () => {
+test('bindMelody is deterministic given (seed, style)', () => {
   const a = bindMelody(RHYTHM, CTX, '4/4', { seed: 11 });
   const b = bindMelody(RHYTHM, CTX, '4/4', { seed: 11 });
   assert.equal(a.expr, b.expr);
@@ -57,7 +57,7 @@ test('D35: bindMelody is deterministic given (seed, style)', () => {
   assert.notEqual(a.expr, c.expr); // a different seed is a different melody
 });
 
-test('D35: the guard hierarchy holds — anchors on chord tones, approaches resolve', () => {
+test('the guard hierarchy holds — anchors on chord tones, approaches resolve', () => {
   const key = parseKey(CTX.key);
   const keyPcs = new Set(key.intervals.map((x) => (key.rootPc + x) % 12));
   for (const seed of [1, 2, 3, 4, 5]) {
@@ -83,8 +83,8 @@ test('D35: the guard hierarchy holds — anchors on chord tones, approaches reso
   }
 });
 
-test('D36: melodies stay key-legal over borrowed and chromatic chords', () => {
-  // the round-1 melody audition finding: full chord-scales put 13% of notes
+test('melodies stay key-legal over borrowed and chromatic chords', () => {
+  // a melody listening-test finding: full chord-scales put 13% of notes
   // out of key ("doesn't sound legal"). Triadic tension depth: a borrowed bVII
   // contributes ONLY its chord tones; the rest of the line stays in the key.
   const ctx = { harmony: ['C', 'Bb', 'F', 'G'], barsPerChord: 1, key: 'C:major' };
@@ -101,7 +101,7 @@ test('D36: melodies stay key-legal over borrowed and chromatic chords', () => {
   }
 });
 
-test('D35: cell-first — the SAME cell repitches through any progression', () => {
+test('cell-first — the SAME cell repitches through any progression', () => {
   const a = bindMelody(RHYTHM, CTX, '4/4', { seed: 7 });
   const b = bindMelody(RHYTHM, { harmony: ['F', 'C', 'Gm', 'Bb'], barsPerChord: 1, key: 'F:major' }, '4/4', { seed: 7 });
   assert.deepEqual(a.boundMeta.melody.cell, b.boundMeta.melody.cell);
@@ -111,7 +111,7 @@ test('D35: cell-first — the SAME cell repitches through any progression', () =
   ); // same identity, different harmony -> different pitches
 });
 
-test('D35: an explicit cell renders literally on the chord-scale ladder', () => {
+test('an explicit cell renders literally on the chord-scale ladder', () => {
   const { boundMeta } = bindMelody(
     { name: 'x', onsets: ['0', '1/4', '1/2', '3/4'], accents: [1, 0.5, 0.5, 0.5] },
     { harmony: ['C'], barsPerChord: 1, key: 'C:major' }, '4/4',
@@ -122,7 +122,7 @@ test('D35: an explicit cell renders literally on the chord-scale ladder', () => 
   assert.deepEqual(motif.map((n) => n.note), ['C5', 'D5', 'E5', 'G5']);
 });
 
-test('D37: the phrase plan makes a lead, not a layer', () => {
+test('the phrase plan makes a lead, not a layer', () => {
   const { boundMeta, expr } = bindMelody(RHYTHM, CTX, '4/4', { seed: 7 });
   const { roles } = boundMeta.phrase;
   // MeloForm roles over the 4-bar harmony, stated twice
@@ -144,7 +144,7 @@ test('D37: the phrase plan makes a lead, not a layer', () => {
   assert.equal(pc(cadLand(7)), 10, 'final consequent lands on the chord root');
 });
 
-test('D37: step inertia produces runs the old sampler could not', () => {
+test('step inertia produces runs the old sampler could not', () => {
   // with inertia forced high, cells contain same-direction step chains
   const profileRun = { seed: 5, cell: null };
   let runs = 0, cells = 0;
@@ -160,29 +160,29 @@ test('D37: step inertia produces runs the old sampler could not', () => {
   assert.ok(runs >= 5, `expected scale runs in a fair share of cells, got ${runs}/${cells}`);
 });
 
-test('D35: cadence pins the final onset to the tonic', () => {
+test('cadence pins the final onset to the tonic', () => {
   const { boundMeta } = bindMelody(RHYTHM, CTX, '4/4', { seed: 3, cadence: 'tonic' });
   const last = boundMeta.notes[boundMeta.notes.length - 1];
   assert.equal(((last.midi % 12) + 12) % 12, 2); // D
 });
 
-test('D35: profile floors are honest — toby-fox numbers come from the corpus', () => {
+test('profile floors are honest — toby-fox numbers come from the corpus', () => {
   const p = MELODY_PROFILES['toby-fox'];
   assert.ok(p.leapRecovery === 0.79 && p.approachProb >= 0.1 && p.approachProb <= 0.2);
   assert.ok(Math.abs(p.moves.step - 0.34) < 1e-9); // 34% stepwise, measured
 });
 
-test('D35: bound melody evaluates green through the harness', async () => {
+test('bound melody evaluates green through the harness', async () => {
   const { expr, period } = bindMelody(RHYTHM, CTX, '4/4', { seed: 9, sound: 'piano' });
   const ev = await evaluateSong(`setcpm(110/4)\np: ${expr}`);
   const h = hapsByLabel(ev, 0, period).get('p');
   assert.ok(h && !h.error && h.haps.length > 0);
 });
 
-test('D35: accent threshold still gates anchors (D14 continuity)', () => {
+test('accent threshold still gates anchors', () => {
   const { boundMeta } = bindMelody(RHYTHM, CTX, '4/4', { seed: 2 });
   // motif/answer bars keep the source rhythm's accent profile verbatim;
-  // cadence bars re-shape it (D37), so they are checked structurally instead
+  // cadence bars re-shape it (phrase plan), so they are checked structurally instead
   for (const n of boundMeta.notes) {
     if (n.role === 'cadence') continue;
     const acc = RHYTHM.accents[n.cellIndex];
@@ -190,7 +190,7 @@ test('D35: accent threshold still gates anchors (D14 continuity)', () => {
   }
 });
 
-test('D40: mined melodic rhythm cells are rhythm-only and span the corpus density range', () => {
+test('mined melodic rhythm cells are rhythm-only and span the corpus density range', () => {
   const cells = Object.entries(MELODY_RHYTHMS_UNDERTALE);
   assert.ok(cells.length >= 20, `expected a real pool, got ${cells.length}`);
   const densities = [];
@@ -201,7 +201,7 @@ test('D40: mined melodic rhythm cells are rhythm-only and span the corpus densit
     assert.equal(e.character, null, name);
     assert.equal(e.onsets.length, e.accents.length, name);
     assert.equal(e.onsets.length, e.artic.length, name);
-    // the D30 melody ruling: rhythm is a habit, pitch would be a tune
+    // the extraction rule for melody: rhythm is a habit, pitch would be a tune
     for (const k of ['degrees', 'figure', 'notes', 'midi', 'contour']) {
       assert.ok(!(k in e), `${name} must carry no pitch content (found "${k}")`);
     }
@@ -215,7 +215,7 @@ test('D40: mined melodic rhythm cells are rhythm-only and span the corpus densit
   assert.ok(Math.max(...densities) >= 12 && Math.min(...densities) <= 3, 'both extremes must be represented');
 });
 
-test('D40: a mined cell drives bindMelody and carries the source articulation through', () => {
+test('a mined cell drives bindMelody and carries the source articulation through', () => {
   const busy = Object.values(MELODY_RHYTHMS_UNDERTALE)
     .filter((e) => e.meter_class === '4/4' && e.artic.some((a) => a < 0.7))
     .sort((a, b) => b.density - a.density)[0];
@@ -230,10 +230,10 @@ test('D40: a mined cell drives bindMelody and carries the source articulation th
   assert.deepEqual(motif.map((n) => n.artic), busy.artic.map((a) => Math.max(0.05, Math.min(1, a))));
 });
 
-test('D59: the measured game-midi profile is a selectable melody style', () => {
+test('the measured game-midi profile is a selectable melody style', () => {
   const p = MELODY_PROFILES['game-midi'];
   assert.ok(p, 'game-midi missing from MELODY_PROFILES');
-  // the measured numbers arrive verbatim from the vgmusic import (D52)
+  // the measured numbers arrive verbatim from the vgmusic import
   assert.equal(p.moves.step, 0.323);
   assert.equal(p.upBias, 0.533);
   assert.equal(p.leapRecovery, 0.71);
@@ -247,7 +247,7 @@ test('D59: the measured game-midi profile is a selectable melody style', () => {
   assert.equal(p.cellRepetitionFloor, 0.5);
 });
 
-test('D59: bindMelody binds under the game-midi style and stays key-legal', () => {
+test('bindMelody binds under the game-midi style and stays key-legal', () => {
   const cell = { name: 'c', onsets: ['0', '1/4', '1/2', '3/4'], accents: [1, 0.6, 0.85, 0.6], artic: [1, 0.7, 0.9, 0.7] };
   const ctx = { harmony: ['Cm', 'Ab', 'Fm', 'G7'], barsPerChord: 1, key: 'C:minor' };
   const a = bindMelody(cell, ctx, '4/4', { style: 'game-midi', seed: 7 });
@@ -261,7 +261,7 @@ test('D59: bindMelody binds under the game-midi style and stays key-legal', () =
   assert.equal(rep.anchorViolations, 0, 'game-midi broke an anchor');
 });
 
-test('D90: chromCore spells a borrowed chord and is inert on in-key roots', () => {
+test('chromCore spells a borrowed chord and is inert on in-key roots', () => {
   const cell = { name: 'c', onsets: ['0', '1/4', '1/2', '3/4'], accents: [1, 0.6, 0.85, 0.6], artic: [1, 0.7, 0.9, 0.7] };
   // Bb7 in E major — the festival case: a FOREIGN-ROOT chord
   const foreign = { harmony: ['E', 'A', 'Bb7', 'E'], barsPerChord: 1, key: 'E:major' };

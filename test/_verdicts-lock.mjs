@@ -1,10 +1,10 @@
-// r42 — ONE LOCK OVER src/lib/verdicts.js FOR THE TEST SUITE.
+// ONE LOCK OVER src/lib/verdicts.js FOR THE TEST SUITE.
 //
 // The problem it solves, measured rather than guessed: `test/songs.test.js`
 // asserts that two consecutive generator runs produce a byte-identical
 // audition/songs.html, and it failed in roughly two of three full-suite runs
-// while passing alone every time. r41 recorded that as "several test files each
-// run the generator". They do not — songs.test.js is the only file that
+// while passing alone every time. It looks like "several test files each run
+// the generator", but they do not — songs.test.js is the only file that
 // executes it. What the other files do is rewrite the generator's INPUT:
 // test/foundations.test.js (twice) and test/facets.test.js run
 // `import-verdicts.mjs <fixture>`, which overwrites src/lib/verdicts.js and

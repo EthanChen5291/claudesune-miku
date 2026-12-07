@@ -1,4 +1,4 @@
-// Shared song analysis (D52), lifted verbatim out of scripts/import-undertale.mjs
+// Shared song analysis, lifted verbatim out of scripts/import-undertale.mjs
 // so a second corpus can be ingested by the SAME code rather than a copy of it.
 //
 // `import-undertale.mjs --check` is the guard on this move: it re-runs the whole
@@ -89,8 +89,8 @@ export function loadSong(path, { titleOf = (f) => basename(f, '.mid'), dropPercu
  * 13-"chord" runs. Root movement IS the progression; each merged segment's
  * quality is then the coverage-weighted majority of its half-bar labels.
  *
- * D96 — WHY MATCHING IS TOLERANT, AND WHY A LOOP IS VOTED. The r15 corpus
- * classification found 377 of 1786 files extracting NO loop at all despite
+ * WHY MATCHING IS TOLERANT, AND WHY A LOOP IS VOTED. A corpus
+ * classification pass found 377 of 1786 files extracting NO loop at all despite
  * 500-3300 melody notes, among them tracks that are audibly one vamp end to
  * end (SMB2's overworld, Pokemon's champion battle, SMW's ghost house).
  * Measured on those files: exact repeats at the searched lengths = ZERO, while
@@ -117,11 +117,11 @@ export const LOOP_PROFILES = {
   // were extracted with. Frozen deliberately: re-extracting them under
   // `repaired` changes 33 of the 43 songs INCLUDING KEPT ONES, because clicked
   // entries feed retrieval pools and the counted harmony model ranks the
-  // variation ops off the same corpus (the D95 lesson). Flipping the importers
-  // to `repaired` is a real round of work — re-audition the affected songs and
-  // pin them — not a side effect of fixing a bug.
+  // variation ops off the same corpus, so approved material would silently
+  // change. Flipping the importers to `repaired` is a deliberate piece of work —
+  // re-audition the affected songs and pin them — not a side effect of fixing a bug.
   legacy: { tolerance: 1, lengths: [16, 12, 8, 6, 4], consensus: false },
-  // The repaired extractor (D96). Default for anything ANALYSING a corpus.
+  // The repaired extractor (tolerant, voted). Default for anything ANALYSING a corpus.
   repaired: { tolerance: 0.85, lengths: [16, 12, 8, 6, 4, 2], consensus: true },
 };
 
@@ -252,7 +252,7 @@ export function looksLikeArpeggio(song) {
 /**
  * Measure a corpus's melodic habits into the exact shape MELODY_PROFILES takes.
  *
- * D30'S RULING STANDS AND THIS RESPECTS IT. "Extracting the melody of X would be
+ * NO TUNE IS COPIED. "Extracting the melody of X would be
  * copying a tune, not abstracting a habit" — so nothing here records a sequence
  * of notes. What comes out is a distribution: how often the line steps versus
  * leaps, whether leaps reverse, how wide it ranges, how many onsets a bar

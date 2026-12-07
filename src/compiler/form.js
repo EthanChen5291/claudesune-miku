@@ -1,5 +1,5 @@
 // Form parsing: the spec's form string + per-section bars -> section instance
-// ranges, per-section-name cycle masks, and total length. 1 cycle = 1 bar (D7).
+// ranges, per-section-name cycle masks, and total length. 1 cycle = 1 bar.
 
 /** "A B A' B" -> ['A','B',"A'",'B'] */
 export function parseForm(formStr) {

@@ -1,8 +1,4 @@
-// r35 — a SUNG line written from the Vocaloid set's rules (research/vocaloid-r35.md).
-//
-// His ask: "our voices are good and the melody is good but it's relatively
-// uniform … learn from vocaloid patterns and agreements with harmony and
-// ranges and speeds that can be done (and the choruses to support)".
+// A SUNG line written from the Vocaloid set's rules.
 //
 // Measured over 36 transcriptions, the sung line is NOT the instrumental lead
 // the engine sings today (a quarter-note arpeggio starting every phrase on the
@@ -21,10 +17,10 @@
 //   - phrase finals on root / 3rd / 5th (60%), a quarter long;
 //   - the chorus +3..+5 semitones up, same syllable rate.
 //
-// This module AUTHORS a spec for bindMelodySpec (src/binder/bind.js, the D38
+// This module AUTHORS a spec for bindMelodySpec (src/binder/bind.js, its chord
 // guard: accented notes snap to the chord's core tones, weak out-of-supply
 // notes resolve or are snapped, loudly). It composes from RULES, never from
-// the corpus's notes (D95 — "patterns yes, tunes no"), and it is a pure
+// the corpus's notes ("patterns yes, tunes no"), and it is a pure
 // function of its seed: the same song name writes the same line.
 //
 // Shape: a 4-bar spec = the HOOK cell (bars 0–1) + the ANSWER cell (bars 2–3,
@@ -37,7 +33,7 @@
 // an 8-bar section states the hook twice (H A H A) — the corpus's 31%/42%
 // exact/rhythm repetition arrives from the form, not from a copy.
 //
-// Rests are real: a null degree is an explicit '~' (bindMelodySpec's r35
+// Rests are real: a null degree is an explicit '~' (a bindMelodySpec
 // extension), so export-vocal.mjs sees the breath as a gap, not as legato.
 
 import { fnv } from './harmony-prior.js';
@@ -69,7 +65,7 @@ const pick = (r, table) => { // table: [[value, weight], ...]
  */
 export function vocalDensity(bpm, { rate = 3.9, slowFloor = false } = {}) {
   const perBar = rate * (240 / bpm);
-  // r38 (research/vocaloid-r38.md §8): below ~100 bpm the corpus HALVES the
+  // Below ~100 bpm the corpus HALVES the
   // count rather than holding the rate — its <100 band sings 6.5 notes a bar
   // at 2.2 syllables/s with 3% 16ths. The rate law at 70–84 bpm wrote 61–67%
   // 16th-note runs on bd_lighthouse / bd_credits, which is not what a singer
@@ -79,7 +75,7 @@ export function vocalDensity(bpm, { rate = 3.9, slowFloor = false } = {}) {
   return { notesPerBar: clamp(perBar, 3.5, cap), sixteenths: bpm < 100 ? 0.03 : bpm < 140 ? 0.3 : bpm < 170 ? 0.1 : 0.01 };
 }
 
-/** the corpus's phrase-start table, in 8th slots of the bar (r35 verify: the
+/** the corpus's phrase-start table, in 8th slots of the bar (verified: the
  *  first table read the & of 4 as part of a 26% beat-4 pickup; measured
  *  finely it is beat 4 ~11%, & of 4 ~10%, the three off-8ths ~23%, beat 2
  *  12%, beat 3 10%, downbeat 9%) */
@@ -120,7 +116,7 @@ function cellRhythm(r, { notesPerBar, sixteenths, startBias = null, breathBias =
     // the breath: one 8th (median 0.5 beat), sometimes two
     const breath = breathBias ?? pick(r, [[1, 7], [2, 3]]);
     cursor += breath; used += breath;
-    // (r35 verify: only the FIRST phrase took the start table; later phrases
+    // (verified: only the FIRST phrase took the start table; later phrases
     // began wherever the previous one ended, 52% on off-8ths) — the next
     // phrase's start is drawn from the table too and reached by lengthening
     // the breath by up to two 8ths when the drawn slot lies just ahead
@@ -139,13 +135,13 @@ function cellRhythm(r, { notesPerBar, sixteenths, startBias = null, breathBias =
 }
 
 /**
- * r40 — THE THEME RHYTHM (his "the main theme/voice has a very strong, slow
- * ish theme when it's the main thing"). Measured on his serious set
- * (research/serious-r40.md): the theme runs 1.6–3.2 notes a bar, median
+ * THE THEME RHYTHM (listening note: "the main theme/voice has a very strong,
+ * slow ish theme when it's the main thing"). Measured on the serious
+ * reference set: the theme runs 1.6–3.2 notes a bar, median
  * duration 0.66–1.45 beats, 15–54% dotted values, phrases START on a beat
  * (AoT slot 0/8 on 22 of 24, Muzan 19 of 23 on the downbeat, Zoltraak 18 of
  * 35), the phrase peak sits early (15–43% of the phrase), and the engine's
- * own leads ran 5–7.5 a bar with 0% dotted. The r35 cell writes SYLLABLES;
+ * own leads ran 5–7.5 a bar with 0% dotted. The syllable cell writes SYLLABLES;
  * this writes a THEME: quarters, dotted quarters answered by an 8th (the
  * AoT 3+1), halves, and a held final of at least a half note. One cyclic
  * 2-bar cell like cellRhythm, so everything downstream (hook/answer, riders,
@@ -179,7 +175,7 @@ function themeRhythm(r, { notesPerBar, startBias = null, dotted = 0.3 }) {
     }
     // the breath after a held final: a quarter, sometimes an 8th
     // the breath after a held final: a quarter, sometimes a half — an EVEN
-    // number of 8ths, so the next phrase starts on a beat (his set: 22 of 24 AoT
+    // number of 8ths, so the next phrase starts on a beat (reference set: 22 of 24 AoT
     // phrases, 19 of 23 Muzan)
     const breath = pick(r, [[2, 7], [4, 2]]);
     cursor += breath; used += breath;
@@ -222,16 +218,16 @@ function walk(r, events, { centre, span, chordDegsOf, fromDeg = null, upLean = 0
     const rel = phraseLen > 1 ? posInPhrase / (phraseLen - 1) : 0;
     // direction: an arch — up in the first half, down in the second; pulled
     // back toward the centre when the line strays past the home span
-    // (r35 verify: a pull that fired only BEYOND the span let the line park at
+    // (verified: a pull that fired only BEYOND the span let the line park at
     // the clamp and swallowed the chorus lift on 10 of 36 songs — the pull is
     // now proportional to the distance from the centre)
-    // r40 theme: the peak comes EARLY (15–43% of the phrase on his serious set) — up for the first third, then down
+    // theme: the peak comes EARLY (15–43% of the phrase on the serious set) — up for the first third, then down
     let dirBias = (theme ? (rel < 0.34 ? 0.7 : 0.35) : (rel < 0.5 ? 0.6 : 0.4)) - 0.09 * (deg - centre) + (upLean ?? 0);
     dirBias = clamp(dirBias, 0.12, 0.88);
     const cls = e.phraseStart && i > 0
-      ? (theme ? pick(r, [[0, 2], [1, 3], [2, 2], [3, 3], [4, 3], [5, 1]])   // r40 theme: a phrase opens with a 4th/5th leap as often as a step (Muzan opens 14 of 23 phrases with -7/-9)
+      ? (theme ? pick(r, [[0, 2], [1, 3], [2, 2], [3, 3], [4, 3], [5, 1]])   // theme: a phrase opens with a 4th/5th leap as often as a step (Muzan opens 14 of 23 phrases with -7/-9)
         : pick(r, [[0, 2], [1, 5], [2, 3], [3, 2], [4, 1]]))            // a new phrase may enter by a leap
-      : (theme ? pick(r, [[0, 16], [1, 44], [2, 18], [3, 10], [4, 8], [5, 4]]) // r40 theme table: leaps >= a 7th at 9–45% on his set vs the sung corpus's 2–8%
+      : (theme ? pick(r, [[0, 16], [1, 44], [2, 18], [3, 10], [4, 8], [5, 4]]) // theme table: leaps >= a 7th at 9–45% on the serious set vs the sung corpus's 2–8%
         : pick(r, [[0, 20], [1, 50], [2, 14], [3, 6], [4, 3], [5, 1]])); // the corpus interval table (degrees: 1 = step, 2 = third, 3/4 = 4th–5th)
     let next = deg;
     if (cls > 0) next = deg + (r() < dirBias ? cls : -cls);
@@ -273,18 +269,18 @@ export function composeVocalLine(params) {
     role = 'verse', stmt = 0, rate = 3.9, startBias = null, breathBias = null, slowFloor = false,
     theme = false,
   } = params;
-  // r40 — `theme: true | { notesPerBar, dotted }` writes the SERIOUS theme
+  // `theme: true | { notesPerBar, dotted }` writes the SERIOUS theme
   // (themeRhythm above): 2–3 notes a bar whatever the tempo, beat starts, a
   // held final. Opt-in: no judged sung line moves.
   const themeCfg = theme ? (typeof theme === 'object' ? theme : {}) : null;
-  // (r35 verify: at +4 the walk's own wander hid the lift on 4 of 14 suite
+  // (verified: at +4 the walk's own wander hid the lift on 4 of 14 suite
   // songs — the chorus default is +5 and the chorus walk leans upward)
   const lift = params.lift ?? (role === 'chorus' ? 5 : role === 'bridge' ? 2 : 0);
   const targetMidi = (params.targetMidi ?? 66) + lift;
   const span = params.span ?? 3;
   // hookVary: 'answer' (default — the hook returns AT PITCH on every statement
-  // and the answer re-rolls from the third statement, r24's restate-then-
-  // depart), 'none' (nothing re-rolls: the 4 bars loop verbatim), 'all' (the
+  // and the answer re-rolls from the third statement, the restate-
+  // then-depart shape), 'none' (nothing re-rolls: the 4 bars loop verbatim), 'all' (the
   // hook re-rolls from the third statement too — every return is new)
   // 'answer1' re-rolls the answer from the SECOND statement (a lab variant —
   // every return varies its second half); 'all' re-rolls hook and answer from
@@ -300,7 +296,7 @@ export function composeVocalLine(params) {
   // the home centre as a scale degree (0 = key root at rootMidi)
   const semis = targetMidi - rootMidi;
   let centre = 0, bd = Infinity;
-  // (r35 verify: a [-7, 21] search parked a leadOctave-6 song's centre at A5
+  // (verified: a [-7, 21] search parked a leadOctave-6 song's centre at A5
   // and made the octave parameter a no-op — the search now spans four octaves
   // either side; a rider that wants ANOTHER octave shifts degrees by 7)
   for (let d = -28; d <= 28; d++) { const m = keyIntervals[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7); if (Math.abs(m - semis) < bd) { bd = Math.abs(m - semis); centre = d; } }

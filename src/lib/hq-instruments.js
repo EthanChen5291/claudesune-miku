@@ -1,20 +1,20 @@
-// HQ render tier (D80): engine sound name -> offline render backend + patch.
+// HQ render tier: engine sound name -> offline render backend + patch.
 //
 // Three backends:
 //   sfz    sampled instruments via sfizz_render (vendor/build/sfizz) playing
 //          free SFZ libraries in vendor/sfz/ (Salamander piano, VSCO-2 CE
-//          orchestra). Velocity carries the engine's gains, so the D78
+//          orchestra). Velocity carries the engine's gains, so the
 //          accent/curve dynamics select real velocity layers.
 //   vst    synth voices via DawDreamer (vendor/pyenv) hosting the local
 //          Surge XT VST3 (vendor/plugins/, extracted from the plugins-only
 //          zip — no system install). `preset` is a Surge .fxp patch path.
-//   fluid  anything unmapped falls back to the D31 fluidsynth+GM path —
+//   fluid  anything unmapped falls back to the fluidsynth+GM path —
 //          including drums, which keep General MIDI channel-10 mapping.
 //
 // velScale: MIDI velocity = the hap's ABSOLUTE gain x velScale (clamped) — the
 // engine's ear-tuned mix balance maps straight onto the samplers' velocity
-// curves (D80 addendum: stem-relative normalization stretched narrow gain
-// bands to the top of the range — the aquatic flute complaint).
+// curves (stem-relative normalization stretched narrow gain bands to the top
+// of the range — the aquatic flute complaint).
 // trimDb: per-instrument balance nudge applied at the mix stage.
 //
 // Paths are repo-root-relative; scripts/render-hq.mjs existence-checks every
@@ -23,7 +23,7 @@
 
 export const HQ_DEFAULTS = { velScale: 1, trimDb: 0 };
 
-// r34 ELECTRIC GUITAR: Unreal Instruments "Standard Guitar" (vendor/sfz/unreal,
+// ELECTRIC GUITAR: Unreal Instruments "Standard Guitar" (vendor/sfz/unreal,
 // licence-free per its notice) is a DI library — the raw pickup signal, with
 // keyswitched articulations (sw_last: C1 sustain-down, D1 sustain-alternate,
 // D#1 palm-mute-down; sw_default is F0 = SILENT, so every stem's MIDI must
@@ -41,7 +41,7 @@ export const HQ_INSTRUMENTS = {
     fx: { nam: 'vendor/nam-models/Phillipe_P_Bug333-Clean-Cab-ESR0.007.nam', inGainDb: 6 },
   },
   gm_electric_guitar_muted: {
-    // r35: the Mute articulation is sampled B1-E5 (35-76) — measured, a note
+    // The Mute articulation is sampled B1-E5 (35-76) — measured, a note
     // outside it is silence; render-hq folds by octaves into this range
     backend: 'sfz', sfz: UI_GUITAR, keyswitch: 27, velScale: 1, trimDb: -1, keyRange: [35, 76],
     fx: { nam: 'vendor/nam-models/Phillipe_P_Bug6262-Crunch-NoDrive-Cab-ESR0.004.nam', inGainDb: 12 },
@@ -61,22 +61,22 @@ export const HQ_INSTRUMENTS = {
     sfz: 'vendor/sfz/gen/strings-sections.sfz',
     velScale: 1, trimDb: -2,
   },
-  // r43 — the browser-tier string names render through the SAME patch, so a
+  // The browser-tier string names render through the SAME patch, so a
   // combination that sounds right in the page sounds the same if it is ever
   // rendered. A page-scoped sound with no HQ entry would fall through to
-  // fluidsynth and the two tiers would disagree exactly where this round was
-  // trying to make them agree.
-  // r43 SECOND PASS — ONE PATCH PER INSTRUMENT, corrected by the verify pass.
+  // fluidsynth and the two tiers would disagree exactly where they are
+  // meant to agree.
+  // ONE PATCH PER INSTRUMENT, corrected by the verify pass.
   //
-  // HIS NOTE: "is it just HQ? ... it's still the same amount of wet and i cant
-  // layer them properly cus its too reverby". It IS just HQ, and the mechanism
+  // Listening note: "is it just HQ? ... it's still the same amount of wet and i
+  // cant layer them properly cus its too reverby". It IS just HQ, and the mechanism
   // was this table: every string name rendered through strings-sections.sfz,
   // which declares ampeg_release=0.7. The labs write SIXTEENTHS — 0.107 s at
   // 140 bpm — so each note rang 0.807 s and one cello layer sounded 8 notes at
   // once. The browser tier never had this (superdough stops the sample at the
-  // clipped hap duration), which is exactly why he could hear the difference
-  // between HQ on and off, and why a pass that only touched `room` and `clip`
-  // changed nothing he could hear.
+  // clipped hap duration), which is exactly why HQ on and off sounded
+  // different, and why a pass that only touched `room` and `clip` changed
+  // nothing audible.
   //
   // Two things the first cut got wrong, both caught by measuring the rendered
   // output rather than the mapping:
@@ -86,7 +86,7 @@ export const HQ_INSTRUMENTS = {
   //    pitch split belongs to the ENSEMBLE name (gm_string_ensemble_1), which
   //    is judged and unchanged.
   //  - the contrabass patch topped at midi 53 and render-hq folded everything
-  //    above it down an octave (D83) — 100 notes on 4 cells cards, and on
+  //    above it down an octave — 100 notes on 4 cells cards, and on
   //    cl_bass_offbeat the fold turned the figure's opening fifth into a
   //    unison. The contrabass patches now carry a cello zone above the basses.
   //
@@ -157,7 +157,7 @@ export const HQ_INSTRUMENTS = {
     sfz: 'vendor/sfz/gen/oboe.sfz',
     velScale: 0.9,
   },
-  // r35: VSCO F Horn sustains (scripts/build-sfz.mjs) — off the fluidsynth
+  // VSCO F Horn sustains (scripts/build-sfz.mjs) — off the fluidsynth
   // fallback, whose GM horn swells into every note (vg_nostalgic_shop's
   // "strings ... starts really soft and then becomes really loud", on a song
   // whose sustained support at that gain is the french horn harmony_support).
@@ -171,9 +171,9 @@ export const HQ_INSTRUMENTS = {
     sfz: 'vendor/sfz/gen/strings-sections.sfz',
     velScale: 0.9, trimDb: -1,
   },
-  // D90 (his string-melody directive): the violin voice rides the same VSCO
-  // section patch — the browser tier has its own GM violin; in HQ, walks above
-  // the patch's G#5 ceiling fold down an octave (D83) rather than vanish.
+  // String melodies: the violin voice rides the same VSCO section patch — the
+  // browser tier has its own GM violin; in HQ, walks above the patch's G#5
+  // ceiling fold down an octave rather than vanish.
   gm_violin: {
     backend: 'sfz',
     sfz: 'vendor/sfz/gen/strings-sections.sfz',
@@ -208,7 +208,7 @@ export const HQ_INSTRUMENTS = {
     preset: 'vendor/patches/lead-square.fxp', velScale: 0.9, trimDb: -4,
   },
 
-  // --- D85 synth palette (his "serum vst synths" ask; Surge factory patches
+  // --- synth palette (Serum-style VST synths; Surge factory patches
   // fetched from the release_xt_1.3.4 tag — patches from main are streamed by
   // a NEWER Surge and load as silence-vs-init on our 1.3.4 build). Browser
   // side plays the GM soundfont / native synth of the same name; each patch
@@ -245,7 +245,7 @@ export const HQ_INSTRUMENTS = {
     backend: 'vst', plugin: 'vendor/plugins/Surge XT.vst3',
     preset: 'vendor/patches/epiano.fxp', velScale: 0.9, trimDb: -2,
   },
-  // D86: the fully-synth songs cast GM synth pads the fluid fallback would
+  // The fully-synth songs cast GM synth pads the fluid fallback would
   // have rendered — both now play real Surge pads (probe-verified)
   gm_pad_new_age: {
     backend: 'vst', plugin: 'vendor/plugins/Surge XT.vst3',
@@ -256,9 +256,10 @@ export const HQ_INSTRUMENTS = {
     preset: 'vendor/patches/pad-warm.fxp', velScale: 0.9, trimDb: -3,
   },
 
-  // --- genre-expansion round (2026-08-27): patches fetched from the
-  // release_xt_1.3.4 tag (the D85 law) and probe-verified — every one
-  // rendered a measured spectrum distinct from the init patch before wiring.
+  // --- genre expansion (2026-08-27): patches fetched from the
+  // release_xt_1.3.4 tag (as above: main-branch patches load as silence) and
+  // probe-verified — every one rendered a measured spectrum distinct from the
+  // init patch before wiring.
   gm_pad_halo: {
     // space pad: Surge "Computers In Space"
     backend: 'vst', plugin: 'vendor/plugins/Surge XT.vst3',
@@ -321,7 +322,7 @@ export const HQ_INSTRUMENTS = {
   },
   // gm_sitar stays on the fluid fallback intentionally: GeneralUser GS 104 is
   // a real sitar sample; the Surge "East" pluck (vendored as pluck-east.fxp)
-  // is available if his ear rejects it.
+  // is available if the sample is rejected in listening.
 
   // --- SSO chorus (CC Sampling Plus 1.0, vendored to vendor/sfz/SSO-Chorus;
   // gen/*.sfz built by scripts/build-choir-sfz.mjs, probe-rendered non-silent)
@@ -351,7 +352,7 @@ export const HQ_INSTRUMENTS = {
 // the audition pack is built from, so both tiers play the same audio.
 import { SAMPLE_PACK } from './sample-pack-def.js';
 for (const [name, e] of Object.entries(SAMPLE_PACK)) {
-  // D93 verify-pass catch: pitched pack entries (the SSO choir) have no srcs
+  // Verify-pass catch: pitched pack entries (the SSO choir) have no srcs
   // — merging them here CLOBBERED the choir sfz routes above with a
   // samples-less wav backend, and all five choir songs' HQ stems fell to
   // fluid GM piano. Never overwrite an explicit route; skip srcs-less rows.
@@ -360,7 +361,7 @@ for (const [name, e] of Object.entries(SAMPLE_PACK)) {
     backend: 'wav', samples: e.srcs, kind: e.kind,
     ...(e.keyNote ? { keyNote: e.keyNote } : {}),
     velScale: e.velScale ?? 1, trimDb: e.trimDb ?? 0,
-    // r38: trimS caps a sample's PLAYED length (seconds). VCSL is concert
+    // trimS caps a sample's PLAYED length (seconds). VCSL is concert
     // percussion with the full hall tail, and renderSampleStem plays each file
     // once through — untrimmed that is a median 6.1 simultaneous hi-hats on the
     // band page. Not to be confused with trimDb, which is gain.

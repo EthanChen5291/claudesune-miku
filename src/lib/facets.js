@@ -1,9 +1,9 @@
-// Facet verdicts (D53): taste recorded at the grain Ethan actually hears it.
+// Facet verdicts: taste recorded at the grain a listener actually hears it.
 //
-// WHY THIS EXISTS. Until now the only ear signal was one bit per library entry —
-// `keep` or `kill` on a whole card (D51). Ethan's notes of 2026-08-24 showed that
-// bit is an AVERAGE over things he judges separately, and gave three examples in
-// three sentences:
+// WHY THIS EXISTS. Otherwise the only ear signal is one bit per library entry —
+// `keep` or `kill` on a whole card. Listening notes showed that bit is an
+// AVERAGE over things judged separately, and gave three examples in three
+// sentences:
 //
 //   "Cm Bm is a pretty good transition. Cm B is also pretty good. i rejected the
 //    ones that had these simply because the progression itself sounded weird but
@@ -29,7 +29,7 @@
 //   chord    a quality on a degree, in a family       "B major on the b7+1 works"
 //   texture  a rendering format                       "this harmony works arped"
 //   cadence  a device at the loop wrap                "sus resolving at the wrap"
-//   cycle    the whole progression  (this is verdicts.js — kept there, D51)
+//   cycle    the whole progression  (this is verdicts.js — kept there)
 //
 // HOW A FACET BECOMES A PROBABILITY. Not by overriding the corpus. A facet
 // verdict is folded in as PSEUDO-COUNTS on the family row, the same currency the
@@ -58,16 +58,16 @@ export const FACET_KINDS = ['pair', 'wrap', 'chord', 'texture', 'cadence', 'cycl
 // A PAIR VERDICT AND A WRAP VERDICT ARE DIFFERENT CLAIMS, and conflating them
 // was a real bug caught by measurement rather than by argument. The minor wrap
 // row out of the tonic holds 57 observations against the inner row's 287, so
-// folding Ethan's two `Cm->Bm` votes into both tables took P(0->11) as a CADENCE
+// folding two `Cm->Bm` votes into both tables took P(0->11) as a CADENCE
 // from 0.07% to 19.8% — second-likeliest ending in the whole family, off the
 // back of a side note about a transition. The inner table moved 3.4% -> 8.4%,
 // which is the intended size of a nudge.
 //
 // So `pairs` is adjacency and feeds `inner` only. Wrap evidence lives in
 // `wraps`, is collected by its own probe on the cadence tab, and never arrives
-// as a side effect of liking a transition. D49 already ruled that a loop's
-// cadence lives at last->first rather than at an index; this is the same ruling
-// applied to the ear.
+// as a side effect of liking a transition. A loop's cadence lives at
+// last->first rather than at an index; this is the same rule applied to the
+// ear.
 
 /** 'minor|0>11' — root motion is family-scoped: 0->11 in minor is not the same
  *  move as 0->11 in major, and the corpus counts them separately too. */
@@ -82,8 +82,8 @@ const asVote = (v) => (v === 'good' || v === true ? 'good' : v === 'bad' || v ==
  * A verdict recorded against a specific family applies only there; one recorded
  * with family `any` applies everywhere. There is no backoff between families on
  * purpose — "this works in minor" is not evidence that it works in major, and
- * the whole point of this file is to stop averaging over things Ethan hears
- * separately.
+ * the whole point of this file is to stop averaging over things a listener
+ * hears separately.
  */
 export function pairVotes(from, family, table = 'inner') {
   const bag = table === 'wrap' ? FACET_VERDICTS.wraps : FACET_VERDICTS.pairs;
@@ -123,7 +123,7 @@ export function chordVotes(degree, family) {
 /**
  * Fold ear votes into a count row. Returns the row UNCHANGED when there is
  * nothing to say, so the no-verdicts case costs nothing and — more usefully —
- * so `ear: false` reproduces the pre-D53 model exactly for comparison.
+ * so `ear: false` reproduces the pre-facet model exactly for comparison.
  *
  * `keys` is the domain to spread a dislike over (degrees, or observed qualities).
  */
@@ -202,9 +202,9 @@ export function explainEar() {
 /**
  * What the ear says about each rendering format, best first.
  *
- * REPORTS EXPOSURE, AND THIS IS NOT DECORATION. Ethan, after the first judge
- * pass: "i didnt choose many of the blocks because i didnt listen to a lot of
- * them not because they're bad". He is right and the numbers prove it — block
+ * REPORTS EXPOSURE, AND THIS IS NOT DECORATION. Listening note after the first
+ * judge pass: "i didnt choose many of the blocks because i didnt listen to a lot
+ * of them not because they're bad". The numbers confirm it — block
  * carries 1 vote where the arpeggio carries 37, out of 37 harmonies offered. A
  * bare share would rank block last on a sample of one.
  *

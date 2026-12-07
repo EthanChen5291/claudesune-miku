@@ -1,4 +1,4 @@
-// D28: the imported progression library, its renderer, the compiler's { lib }
+// The imported progression library, its renderer, the compiler's { lib }
 // harmony, and the chord-resolution lint rule that made importing safe.
 
 import test from 'node:test';
@@ -17,7 +17,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const KEYS = ['C:minor', 'Db:major', 'D:dorian', 'Eb:major', 'E:minor', 'F:minor',
   'Gb:major', 'G:major', 'Ab:major', 'A:minor', 'Bb:major', 'B:minor'];
 
-test('D28: every entry carries family/provenance and is UNRATIFIED with no invented character', () => {
+test('every entry carries family/provenance and is UNRATIFIED with no invented character', () => {
   const names = Object.keys(PROGRESSIONS);
   assert.equal(names.length, 188);
   for (const [name, e] of Object.entries(PROGRESSIONS)) {
@@ -25,8 +25,8 @@ test('D28: every entry carries family/provenance and is UNRATIFIED with no inven
     assert.equal(e.role, 'harmony', `${name}: role`);
     assert.equal(e.provenance, 'transcribed', `${name}: provenance`);
     assert.match(e.source, /ldrolez/, `${name}: source pointer`);
-    // A6.1: an imported corpus is a candidate pool. Nothing is ratified at
-    // import; the D51 overlay ratifies at load exactly where a keep verdict
+    // An imported corpus is a candidate pool. Nothing is ratified at
+    // import; the verdict overlay ratifies at load exactly where a keep verdict
     // exists, and `character` is written by the ear — never generated.
     assert.equal(e.ratified, e.verdict === 'keep', `${name}: ratified without a keep verdict`);
     assert.equal(e.character, null, `${name}: character must not be invented at import`);
@@ -35,7 +35,7 @@ test('D28: every entry carries family/provenance and is UNRATIFIED with no inven
   }
 });
 
-test('D28: degrees are semitones above the TONIC — one representation for all three source notations', () => {
+test('degrees are semitones above the TONIC — one representation for all three source notations', () => {
   // minor family: source spells "VII" for the b7 (10 semitones)
   assert.equal(PROGRESSIONS.min_i_VII_VI_III.degrees, '0:m 10 8 3');
   // modal family: source spells the same chord "bVIIM" — same semitones, and the
@@ -50,7 +50,7 @@ test('D28: degrees are semitones above the TONIC — one representation for all 
   assert.equal(PROGRESSIONS.maj_I_I7_Idom7_IV.degrees, '0 0:^7 0:7 5');
 });
 
-test('D28: renderProgression lands the right symbols in the right key', () => {
+test('renderProgression lands the right symbols in the right key', () => {
   assert.deepEqual(renderProgression('min_i_VII_VI_III', 'C:minor'), ['Cm', 'Bb', 'Ab', 'Eb']);
   assert.deepEqual(renderProgression('min_i_VII_VI_III', 'A:minor'), ['Am', 'G', 'F', 'C']);
   assert.deepEqual(renderProgression('maj_I_V_vi_IV', 'G:major'), ['G', 'D', 'Em', 'C']);
@@ -69,7 +69,7 @@ test('D28: renderProgression lands the right symbols in the right key', () => {
   assert.throws(() => renderProgression('maj_I_V_vi_IV', null), /needs a key/);
 });
 
-test('D28: no rendered symbol is ever spelled with a double accidental or wrong case', () => {
+test('no rendered symbol is ever spelled with a double accidental or wrong case', () => {
   for (const name of Object.keys(PROGRESSIONS)) {
     for (const key of KEYS) {
       for (const sym of renderProgression(name, key)) {
@@ -80,7 +80,7 @@ test('D28: no rendered symbol is ever spelled with a double accidental or wrong 
   }
 });
 
-test('D28: EVERY progression renders to symbols that resolve, in every key', () => {
+test('EVERY progression renders to symbols that resolve, in every key', () => {
   // The whole point of canonicalizing to the ireal dialect: no imported entry can
   // produce a symbol that silently drops out of harmonic verification.
   const bad = [];
@@ -94,7 +94,7 @@ test('D28: EVERY progression renders to symbols that resolve, in every key', () 
   assert.deepEqual(bad, []);
 });
 
-test('D28: every voicing-shape quality key is a spelling ireal also understands', () => {
+test('every voicing-shape quality key is a spelling ireal also understands', () => {
   // The bug this closes: shapes keyed 'sus4'/'dim' voiced correctly while the
   // harmony timeline resolved them to nothing (and vice versa for 'sus'/'o').
   for (const [shape, v] of Object.entries(VOICINGS)) {
@@ -104,13 +104,13 @@ test('D28: every voicing-shape quality key is a spelling ireal also understands'
   }
 });
 
-test('D28: retrieval filters by family, mood, length and playable shape', () => {
-  // scoped to the ldrolez pack — the pool now spans both corpora (D29)
+test('retrieval filters by family, mood, length and playable shape', () => {
+  // scoped to the ldrolez pack — the pool now spans both corpora
   assert.equal(findProgressions({ pack: 'ldrolez', family: 'minor' }).length, 58);
   assert.equal(findProgressions({ length: 4, family: 'major' }).every((r) => r.length === 4), true);
   assert.ok(findProgressions({ moods: 'Cadence' }).length >= 6);
   assert.ok(findProgressions({ moods: ['nostalgic'] }).length > 20); // case-insensitive
-  // D51: ratification is real now — it comes from Ethan's keep verdicts, via
+  // Ratification comes only from recorded keep verdicts, via
   // scripts/import-verdicts.mjs, and nothing else may set it.
   const ratified = findProgressions({ ratifiedOnly: true });
   assert.equal(ratified.length, KEPT.length);
@@ -118,9 +118,9 @@ test('D28: retrieval filters by family, mood, length and playable shape', () => 
   assert.equal(findProgressions({ pack: 'ldrolez' }).length, 188);
 
   // 176 of 188 are playable with the shapes that exist today; the rest need one
-  // of five qualities nobody has auditioned yet. (r16: 174 -> 176 and six -> five
-  // because m6 gained a shape in all five voicings when he ruled "add :6 to the
-  // dialect" — 6 was already there, m6 was the real gap.)
+  // of five qualities nobody has auditioned yet. (174 -> 176 and six -> five
+  // because m6 gained a shape in all five voicings when :6 was added to the
+  // dialect — 6 was already there, m6 was the real gap.)
   assert.equal(findProgressions({ pack: 'ldrolez', shape: 'shell_37' }).length, 176);
   const missing = new Set();
   for (const e of Object.values(PROGRESSIONS)) {
@@ -131,7 +131,7 @@ test('D28: retrieval filters by family, mood, length and playable shape', () => 
   assert.throws(() => playableWith(PROGRESSIONS.min_i_VII_VI_III, 'no_such_shape'), /unknown voicing shape/);
 });
 
-test('D28 lint: a chord symbol that resolves to nothing is an ERROR, not a silent skip', () => {
+test('lint: a chord symbol that resolves to nothing is an ERROR, not a silent skip', () => {
   // Before this rule these bound and played while chord-tone snapping and every
   // harmonic assertion skipped them (assertions.js: `if (seg.pcs.size === 0)`).
   const bad = lintSong(`let h = chord("<Dsus4 Cdim Fsus2>").dict('ireal')`);
@@ -142,7 +142,7 @@ test('D28 lint: a chord symbol that resolves to nothing is an ERROR, not a silen
   assert.equal(lintSong(`let h = chord("<Dm7!2 G7 [Cm7 Ab^7]>/2").dict('ireal')`).errors.length, 0);
 });
 
-test('D28 lint: a chord with no shape in the bound me_* dict is an ERROR (the layer would go silent)', () => {
+test('lint: a chord with no shape in the bound me_* dict is an ERROR (the layer would go silent)', () => {
   const gap = lintSong(`let k = chord("<Cadd9 Fm7>").dict('me_shell_37').voicing().s("square")`);
   assert.equal(gap.errors.length, 1);
   assert.match(gap.errors[0].msg, /no "add9" shape in voicing "me_shell_37"/);
@@ -152,7 +152,7 @@ test('D28 lint: a chord with no shape in the bound me_* dict is an ERROR (the la
   assert.equal(lintSong(`let k = chord("<Cadd9 Fm7>").dict('ireal').voicing()`).errors.length, 0);
 });
 
-test('D28 compiler: harmony { lib } renders into the key and records provenance', () => {
+test('compiler: harmony { lib } renders into the key and records provenance', () => {
   const spec = {
     title: 't', form: 'A B', key: 'C:minor', bpm: 100,
     sections: {
@@ -168,7 +168,7 @@ test('D28 compiler: harmony { lib } renders into the key and records provenance'
   assert.equal(lintSong(source).errors.length, 0);
 });
 
-test('D28 compiler: a lib harmony without a key, or an unknown lib name, fails loudly', () => {
+test('compiler: a lib harmony without a key, or an unknown lib name, fails loudly', () => {
   const base = (harmony, key) => ({
     title: 't', form: 'A', ...(key ? { key } : {}),
     sections: { A: { bars: 4, harmony, harmonicRhythm: 1, layers: { keys: `chords.dict('ireal').voicing()` } } },

@@ -18,8 +18,8 @@ export const SCALES = {
   melodicMinor: [0, 2, 3, 5, 7, 9, 11],
   majorPentatonic: [0, 2, 4, 7, 9],
   minorPentatonic: [0, 3, 5, 7, 10],
-  // r14 (happy_desert: melody "too 'harmonious' and 'happy' to give off the
-  // desert vibe"): the Hijaz supply — desert songs' melody walks Phrygian
+  // Listening note on happy_desert: melody "too 'harmonious' and 'happy' to give off the
+  // desert vibe". Hence the Hijaz supply — desert songs' melody walks Phrygian
   // dominant (b2 + raised 3rd) instead of the plain major the modal family
   // pin was mapping to.
   phrygianDominant: [0, 1, 4, 5, 7, 8, 10],
@@ -90,7 +90,7 @@ export function midiToNoteName(midi, { flats = true } = {}) {
   return `${pcToNoteName(midi, { flats })}${Math.floor(midi / 12) - 1}`;
 }
 
-/** nearest midi to `midi` whose pitch class is in pcs; tie -> lower (D14) */
+/** nearest midi to `midi` whose pitch class is in pcs; tie -> lower */
 export function snapToPcs(midi, pcs) {
   if (!pcs || pcs.size === 0) return midi;
   let best = midi, bestDist = Infinity;
@@ -146,7 +146,7 @@ export function keyUsesFlats(key) {
 }
 
 // ---------------------------------------------------------------------------
-// Chord-scale assignment (D35 §2.2 step 2). Per chord IN KEY CONTEXT, the
+// Chord-scale assignment. Per chord IN KEY CONTEXT, the
 // 7-note (or symmetric) scale that supplies melody pitches over it — chord
 // tones plus consonant tensions, the "guarded but not chord-locked" vocabulary.
 //
@@ -159,7 +159,7 @@ export function keyUsesFlats(key) {
 // minor gets phrygian dominant via harmonic minor. Only a chord no parent
 // explains (secondary dominants, true chromatic planing) falls back to its
 // QUALITY's default scale. Avoid notes are derived, not listed: a scale tone a
-// semitone above a chord tone (the b9 rule, interval-grammar §4.1/§6) — plus
+// semitone above a chord tone (the b9 rule) — plus
 // the major 3rd over sus, which is what sus suspends.
 // ---------------------------------------------------------------------------
 

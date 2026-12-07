@@ -1,4 +1,4 @@
-// D63: the vibe-prompted song generator and the drum confidence gate.
+// The vibe-prompted song generator and the drum confidence gate.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 test('songs page: 10 prompts build, every expr green, structure varied', () => {
-  // r42: the two builds below must see ONE state of src/lib/verdicts.js.
+  // The two builds below must see ONE state of src/lib/verdicts.js.
   // Two other test files rewrite it (and restore it) while this runs, which
   // is what made this assertion fail in ~2 of 3 full-suite runs — see
   // test/_verdicts-lock.mjs for the measurement.
@@ -19,7 +19,7 @@ test('songs page: 10 prompts build, every expr green, structure varied', () => {
   try {
       const log = execFileSync('node', ['scripts/audition-songs.mjs'], { cwd: ROOT, encoding: 'utf8' });
       assert.match(log, /47 vibe-prompted songs/);
-      // D86: the four fully-synth songs exist and their acc hand left the piano
+      // the four fully-synth songs exist and their acc hand left the piano
       for (const n of ['vs_calm_lab', 'vs_calm_menu', 'vs_tense_stealth', 'vs_excited_casino']) {
         const line = log.split('\n').find((l) => l.includes(n));
         assert.ok(line, `${n} is missing`);
@@ -31,12 +31,12 @@ test('songs page: 10 prompts build, every expr green, structure varied', () => {
       const sad = log.split('\n').find((l) => l.includes('vs_sad_shop'));
       assert.ok(sad && !sad.includes('drums:'), 'sad shop must strip drums');
       assert.ok(Number(sad.match(/@(\d+)/)[1]) < 80, 'sad shop must be slow');
-      // his named vibes are present
+      // the vibes requested by name are present
       for (const n of ['vs_happy_shop', 'vs_x_construction', 'vs_tense_fight']) assert.ok(log.includes(n));
       // tone travel fires somewhere
       assert.match(log, /travel/);
-      // the vouched drums ride with his notes quoted; the buildup/drop song exists
-      assert.match(log, /dp_residual_stress_study \(harvested — his note: “rising tension/);
+      // the vouched drums ride with their listening notes quoted; the buildup/drop song exists
+      assert.match(log, /dp_residual_stress_study \(harvested — note: “rising tension/);
       const drop = log.split('\n').find((l) => l.includes('vs_excited_festival_drop'));
       assert.ok(drop && drop.includes('BUILDUP+DROP'), 'the buildup/drop song is missing');
       assert.ok(drop.includes('dp_b_52_s buildup bars 1-4'));
@@ -45,11 +45,11 @@ test('songs page: 10 prompts build, every expr green, structure varied', () => {
       assert.match(log, /vs_goofy_kitchen:.*staccato/);
       // determinism: a rebuild produces the identical page. The BUILD stamp has
       // minute resolution and is exempt — two builds straddling a minute
-      // boundary flaked this test twice (D89, D92) with zero real drift.
+      // boundary flaked this test twice with zero real drift.
       const stripStamp = (s) => s.replace(/const BUILD = '[^']*';/, "const BUILD = '';");
-      // r42 — WHY THIS NEEDS A GUARD, measured rather than guessed. This assertion
+      // WHY THIS NEEDS A GUARD, measured rather than guessed. This assertion
       // failed in roughly two of three full-suite runs and passed alone every time,
-      // and r41 recorded it as "several test files each run the generator". They do
+      // and was first diagnosed as "several test files each run the generator". They do
       // not: songs.test.js is the ONLY file that executes it. What the other files
       // do is WRITE THE GENERATOR'S INPUT — test/facets.test.js and
       // test/foundations.test.js run `import-verdicts.mjs <fixture>`, which
@@ -74,7 +74,7 @@ test('songs page: 10 prompts build, every expr green, structure varied', () => {
   } finally { releaseVerdictsLock(); }
 });
 
-test('a KEPT song never drifts from the harmony that was judged (D64 pin)', async () => {
+test('a KEPT song never drifts from the harmony that was judged (pinned)', async () => {
   const html = readFileSync(join(ROOT, 'audition/songs.html'), 'utf8');
   const data = JSON.parse(html.slice(html.indexOf('const DATA = ') + 13, html.indexOf(';\n', html.indexOf('const DATA = '))));
   const { DERIVED_VERDICTS } = await import('../src/lib/verdicts.js');

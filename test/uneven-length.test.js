@@ -1,4 +1,4 @@
-// r27 — the uneven chord-length rule, pinned.
+// The uneven chord-length rule, pinned.
 //
 // `weightedBarPlan` turns a progression's measured relative durations into an
 // uneven bar plan. The rule exists because the @vanrivermusic reels give only
@@ -18,7 +18,7 @@ import { PROGRESSIONS_VANRIVER } from '../src/lib/progressions-vanriver.js';
 // from its source to keep the test honest about WHICH implementation it pins.
 const SRC = auditionSource();
 
-test('r27: weightedBarPlan is present and is the path chordUnits takes', () => {
+test('weightedBarPlan is present and is the path chordUnits takes', () => {
   assert.match(SRC, /function weightedBarPlan\(units, target\)/,
     'the uneven-length allocator is gone');
   assert.match(SRC, /const unevenOn = r27\(\) && Array\.isArray\(opts\.chordUnits\)/,
@@ -27,9 +27,9 @@ test('r27: weightedBarPlan is present and is the path chordUnits takes', () => {
     'a stale weight vector must not be applied to a lengthened progression');
 });
 
-test('r27: THE NICHE GATE — his ruling, pinned in the generator', () => {
-  // His words this round: "note that engine changes as a result of this should
-  // not affect the niche genres". Every rule added in r27 goes through r27(),
+test('THE NICHE GATE — pinned in the generator', () => {
+  // Requirement: "note that engine changes as a result of this should not
+  // affect the niche genres". Every rule in this group goes through r27(),
   // which is ruleFresh(round) AND NOT a niche lane. This test pins the gate
   // itself and pins that each rule uses it — a new rule that reaches for a bare
   // ruleFresh(27) fails here.
@@ -39,19 +39,18 @@ test('r27: THE NICHE GATE — his ruling, pinned in the generator', () => {
     'nicheLane must cover the horror lanes via laneHorror as well as by name');
   assert.match(SRC, /const r27 = \(round = 27\) => ruleFresh\(round\) && !nicheLane;/,
     'the r27 gate must combine freshness AND the niche exclusion');
-  // and no r27 rule may bypass it
+  // and no rule in this group may bypass it
   assert.doesNotMatch(SRC, /ruleFresh\(27\)/,
-    'an r27 rule is using a bare ruleFresh(27) and would fire on desert/jungle/horror');
+    'a rule is using a bare ruleFresh(27) instead of r27() and would fire on desert/jungle/horror');
   for (const rule of [
     /const unevenOn = r27\(\)/,
     /if \(r27\(\) && opts\.totalBarsCap > 0/,
     /const contrastOn = r27\(\) && !!opts\.contrastAtZero;/,
     /const percRampOn = r27\(\) && !!opts\.percRamp;/,
-  ]) assert.match(SRC, rule, `an r27 rule stopped going through the niche gate: ${rule}`);
-  // The funk bounce is NOT in that list on purpose. He named it this round and I
-  // wrote a fresh implementation of it before measuring the page and finding the
-  // engine already had one, byte-identical, as `opts.funkBass`. The duplicate was
-  // deleted. Its niche exclusion comes from the pre-existing `!laneSerious` gate,
+  ]) assert.match(SRC, rule, `a rule stopped going through the r27() niche gate: ${rule}`);
+  // The funk bounce is NOT in that list on purpose: the engine already had it,
+  // as `opts.funkBass`, and a later duplicate implementation was deleted (the
+  // count check below guards against it returning). Its niche exclusion comes from the pre-existing `!laneSerious` gate,
   // pinned here so removing that gate is a test failure rather than a silent leak.
   assert.match(SRC, /if \(opts\.funkBass !== false && !laneSerious && !accToBass && drumBarsShared/,
     'the funk bounce lost its !laneSerious gate and can now reach desert/jungle/horror');
@@ -83,7 +82,7 @@ function weightedBarPlan(units, target) {
   return plan;
 }
 
-test('r27: every chord sounds, and the loop lands on the target', () => {
+test('every chord sounds, and the loop lands on the target', () => {
   for (const [name, e] of Object.entries(PROGRESSIONS_VANRIVER)) {
     for (const T of [16, 32]) {
       const plan = weightedBarPlan(e.chordUnits, T);
@@ -97,7 +96,7 @@ test('r27: every chord sounds, and the loop lands on the target', () => {
   }
 });
 
-test('r27: the allocator PRESERVES the ratio — the property the first version destroyed', () => {
+test('the allocator PRESERVES the ratio — the property the first version destroyed', () => {
   // The first implementation gave every chord one bar and shared only the
   // remainder proportionally. That guarantees the floor and quietly compresses
   // every ratio towards 1:1 — on vid_vr_ineedyourears (units 0.75 1 0.75 1) it
@@ -119,7 +118,7 @@ test('r27: the allocator PRESERVES the ratio — the property the first version 
   assert.deepEqual(flat, []);
 });
 
-test('r27: vid_vr_ineedyourears specifically does not go flat', () => {
+test('vid_vr_ineedyourears specifically does not go flat', () => {
   // Named because it is the case that actually failed. 0.75 1 0.75 1 is the
   // hardest shape in the pack: only four chords, and the ratio is small enough
   // that a floor-first allocator rounds it away entirely.

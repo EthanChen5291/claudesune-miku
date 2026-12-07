@@ -1,6 +1,6 @@
-// r27 — the @vanrivermusic pack: 8 progressions read off the screen recording
-// Ethan handed over on 2026-08-29, together with the vibe labels he wrote in the
-// DM thread. Same safety shape as the r26 chordcamera pack, plus the two
+// The @vanrivermusic pack: 8 progressions read off a screen recording
+// (2026-08-29), together with hand-written vibe labels. Same safety shape as
+// the chordcamera pack, plus the two
 // measurements this pack exists to carry: chord LENGTH and chord SUBDIVISION.
 
 import test from 'node:test';
@@ -11,16 +11,17 @@ import {
 import { ALL_PROGRESSIONS, parseDegrees } from '../src/lib/progressions.js';
 import { exemplarPool } from '../src/lib/harmony-vary.js';
 
-test('r27: the pack stays OUT of ALL_PROGRESSIONS', () => {
-  // Same reason as r26: build-harmony-model.mjs counts every entry regardless of
-  // `ratified`, so merging restages the counted model and re-rolls `treat` on
-  // judged songs (D95). Promotion is per-entry, by hand, after an ear.
+test('the pack stays OUT of ALL_PROGRESSIONS', () => {
+  // Same reason as the chordcamera pack: build-harmony-model.mjs counts every
+  // entry regardless of `ratified`, so merging restages the counted model and
+  // re-rolls `treat` on judged songs. Promotion is per-entry, by hand, after a
+  // listening check.
   for (const name of Object.keys(PROGRESSIONS_VANRIVER)) {
     assert.equal(ALL_PROGRESSIONS[name], undefined, `${name} leaked into ALL_PROGRESSIONS`);
   }
 });
 
-test('r27: nothing in the pack can reach a retrieval pool', () => {
+test('nothing in the pack can reach a retrieval pool', () => {
   for (const family of ['major', 'minor', 'modal', null]) {
     const pool = exemplarPool({ family });
     assert.equal(pool.entries.filter(([n]) => n.startsWith('vid_vr_')).length, 0,
@@ -28,7 +29,7 @@ test('r27: nothing in the pack can reach a retrieval pool', () => {
   }
 });
 
-test('r27: every entry is honest about what it is', () => {
+test('every entry is honest about what it is', () => {
   const entries = Object.entries(PROGRESSIONS_VANRIVER);
   assert.equal(entries.length, 8);
   for (const [name, e] of entries) {
@@ -53,7 +54,7 @@ test('r27: every entry is honest about what it is', () => {
   }
 });
 
-test('r27: chordUnits are RELATIVE and the pack is not metrically even', () => {
+test('chordUnits are RELATIVE and the pack is not metrically even', () => {
   // The whole point of the pack. If a future edit flattens these to all-1s the
   // length finding is gone and the entries are worth no more than a chord list.
   const UNITS = new Set([0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4]);
@@ -69,7 +70,7 @@ test('r27: chordUnits are RELATIVE and the pack is not metrically even', () => {
     `the pack must stay majority-uneven (measured 63.2%); got ${(100 * uneven / total).toFixed(1)}%`);
 });
 
-test('r27: the three short-slot devices, counted', () => {
+test('the three short-slot devices, counted', () => {
   // The finding stated as a test, and the test is why the finding is honest.
   // The pack's first draft claimed the shortest chord is ALWAYS an unstable one.
   // This assertion refuted it TWICE — on vid_vr_cloudy (two half-length Cm7
@@ -101,9 +102,9 @@ test('r27: the three short-slot devices, counted', () => {
   assert.equal(even, VANRIVER_LENGTH_LAW.shortSlotNotApplicable);
 });
 
-test('r27: the subdivision constants match what was measured', () => {
-  // These numbers are quoted in DECISIONS.md and CLAUDE.md. Pinning them means a
-  // later edit cannot quietly restate the finding.
+test('the subdivision constants match what was measured', () => {
+  // These numbers are quoted in the documentation. Pinning them means a later
+  // edit cannot quietly restate the finding.
   assert.equal(VANRIVER_SUBDIVISION.chordsMeasured, 155);
   assert.equal(VANRIVER_SUBDIVISION.meanAttacksPerChord, 5.91);
   assert.ok(VANRIVER_SUBDIVISION.singleStrikeSlots < 0.2,
@@ -116,14 +117,14 @@ test('r27: the subdivision constants match what was measured', () => {
   assert.ok(Math.abs(s - 1) < 0.02, `ratio distribution sums to ${s}, not 1`);
 });
 
-test('r27: his own vibe labels survive verbatim', () => {
+test('the hand-written vibe labels survive verbatim', () => {
   // hisLabel is the most valuable field in the pack — a direct emotion mapping
-  // from his ear. A paraphrase would destroy it.
+  // from a listener. A paraphrase would destroy it.
   const labelled = Object.values(PROGRESSIONS_VANRIVER).filter((e) => e.hisLabel);
   assert.equal(labelled.length, 6);
   const reflective = PROGRESSIONS_VANRIVER.vid_vr_reflective;
   assert.match(reflective.hisLabel, /pinky to thumb/,
-    'his one compositional instruction must stay attached to the reel he wrote it on');
+    'the one compositional instruction must stay attached to the reel it was written on');
   assert.match(PROGRESSIONS_VANRIVER.vid_vr_cloudy.hisLabel, /cloudy\/moody day/);
   assert.match(PROGRESSIONS_VANRIVER.vid_vr_hotel.hisLabel, /hotel/);
 });

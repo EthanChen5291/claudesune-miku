@@ -1,4 +1,4 @@
-// Compiler tests: spec -> labeled file honoring §3.1, verified through the harness.
+// Compiler tests: spec -> labeled file honoring the section layout, verified through the harness.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,15 +29,15 @@ test('form: resolveSection inherits via recalls, vary overrides, withhold remove
   assert.equal(resolveSection(spec2, "A'").layers.bass, undefined);
 });
 
-test('compile: output evaluates, all labels live, §3.1 layout holds', async () => {
+test('compile: output evaluates, all labels live, section layout holds', async () => {
   const { source, meta } = compile(spec);
-  // §3.1: one contiguous let per (label, section material); labels combine only
+  // layout: one contiguous let per (label, section material); labels combine only
   assert.match(source, /let kick_A = /);
   assert.match(source, /let hats_Ap = /);
   assert.match(source, /kick: stack\(\n  kick_A\.mask\(form\.A\),/);
   // recalled material reuses the origin binding (A' kick IS kick_A)
   assert.match(source, /kick_A\.mask\(form\.Ap\)/);
-  // form keys are bare identifiers (transpiler mini-fies quoted keys — D12)
+  // form keys are bare identifiers (the transpiler mini-fies quoted keys)
   assert.doesNotMatch(source, /"A'":/);
   const res = await verifySong(source, { meta });
   assert.equal(res.evalOk, true, res.error);
@@ -51,7 +51,7 @@ test('compile: output evaluates, all labels live, §3.1 layout holds', async () 
     const t = h.whole.begin.valueOf();
     return (t >= 4 && t < 8) || (t >= 12 && t < 16);
   }));
-  // orbit assigned once per label using room/delay, stable under label-set changes (A1.2)
+  // orbit assigned once per label using room/delay, stable under label-set changes (section isolation)
   const orb = meta.orbits.pads;
   assert.ok(orb >= 2 && orb <= 9);
   assert.equal((source.match(new RegExp(`\\.orbit\\(${orb}\\)`, 'g')) || []).length, 2); // pads_A and pads_B share it

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// D81: batch HQ renders for the audition pages.
+// Batch HQ renders for the audition pages.
 //
 //   node scripts/render-hq-pages.mjs [--videolab] [--songs] [--solos]
 //
@@ -25,9 +25,9 @@ mkdirSync(TMP, { recursive: true });
 
 const argv = process.argv.slice(2);
 const args = new Set(argv);
-// r42 — `--page <file.html> [--only <regex>]` renders any built page's songs,
-// so a new lab page does not need a bespoke shell script (the r40/r41 serious
-// batches were one). When a page is named, the videolab/songs defaults stand
+// `--page <file.html> [--only <regex>]` renders any built page's songs,
+// so a new lab page does not need a bespoke shell script (earlier serious-lane
+// batches each had one). When a page is named, the videolab/songs defaults stand
 // down: naming a page IS the selection.
 const pageArg = argv[argv.indexOf('--page') + 1];
 const pages = args.has('--page') && pageArg && !pageArg.startsWith('--') ? [pageArg] : [];
@@ -71,18 +71,18 @@ for (const j of jobs) {
   writeFileSync(f, `setcpm(${j.cpm});\n(stack(${j.expr})).p('song')\n`);
   try {
     const out = execFileSync('node', [join(ROOT, 'scripts', 'render-hq.mjs'), f, '--to', String(j.cycles), '--out', join(HQ, j.out)], { encoding: 'utf8', stdio: 'pipe' });
-    // D83: a stem the balance stage could not lift, or notes it could not fold
+    // A stem the balance stage could not lift, or notes it could not fold
     // into a patch's range, must not vanish into a piped child's stdout — that
     // silence is exactly how the piano-only mixes shipped.
     for (const line of out.split('\n')) {
       if (/CLAMPED|WARNING|SILENT/.test(line)) console.log(`  ${j.label}: ${line.trim()}`);
     }
-    // r41/D146 — RECORD WHICH MIX THIS WAV CAME FROM. The page computes `sig`
-    // from the mix + instrumental twin + drums and shows a red HQ STALE badge
-    // when the sidecar stops matching. render-vocal.mjs has written it since
-    // r41; the HQ-only path had no sidecar at all, so a lab page's renders
-    // could silently age out from under his ear — which is exactly the trap
-    // that cost him half of his second serious export.
+    // RECORD WHICH MIX THIS WAV CAME FROM. The page computes `sig` from the
+    // mix + instrumental twin + drums and shows a red HQ STALE badge when the
+    // sidecar stops matching. render-vocal.mjs already writes it; the HQ-only
+    // path had no sidecar at all, so a lab page's renders could silently age
+    // out while still being auditioned — which once invalidated half of a
+    // serious-lane listening export.
     if (j.sig) writeFileSync(join(HQ, j.out.replace(/\.wav$/, '.mixsig')), String(j.sig));
     done++;
   } catch (e) {

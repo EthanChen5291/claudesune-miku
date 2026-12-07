@@ -1,7 +1,7 @@
-// Shared dp_* drum-pattern rendering (D63) — used by audition-songs.mjs.
+// Shared dp_* drum-pattern rendering — used by the audition page builder.
 // A harvested pattern is a set of per-voice grid entries; this stacks them
 // through the loaded sample banks, optionally SLICED by bar range so a
-// pattern's buildup bars (Ethan's b-52's note) can be split from its loop.
+// pattern's buildup bars (the b-52's listening note) can be split from its loop.
 
 import { RHYTHMS_DRUM_PATTERNS } from '../src/lib/rhythms-drum-patterns.js';
 
@@ -31,12 +31,11 @@ export function dpStack(base, { from = 0, to = null, gainMul = 0.8 } = {}) {
     const slots = Array(G * span).fill('~');
     const gains = Array(G * span).fill('0');
     let any = false;
-    // D65 ("the spamming thing in the drums is still drowning everything"):
-    // a voice striking at machine-gun rate carries the pattern's motion, not
-    // its punch — it sits back, the way a drummer feathers hats. PER BAR
-    // (the verify pass caught the average hiding a 16-onset bar behind
-    // sparse ones): only the machine-gun bars are feathered, the punchy
-    // bars keep their punch.
+    // Listening note: "the spamming thing in the drums is still drowning
+    // everything". A voice striking at machine-gun rate carries the pattern's
+    // motion, not its punch — it sits back, the way a drummer feathers hats.
+    // PER BAR (an average would hide a 16-onset bar behind sparse ones): only
+    // the machine-gun bars are feathered, the punchy bars keep their punch.
     const perBar = Array(e.bars).fill(0);
     e.onsets.forEach((o) => {
       const [n, d] = o.split('/').map(Number);
@@ -52,7 +51,7 @@ export function dpStack(base, { from = 0, to = null, gainMul = 0.8 } = {}) {
       const a = e.accents ? e.accents[i] : 0.78;
       const cnt = perBar[Math.floor(pos)];
       const busyTrim = cnt >= 12 ? 0.6 : cnt >= 8 ? 0.8 : 1;
-      // D64/D65: cymbal rows map to crash samples and wash ("too much
+      // cymbal rows map to crash samples and wash ("too much
       // cymbal", twice) — trimmed hard; open-hat doubles the closed-hat
       // sample, trimmed a little
       const trim = { cy: 0.22, oh: 0.7 }[e.voice] ?? 1;

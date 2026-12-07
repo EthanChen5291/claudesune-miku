@@ -8,7 +8,7 @@
 //
 // Layout: one track per label (drum haps and pitched haps of the same label get
 // separate tracks — a MIDI track has one channel, and drums must sit on ch 10).
-// 1 cycle = 1 bar (D7): tempo and time signature are derived from cpm + meter so
+// 1 cycle = 1 bar: tempo and time signature are derived from cpm + meter so
 // the DAW's bar grid lines up with the engine's cycle grid.
 
 import tonejsMidi from '@tonejs/midi'; // CJS module: no named ESM exports
@@ -18,7 +18,7 @@ import { parseMeter } from '../harness/metrics.js';
 
 // Strudel/Dirt drum names -> General MIDI percussion (channel 10). Both the
 // engine's spellings (rim, oh) and the Dirt-Samples spellings (rs, ho) appear
-// in songs (DECISIONS: sample-name audit), so both are mapped.
+// in songs (per a sample-name audit), so both are mapped.
 const GM_DRUM = {
   bd: 36, sd: 38, rim: 37, rs: 37, cp: 39, hh: 42, oh: 46, ho: 46,
   ht: 50, mt: 47, lt: 45, cr: 49, crash: 49, rd: 51, ride: 51,

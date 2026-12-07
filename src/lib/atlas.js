@@ -1,4 +1,4 @@
-// The Pattern Atlas (D35 §1): per-entry feature records on the vibe / speed /
+// The Pattern Atlas: per-entry feature records on the vibe / speed /
 // context axes, section membership (clusters of similar patterns, per pool),
 // and per-axis neighbor lists — across ALL pools, so one query spans corpora.
 //
@@ -6,7 +6,7 @@
 // The context blocks are merged from src/lib/undertale-context.js, which IS
 // hand-curated (documented sources only) — edit context THERE, then re-run.
 //
-// THE RULING (anti-copy-paste): retrieval returns a NEIGHBORHOOD, never a
+// THE RULE (anti-copy-paste): retrieval returns a NEIGHBORHOOD, never a
 // single entry as "the answer". An entry is an example of a family; the family
 // is the unit of style. Bind-time callers use neighborhood() + pickFrom(seed),
 // and stay free to apply the declared variation operators on what they draw.
@@ -857,7 +857,7 @@ export const ATLAS = {
 
 /** the family around an entry: its axis neighbors ∪ its section mates.
  *  Returns NAMES (plural, always) — never resolve this to one entry without
- *  a seeded pickFrom(): the neighborhood is the retrieval unit (D35). */
+ *  a seeded pickFrom(): the neighborhood is the retrieval unit. */
 export function neighborhood(kind, name, axis = 'blend') {
   const rec = ATLAS[kind]?.[name];
   if (!rec) throw new Error(`no atlas record for ${kind}/${name}`);
