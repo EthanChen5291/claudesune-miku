@@ -4,7 +4,7 @@
 
 # Claudesune Miku
 
-**A Claude skill that composes, arranges and sings whole songs, and revises them by ear**
+**A Claude skill expanding harmony, orchestration, and counterpoint.**
 
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blueviolet.svg)](LICENSE)
 [![Strudel](https://img.shields.io/badge/strudel-1.1.0%20pinned-teal.svg)](#installation)
