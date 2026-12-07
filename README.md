@@ -18,9 +18,7 @@ Package name `motif-engine`
 
 Outside of model APIs such as Suno, Udio, or Stable Audio, quality AI music generation APIs are highly limited, and, where they exist, accumulate high costs over time. Claudesune Miku aims to bring music generation back to home base, honing Claude's understandings of musical intent, fine-grained editing, "quality" sample libraries, deterministic outputs, and arrangement theory.
 
-## Listen
-
-Eight songs generated end to end by the engine from text prompts. Each link plays in the browser.
+## Demo Songs
 
 | Track | Length | |
 |---|---:|---|
