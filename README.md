@@ -22,14 +22,14 @@ Outside of model APIs such as Suno, Udio, or Stable Audio, quality AI music gene
 
 | Track | Length | |
 |---|---:|---|
-| Romantic Water | 0:48 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/romantic-water.mp3) |
-| Somber Space | 0:50 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/somber-space.mp3) |
-| Tense Fight | 0:34 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/tense-fight.mp3) |
-| Ashes | 0:35 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/ashes.mp3) |
-| Tense Stealth | 0:28 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/tense-stealth.mp3) |
-| Triumphant Boss | 0:19 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/triumphant-boss.mp3) |
-| Expanse | 0:53 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/expanse.mp3) |
-| Happy Shop | 0:27 | [▶ Play](https://raw.githubusercontent.com/EthanChen5291/claudesune-miku/main/docs/media/audio/happy-shop.mp3) |
+| Romantic Water | 0:48 | [▶ Play](https://cdn.jsdelivr.net/gh/EthanChen5291/claudesune-miku@main/docs/media/audio/romantic-water.mp3) |
+| Somber Space | 0:50 | [▶ Play](https://cdn.jsdelivr.net/gh/EthanChen5291/claudesune-miku@main/docs/media/audio/somber-space.mp3) |
+| Tense Fight | 0:34 | [▶ Play](https://cdn.jsdelivr.net/gh/EthanChen5291/claudesune-miku@main/docs/media/audio/tense-fight.mp3) |
+| Ashes | 0:35 | [▶ Play](https://cdn.jsdelivr.net/gh/EthanChen5291/claudesune-miku@main/docs/media/audio/ashes.mp3) |
+| Tense Stealth | 0:28 | [▶ Play](https://cdn.jsdelivr.net/gh/EthanChen5291/claudesune-miku@main/docs/media/audio/tense-stealth.mp3) |
+| Triumphant Boss | 0:19 | [▶ Play](https://cdn.jsdelivr.net/gh/EthanChen5291/claudesune-miku@main/docs/media/audio/triumphant-boss.mp3) |
+| Expanse | 0:53 | [▶ Play](https://cdn.jsdelivr.net/gh/EthanChen5291/claudesune-miku@main/docs/media/audio/expanse.mp3) |
+| Happy Shop | 0:27 | [▶ Play](https://cdn.jsdelivr.net/gh/EthanChen5291/claudesune-miku@main/docs/media/audio/happy-shop.mp3) |
 
 ## Why is Claudesune Miku?
 
