@@ -6,7 +6,7 @@
   "license": "AGPL-3.0-or-later",
   "private": false,
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "files": [
     "src",
@@ -26,6 +26,8 @@
     "motif-engine": "./src/cli.js"
   },
   "scripts": {
+    "pages": "node scripts/build-pages.mjs",
+    "pretest": "node scripts/build-pages.mjs",
     "test": "node --test \"test/**/*.test.js\"",
     "listen": "node scripts/serve.mjs",
     "verify": "node src/cli.js verify",
