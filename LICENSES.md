@@ -1,86 +1,50 @@
-# Asset provenance and licences (r38 packaging)
+# Licences
 
-Every third-party asset the engine touches, what it is licensed under, and
-whether it can be SHIPPED (bundled/redistributed to users) or only HOSTED
-(rendered server-side, where users receive audio and never the samples).
+The engine (`src/`, `scripts/`, `test/`) is licensed under the
+[GNU AGPL v3.0 or later](LICENSE); see [NOTICE](NOTICE). Everything below is
+third-party material the engine uses. Each item keeps its own licence.
 
-**Not legal advice.** Each row names where the claim was read so it can be
-re-checked. Rows marked *verify* are the ones to confirm before money changes
-hands.
+## Dependencies
 
-## The distinction that decides the architecture
+| Package | Licence |
+|---|---|
+| `@strudel/*` 1.1.0 | AGPL-3.0 |
+| `@tonejs/midi`, `acorn`, `acorn-walk` | MIT |
 
-Two rows below permit commercial *use* but not commercial *redistribution*.
-That single split is why server-side rendering works and a bundled package does
-not: a rendered song is a transformation, and transformations are permitted;
-shipping the sample library (or `audition/sample-pack.js`, which embeds the same
-audio as mp3 data-URIs) is redistribution, and it is not.
+## Included in this repository
 
-## Composition tier — ships freely
-
-| what | licence | source |
+| Asset | Path | Licence |
 |---|---|---|
-| `src/` (the engine) | Ethan Chen, all rights reserved | `package.json` (`UNLICENSED` — **placeholder, must be decided**) |
-| `@strudel/*` 1.1.0 | AGPL-3.0 | upstream — **verify**: AGPL on a dependency has reach, see note below |
-| `@tonejs/midi`, `acorn`, `acorn-walk` | MIT | upstream |
+| Unreal Instruments "Standard Guitar" | `vendor/sfz/unreal/` | Free to use, no credit required, per the library's bundled notes (`見てね♡/説明および注意事項.txt`) |
+| Sonatina Symphonic Orchestra v4, chorus samples | `vendor/sfz/SSO-Chorus/` | [CC Sampling Plus 1.0](https://creativecommons.org/licenses/sampling+/1.0/): the samples may be shared non-commercially with attribution, and rendered songs that use them may be used commercially, except in advertising |
+| Neural Amp Modeler captures | `vendor/nam-models/` | GPL-3.0 (`vendor/nam-models/COPYING`) |
+| `chords.py` from [ldrolez/free-midi-chords](https://github.com/ldrolez/free-midi-chords) | `vendor/ldrolez/` | MIT (`vendor/ldrolez/LICENSE`) |
+| Generated SFZ maps and Surge XT patches | `vendor/sfz/gen/`, `vendor/patches/` | Part of this project. The maps point at the sample libraries below and contain no audio |
 
-> **AGPL note, unresolved.** The Strudel packages are AGPL-3.0. The engine
-> imports them at runtime. For a hosted service AGPL §13 can require offering
-> source to users of that service. This needs a real answer before launch and it
-> is not a sample-licensing question — it is the *engine's* licence question.
+## Fetched at install time, not included
 
-## Sample tier
-
-| pack | used as | licence | ship? | read from |
-|---|---|---|---|---|
-| VCSL | `vc_*` percussion, drum lanes | **CC0** | yes | `vendor/sfz/VCSL/LICENSE` |
-| VSCO-2 CE | orchestral, `vc_*` | **CC0** | yes | `vendor/sfz/VSCO-2-CE/LICENSE` |
-| Salamander Grand Piano | piano | **CC-BY 3.0** | yes, with attribution | `.../readme.txt` |
-| Unreal "Standard Guitar" | `gm_electric_guitar_*` | **licence-free, no credit required** | yes | `見てね♡/説明および注意事項.txt` (Shift-JIS): 「ライセンスフリーです / クレジット表記は不要です」 — *verify*: silent on redistributing the library itself |
-| SSO Chorus (Sonatina v4) | `choir_*` | **CC Sampling Plus 1.0** | **HOST ONLY** | `scripts/build-choir-sfz.mjs:2` |
-| Miraleste (685floyd) | `md_kick md_snare md_hat md_ohat md_clap md_stick md_metal` | **commercial, purchased** | **NO** | `.gitignore` (`audios/miraleste/`) |
-| his horror FX | `hx_*` | Ethan's own | yes | `audios/horror-fx/` |
-| NAM amp capture | guitar amp | **GPL-3.0** | data file, keep the process separate | `vendor/nam-models/` |
-| ripped BRR / game audio | `audition/triage-clips.js` | none — rips | **NO** | his r16 ruling |
-
-### CC Sampling Plus 1.0 (SSO Chorus) — the exact terms
-
-Verified against the legal code (retired by Creative Commons in 2011):
-
-- Derivative works **may** be distributed commercially.
-- *"You may not exercise any of the rights granted to You in any manner that is
-  primarily intended for or directed toward commercial advantage"* — this binds
-  redistribution of the **whole work**.
-- *"All advertising and promotional uses are excluded"*, except promoting your
-  own derivative.
-
-So: rendering choir into a song and selling the song is fine. Shipping the
-choir samples is not. **Advertising use is excluded outright** — worth knowing
-before any of this audio goes in a promo video.
-
-## Vocal tier
-
-| what | licence | status |
+| Library | Used for | Licence |
 |---|---|---|
-| DiffSinger **Tiger** voicebank | commercial use requires a purchased licence | **buyable** — `tora@tora-ouji.com`, per `vendor/vocal/tiger/voicebank/extra/LICENSE.md` |
-| RVC `infamous_miku_v2` | unofficial Hatsune Miku clone | **BLOCKER — replace.** Crypton's character licence will not cover a commercial product, hosted or shipped |
-| DiffSinger / RVC code | MIT / AGPL-ish, *verify* | per upstream repos |
+| [Salamander Grand Piano](https://sfzinstruments.github.io/pianos/salamander) | Piano | CC-BY 3.0 (Alexander Holm) |
+| [VSCO-2 Community Edition](https://github.com/sgossner/VSCO-2-CE) | Orchestral instruments | CC0 |
+| [VCSL](https://github.com/sgossner/VCSL) | Percussion | CC0 |
+| [Surge XT](https://surge-synthesizer.github.io) | Synth voices (HQ render) | GPL-3.0 |
 
-## Plugins (not currently in the render path)
+## Vocal tier (installed separately, not included)
 
-SSD5 and Triaz are per-seat commercial VST3s. `src/lib/hq-instruments.js`
-references neither — nothing depends on them today. Neither may be
-redistributed, and hosting one for third parties needs a specific server
-licence from the vendor.
+| Component | Licence |
+|---|---|
+| [DiffSinger](https://github.com/openvpi/DiffSinger) | Apache-2.0 |
+| Tiger voicebank for DiffSinger | Free for non-commercial use. Commercial use needs a licence from the voicebank's author |
+| RVC voice models | Community models trained on Vocaloid output, for non-commercial use |
 
-## What this means
+Hatsune Miku is a trademark of Crypton Future Media, Inc. This project is not
+affiliated with or endorsed by Crypton Future Media.
 
-1. **Server-side rendering is the only architecture that clears every row.**
-   Users receive audio; samples never leave the server.
-2. A bundled sample download is possible but **only CC0 + Salamander + guitar** —
-   it must exclude SSO choir and Miraleste drums.
-3. Two blockers are unavoidable regardless of architecture: the **Miraleste
-   `md_*` rows** (remap to CC0 — VCSL has equivalents) and the **Miku RVC
-   model** (replace).
-4. Two questions are open and neither is about samples: the **engine's own
-   licence**, and **AGPL reach from Strudel** on a hosted service.
+## Not included
+
+The drum voices named `md_*` use a commercial sample kit (Miraleste by 685floyd)
+that can't be redistributed. Supply your own copy to use them. The source MIDI
+and audio that the pattern libraries were transcribed from are not included
+either: the libraries in `src/lib/` store abstractions such as chord degrees,
+rhythms and contours, not audio or note-for-note transcriptions.

@@ -1,151 +1,36 @@
 node_modules/
 scratch/
 .DS_Store
+__pycache__/
+*.pyc
 
-# Source audio for extraction (A6.6: the library stores ABSTRACTIONS, never audio).
-# The 92MB of Unison .wav one-shots/FX are licensed commercial samples and nothing
-# in src/ reads them — keep them locally, out of git history. (The .mid files used
-# to be tracked; as of r34 they are local-only too — see the block at the end.)
-audios/**/*.wav
+# Generated audition pages (npm run pages) and HQ renders
+/audition/
 
-# Render assets/outputs: soundfonts are fetched (see scripts/render-wav.mjs),
-# .mid/.wav are reproducible from the .strudel via `cli.js export`.
-vendor/soundfonts/
+# Rendered audio: reproducible from the .strudel sources (`cli.js export --wav`)
 songs/**/*.mid
 songs/**/*.wav
-audios/vgmusic/
+eval/**/*.wav
+eval/**/*.mp3
 
-# r15 research corpora — downloaded for ANALYSIS only, never for retrieval.
-# audios/vgmusic/ stays pinned to the D52 manifest (400 files): growing it
-# re-counts harmony-model.js and re-rolls kept songs' treat ops. Everything
-# fetched beyond that lives here and feeds research/, not src/lib/.
-audios/vgmusic-corpus/
-audios/vgmusic-lanes/
-audios/hsmusic/
-audios/smwcentral/
-
-audios/drum-patterns/
-# r16 piano references (Spirited Away transcriptions + his get_proto sketches).
-# ANALYSIS-only, like every other research corpus (D95): they inform hand-authored
-# rules and never feed src/lib. Also copyrighted transcriptions, and his r16
-# licensing ruling on ripped reference audio was "local-only, never committed".
-audios/piano-refs/
-# HQ render tier (D80): sample libraries, plugins, build trees — multi-GB,
-# re-fetchable; the generated sfz mappings + patches are small and committed
-vendor/sfz/SalamanderGrandPiano-SFZ+FLAC-V3+20200602/
-vendor/sfz/VSCO-2-CE/
-vendor/sfz/VCSL/
-vendor/plugins/
-vendor/pyenv/
-vendor/build/
-audition/hq/*.wav
-audition/hq/*-stems/
-
-# The browser sample pack: ~14MB of mp3 data-URIs built from the wavs above by
-# scripts/build-sample-pack.mjs. It has never been tracked (CLAUDE.md claimed
-# otherwise until r16) and now stays untracked BY DECISION, not by accident —
-# it carries ripped SNES audio, and his r16 licensing ruling was "local-only,
-# never committed". Rebuild it with `node scripts/build-sample-pack.mjs`.
-audition/sample-pack.js
-
-# r15 ear-test reference audio: rips of copyrighted game audio (BRR decodes,
-# a Battle Cats clip) as mp3 data-URIs. Rebuildable with
-# scripts/build-triage-clips.mjs; stays out of git pending the licensing call.
-audition/triage-clips.js
-
-# r16 tail A/B: the "keep the tail" variant build (his triage answer contradicts
-# his r15 instruction, so both exist side by side until he settles it).
-audition/songs-tailkeep.html
-
-# Hyperbits research corpus (350 MIDI chord progressions, filenames carry the
-# numerals). ANALYSIS-only like every other research corpus (D95): it informs
-# hand-authored canon entries and never feeds src/lib by re-counting.
-audios/hyperbits/
-
-# Full VGMusic sweep (31,806 files, ~0.9GB) — owner permission (Ethan,
-# 2026-08-28). ANALYSIS-ONLY like every other research corpus (D95): it informs
-# hand-authored rules and NEVER feeds src/lib by re-counting. Critically it is
-# NOT audios/vgmusic/, which stays pinned to its 400-file D52 manifest — never
-# point import-vgmusic.mjs or build-harmony-model.mjs at this tree. The
-# manifest.json IS tracked so the corpus stays reproducible; the .mid files are
-# third-party transcriptions and stay local.
-audios/vgmusic-full/*/
-audios/vgmusic-full/features.jsonl
-audios/vgmusic-full/_fetch.log
-audios/vgmusic-full/_failures.json
-# Derived analysis outputs: regenerate in seconds from features.jsonl, and
-# clusters.json alone is 16MB. Only the GZIPPED manifest is tracked (1MB vs 10MB)
-# — it is the reproducibility contract that pins which 31,806 files the corpus is,
-# against a site that can change under us. Everything else is recomputable:
-#   gunzip -k audios/vgmusic-full/manifest.json.gz
-#   node scripts/vgmusic-full-fetch.mjs && node scripts/corpus-extract.mjs
-#   node scripts/corpus-cluster.mjs && node scripts/corpus-lanes.mjs
-audios/vgmusic-full/manifest.json
-audios/vgmusic-full/clusters.json
-audios/vgmusic-full/lane-profiles.json
-
-# r22: hand-picked MIDI (his manual import, 2026-08-29). ANALYSIS ONLY (D95) —
-# never fed to src/lib by counting; techniques are hand-authored from it.
-audios/manual-r22/
-
-# r22: his Miraleste drum kit (commercial pack, imported 2026-08-29).
-# LOCAL-ONLY per his r16 licensing ruling, exactly like the ripped BRR rows.
-audios/miraleste/
-
-# r22: extracted Omnisphere arp sequences (analysis only, commercial pack)
-audios/omn-extract/
-
-# r22b: his ANNOTATED midi (notes in the filenames). Analysis only.
-audios/manual-r22b/
-
-# r34 (Ethan's ask, 2026-09-08: "git ignore all the .mid and reel stuff that's
-# not the engine"). The engine is src/ + scripts/ + test/ + the audition pages;
-# the source material they were EXTRACTED from stays local. Everything below is
-# already an abstraction in src/lib/* (unison/undertale/videos packs,
-# layer-patterns.js, progressions-videos.js name the file they came from as
-# provenance only and never open it).
-#   .mid  — Unison packs, Undertale MIDI, eval/before-default, HQ stem exports.
-#           NOTE: test/unison.test.js and test/undertale.test.js still read a
-#           handful of these by path, so a fresh clone fails those two files
-#           until the packs are dropped back into audios/.
-#   reels — the Instagram exports (igexport-*.mp4) and screen recordings at the
-#           repo root, ~400MB. They were transcribed by hand into
-#           src/lib/layer-patterns.js + research/reel-*.md, which stay tracked.
+# Source material. The libraries in src/lib/ store abstractions extracted from
+# it (chord degrees, rhythms, contours), never the files themselves; most of it
+# is third-party or commercially licensed, so it stays local.
+/audios/
 *.mid
 *.midi
 *.mp4
 *.MP4
 *.mov
 *.MOV
-vendor/vocal/
 
-# r34: the "Top MIDI Tracks Pack (Free)" (421 pop/film/classical/Zelda piano
-# arrangements, unpacked 2026-09-12) + its analysis read-out. ANALYSIS ONLY
-# (D95) — research/toppack-r34.md and the pop-lab cards were hand-authored
-# from it; nothing counts it into src/lib. Third-party transcriptions of
-# copyrighted songs stay local.
-audios/toppack-r34/
-
-# r35 — the Vocaloid MIDI set (analysis-only, copyrighted transcriptions, never committed; D95)
-audios/vocaloid-r35/
-
-# r38 PACKAGING — the eval tier's AUDIO. `eval/` is the §5 acceptance record
-# (three arms x replicates) and it stays tracked: 306 files, 4.2MB of .strudel
-# sources, .json metrics and .md reports, all of which are the reproducible
-# evidence. What is gone is 679MB of RENDERED audio — 39 wav + 9 mp3, every one
-# regenerable from the .strudel beside it via `node src/cli.js export --wav`,
-# and 300KB of stray .pyc. That was 679 of the repo's ~1.5GB of tracked bytes.
-# scripts/acceptance.mjs only existsSync's the three arm DIRECTORIES; each keeps
-# its non-audio files (5 / 4 / 158), so the gate still passes on a fresh clone.
-# NOTE: untracking does not shrink the existing pack — the blobs remain in
-# history. Actually reclaiming the space needs a history rewrite, which is
-# destructive and is Ethan's call, not a side effect of packaging.
-eval/**/*.wav
-eval/**/*.mp3
-eval/**/*.pyc
-
-# r40 — his "serious" reference set (AoT, Homura, Interstellar, Zoltraak …): analysis-only, copyrighted transcriptions, never committed (D95)
-audios/serious-r40/
-
-# Unreal Instruments Standard Guitar manual (PDFs + demo MIDI): not read by the engine
+# Large or licensed downloads for the HQ and vocal render tiers, fetched on setup
+vendor/soundfonts/
+vendor/sfz/SalamanderGrandPiano-SFZ+FLAC-V3+20200602/
+vendor/sfz/VSCO-2-CE/
+vendor/sfz/VCSL/
 vendor/sfz/unreal/*_Manual.rar
+vendor/plugins/
+vendor/pyenv/
+vendor/build/
+vendor/vocal/

@@ -6,6 +6,7 @@
 
 **A Claude skill expanding harmony, orchestration, and counterpoint.**
 
+[![test](https://github.com/EthanChen5291/claudesune-miku/actions/workflows/test.yml/badge.svg)](https://github.com/EthanChen5291/claudesune-miku/actions/workflows/test.yml)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blueviolet.svg)](LICENSE)
 [![Strudel](https://img.shields.io/badge/strudel-1.1.0%20pinned-teal.svg)](#installation)
 [![Skill](https://img.shields.io/badge/claude-skill-green.svg)](SKILL.md)
@@ -125,6 +126,7 @@ node scripts/audition-songs.mjs       # 47 judged songs
 npm run listen                        # serve audition/ at http://localhost:8765
 node scripts/render-hq.mjs <song>     # HQ stems for one song (--reuse-stems keeps a cache)
 node scripts/render-vocal.mjs <song>  # sing it and lay the vocal over the HQ mix
+npm test                              # builds the audition pages, then runs the suite
 ```
 
 ## Grammar quick reference
@@ -143,10 +145,11 @@ node scripts/render-vocal.mjs <song>  # sing it and lay the vocal over the HQ mi
 |---|---|
 | `src/` | The engine: binder, libraries as data, harness, compiler, CLI |
 | `scripts/` | The song generator and the HQ and vocal render tiers |
-| `vendor/` | Generated SFZ maps and synth patches for the HQ tier; sample libraries are fetched, not tracked |
+| `vendor/` | SFZ maps, synth patches, and the guitar and choir samples for the HQ tier; the larger sample libraries are fetched (see [LICENSES.md](LICENSES.md)) |
+| `test/` | The test suite (`npm test`), run by CI on every push |
 | `SKILL.md` | The Claude skill that drives the engine by ear |
 
-The full working history, audition pages, judged songs, tests and the decision ledger live on the `dev` branch.
+The full working history, audition pages, judged songs and the decision ledger live on the `dev` branch.
 
 ## Acknowledgements
 
