@@ -136,7 +136,7 @@ npm test                              # builds the audition pages, then runs the
 
 ## Limitations
 
-- My ear is the only quality signal. Please be kind.
+- My ear was the only quality signal. Please be kind.
 - The bundled RVC targets are community models trained on Vocaloid output, and the voicebank is free for non-commercial use.
 
 ## Repository
